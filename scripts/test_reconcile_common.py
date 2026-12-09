@@ -51,6 +51,21 @@ class Guard(unittest.TestCase):
                              reviews={}, out_dir=None)
 
 
+class Render(unittest.TestCase):
+    def test_field_and_comments(self):
+        reviews = {"apollo": {"confirmed": "0001411494", "rejected": {"0001858681": "post-2022"}}}
+        text = rc.render_overlay("sec_cik", ["h"], {"apollo": "0001411494"}, reviews,
+                                 ["apollo", "ubs"], {"apollo": ["why"]})
+        self.assertIn('\tapollo: external_ids: sec_cik: "0001411494"', text)
+        self.assertIn("\t// apollo: REJECTED 0001858681 — post-2022", text)
+        self.assertIn("\t// apollo: why", text)
+        self.assertNotIn("ubs:", text)
+
+    def test_accepted_ids_by_field(self):
+        ents = {"a": {"external_ids": {"sec_cik": "1"}}, "b": {"external_ids": {}}, "c": {}}
+        self.assertEqual(rc.accepted_ids(ents, "sec_cik"), {"a": "1"})
+
+
 class Names(unittest.TestCase):
     def test_namesakes_disagree(self):
         self.assertFalse(rc.names_agree("Bill Gates", ["Billy Bates"]))

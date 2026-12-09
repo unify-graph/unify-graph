@@ -1,7 +1,8 @@
 """Shared plumbing for the reconcile scripts.
 
-Both scripts (wikidata_reconcile.py, opensanctions_reconcile.py) follow one
-policy, enforced here:
+The reconcile scripts (wikidata_reconcile.py, opensanctions_reconcile.py) and
+the sweeps that keep an ID overlay (littlesis_enrich.py, sec_edgar.py) follow
+one policy, enforced here:
 
 * Entities and the review decisions are read live from CUE
   (`cue export -e entities .`, `cue export -e reconcile_review .`), never
@@ -33,12 +34,13 @@ def load_review(source: str) -> Dict[str, dict]:
     return cue_export(f"reconcile_review.{source}")
 
 
-def accepted_ids(entities: Dict[str, dict], source: str) -> Dict[str, str]:
-    """IDs currently in the overlay for `source`, keyed by entity."""
+def accepted_ids(entities: Dict[str, dict], field: str) -> Dict[str, str]:
+    """IDs currently in the overlay (external_ids.<field>), keyed by entity.
+    The field is usually the review source name; SEC's is "sec_cik"."""
     return {
-        k: e["external_ids"][source]
+        k: str(e["external_ids"][field])
         for k, e in entities.items()
-        if (e.get("external_ids") or {}).get(source)
+        if (e.get("external_ids") or {}).get(field)
     }
 
 
@@ -103,8 +105,12 @@ def _cue_str(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
-def render_overlay(source: str, header: List[str], final: Dict[str, str],
-                   reviews: Dict[str, dict], entity_ids: Iterable[str]) -> str:
+def render_overlay(field: str, header: List[str], final: Dict[str, str],
+                   reviews: Dict[str, dict], entity_ids: Iterable[str],
+                   comments: Optional[Dict[str, List[str]]] = None) -> str:
+    """Overlay text setting external_ids.<field>. `comments` adds per-entity
+    provenance lines after the review comments."""
+    comments = comments or {}
     lines = [f"// {h}" if h else "//" for h in header]
     lines += ["package creeps", "", "entities: {"]
     for k in sorted(entity_ids):
@@ -115,8 +121,10 @@ def render_overlay(source: str, header: List[str], final: Dict[str, str],
             lines.append(f"\t// {k}: NONE — {r['none']}")
         for note in r.get("notes") or []:
             lines.append(f"\t// {k}: {note}")
+        for c in comments.get(k) or []:
+            lines.append(f"\t// {k}: {c}")
         if k in final:
-            lines.append(f"\t{k}: external_ids: {source}: {_cue_str(final[k])}")
+            lines.append(f"\t{k}: external_ids: {field}: {_cue_str(final[k])}")
     lines.append("}")
     return "\n".join(lines) + "\n"
 

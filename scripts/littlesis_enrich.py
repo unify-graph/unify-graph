@@ -4,15 +4,30 @@
 Queries the LittleSis API to retrieve entity relationships and board/donation
 information for individuals in the Epstein network.
 
+littlesis_ids.cue is rebuilt under the policy in reconcile_common.py, from
+reconcile_review.littlesis in reconcile_review.cue:
+
+  1. `confirmed` wins; `rejected` IDs are never used (they are dropped from
+     the search results before matching, which also breaks namesake ties);
+     `none` means the entity is not searched and gets no ID.
+  2. An ID already in littlesis_ids.cue is kept.
+  3. Entities with neither are searched under their name and each alias, and
+     the shared matcher (scripts/_match.py) picks; ties are refused.
+
+The write is refused if it would change or drop an accepted ID without a
+review entry. --out-dir writes outputs elsewhere instead (dry run).
+
 Usage:
-  Local:  .venv/bin/python3 scripts/littlesis_enrich.py
-          python3 scripts/littlesis_enrich.py
+  python3 scripts/littlesis_enrich.py                  (queries littlesis.org)
+  python3 scripts/littlesis_enrich.py --no-search      (apply review only, no network)
+  python3 scripts/littlesis_enrich.py --out-dir /tmp/ls-dry
 
 LittleSis API docs:
   https://littlesis.org/api
 
 No authentication required. Rate-limited to 1.5s between requests.
 """
+import argparse
 import json
 import subprocess
 import sys
@@ -25,6 +40,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _match  # noqa: E402
+import reconcile_common as rc  # noqa: E402
+
+SOURCE = "littlesis"
+CUE_OVERLAY = rc.REPO_ROOT / "littlesis_ids.cue"
+RESULTS_FILE = rc.REPO_ROOT / "scripts" / "littlesis_results.json"
 
 API_BASE = "https://littlesis.org/api"
 ENTITY_SEARCH = f"{API_BASE}/entities/search"
@@ -133,63 +153,84 @@ def extract_notable_relationships(relationships):
 
 
 def main():
-    # Load entities (name + aliases) live from CUE
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out-dir", type=Path, help="dry run: write outputs here instead of the repo")
+    ap.add_argument("--no-search", action="store_true",
+                    help="skip littlesis.org; only apply the review file to the existing overlay")
+    args = ap.parse_args()
+
+    # Load entities (name + aliases) and review decisions live from CUE
     try:
         entities = _match.load_entities()
+        reviews = rc.load_review(SOURCE)
     except (FileNotFoundError, subprocess.CalledProcessError) as e:
-        print(f"ERROR: cue export of entities failed: {e}", file=sys.stderr)
+        print(f"ERROR: cue export failed: {e}", file=sys.stderr)
         sys.exit(1)
+    old = rc.accepted_ids(entities, SOURCE)
 
-    # Filter for Person-type entities only (to stay within rate limits)
-    targets = {}
-    for key, entity in entities.items():
-        types = entity.get("@type", {})
-        if "Person" in types:
-            targets[key] = entity
+    # Person entities are searched (to stay within rate limits); any entity
+    # with an ID or a confirmed review decision is kept in the overlay.
+    targets = {k: e for k, e in entities.items()
+               if "Person" in (e.get("@type") or {}) or k in old or reviews.get(k, {}).get("confirmed")}
 
-    print(f"Querying LittleSis for {len(targets)} Person entities...\n")
-
+    final = {}
     matches = {}
     no_match = []
     errors = []
 
+    if not args.no_search:
+        print(f"Querying LittleSis for {len(targets)} entities...\n")
+
     for key in sorted(targets.keys()):
         entity = targets[key]
         name = entity["name"]
+        r = reviews.get(key, {})
+        rejected = set((r.get("rejected") or {}).keys())
+
+        # Review decision or an ID already in the overlay: no matching needed.
+        pick = rc.decide(key, old.get(key), None, r)
+        if args.no_search:
+            if pick:
+                final[key] = pick
+            continue
+        if r.get("none"):
+            print(f"  {key}: NONE ({r['none']})")
+            continue
 
         sys.stdout.write(f"  {key}: {name} ... ")
         sys.stdout.flush()
 
         try:
-            # Search for entity
-            results = search_all_names(entity)
+            results = [x for x in search_all_names(entity) if str(x.get("id")) not in rejected]
             time.sleep(RATE_LIMIT_SECONDS)
 
-            # An ID already in littlesis_ids.cue is kept (same policy as the
-            # reconcile scripts). Otherwise the shared matcher picks: name +
-            # aliases, no top-1 on ties (LittleSis lists namesakes, e.g. two
-            # "Donald Trump" records).
-            current = str((entity.get("external_ids") or {}).get("littlesis") or "")
-            if current:
-                kept = [r for r in results if str(r.get("id")) == current]
-                best_match = kept[0] if kept else {"id": current, "name": name}
-                ratio, competing = 1.0, []
+            if pick:
+                kept = [x for x in results if str(x.get("id")) == pick]
+                best_match = kept[0] if kept else {"id": pick, "name": name}
+                ratio = 1.0
             else:
+                # Shared matcher: name + aliases, no top-1 on ties (LittleSis
+                # lists namesakes, e.g. two "Donald Trump" records).
                 best_match, ratio, competing = _match.best_result(entity, results)
-            if not best_match:
-                no_match.append(key)
-                print(f"AMBIGUOUS {competing}" if competing else "NO MATCH")
-                continue
+                if not best_match:
+                    no_match.append(key)
+                    print(f"AMBIGUOUS {competing}" if competing else "NO MATCH")
+                    continue
+                pick = rc.decide(key, old.get(key), str(best_match.get("id")), r)
+                if not pick:
+                    no_match.append(key)
+                    print("NO MATCH")
+                    continue
+            final[key] = pick
 
-            ls_id = best_match.get("id")
             ls_name = best_match.get("name", name)
-            ls_url = f"https://littlesis.org/person/{ls_id}"
+            ls_url = f"https://littlesis.org/person/{pick}"
 
-            sys.stdout.write(f"-> {ls_name} (ID {ls_id}, ratio: {ratio:.2f}) ... ")
+            sys.stdout.write(f"-> {ls_name} (ID {pick}, ratio: {ratio:.2f}) ... ")
             sys.stdout.flush()
 
             # Get relationships
-            rels = get_relationships(ls_id)
+            rels = get_relationships(pick)
             time.sleep(RATE_LIMIT_SECONDS)
 
             # Extract notable relationships
@@ -197,7 +238,7 @@ def main():
 
             matches[key] = {
                 "name": name,
-                "littlesis_id": ls_id,
+                "littlesis_id": pick,
                 "littlesis_url": ls_url,
                 "littlesis_name": ls_name,
                 "match_ratio": round(ratio, 4),
@@ -208,22 +249,51 @@ def main():
             print(f"OK -- {len(rels)} rels, {len(notable)} notable")
 
         except Exception as e:
+            # A failed lookup never drops an accepted ID from the overlay.
+            if pick:
+                final[key] = pick
             errors.append((key, str(e)))
             print(f"ERROR: {e}")
+
+    header = [
+        "External identifiers -- LittleSis IDs for entity enrichment.",
+        "Generated by scripts/littlesis_enrich.py; do not edit by hand.",
+        "Review decisions live in reconcile_review.cue and are copied here as comments.",
+    ]
+    text = rc.render_overlay(SOURCE, header, final, reviews, entities.keys())
+    try:
+        overlay = rc.write_outputs(CUE_OVERLAY, text, old=old, new=final, reviews=reviews,
+                                   out_dir=args.out_dir)
+    except rc.ReviewGuardError as err:
+        print(f"\nERROR: {err}", file=sys.stderr)
+        return 2
+
+    added = sorted(set(final) - set(old))
+    dropped = sorted(set(old) - set(final))
+    changed = sorted(k for k in set(final) & set(old) if final[k] != old[k])
+    print(f"\nOverlay: {len(final)} IDs (+{len(added)} -{len(dropped)} ~{len(changed)}) -> {overlay}")
+    for k in added:
+        print(f"  + {k}: {final[k]}")
+    for k in dropped:
+        print(f"  - {k}: {old[k]}")
+    for k in changed:
+        print(f"  ~ {k}: {old[k]} -> {final[k]}")
+
+    if args.no_search:
+        return 0
 
     # Write results JSON
     output_data = {
         "matches": matches,
         "no_match": no_match,
         "errors": errors,
-        "timestamp": datetime.now(tz=timezone.utc).isoformat() + "Z",
+        "timestamp": datetime.now(tz=timezone.utc).isoformat(),
         "entity_count": len(targets),
         "matched_count": len(matches),
         "no_match_count": len(no_match),
         "error_count": len(errors),
     }
-
-    results_path = Path("scripts/littlesis_results.json")
+    results_path = (args.out_dir / RESULTS_FILE.name) if args.out_dir else RESULTS_FILE
     with open(results_path, "w") as f:
         json.dump(output_data, f, indent=2)
 
@@ -241,23 +311,6 @@ def main():
 
     print(f"\nOutput: {results_path}")
 
-    # Generate CUE overlay
-    cue_path = Path("littlesis_ids.cue")
-    with open(cue_path, "w") as f:
-        f.write("// External identifiers -- LittleSis IDs for entity enrichment.\n")
-        f.write("// Auto-generated by scripts/littlesis_enrich.py\n")
-        f.write("//\n")
-        f.write(f"// Generated: {datetime.now(tz=timezone.utc).isoformat()}Z\n")
-        f.write(f"// Matched: {len(matches)} entities\n")
-        f.write("package creeps\n\n")
-        f.write("entities: {\n")
-        for key in sorted(matches.keys()):
-            ls_id = matches[key]["littlesis_id"]
-            f.write(f'\t{key}: external_ids: littlesis: "{ls_id}"\n')
-        f.write("}\n")
-
-    print(f"Output: {cue_path}")
-
     # Summary table
     if matches:
         hdr = f"{'Entity':<25} {'LS ID':<8} {'LS Name':<30} {'Rels':>6} {'Notable':>8}"
@@ -271,7 +324,8 @@ def main():
             rels = m["relationship_count"]
             notable = len(m["notable_relationships"])
             print(f"{ent:<25} {ls_id:<8} {ls_name:<30} {rels:>6} {notable:>8}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
