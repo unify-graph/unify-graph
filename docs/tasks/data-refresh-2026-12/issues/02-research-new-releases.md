@@ -1,7 +1,7 @@
 # 02 — Research new primary-source releases since 2026-04-25
 
 Type: research
-Status: ready-for-human
+Status: done
 Blocked by: —
 
 ## Command
