@@ -25,8 +25,8 @@ Concise task plans for remaining TODO items in unify-graph. Each file follows a 
 
 ### Outreach & Community
 
-- **[013-ckan-publication.md](013-ckan-publication.md)** — Publish on CKAN open data (S)
-- **[014-schema-org-submission.md](014-schema-org-submission.md)** — Submit context to Schema.org (S)
+- **[013-ckan-publication.md](013-ckan-publication.md)** — Publish on CKAN open data (S) — *needs-info: no public site*
+- **[014-schema-org-submission.md](014-schema-org-submission.md)** — Submit context to Schema.org (S) — *needs-info: no public site*
 
 ## Effort Legend
 - **S** = Small (1-2 days)

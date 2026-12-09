@@ -65,8 +65,8 @@ Tickets: [`docs/tasks/data-refresh-2026-12/`](docs/tasks/data-refresh-2026-12/RE
 ## Outreach & Community
 
 - [ ] Contact Patrick Duggan (DugganUSA) — introduce project, discuss API collaboration
-- [ ] Publish dataset on CKAN or similar open data platform
-- [ ] Submit JSON-LD context to Schema.org community group for review
+- [ ] Publish dataset on CKAN or similar open data platform — **blocked**: repo private, no public site (2026-12-09)
+- [ ] Submit JSON-LD context to Schema.org community group for review — **blocked**: repo private, no public site (2026-12-09)
 
 ## Longer Term
 
@@ -101,6 +101,7 @@ Tickets: [`docs/tasks/data-refresh-2026-12/`](docs/tasks/data-refresh-2026-12/RE
 - [x] README honest framing (CUE strengths, not uniqueness claims)
 - [x] compare.html consistency fixes
 - [x] Dual deployment: GitLab Pages + GitHub Pages
+- [ ] **2026-12-09:** GitHub repo made private; GitHub Pages removed. Check whether the GitLab project (`.gitlab-ci.yml`) still serves a public Pages site, and decide where (if anywhere) the site and data are published. Site canonical/JSON-LD URLs still point at unify-graph.github.io.
 - [x] NetworkX data integrated into entity inspector (betweenness, PageRank, eigenvector, k-core, community)
 - [x] Force graph color mode toggle (clusters / algorithmic communities / bottleneck heatmap)
 - [x] Community vs cluster disagreement counter in legend
