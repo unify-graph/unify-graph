@@ -7,8 +7,8 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | # | Ticket | Type | Status | Blocked by |
 |---|--------|------|--------|-----------|
 | 01 | [Refresh existing sweeps](issues/01-refresh-existing-sweeps.md) | task | ready-for-human | — |
-| 02 | [Research new releases since 2026-04-25](issues/02-research-new-releases.md) | research | ready-for-agent | — |
-| 03 | [Decide intake policy](issues/03-intake-policy-grilling.md) | grilling | ready-for-human | 01, 02 |
+| 02 | [Research new releases since 2026-04-25](issues/02-research-new-releases.md) | research | done | — |
+| 03 | [Decide intake policy](issues/03-intake-policy-grilling.md) | grilling | done | — |
 | 04 | [Spec + tickets](issues/04-spec-and-tickets.md) | task | needs-triage | 03 |
 | 05 | [Implement tickets](issues/05-implement.md) | task | needs-triage | 04 |
 | 06 | [Retro](issues/06-retro.md) | task | needs-triage | 05 |

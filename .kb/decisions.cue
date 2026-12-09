@@ -98,7 +98,7 @@ _decisions: {
 			"sources.cue entries gain role and status fields (the kg #SourceFile allows extension, or a local wrapper is needed)",
 			"Backfill #Document stubs for existing DugganUSA citations",
 			"duggan_sweep.py, and any future evidence-role sweep, emits documents_generated.cue alongside the evidence overlay",
-			"rhowardstone_merge.py may emit connection_details overlays at confidence low",
+			"rhowardstone connections are NOT imported (reversed by ADR-008: CC BY-NC-SA licence); external connection staging applies to other sources",
 		]
 		related: {"ADR-001": true, "ADR-004": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
@@ -147,8 +147,38 @@ _decisions: {
 			"validate.cue/exports.cue compute a per-entity documented flag; a new undocumented_entities report section",
 			"Site: distinct styling, panel note, and a documented/undocumented filter in every view that lists entities",
 			"Expected starting state: 112/135 undocumented until the DugganUSA #Document backfill (ADR-005)",
+			"No automatic demotion: undocumented entities are reviewed first in each refresh, and a human keeps or demotes them",
+			"The filter defaults to show all; the DugganUSA #Document backfill is sequenced before the viz filter ticket",
 		]
 		related: {"ADR-004": true, "ADR-005": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
+
+	d008: core.#Decision & {
+		id:      "ADR-008"
+		title:   "Ingest shape for SRC-005/006 and source updates from the December 2026 research"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "Research for ticket 02 (docs/new-releases-2026-12-research.md) found: House Oversight items are PDFs at stable URLs, estate items carry HOUSE_OVERSIGHT_ Bates numbers, and there is no name index. The grand jury transcripts are EFTA-numbered DOJ Court Records PDFs behind an age check. epsteininvestigation.org retired in May 2026 with no successor. rhowardstone's structured data is now CC BY-NC-SA 4.0. Epstein Exposed has an anonymous v2 export. No new DOJ data set came out between 2026-04-25 and 2026-12-09."
+		decision: """
+			SRC-005 House Oversight (evidence): one #Document per item, keyed by Bates ID (HOUSE_OVERSIGHT_nnnnnn) where present, else a URL-derived slug (HOC-<witness>-<date>). doc_type deposition for transcribed interviews, plus a new report type. mentions come from matching entity names and aliases against the PDF text. We store IDs, URLs and short citations only. EFTA IDs cited in Oversight reports become citations to SRC-001 documents.
+			SRC-006 grand jury transcripts are not a separate sweep. They become a doc_type grand_jury_transcript tag on SRC-001 #Documents, from a hand-curated list of EFTA IDs. SRC-012 Palm Beach is deferred (the clerk blocks automated clients); use DOJ's EFTA re-hosts.
+			SRC-004 rhowardstone stays ID overlay + candidate feed (slugs and names, with attribution). Its connections and annotations are not imported, which reverses that part of ADR-005.
+			SRC-003 Epstein Exposed: the sweep moves to the anonymous v2 /export/persons CSV.
+			SRC-002 is defunct. Its frozen overlay's provenance points at the 2026-02-15 Wayback captures. It is not re-ingested.
+			New: rhowardstone/doj-rescan SHA-256 manifest registered as a mirror (SRC-022), the baseline for DOJ change detection. The Wyden 'Looking the Other Way' report falls under SRC-016 and the 2026 CourtListener cases (Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight) under SRC-011, both as evidence. Epstein Files Transparency Act II is watch-only; re-run 02 when it is signed.
+			Human nominations from the Oversight transcripts (Ted Waitt, Doug Band, Hillary Clinton, Tova Noel) enter .kb/candidates.cue as pending, nominated_by human.
+			"""
+		rationale: "Neither SRC-005 nor SRC-006 has a name index, so they are evidence sources that resolve to addressable documents, not entity feeds. Treating SRC-006 as a subset of SRC-001 avoids double-registering the same EFTA files. Copying rhowardstone's connection analysis could make the published dataset a ShareAlike adaptation; IDs and names are facts and need only attribution."
+		consequences: [
+			"#Document doc_type gains report and grand_jury_transcript",
+			"New sweep: house_oversight sweep emitting #Document stubs + evidence overlay",
+			"Hand-curated EFTA list for grand jury transcripts",
+			"epstein_exposed_sweep.py moves to API v2 export",
+			"Attribution for SRC-004 in sources.cue and on the site",
+			"CourtListener sweeps (SRC-011/013/014) are blocked on an API token from the maintainer",
+		]
+		related: {"ADR-005": true, "ADR-006": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
 	}
 }
