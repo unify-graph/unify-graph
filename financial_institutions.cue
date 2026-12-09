@@ -20,10 +20,10 @@ entities: {
 		"@type": {Organization: true, FinancialInstitution: true}
 		cluster: "banking"
 		mention_count: 1000
-		role: "Banking relationship — $290M USVI settlement"
+		role: "Banking relationship — $290M victims / $75M USVI settlements"
 		connections: {epstein: true, jes_staley: true}
 		evidence: {}
-		notes: "$290M settlement with US Virgin Islands."
+		notes: "$290M settlement with Epstein victims and $75M with the US Virgin Islands (2023; corrected 2026-12-09 per Senate Finance report p.58)."
 	}
 
 	bank_of_america: {
