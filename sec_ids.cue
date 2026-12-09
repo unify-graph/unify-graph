@@ -30,8 +30,6 @@ entities: {
 	morgan_stanley: external_ids: sec_cik: "0000895421"
 	// EDGAR + Wikidata agree: 0001321655 Palantir Technologies Inc. [AVENTURA, FL]
 	palantir: external_ids: sec_cik: "0001321655"
-	// EDGAR + Wikidata agree: 0001610520 UBS Group AG
-	ubs: external_ids: sec_cik: "0001610520"
 	// EDGAR + Wikidata agree: 0000072971 WELLS FARGO & COMPANY/MN [SAN FRANCISCO, CA]
 	wells_fargo: external_ids: sec_cik: "0000072971"
 }
