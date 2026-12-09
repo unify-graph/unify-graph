@@ -6,7 +6,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 
 | # | Ticket | Type | Status | Blocked by |
 |---|--------|------|--------|-----------|
-| 01 | [Refresh existing sweeps](issues/01-refresh-existing-sweeps.md) | task | ready-for-human | — |
+| 01 | [Refresh existing sweeps](issues/01-refresh-existing-sweeps.md) | task | done | — |
 | 02 | [Research new releases since 2026-04-25](issues/02-research-new-releases.md) | research | done | — |
 | 03 | [Decide intake policy](issues/03-intake-policy-grilling.md) | grilling | done | — |
 | 04 | [Spec + tickets](issues/04-spec-and-tickets.md) | task | done | — |
