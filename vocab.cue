@@ -41,7 +41,8 @@ import "list"
 	"opensanctions" | "littlesis" | "courtlistener" |
 	"opencorporates" | "court_filing" |
 	"epstein_archive" | "epstein_exposed" | "rhowardstone" |
-	"doj_efta" | "house_oversight" | "grand_jury" | *"unknown"
+	"doj_efta" | "house_oversight" | "grand_jury" |
+	"faa" | "sec_edgar" | "senate_finance" | "doj_rescan" | *"unknown"
 
 // ═══════════════════════════════════════════════════════════════
 // ENTITY — the core node type (analogous to quicue.ca #Resource)
@@ -51,6 +52,10 @@ import "list"
 	// Identity
 	id:   string
 	name: string
+
+	// Other names under which this entity appears in sources
+	// (former title, maiden name, full legal name). See GLOSSARY "Alias".
+	aliases?: [...string]
 
 	// Classification (struct-as-set, like quicue.ca @type)
 	"@type": {[#EntityType]: true}
@@ -98,6 +103,8 @@ import "list"
 		epstein_archive?: string
 		epstein_exposed?: string
 		rhowardstone?:    string
+		faa?:             string // FAA registry N-number, e.g., "N908JE"
+		sec_cik?:         string // SEC EDGAR Central Index Key
 	}
 
 	// Optional: data provenance — which sources contributed to this entity
@@ -114,20 +121,30 @@ import "list"
 #Document: {
 	doc_id:      string
 	description: string
-	doc_type:    "efta_release" | "court_filing" | "financial_record" |
+	doc_type: "efta_release" | "court_filing" | "financial_record" |
 		"deposition" | "fbi_report" | "text_message" | "email" |
-		"flight_log" | "photograph" | "investment_record" | *"unknown"
+		"flight_log" | "photograph" | "investment_record" | "report" |
+		"grand_jury_transcript" | "registry_record" | *"unknown"
 
 	// Which entities this document mentions (struct-as-set)
 	mentions: {[string]: true}
 
 	// Source metadata
-	source?:     string // e.g., "DOJ EFTA Release Feb 2026"
+	source?:      string // e.g., "DOJ EFTA Release Feb 2026"
 	bates_range?: string // Bates number range
-	date?:       string
+	date?:        string
 
 	// Content summary
 	summary?: string
+
+	// Optional: archived copy of the document (e.g., when the origin
+	// URL has been taken down)
+	mirror?: {
+		url?:                 string
+		snapshot?:            string // snapshot date or archive ID
+		sha256?:              string
+		removed_from_origin?: bool
+	}
 
 	...
 }
