@@ -53,7 +53,8 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))  # -I drops the script dir; _match is ours
-from _match import Matcher, _cue_cmd, cue_export, fuzzable, load_entities, normalize  # noqa: E402
+from _match import Matcher, _cue_cmd, fuzzable, load_entities, normalize  # noqa: E402
+from _docs import load_registry, owned_by, owned_elsewhere  # noqa: E402
 
 REPO = SCRIPTS.parent
 CACHE = REPO / ".cache" / "oversight"
@@ -305,13 +306,12 @@ def main():
 
     entities = load_entities()
     name_toks = entity_tokens(entities)
-    existing_docs = set(cue_export("documents"))
+    # Ticket 28: IDs another file owns (scripts/_docs.py) get only `mentions`
+    # here; IDs this file owns from a previous run are ours to rewrite.
+    registry = load_registry()
+    registered_elsewhere = owned_elsewhere(DOCS_OUT.name, registry)
     ours = {doc_id(s, d) for s, _w, _k, d, _e, _u in ITEMS} | set(BATES)
-    registered_elsewhere = existing_docs - ours  # previous runs of this script excluded below
-    prev_efta = set()
-    if DOCS_OUT.exists():
-        prev_efta = set(re.findall(r'"(EFTA\d{8})": \{description', DOCS_OUT.read_text()))
-    registered_elsewhere -= prev_efta
+    prev_owned = owned_by(DOCS_OUT.name, registry)
 
     docs = {}       # doc_id -> dict
     evidence = {}   # eid -> {doc_id: strength}
@@ -385,15 +385,20 @@ def main():
     for e, cites in evidence.items():
         have = entities[e].get("evidence") or {}
         for k in list(cites):
-            if k in have and have[k] != cites[k] and k not in ours and k not in prev_efta:
+            if k in have and have[k] != cites[k] and k not in ours and k not in prev_owned:
                 skipped.append((e, k, have[k], cites[k]))
                 del cites[k]
+
+    # Any item (not only EFTA stubs) that another file owns: mentions only.
+    for did, v in docs.items():
+        if did in registered_elsewhere and not v.get("only_mentions"):
+            docs[did] = {"mentions": v["mentions"], "only_mentions": True}
 
     # ── summary for the ticket Comments ──
     print(f"items: {len(ITEMS)}  bates: {len(BATES)}  efta: {len(efta_ctx)} unique / {efta_occ} occurrences")
     print(f"efta already registered: {sorted(k for k in efta_ctx if k in registered_elsewhere)}")
     print(f"efta with no entity named in its citation: {len(efta_unattached)} {efta_unattached}")
-    before = {e for e, v in entities.items() if set(v.get("evidence") or {}) & existing_docs - ours - prev_efta}
+    before = {e for e, v in entities.items() if set(v.get("evidence") or {}) & registered_elsewhere}
     gaining = {e for e, c in evidence.items() if c}
     print(f"entities cited: {len(gaining)}; newly documented: {sorted(gaining - before)}")
     for did in sorted(docs):

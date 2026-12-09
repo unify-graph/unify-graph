@@ -33,10 +33,12 @@ import hashlib
 import json
 import re
 import shutil
-import subprocess
 import sys
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir
+import _docs  # noqa: E402
 
 SNAPSHOT = "hashes-2026-09-14"
 ASSET = f"doj-rescan-{SNAPSHOT}.csv.gz"
@@ -53,11 +55,7 @@ SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 
 def registered_efta():
     """EFTA document IDs registered in the graph, without documents_mirror.cue."""
-    files = sorted(p.name for p in REPO.glob("*.cue") if p != OUT)
-    cmd = ["mise", "exec", "--", "cue"] if shutil.which("mise") else ["cue"]
-    out = subprocess.run(cmd + ["export", "-e", "documents"] + files, cwd=REPO,
-                         check=True, capture_output=True, text=True)
-    return {k for k in json.loads(out.stdout) if k.startswith("EFTA")}
+    return {k for k in _docs.registered_ids(repo=REPO, exclude={OUT.name}) if k.startswith("EFTA")}
 
 
 def sha256_file(path):

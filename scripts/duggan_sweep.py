@@ -13,6 +13,15 @@ ID cited in duggan_evidence.cue (ADR-005). --offline skips the API sweep and
 builds the stubs from duggan_evidence.cue alone, with a generic description.
 Needs `cue` on PATH (run via `mise exec --`).
 
+IDs that another file owns (scripts/_docs.py: any file other than
+documents_generated.cue whose entry sets more than `mentions`/`mirror`) get
+only `mentions` here, so this stub can never conflict with theirs (ticket 28).
+
+ADR-010: DugganUSA-authored text is never published. In online mode a stub's
+description is at most one short line (DESCRIPTION_MAX chars) of the hit's
+document text (`content_preview`/`content`, the DOJ file's own text); every
+other stub keeps the generic description.
+
 API: https://analytics.dugganusa.com/api/v1/search
 No authentication required.
 """
@@ -27,6 +36,9 @@ import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir
+import _docs  # noqa: E402
+
 API_URL = "https://analytics.dugganusa.com/api/v1/search"
 UA = "unify-graph/1.0 (Epstein network research; contact@dugganusa.com)"
 RATE_LIMIT = 1.0  # seconds between requests
@@ -36,7 +48,6 @@ DEFAULT_THRESHOLD = 20
 
 # ── Document stub emission (ADR-005) ──────────────────────────────
 EVIDENCE_FILE = Path("duggan_evidence.cue")
-HAND_DOCUMENTS_FILE = Path("documents.cue")
 GENERATED_DOCUMENTS_FILE = Path("documents_generated.cue")
 DOC_SOURCE = "DOJ EFTA via DugganUSA"
 GENERIC_DESCRIPTION = "EFTA document cited by DugganUSA"
@@ -45,8 +56,9 @@ STRENGTH_DOC_TYPES = {
     "email", "flight_log", "court_filing", "financial_record",
     "photograph", "text_message",
 }
-DESCRIPTION_MAX = 200
+DESCRIPTION_MAX = 120  # ADR-010: one short line of DOJ text
 _IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+_EFTA = re.compile(r"^EFTA\d{8}$")
 
 
 def api_search(query, max_results=10):
@@ -113,30 +125,56 @@ def _cue_key(key):
     return key if _IDENT.match(key) else json.dumps(key)
 
 
+def short_doj_line(text, limit=DESCRIPTION_MAX):
+    """First non-empty line of a DOJ document's text, at most `limit` chars.
+
+    ADR-010: one short line, cut at a word boundary, the "..." counted in the
+    limit. Returns "" when there is no text.
+    """
+    for line in (text or "").splitlines():
+        line = " ".join(line.split())
+        if not line:
+            continue
+        if len(line) > limit:
+            cut = line[:limit - 3]
+            if " " in cut:
+                cut = cut[:cut.rindex(" ")]
+            line = cut.rstrip(" ,;:-") + "..."
+        return line
+    return ""
+
+
 def _description_from_hits(sweep_results):
-    """Map EFTA ID -> short description from DugganUSA hit snippets."""
+    """Map EFTA ID -> one short line of the DOJ document's own text.
+
+    Only the hit's document-text snippet (content_preview/content, kept as
+    "snippet" by extract_hits) is read; never a DugganUSA-authored field
+    (ADR-010).
+    """
     descs = {}
     if not sweep_results:
         return descs
     for key in sorted(sweep_results):
         for hit in sweep_results[key].get("top_results", []):
             efta = hit.get("efta_id") or ""
-            snippet = " ".join((hit.get("snippet") or "").split())
-            if efta and snippet and efta not in descs:
-                if len(snippet) > DESCRIPTION_MAX:
-                    snippet = snippet[:DESCRIPTION_MAX].rstrip() + "..."
-                descs[efta] = snippet
+            line = short_doj_line(hit.get("snippet"))
+            if _EFTA.match(efta) and line and efta not in descs:
+                descs[efta] = line
     return descs
 
 
-def build_document_stubs(sweep_results=None):
-    """Return {doc_id: stub} for every EFTA ID cited in duggan_evidence.cue.
+def build_document_stubs(sweep_results=None, foreign=None, evidence=None):
+    """Return ({doc_id: stub}, foreign) for each EFTA ID cited in duggan_evidence.cue.
 
-    IDs already registered by hand in documents.cue get only `mentions`,
-    so the stub cannot conflict with the authoritative hand entry.
+    IDs that another file owns (`foreign`, by default from scripts/_docs.py)
+    get only `mentions`, so the stub cannot conflict with that file's entry.
+    `evidence` ({entity: {evidence: {doc_id: strength}}}) defaults to
+    duggan_evidence.cue.
     """
-    evidence = cue_export_file(EVIDENCE_FILE, "entities")
-    hand_ids = set(cue_export_file(HAND_DOCUMENTS_FILE, "documents"))
+    if evidence is None:
+        evidence = cue_export_file(EVIDENCE_FILE, "entities")
+    if foreign is None:
+        foreign = _docs.owned_elsewhere(GENERATED_DOCUMENTS_FILE.name)
     descs = _description_from_hits(sweep_results)
 
     cited = {}  # doc_id -> {"mentions": set, "strengths": set}
@@ -149,24 +187,26 @@ def build_document_stubs(sweep_results=None):
 
     stubs = {}
     for doc_id, rec in cited.items():
-        stub = {"mentions": sorted(rec["mentions"])}
-        if doc_id not in hand_ids:
-            types = rec["strengths"] & STRENGTH_DOC_TYPES
-            # One unambiguous doc-type strength wins; none or conflicting -> efta_release
-            doc_type = next(iter(types)) if len(types) == 1 else "efta_release"
-            stub = {
-                "description": descs.get(doc_id, GENERIC_DESCRIPTION),
-                "doc_type": doc_type,
-                "source": DOC_SOURCE,
-                **stub,
-            }
-        stubs[doc_id] = stub
-    return stubs, hand_ids
+        types = rec["strengths"] & STRENGTH_DOC_TYPES
+        # One unambiguous doc-type strength wins; none or conflicting -> efta_release
+        doc_type = next(iter(types)) if len(types) == 1 else "efta_release"
+        stub = {
+            "description": descs.get(doc_id, GENERIC_DESCRIPTION),
+            "doc_type": doc_type,
+            "source": DOC_SOURCE,
+            "mentions": sorted(rec["mentions"]),
+        }
+        stubs[doc_id] = _docs.stub_or_mentions(doc_id, stub, foreign)
+    return stubs, foreign
 
 
-def render_documents_cue(stubs, hand_ids):
-    """Render stubs as deterministic CUE (sorted keys, no timestamp)."""
-    n_hand = sum(1 for d in stubs if d in hand_ids)
+def render_documents_cue(stubs, foreign):
+    """Render stubs as deterministic CUE (sorted keys, no timestamp).
+
+    The header wording predates ticket 28: "hand-registered" counts the IDs
+    another file owns (on 2026-12-09 all of them are in documents.cue).
+    """
+    n_hand = sum(1 for d in stubs if d in foreign)
     lines = [
         "// DugganUSA #Document stubs (ADR-005). GENERATED; do not edit.",
         "// Regenerate: mise exec -- python3 scripts/duggan_sweep.py --offline",
@@ -191,8 +231,8 @@ def render_documents_cue(stubs, hand_ids):
 
 
 def write_documents_generated(sweep_results=None):
-    stubs, hand_ids = build_document_stubs(sweep_results)
-    GENERATED_DOCUMENTS_FILE.write_text(render_documents_cue(stubs, hand_ids))
+    stubs, foreign = build_document_stubs(sweep_results)
+    GENERATED_DOCUMENTS_FILE.write_text(render_documents_cue(stubs, foreign))
     print(f"Document stubs: {len(stubs)} -> {GENERATED_DOCUMENTS_FILE}")
 
 
@@ -208,7 +248,6 @@ def main():
             threshold = int(sys.argv[idx + 1])
 
     # Load entities (name + aliases) live from CUE via the shared matcher
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import _match
     entities = _match.load_entities()
 
