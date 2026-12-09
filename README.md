@@ -30,7 +30,7 @@ Most network analyses start with raw data and compute metrics at query time or i
 
 ## What the model shows
 
-- **Fragility** — 44 cluster pairs depend on a single bridge entity. The graph looks dense but is actually hub-and-spoke. Example: Virginia Giuffre is the only link between the victim cluster and three others (core, allegations, legal). If her testimony is discredited, those connections disappear from the public record. See the [sole connectors view](https://unify-graph.github.io/unify-graph/) and [structural analysis](https://unify-graph.github.io/unify-graph/) for the full SPOF breakdown.
+- **Fragility** — 50 cluster pairs depend on a single bridge entity. The graph looks dense but is actually hub-and-spoke. Example: Virginia Giuffre is the only link between the victim cluster and three others (core, allegations, legal). If her testimony is discredited, those connections disappear from the public record. See the [sole connectors view](https://unify-graph.github.io/unify-graph/) and [structural analysis](https://unify-graph.github.io/unify-graph/) for the full SPOF breakdown.
 - **Work queue** — 11.4% of entities have linked evidence. Most were added from structural relationships before evidence was linked. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows where to start: entities like Ghislaine Maxwell (15k+ corpus mentions, zero evidence citations) are the highest-priority targets for document linking.
 - **Perspective bias** — most connections are one-way. We modeled "Epstein → Deutsche Bank" from investigation records, but Deutsche Bank doesn't connect back — because the model reflects who investigators connected to whom, not mutual relationships. The graph is the investigation's view, not the network's actual topology.
 
@@ -58,7 +58,7 @@ Eight views, all rendering pre-computed JSON:
 5. **Evidence Gap Scatter** — corpus mentions vs. evidence citations; high-mention entities with zero evidence are work prioritization targets
 6. **Cluster Chord Diagram** — cross-cluster connection volume with SPOF highlighting
 7. **Structural Analysis** — clustering coefficient, power asymmetry, cluster density, bridge redundancy, cascading orphans, cluster affinity, bottleneck ranking
-8. **BFS Reach** — radial layout showing hop distance from Epstein. 91% of entities are 1 hop away; edges reveal which intermediaries connect the remaining 11
+8. **BFS Reach** — radial layout showing hop distance from Epstein. 95% of entities are 1 hop away; edges reveal which intermediaries connect the remaining 6
 
 ### Reading the graph
 
@@ -110,11 +110,11 @@ Entities → Typed Schema → Constraint Violations → Structured leads
 | **Layer** | Search | Extract→Viz | Extract→Viz | Extract→Viz | Extract→Viz | Search | Archive | **Typed model** |
 | **Core question** | What's in the docs? | Who connects? | What relationships? | What clusters? | Sufficient for conviction? | What's in the corpus? | Where are the files? | **What's incomplete?** |
 | **Docs indexed** | 71k+ | 19,154 | House Oversight | 69k chunks | 14,674 | 51k+ | ~20k pages + DOJ + FBI | Consumes DugganUSA API |
-| **Entities** | — | 47 | 15k+ triples | 31 | 30+ | 86k | — | **132 (typed, curated)** |
+| **Entities** | — | 47 | 15k+ triples | 31 | 30+ | 86k | — | **135 (typed, curated)** |
 | **Entity method** | API search results | pdfplumber + regex | Claude AI + dedup | Ollama embeddings | OWL autonomous | NLP pipeline | OCR text | **Human-authored CUE schemas** |
 | **Analysis** | Preset visualizations | Co-occurrence | Cluster filtering | Embedding clusters, RAG | Legal framework | Full-text search | — | **Sole connectors, exposure cascades, evidence chains, BFS, structural analysis, NetworkX (betweenness, PageRank, community detection, k-core)** |
 | **Completeness enforcement** | — | — | — | — | — | — | — | **CUE type constraints** |
-| **External ID reconciliation** | — | — | — | — | — | — | — | **114/132 Wikidata QIDs** |
+| **External ID reconciliation** | — | — | — | — | — | — | — | **115/135 Wikidata QIDs** |
 | **Tech** | Custom backend | Python + vis-network | React + Claude + SQLite | Python + Plotly + Ollama | Vanilla JS + D3 | React + Express + SQLite | CSV + GDrive | **CUE + Python/NetworkX + D3 (static, zero backend)** |
 
 ### Complementary, not competing
@@ -202,7 +202,7 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
 
 - DOJ EFTA Release documents (OCR corpus, 71k+ documents)
 - [DugganUSA](https://analytics.dugganusa.com/epstein/) Epstein Files search API
-- [Wikidata](https://www.wikidata.org/) entity reconciliation (114/132 QIDs) + SPARQL enrichment
+- [Wikidata](https://www.wikidata.org/) entity reconciliation (115/135 QIDs) + SPARQL enrichment
 - [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) IRS 990 filings for foundations
 - Public court filings and reporting
 
@@ -214,7 +214,7 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
   validate.cue         10 validation checks, report export
   exports.cue          Graph/insights exports with CUE unification
   analysis.cue         BFS reachability, sole connectors, exposure cascades, structural analysis
-  external_ids.cue     Wikidata QIDs for 114/132 entities (additive overlay)
+  external_ids.cue     Wikidata QIDs for 115/135 entities (additive overlay)
   people.cue           Person entities
   organizations.cue    Organization entities
   financial_*.cue      Financial institution entities
