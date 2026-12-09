@@ -8,14 +8,19 @@ Add a source to both places.
 
 Findings on what changed between 2026-04-25 and 2026-12-09 go in
 [`docs/epstein-primary-sources-2026-research.md`](../epstein-primary-sources-2026-research.md).
-That note is being written on its own branch, so the link works once it is merged.
+That note is on branch `worktree-agent-a0085b509e89a305f`, so the link works once both branches are merged.
+
+New sources the note found that aren't registered yet: the Oversight majority report
+(2026-11-10), rhowardstone v6 (SQLite, 2026-11-22), the rhowardstone/doj-rescan hash
+manifest (2026-09-14), and the new 2026 cases (Phang v. Blanche, New Mexico v. DOJ,
+Doe v. FirstBank Puerto Rico, Black v. House Oversight).
 
 ## Already integrated
 
 | SRC | Source | Entry point | Format | Access | Repo hooks |
 |---|---|---|---|---|---|
 | 001 | DOJ Epstein Files Transparency Act data sets | https://www.justice.gov/epstein/doj-disclosures | PDF / OCR | Bulk download by data set | `documents.cue` |
-| 002 | epsteininvestigation.org entity export | https://www.epsteininvestigation.org/api/download/entities | CSV | **Broken**: it now redirects to the homepage | `scripts/epstein_archive_sweep.py`, `epstein_archive_ids.cue` |
+| 002 | epsteininvestigation.org entity export | https://www.epsteininvestigation.org/api/download/entities | CSV | **Retired** in late May 2026, not moved. All API paths return a 308 redirect to `/`. The last copy is a Wayback capture from 2026-02-15 (`20260215114518id_`) | `scripts/epstein_archive_sweep.py`, `epstein_archive_ids.cue` |
 | 003 | Epstein Exposed | https://epsteinexposed.com/api-docs | JSON | API, no auth | none |
 | 004 | rhowardstone/Epstein-research-data | https://github.com/rhowardstone/Epstein-research-data | CSV | Git clone / raw files | `scripts/rhowardstone_merge.py`, `rhowardstone_ids.cue` |
 | 005 | House Oversight Committee releases | https://oversight.house.gov/ | PDF | Per-release downloads | none |
