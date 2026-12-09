@@ -152,7 +152,7 @@ just wikidata                                     # → external_ids.cue, script
 ./build.sh && git diff --stat
 ```
 
-`scripts/epstein_archive_sweep.py` is currently broken: every `epsteininvestigation.org/api/*` path redirects to the homepage (checked 2026-12-09).
+`scripts/epstein_archive_sweep.py` reads a frozen Wayback capture from 2026-02-15. epsteininvestigation.org was retired in late May 2026 and its data didn't move anywhere (see `docs/epstein-primary-sources-2026-research.md`), so the overlay won't change unless graph entities do.
 
 ### OpenSanctions (self-hosted yente)
 
