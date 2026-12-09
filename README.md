@@ -133,6 +133,45 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # one-time 
 python3 -m http.server -d site 8080     # serve locally
 ```
 
+## Refreshing enrichments
+
+Run `./build.sh` first: the Wikidata, DugganUSA and OpenSanctions scripts read `site/data/entities.json`.
+
+```bash
+./build.sh
+
+# Epstein Exposed — prints the overlay to stdout; write to a temp file, review, then replace
+.venv/bin/python3 scripts/epstein_exposed_sweep.py > /tmp/epstein_exposed_ids.cue
+diff epstein_exposed_ids.cue /tmp/epstein_exposed_ids.cue
+mv /tmp/epstein_exposed_ids.cue epstein_exposed_ids.cue
+
+.venv/bin/python3 scripts/wikidata_reconcile.py   # → scripts/wikidata_qids.json
+.venv/bin/python3 scripts/littlesis_enrich.py     # → littlesis_ids.cue
+.venv/bin/python3 scripts/duggan_sweep.py         # → scripts/duggan_sweep_results.json
+
+./build.sh && git diff --stat
+```
+
+`scripts/epstein_archive_sweep.py` is currently broken: every `epsteininvestigation.org/api/*` path redirects to the homepage (checked 2026-12-09).
+
+### OpenSanctions (self-hosted yente)
+
+`scripts/opensanctions_reconcile.py` matches entities against a local [yente](https://github.com/opensanctions/yente) instance. `deploy/yente/compose.yml` pins Elasticsearch 9.4.10 + yente 5.5.0 with the non-commercial `civic` manifest (no token). Ports bind to `127.0.0.1` only. Needs [`just`](https://github.com/casey/just), `podman-compose` and about 4 GB of RAM.
+
+```bash
+just yente-up         # start Elasticsearch + yente; first start downloads and indexes the dataset (slow)
+just yente-logs       # watch indexing progress
+just yente-ready      # prints "ready" once yente can answer /match (fails until then)
+just opensanctions    # run the reconcile → opensanctions_ids.cue + scripts/opensanctions_results.json
+just yente-down       # stop it (the index volume is kept for next time)
+```
+
+To use yente on another host, set `YENTE_URL` (default `http://localhost:8000`):
+
+```bash
+YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.py
+```
+
 ## Data pipeline
 
 | Export | Contents |
