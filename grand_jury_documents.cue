@@ -1,5 +1,7 @@
 // Grand jury transcripts in the DOJ EFTA release (ADR-008, SRC-006).
 // Hand-curated; ticket 20 (docs/tasks/data-refresh-2026-12/issues/20-grand-jury-transcript-list.md).
+// Ticket 32 adds the DOJ Data Set 6 grand jury exhibits (presentations,
+// indictments) as doc_type "grand_jury_exhibit", by the same method.
 //
 // SRC-006 is not a separate sweep. These are SRC-001 EFTA files tagged
 // doc_type "grand_jury_transcript". Each ID was classified from the
@@ -290,6 +292,76 @@ documents: {
 	"EFTA00008744": {
 		description: "S.D.N.Y. grand jury transcript, US v. Maxwell, 2021-03-29 session (superseding indictment)"
 		doc_type:    "grand_jury_transcript"
+		court:       "S.D.N.Y."
+		year:        2021
+		date:        "2021-03-29"
+		source:      "DOJ EFTA Data Set 6"
+		mentions:    {maxwell: true, epstein: true}
+	}
+
+	// ═══════════════════════════════════════════════════════════
+	// S.D.N.Y. GRAND JURY EXHIBITS (DATA SET 6), ticket 32
+	// Presentations and indictments put before the grand jury.
+	// EFTA00008870 (a DS6 exhibit) stays efta_release in
+	// documents_generated.cue and is not repeated here.
+	// ═══════════════════════════════════════════════════════════
+
+	"EFTA00008599": {
+		description: "S.D.N.Y. grand jury exhibit, US v. Epstein, presentation dated 2019-06-18"
+		doc_type:    "grand_jury_exhibit"
+		court:       "S.D.N.Y."
+		year:        2019
+		date:        "2019-06-18"
+		source:      "DOJ EFTA Data Set 6"
+		mentions:    {epstein: true}
+		notes:       "Page 1 reads 'June 18, 2019 Presentation' without 'Grand Jury'. Classed as a grand jury exhibit because it matches the 2019-06-18 session (EFTA00008529) and carries the GM_GLSDNY Bates series of the other DS6 grand jury files."
+	}
+
+	"EFTA00008716": {
+		description: "S.D.N.Y. grand jury exhibit, US v. Maxwell, grand jury presentation dated 2020-06-29"
+		doc_type:    "grand_jury_exhibit"
+		court:       "S.D.N.Y."
+		year:        2020
+		date:        "2020-06-29"
+		source:      "DOJ EFTA Data Set 6"
+		mentions:    {maxwell: true, epstein: true}
+	}
+
+	"EFTA00008892": {
+		description: "S.D.N.Y. grand jury exhibit, US v. Maxwell, grand jury presentation dated 2020-06-29; copy stamped as a grand jury exhibit"
+		doc_type:    "grand_jury_exhibit"
+		court:       "S.D.N.Y."
+		year:        2020
+		date:        "2020-06-29"
+		source:      "DOJ EFTA Data Set 6"
+		mentions:    {maxwell: true, epstein: true}
+		notes:       "Stamped copy of the EFTA00008716 presentation, like the stamped transcript EFTA00008920; which later session it was shown to is not stated on page 1."
+	}
+
+	"EFTA00008874": {
+		description: "S.D.N.Y. sealed indictment, US v. Maxwell (20 Cr.), returned by the grand jury in 2020"
+		doc_type:    "grand_jury_exhibit"
+		court:       "S.D.N.Y."
+		year:        2020
+		source:      "DOJ EFTA Data Set 6"
+		mentions:    {maxwell: true, epstein: true}
+		notes:       "Return date not on pages 1 or 18. The 2020-07-08 transcript (EFTA00008708) refers to the indictment returned 'last week'. Classed as an exhibit because it sits in the DS6 grand jury set; it carries no exhibit stamp."
+	}
+
+	"EFTA00008998": {
+		description: "S.D.N.Y. superseding indictment S1 20 Cr. 330 (AJN), US v. Maxwell; copy stamped as a grand jury exhibit"
+		doc_type:    "grand_jury_exhibit"
+		court:       "S.D.N.Y."
+		year:        2020
+		date:        "2020-07-08"
+		source:      "DOJ EFTA Data Set 6"
+		mentions:    {maxwell: true, epstein: true}
+		notes:       "UNCONFIRMED date: the 2020-07-08 session (EFTA00008708) presents a proposed superseding indictment correcting two clerical errors, taken to be this S1. The return itself was not checked."
+	}
+
+	"EFTA00008863": {
+		description: "S.D.N.Y. grand jury exhibit, US v. Maxwell, grand jury presentation dated 2021-03-29"
+		doc_type:    "grand_jury_exhibit"
 		court:       "S.D.N.Y."
 		year:        2021
 		date:        "2021-03-29"
