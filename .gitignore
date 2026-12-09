@@ -40,3 +40,6 @@ __pycache__/
 # Claude session data
 .claude/
 .venv/
+
+# Candidate protected-exclusion names + salt (ADR-009; see .kb/candidates.cue)
+.kb/candidates.local.cue
