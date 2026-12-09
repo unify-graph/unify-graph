@@ -34,7 +34,7 @@ _sources: {
 		file:        "https://github.com/rhowardstone/Epstein-research-data"
 		format:      "csv"
 		origin:      "rhowardstone"
-		description: "Structured forensic analysis of 218GB DOJ release — 524 entities, 2,096 connections, public domain v3.0"
+		description: "Structured forensic analysis of 218GB DOJ release — 524 entities, 2,096 connections (v3.0 counts). Licence now CC BY-NC-SA 4.0 (LICENSE file, checked 2026-12-09), not public domain: attribution, non-commercial, share-alike. v6 (2026-11-22) has 1,614 persons."
 	}
 
 	src005: ext.#SourceFile & {
