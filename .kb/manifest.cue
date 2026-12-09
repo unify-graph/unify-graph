@@ -15,7 +15,7 @@ _project: ext.#Context & {
 	repo:        "https://github.com/unify-graph/unify-graph"
 	license:     "MIT"
 	status:      "active"
-	cue_version: "v0.15.4"
+	cue_version: "v0.18.0"
 	uses: [
 		{"@id": "https://quicue.ca/pattern/struct-as-set"},
 		{"@id": "https://quicue.ca/pattern/compile-time-binding"},
