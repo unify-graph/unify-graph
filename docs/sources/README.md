@@ -10,10 +10,15 @@ Findings on what changed between 2026-04-25 and 2026-12-09 go in
 [`docs/epstein-primary-sources-2026-research.md`](../epstein-primary-sources-2026-research.md).
 That note is on branch `worktree-agent-a0085b509e89a305f`, so the link works once both branches are merged.
 
-New sources the note found that aren't registered yet: the Oversight majority report
-(2026-11-10), rhowardstone v6 (SQLite, 2026-11-22), the rhowardstone/doj-rescan hash
-manifest (2026-09-14), and the new 2026 cases (Phang v. Blanche, New Mexico v. DOJ,
-Doe v. FirstBank Puerto Rico, Black v. House Oversight).
+New sources the note found are now covered: the Oversight majority report (2026-11-10)
+under SRC-005, rhowardstone v6 (SQLite, 2026-11-22) under SRC-004 as a lead only, the
+rhowardstone/doj-rescan hash manifest (2026-09-14) as SRC-022, and the new 2026 cases
+(Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank Puerto Rico, Black v. House
+Oversight) under SRC-011 (ADR-008).
+
+Each registry entry also records its `role` (`id_overlay`, `evidence`, `candidate_feed`,
+`mirror`), `status` (`active` or `defunct`), `licence`, and an `attribution` line where
+one is owed (ADR-005, ADR-006, ADR-009).
 
 ## Already integrated
 
@@ -52,10 +57,13 @@ April and December 2026 is **unconfirmed** until the research note says otherwis
 | 019 | SEC EDGAR | Filings for financial organizations already in the graph | https://www.sec.gov/edgar | JSON | Full API | later |
 | 020 | MuckRock | FOIA results from the FBI and Bureau of Prisons that never reach the FBI vault | https://www.muckrock.com/ | PDF | Website and API | later |
 | 021 | Internet Archive / DocumentCloud mirrors of SRC-001 | Fallback copies if DOJ replaces or removes files, and a way to see what changed | https://web.archive.org/cdx/search/cdx, DocumentCloud API | JSON | APIs | **now** |
+| 022 | rhowardstone/doj-rescan SHA-256 manifest of justice.gov (mirror) | Baseline for DOJ change detection: per-file status, size, SHA-256 and Last-Modified for 1,393,164 files | https://github.com/rhowardstone/doj-rescan/releases/tag/hashes-2026-09-14 | CSV.gz | GitHub release asset. Licence unverified | **now** |
 
 ## Adding a source
 
-1. Add an `srcNNN: ext.#SourceFile & {…}` entry to `.kb/sources.cue` and check it:
-   `cd .kb && mise exec -- cue vet -c=false .`
+1. Add an `srcNNN: {…}` entry to `_sources` in `.kb/sources.cue`. Entries are checked against `#Source`
+   (the vendored `ext.#SourceFile` plus `role`, `status`, `licence` and `attribution?`). Check it with
+   `cd .kb && mise exec -- cue vet -c=false .` and `mise exec -- cue export . -e _sources`; the export
+   fails if a required field is missing.
 2. Add a row to this file under **Candidates**, and move it to **Already integrated** once a
    script or `*_ids.cue` file uses it.
