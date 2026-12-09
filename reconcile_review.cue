@@ -29,6 +29,7 @@ reconcile_review: {
 	wikidata: [string]:      #ReviewDecision
 	opensanctions: [string]: #ReviewDecision
 	littlesis: [string]:     #ReviewDecision
+	sec: [string]:           #ReviewDecision
 }
 
 // Every review key must name a defined entity.
@@ -133,4 +134,32 @@ reconcile_review: littlesis: {
 	geoffrey_berman: {confirmed: "278532", rejected: {"176027": "Geoffrey L Berman, Development Specialists"}}
 	marie_villafana: {confirmed: "337781", notes: ["A. Marie Villafaña, AUSA S.D. Fla.; matches 'AUSA who worked under Acosta'."]}
 	eva_dubin: {confirmed: "37772", notes: ["Eva Andersson-Dubin, former Miss Sweden, wife of Glenn Dubin."]}
+}
+
+// SEC EDGAR CIKs: maintainer decisions 2026-12-09 on ticket 23's review list,
+// checked against EDGAR submissions records. Confirmed IDs are applied in
+// sec_ids_reviewed.cue; a sweep that writes a different CIK fails cue vet.
+reconcile_review: sec: {
+	apollo: {
+		confirmed: "0001858681"
+		notes: ["Apollo Global Management, Inc. (current). 0001411494 is the former Apollo Global Management LLC/Inc. (renamed Apollo Asset Management, Inc. in 2022), the legal entity during the Leon Black era; switch if the historical entity is wanted."]
+	}
+	credit_suisse: {confirmed: "0001159510", notes: ["CREDIT SUISSE GROUP AG (parent). 0001321482 'CREDIT SUISSE' is a 13G filer alias."]}
+	ubs: {confirmed: "0001114446", notes: ["UBS AG (the bank). Wikidata lists 0001610520 UBS Group AG, the holding company."]}
+	victoria_secret: none: "Graph entity is the pre-2021 L Brands subsidiary, which had no CIK; 0001856437 is the 2021 spin-off. L Brands carries 0000701985."
+	southern_trust: {
+		none: "No EDGAR filer found for Epstein's Southern Trust Company (USVI)."
+		rejected: {"0000073124": "NORTHERN TRUST CORP, fuzzy name match only"}
+	}
+	highbridge_capital: {
+		confirmed: "0000919185"
+		rejected: {"0000886925": "HIGHBRIDGE CAPITAL CORPORATION, Grand Cayman fund vehicle (FOCUSN/X-17A-5, last 2005)"}
+	}
+	bear_stearns: {confirmed: "0000777001", notes: ["BEAR STEARNS COMPANIES INC (parent). 0000918134 is the broker-dealer subsidiary."]}
+	cantor_fitzgerald: {confirmed: "0001024896", notes: ["CANTOR FITZGERALD, L.P. (parent, 13F filer). 0000017018 and 0001127534 are broker-dealer registrations."]}
+	blockchain_capital: notes: ["Unresolved: 0001730474 Blockchain Capital Group, LLC (Sunnyvale, one Form D 2018) is plausible but unconfirmed; 0001808666 is a fund (Blockchain Capital V, LP). Nothing written."]
+	honeycomb: {
+		rejected: {"0001604374": "HoneyComb Corp, Wilsonville OR, unrelated"}
+		notes: ["Unresolved: 0001675688 Honeycomb Asset Management LP (NY, 13F) may be the vehicle (Steve Cohen $10M) but nothing confirms it. Nothing written."]
+	}
 }
