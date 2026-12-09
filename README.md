@@ -51,7 +51,7 @@ Key difference: infrastructure graphs are directed acyclic (`depends_on`). Socia
 
 Eight views, all rendering pre-computed JSON:
 
-1. **Force Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, and investigative leads. Three color modes: manual clusters, algorithmic communities (Louvain), bottleneck heatmap.
+1. **Force Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, and investigative leads. Three color modes: manual clusters, algorithmic communities (greedy modularity), bottleneck heatmap.
 2. **Gap Dashboard** — sortable table of all entities with gap category filters
 3. **Sole Connectors** — entities that are the only bridge between two cluster worlds
 4. **Exposure Cascade** — if entity X cooperates, who's exposed at wave 1 (direct) and wave 2 (second-degree)
@@ -66,7 +66,7 @@ Eight views, all rendering pre-computed JSON:
 - **Node opacity** = evidence coverage (opaque = has evidence, ghost = unverified)
 - **Node ring** = gap severity (red = 3+ gaps, orange = 1-2 gaps)
 - **Edge style** = solid (bidirectional) / dashed (one-way claim)
-- **Color mode toggle** = Clusters (manual), Communities (NetworkX Louvain), Bottleneck (heatmap by composite score)
+- **Color mode toggle** = Clusters (manual), Communities (NetworkX greedy modularity), Bottleneck (heatmap by composite score)
 
 ## How this compares
 
