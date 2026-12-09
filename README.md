@@ -9,7 +9,7 @@ This project does something CUE is suited for that document processing isn't: **
 - **Type inconsistencies** = logical gaps (e.g. `FinancialEnabler` entities with no documented financial flows)
 - **Cluster isolation** = entities disconnected from their own community
 
-The result: 132 entities modeled in depth, where the data model itself tells you what to investigate next.
+The result: 135 entities modeled in depth, where the data model itself tells you what to investigate next.
 
 ## Why CUE?
 
@@ -26,7 +26,7 @@ Most network analyses start with raw data and compute metrics at query time or i
 *.cue files  →  cue vet  →  cue export  →  JSON  →  static D3 site
 ```
 
-**132 curated entities vs. 1.5M extracted nodes** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a document ID, every gap is classified and ranked. Both are useful. This is the depth side.
+**135 curated entities vs. 1.5M extracted nodes** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a document ID, every gap is classified and ranked. Both are useful. This is the depth side.
 
 ## What the model shows
 
@@ -95,7 +95,7 @@ This project starts from a hand-curated model and adds what CUE *is* good at —
 Entities → Typed Schema → Constraint Violations → Structured leads
 ```
 
-132 entities modeled in CUE. The compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something *doesn't* satisfy the schema, that's not a bug — it's a lead:
+135 entities modeled in CUE. The compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something *doesn't* satisfy the schema, that's not a bug — it's a lead:
 
 - **Dangling reference** → someone mentions a person not yet modeled. Who are they?
 - **Empty evidence map** → entity exists in the graph but no document citation. Unverified.
