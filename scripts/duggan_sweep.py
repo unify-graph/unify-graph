@@ -6,11 +6,19 @@ recording hit counts and top result snippets for evidence reconciliation.
 
 Usage:
   python3 scripts/duggan_sweep.py [--threshold N]
+  python3 scripts/duggan_sweep.py --offline
+
+Both modes also write documents_generated.cue: one #Document stub per EFTA
+ID cited in duggan_evidence.cue (ADR-005). --offline skips the API sweep and
+builds the stubs from duggan_evidence.cue alone, with a generic description.
+Needs `cue` on PATH (run via `mise exec --`).
 
 API: https://analytics.dugganusa.com/api/v1/search
 No authentication required.
 """
 import json
+import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -25,6 +33,20 @@ RATE_LIMIT = 1.0  # seconds between requests
 
 # Entities with mention_count <= this are swept
 DEFAULT_THRESHOLD = 20
+
+# ── Document stub emission (ADR-005) ──────────────────────────────
+EVIDENCE_FILE = Path("duggan_evidence.cue")
+HAND_DOCUMENTS_FILE = Path("documents.cue")
+GENERATED_DOCUMENTS_FILE = Path("documents_generated.cue")
+DOC_SOURCE = "DOJ EFTA via DugganUSA"
+GENERIC_DESCRIPTION = "EFTA document cited by DugganUSA"
+# #EvidenceStrength values that are also #Document.doc_type values
+STRENGTH_DOC_TYPES = {
+    "email", "flight_log", "court_filing", "financial_record",
+    "photograph", "text_message",
+}
+DESCRIPTION_MAX = 200
+_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
 def api_search(query, max_results=10):
@@ -78,7 +100,107 @@ def extract_hits(response):
     return total, hits
 
 
+def cue_export_file(path, expr):
+    """Export one expression from a single CUE file (not the whole package)."""
+    out = subprocess.run(
+        ["cue", "export", str(path), "-e", expr],
+        check=True, capture_output=True, text=True,
+    )
+    return json.loads(out.stdout)
+
+
+def _cue_key(key):
+    return key if _IDENT.match(key) else json.dumps(key)
+
+
+def _description_from_hits(sweep_results):
+    """Map EFTA ID -> short description from DugganUSA hit snippets."""
+    descs = {}
+    if not sweep_results:
+        return descs
+    for key in sorted(sweep_results):
+        for hit in sweep_results[key].get("top_results", []):
+            efta = hit.get("efta_id") or ""
+            snippet = " ".join((hit.get("snippet") or "").split())
+            if efta and snippet and efta not in descs:
+                if len(snippet) > DESCRIPTION_MAX:
+                    snippet = snippet[:DESCRIPTION_MAX].rstrip() + "..."
+                descs[efta] = snippet
+    return descs
+
+
+def build_document_stubs(sweep_results=None):
+    """Return {doc_id: stub} for every EFTA ID cited in duggan_evidence.cue.
+
+    IDs already registered by hand in documents.cue get only `mentions`,
+    so the stub cannot conflict with the authoritative hand entry.
+    """
+    evidence = cue_export_file(EVIDENCE_FILE, "entities")
+    hand_ids = set(cue_export_file(HAND_DOCUMENTS_FILE, "documents"))
+    descs = _description_from_hits(sweep_results)
+
+    cited = {}  # doc_id -> {"mentions": set, "strengths": set}
+    for ent, body in evidence.items():
+        for doc_id, strength in body.get("evidence", {}).items():
+            rec = cited.setdefault(doc_id, {"mentions": set(), "strengths": set()})
+            rec["mentions"].add(ent)
+            if isinstance(strength, str):
+                rec["strengths"].add(strength)
+
+    stubs = {}
+    for doc_id, rec in cited.items():
+        stub = {"mentions": sorted(rec["mentions"])}
+        if doc_id not in hand_ids:
+            types = rec["strengths"] & STRENGTH_DOC_TYPES
+            # One unambiguous doc-type strength wins; none or conflicting -> efta_release
+            doc_type = next(iter(types)) if len(types) == 1 else "efta_release"
+            stub = {
+                "description": descs.get(doc_id, GENERIC_DESCRIPTION),
+                "doc_type": doc_type,
+                "source": DOC_SOURCE,
+                **stub,
+            }
+        stubs[doc_id] = stub
+    return stubs, hand_ids
+
+
+def render_documents_cue(stubs, hand_ids):
+    """Render stubs as deterministic CUE (sorted keys, no timestamp)."""
+    n_hand = sum(1 for d in stubs if d in hand_ids)
+    lines = [
+        "// DugganUSA #Document stubs (ADR-005). GENERATED; do not edit.",
+        "// Regenerate: mise exec -- python3 scripts/duggan_sweep.py --offline",
+        "// Source: EFTA IDs cited in duggan_evidence.cue. documents.cue stays",
+        "// authoritative: IDs registered there get only `mentions` here.",
+        f"// Stubs: {len(stubs)} ({len(stubs) - n_hand} new, {n_hand} hand-registered)",
+        "package creeps",
+        "",
+        "documents: {",
+    ]
+    for doc_id in sorted(stubs):
+        stub = stubs[doc_id]
+        fields = []
+        for f in ("description", "doc_type", "source"):
+            if f in stub:
+                fields.append(f"{f}: {json.dumps(stub[f], ensure_ascii=False)}")
+        mentions = ", ".join(f"{_cue_key(m)}: true" for m in stub["mentions"])
+        fields.append(f"mentions: {{{mentions}}}")
+        lines.append(f"\t{json.dumps(doc_id)}: {{{', '.join(fields)}}}")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def write_documents_generated(sweep_results=None):
+    stubs, hand_ids = build_document_stubs(sweep_results)
+    GENERATED_DOCUMENTS_FILE.write_text(render_documents_cue(stubs, hand_ids))
+    print(f"Document stubs: {len(stubs)} -> {GENERATED_DOCUMENTS_FILE}")
+
+
 def main():
+    if "--offline" in sys.argv:
+        write_documents_generated()
+        return
+
     threshold = DEFAULT_THRESHOLD
     if "--threshold" in sys.argv:
         idx = sys.argv.index("--threshold")
@@ -155,6 +277,8 @@ def main():
 
     print(f"\nDone: {len(targets)} swept, {new_hits} with hits, {len(errors)} errors")
     print(f"Output: {out_path}")
+
+    write_documents_generated(results)
 
     # Summary of entities with significant new hits
     upgrades = [(k, v) for k, v in results.items() if v["new_total"] > v["old_mentions"]]
