@@ -151,6 +151,7 @@ graph: {
 			mention_count:    _mentionCounts[_ename]
 			// Gap analysis
 			has_evidence:        len([for _k, _ in _e.evidence {_k}]) > 0
+			documented:          _documented[_ename]
 			is_orphan:           _hasInbound[_ename] == _|_
 			is_cluster_isolated: _clusterConnCounts[_ename] == 0
 			gap_categories:      _gapCategories[_ename]
