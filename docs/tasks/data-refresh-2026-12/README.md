@@ -10,7 +10,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 02 | [Research new releases since 2026-04-25](issues/02-research-new-releases.md) | research | done | — |
 | 03 | [Decide intake policy](issues/03-intake-policy-grilling.md) | grilling | done | — |
 | 04 | [Spec + tickets](issues/04-spec-and-tickets.md) | task | done | — |
-| 05 | [Implement tickets](issues/05-implement.md) | task | ready-for-human | 08–25 (umbrella) |
+| 05 | [Implement tickets](issues/05-implement.md) | task | ready-for-human | 08–25 |
 | 06 | [Retro](issues/06-retro.md) | task | needs-triage | 05 |
 | 07 | [Fix stale cue_version in .kb manifest](issues/07-kb-manifest-cue-version.md) | task | ready-for-agent | — |
 | 08 | [Merge source catalog](issues/08-merge-source-catalog.md) | task | ready-for-human | — |
@@ -20,9 +20,9 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 12 | [Derived documented flag](issues/12-derived-documented-flag.md) | task | ready-for-agent | — |
 | 13 | [DugganUSA document backfill](issues/13-duggan-document-backfill.md) | task | ready-for-agent | 10 |
 | 14 | [Site undocumented filter](issues/14-site-undocumented-filter.md) | task | ready-for-agent | 12, 13 |
-| 15 | [Candidate record](issues/15-candidate-record.md) | task | ready-for-agent | — |
+| 15 | [Candidate record](issues/15-candidate-record.md) | task | needs-info | — |
 | 16 | [Epstein Exposed v2 export](issues/16-exposed-v2-export.md) | task | ready-for-agent | 11 |
-| 17 | [Candidate sweep](issues/17-candidate-sweep.md) | task | ready-for-agent | 11, 15, 16 |
+| 17 | [Candidate sweep](issues/17-candidate-sweep.md) | task | needs-info | 11, 15, 16 |
 | 18 | [First promotion review](issues/18-first-promotion-review.md) | task | ready-for-human | 12, 17 |
 | 19 | [House Oversight sweep](issues/19-house-oversight-sweep.md) | task | ready-for-agent | 10, 11, 13 |
 | 20 | [Grand jury transcript list](issues/20-grand-jury-transcript-list.md) | task | ready-for-agent | 10, 13 |

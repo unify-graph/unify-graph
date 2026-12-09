@@ -12,7 +12,7 @@ Schema changes from spec § Schema, in `vocab.cue`:
 
 - `#Entity.aliases?: [...string]`
 - `external_ids.faa?`, `external_ids.sec_cik?`
-- `#Document.doc_type` gains `"report"` and `"grand_jury_transcript"`
+- `#Document.doc_type` gains `"report"`, `"grand_jury_transcript"` and `"registry_record"`
 - `#Document.mirror?: {url?: string, snapshot?: string, sha256?: string, removed_from_origin?: bool}`
 - `#DataSource` gains `"faa"`, `"sec_edgar"`, `"senate_finance"`, `"doj_rescan"`
 
