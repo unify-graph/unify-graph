@@ -63,6 +63,10 @@ opensanctions: yente-ready
 wikidata:
     .venv/bin/python3 scripts/wikidata_reconcile.py
 
+# Epstein Exposed overlay from the cached v2 persons CSV (--refresh, --stdout, --dry-run)
+exposed *ARGS:
+    python3 -I scripts/epstein_exposed_sweep.py {{ARGS}}
+
 # Unit tests for the reconcile review policy
 reconcile-test:
     cd scripts && python3 -m unittest test_reconcile_common
