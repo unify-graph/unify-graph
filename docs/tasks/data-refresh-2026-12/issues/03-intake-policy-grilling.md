@@ -25,7 +25,7 @@ Decisions recorded as ADRs in `docs/adr/` and terms in `GLOSSARY.md`.
 
 See 01 Comments for the detail.
 
-- Candidate pool: ~1,528 unmatched rhowardstone entries + 1,764 unmatched Epstein Exposed persons. They overlap heavily; the strongest candidates appear in both ([withheld candidate], Larry Visoski).
+- Candidate pool: ~1,528 unmatched rhowardstone entries + 1,764 unmatched Epstein Exposed persons. Overlap not measured; the strongest candidates appear in both ([withheld candidate], Larry Visoski).
 - Raw pools include surname-only duplicates of existing entities, so any promotion rule needs a dedup step first.
 - `#Entity` has no `aliases` field; 3–4 existing entities fail to match only because of naming (ken_starr, pam_bondi, eva_dubin, prince_andrew).
 
