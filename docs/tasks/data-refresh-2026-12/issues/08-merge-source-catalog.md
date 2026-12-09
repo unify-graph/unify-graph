@@ -1,7 +1,7 @@
 # 08 — Merge source catalog
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -20,3 +20,7 @@ Human because it merges to `main`.
 
 - All three branches merged, in that order; `docs/sources/README.md` links resolve
 - `cue vet ./...` and `./build.sh` pass; `.kb` passes `cue vet -c=false .`
+
+## Answer
+
+Done 2026-12-09. All three branches were combined on `data/2026-12-intake-merge` (e89eed0), and Forgejo `main` was fast-forwarded to it. PR #1 was closed as superseded, and the merged branches were deleted.
