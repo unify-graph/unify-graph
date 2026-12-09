@@ -92,7 +92,7 @@ _sources: {
 		status:      "active"
 		licence:     "CC BY-NC-SA 4.0 (LICENSE file, checked 2026-12-09). Internal use; publish IDs only (ADR-009)"
 		attribution: "Person slugs from Epstein-research-data by Rye Howard-Stone (https://github.com/rhowardstone/Epstein-research-data), now CC BY-NC-SA 4.0. unify-graph reuses identifiers only, matched against v3.0."
-		description: "Structured forensic analysis of the 218GB DOJ release — 606 curated entities, 1,614-person registry (v6, 2026-11-22). Was public domain up to v3.0; now CC BY-NC-SA 4.0: attribution, non-commercial, share-alike. Internal use OK; publish IDs only (ADR-009): only bare IDs plus attribution are published, and the site stays CC BY 4.0. v6 is leads-only, not an extraction: published facts must rest on a non-NC extraction or a primary DOJ or court document. The v3.0-era IDs (82 of 135 entities) stay. Connections and annotations are not imported (ADR-008). A request to relicense is in a private file."
+		description: "Structured forensic analysis of the 218GB DOJ release — 606 curated entities, 1,614-person registry (v6, 2026-11-22). Was public domain up to v3.0; now CC BY-NC-SA 4.0: attribution, non-commercial, share-alike. Internal use OK; publish IDs only (ADR-009): only bare IDs plus attribution are published, and the site stays CC BY 4.0. v6 is leads-only, not an extraction: published facts must rest on a non-NC extraction or a primary DOJ or court document. The v3.0-era IDs (82 of 135 entities) stay. Connections and annotations are not imported (ADR-008). A relicensing request to the maintainer is drafted privately, outside the repo."
 	}
 
 	src005: {
