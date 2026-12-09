@@ -79,6 +79,16 @@ def candidate_names(rec: dict) -> List[str]:
     return [rec.get("caption", "")] + p.get("name", []) + p.get("alias", []) + p.get("weakAlias", [])
 
 
+def record_mismatch(entity: dict, rec: dict) -> Optional[str]:
+    """Describe a yente record whose name or birth year disagrees, else None."""
+    births = rec.get("properties", {}).get("birthDate", [])
+    if not rc.names_agree(entity["name"], candidate_names(rec)):
+        return f"{rec.get('caption')!r} (name differs)"
+    if rc.years_conflict(entity.get("birth_date"), births):
+        return f"{rec.get('caption')!r} (born {births}, entity {entity.get('birth_date')})"
+    return None
+
+
 def exact_qid_match(entity: dict, qid: str) -> tuple[Optional[str], Optional[str]]:
     """(os_id, problem). os_id set only for a clean exact match."""
     rec = get_entity(qid)
@@ -137,6 +147,14 @@ def main() -> int:
         qid = (e.get("external_ids") or {}).get("wikidata")
         schema = determine_schema(e)
 
+        # Sanity-check the entity's Wikidata QID itself while yente is at hand.
+        if qid:
+            wd_rec = get_entity(qid)
+            if wd_rec is not None and wd_rec["id"] == qid:
+                mismatch = record_mismatch(e, wd_rec)
+                if mismatch:
+                    warnings.append(f"{k}: Wikidata QID {qid} looks like {mismatch} — check external_ids.cue")
+
         found, problem = None, None
         if not r.get("confirmed") and not r.get("none") and not (current and current not in rejected):
             if qid and qid not in rejected:
@@ -148,8 +166,14 @@ def main() -> int:
         if pick:
             final[k] = pick
             how[k] = ("confirmed" if r.get("confirmed") else "kept" if pick == current else "exact-qid")
-            if how[k] != "exact-qid" and get_entity(pick) is None:
-                warnings.append(f"{k}: accepted {pick} is not in the local index (kept)")
+            if how[k] != "exact-qid":
+                rec = get_entity(pick)
+                if rec is None:
+                    warnings.append(f"{k}: accepted {pick} is not in the local index (kept)")
+                else:
+                    mismatch = record_mismatch(e, rec)
+                    if mismatch:
+                        warnings.append(f"{k}: accepted {pick} looks like {mismatch} — check, then confirm or reject")
             print(f"  {k}: {pick} [{how[k]}]", file=sys.stderr)
             continue
 
