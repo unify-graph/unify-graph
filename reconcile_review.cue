@@ -28,6 +28,7 @@ package creeps
 reconcile_review: {
 	wikidata: [string]:      #ReviewDecision
 	opensanctions: [string]: #ReviewDecision
+	littlesis: [string]:     #ReviewDecision
 }
 
 // Every review key must name a defined entity.
@@ -106,4 +107,30 @@ reconcile_review: opensanctions: {
 	stephen_hawking: rejected: Q7326327:                                      "Richard Hawkins, Bishop of Crediton."
 	steve_cohen: rejected: Q512330:                                           "Steve Cohen, US congressman; Steven A. Cohen is Q590212."
 	trump: rejected: Q3713655:                                                "Donald Trump Jr.; Donald Trump is Q22686."
+}
+
+// LittleSis: reviewed 2026-12-09 against every same-name LittleSis entry
+// (namesakes surfaced by the shared matcher's tie guard, ticket 11).
+// littlesis_enrich.py keeps existing IDs; this records why they are right.
+reconcile_review: littlesis: {
+	trump: {confirmed: "15108", rejected: {"102193": "Donald Trump Jr.", "47307": "Donald L Trump, Roswell Park CEO"}}
+	peter_thiel: {confirmed: "15408", rejected: {"323139": "Peter Thiel, AutoNation VP"}}
+	steve_cohen: {
+		confirmed: "14974"
+		rejected: {
+			"332489": "Steve Cohen, Elliott Management head trader; was held until 2026-12-09"
+			"13199":  "Stephen Cohen, US Representative (Tennessee)"
+			"79076":  "Steven M Cohen, former secretary to Gov. Cuomo"
+			"83189":  "Steve Cohen, Cohen Law Group"
+		}
+		notes: ["Graph entity is Steven A. Cohen, Point72/SAC Capital (alias in people.cue)."]
+	}
+	alfredo_rodriguez: {confirmed: "360804", rejected: {"361377": "Alfredo Rodriguez, NY bail bondsman"}}
+	brad_edwards: {confirmed: "176931", rejected: {"179208": "Brad Edwards, ESPN analyst", "19025": "J Brad Edwards, lobbyist"}}
+	gordon_brown: {confirmed: "37814", rejected: {"54358": "Gordon Brown, parliamentary candidate", "434956": "Gordon Samuel Brown, Loomis CA"}}
+	josh_harris: {confirmed: "6143", rejected: {"164307": "Josh Harris, Future of Privacy Forum"}}
+	robert_mueller: {confirmed: "33484", rejected: {"331173": "Robert Mueller, insurance/banking executive", "78582": "Robert J Mueller, Urstadt Biddle director"}}
+	geoffrey_berman: {confirmed: "278532", rejected: {"176027": "Geoffrey L Berman, Development Specialists"}}
+	marie_villafana: {confirmed: "337781", notes: ["A. Marie Villafaña, AUSA S.D. Fla.; matches 'AUSA who worked under Acosta'."]}
+	eva_dubin: {confirmed: "37772", notes: ["Eva Andersson-Dubin, former Miss Sweden, wife of Glenn Dubin."]}
 }
