@@ -150,7 +150,7 @@ tr.clickable { cursor: pointer; }
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Epstein Network Investigation Model",
-  "description": "CUE-typed investigation model of the Jeffrey Epstein network. 135 entities, 487 connections across 19 clusters. Emphasizes structural gaps and missing evidence rather than known connections.",
+  "description": "CUE-typed investigation model of the Jeffrey Epstein network. 135 entities, 487 connections across 18 clusters. Emphasizes structural gaps and missing evidence rather than known connections.",
   "url": "https://unify-graph.github.io/unify-graph/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "creator": {
@@ -178,7 +178,7 @@ tr.clickable { cursor: pointer; }
 
 </head>
 <body>
-<div id="loading"><div class="spinner"></div><div class="load-text">Loading 135 entities...</div></div>
+<div id="loading"><div class="spinner"></div><div class="load-text">Loading entities...</div></div>
 <div class="app">
   <header>
     <h1>Epstein Network — CUE Investigation Model</h1>
@@ -196,15 +196,15 @@ tr.clickable { cursor: pointer; }
     schema violations become leads. Dangling references = unknown persons. Missing evidence = unverified claims.
     Type inconsistencies = logical gaps. All analysis is pre-computed at export time — the browser renders static JSON.
     <br><br>
-    <strong style="color:#e8e8f0">Current state:</strong> 132 entities, 398 connections. Evidence coverage is intentionally low (11.4%) — most entities
+    <strong style="color:#e8e8f0">Current state:</strong> <span data-count="entities">135</span> entities, <span data-count="connections">487</span> connections. Evidence coverage is intentionally low (11.4%) — most entities
     were added from structural relationships before evidence was linked. The gap is the work queue, not a surprise.
     The structural analysis is more revealing: most cross-cluster relationships depend on a single bridge entity.
     Discredit that person and the connection between those worlds disappears from the public record.
     <br><br>
     <strong style="color:#e8e8f0">Reading the graph:</strong> Node size = degree. Opacity = evidence (opaque = documented, ghost = unverified).
     Red/orange rings = gap severity. Solid lines = bidirectional. Dashed = one-way claims.
-    Toggle buttons switch between manual <strong style="color:#e8e8f0">Clusters</strong> (19 curated),
-    algorithmic <strong style="color:#e8e8f0">Communities</strong> (12 from NetworkX — stroke shows cluster for comparison),
+    Toggle buttons switch between manual <strong style="color:#e8e8f0">Clusters</strong> (<span data-count="clusters">18</span> curated),
+    algorithmic <strong style="color:#e8e8f0">Communities</strong> (<span data-count="communities">12</span> from NetworkX — stroke shows cluster for comparison),
     and <strong style="color:#e8e8f0">Bottleneck</strong> heatmap (composite risk score).
     <br><br>
     <strong style="color:#e8e8f0">Sources:</strong> Person slugs from <a href="https://github.com/rhowardstone/Epstein-research-data">Epstein-research-data</a>
@@ -316,6 +316,7 @@ async function loadData() {
 
     document.getElementById('loading').remove();
     renderStats();
+    renderDataCounts();
     renderLegend();
     renderGraph();
     renderDashboard();
@@ -346,6 +347,21 @@ function renderStats() {
     <div class="stat"><span class="stat-val stat-bad">${s.unidirectional_connections}</span> one-way</div>
     <div class="stat"><span class="stat-val">${analysisData.hop_distance.from_epstein.reachability.total_reachable}</span> reachable from Epstein</div>
   `;
+}
+
+// Fill <span data-count="..."> figures in static prose from loaded data.
+// scripts/check_counts.py checks the literal fallbacks against the same keys.
+function renderDataCounts() {
+  const counts = {
+    entities: graphData.nodes.length,
+    connections: graphData.links.length,
+    clusters: Object.keys(reportData.coverage?.clusters || {}).length,
+    communities: networkxData?.communities?.length,
+  };
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const v = counts[el.dataset.count];
+    if (Number.isFinite(v) && v > 0) el.textContent = v;
+  });
 }
 
 // ═══════════════════════════════════════════════════════════════
