@@ -37,8 +37,9 @@ __pycache__/
 .vscode/
 .idea/
 
-# Claude session data
-.claude/
+# Claude session data (worktrees, local settings). Shared project settings are tracked.
+.claude/*
+!.claude/settings.json
 .venv/
 
 # Candidate protected-exclusion names + salt (ADR-009; see .kb/candidates.cue)
