@@ -16,7 +16,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 08 | [Merge source catalog](issues/08-merge-source-catalog.md) | task | done | — |
 | 09 | [Source registry roles](issues/09-source-registry-roles.md) | task | done | 08 |
 | 10 | [Schema additions](issues/10-schema-additions.md) | task | done | — |
-| 11 | [Aliases and matching](issues/11-aliases-and-matching.md) | task | ready-for-agent | 10 |
+| 11 | [Aliases and matching](issues/11-aliases-and-matching.md) | task | done | 10 |
 | 12 | [Derived documented flag](issues/12-derived-documented-flag.md) | task | done | — |
 | 13 | [DugganUSA document backfill](issues/13-duggan-document-backfill.md) | task | done | 10 |
 | 14 | [Site undocumented filter](issues/14-site-undocumented-filter.md) | task | ready-for-agent | 12, 13 |
