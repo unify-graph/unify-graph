@@ -67,3 +67,20 @@ wikidata:
 reconcile-test:
     cd scripts && python3 -m unittest test_reconcile_common
     python3 scripts/_match.py --selftest
+
+# SEC EDGAR CIK overlay (writes sec_ids.cue). The SEC User-Agent comes only from
+# SEC_USER_AGENT in a local env file outside the repo (mode 600, outside the repo).
+sec *ARGS:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    env_file="$HOME/.config/unify-graph/sec.env"
+    if [ ! -r "$env_file" ]; then
+        echo "sec: $env_file not found; create it with SEC_USER_AGENT=\"Name contact\"" >&2
+        exit 1
+    fi
+    set -a; . "$env_file"; set +a
+    if [ -z "${SEC_USER_AGENT:-}" ]; then
+        echo "sec: SEC_USER_AGENT is not set in $env_file" >&2
+        exit 1
+    fi
+    python3 -I scripts/sec_edgar.py {{ARGS}}
