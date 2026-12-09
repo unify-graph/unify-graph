@@ -56,6 +56,35 @@ _missingEvidence: [
 ]
 
 // ═══════════════════════════════════════════════════════════════
+// 2b. DOCUMENTED / UNDOCUMENTED ENTITIES (ADR-007)
+// An entity is documented when at least one evidence key resolves
+// to a registered document. Derived here only — never hand-set in
+// people.cue / organizations.cue (a hand-set value that disagrees
+// fails unification). Undocumented entities are a gap, not an error.
+// ═══════════════════════════════════════════════════════════════
+
+_documented: {
+	for ename, e in entities {
+		(ename): len([for doc, _ in e.evidence if _documentIDs[doc] != _|_ {doc}]) > 0
+	}
+}
+
+// Attach the derived flag to every entity, so `cue export -e entities`
+// and every projection over `entities` carry it.
+entities: [Name=string]: documented: _documented[Name]
+
+_undocumentedEntities: [
+	for ename, e in entities
+	if !_documented[ename] {
+		entity:         ename
+		entity_name:    e.name
+		cluster:        e.cluster
+		evidence_count: len([for k, _ in e.evidence {k}])
+		message:        "'" + e.name + "' has no evidence key resolving to a registered document"
+	},
+]
+
+// ═══════════════════════════════════════════════════════════════
 // 3. DANGLING EVIDENCE REFERENCES
 // Entity cites a document ID not in the document registry.
 // ═══════════════════════════════════════════════════════════════
@@ -259,6 +288,7 @@ report: {
 	summary: {
 		total_entities:            _totalEntities
 		entities_with_evidence:    _entitiesWithEvidence
+		undocumented_entities:     len(_undocumentedEntities)
 		evidence_coverage_pct:     _entitiesWithEvidence * 100 / _totalEntities
 		total_documents:           _totalDocuments
 		total_flows:               _totalFlows
@@ -282,6 +312,13 @@ report: {
 		description: "Entities with zero evidence citations — claims are unverified"
 		count:       len(_missingEvidence)
 		details:     _missingEvidence
+	}
+
+	undocumented_entities: {
+		description: "Entities with no evidence key resolving to a registered document (ADR-007) — a gap, not an error"
+		count:       len(_undocumentedEntities)
+		no_evidence: len(_missingEvidence)
+		details:     _undocumentedEntities
 	}
 
 	dangling_evidence: {
