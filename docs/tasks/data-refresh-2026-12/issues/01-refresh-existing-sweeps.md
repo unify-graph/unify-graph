@@ -50,3 +50,25 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - **False positives the earlier review had kept**, now rejected: marie_villafana → Mari Carmen Maeztu (Spanish politician); richard_branson → Brandon Prichard (North Dakota legislator); boris_nikolic → yente merges the right item with a Montenegrin official.
 - **Review queue (not in the overlays):** OpenSanctions has adam_back, adriana_ross, alfredo_rodriguez, brad_edwards and steve_cohen, all namesakes so far. Wikidata has darren_indyke Q138011519 ("American lawyer, born 1965", plausible) and richard_kahn (all hits are namesakes).
 - **9 accepted OpenSanctions IDs are missing from the civic index** (barclays, epstein, financial_trust, highbridge_capital, l_brands, liquid_funding, morgan_stanley, naomi_campbell, sergey_brin). They're kept, and probably came from a run against a larger dataset.
+
+### 2026-12-09 — alias check + rhowardstone dry-run
+
+`scripts/rhowardstone_merge.py` is also an existing sweep (missing from the command list above). Run it with `--dry-run` first; without the flag it emits the CUE overlay to stdout.
+
+**Unmatched people that the sources DO have, under another name** (Epstein Exposed `/api/v1/persons`, searched by surname):
+
+| Entity | Exposed slug | rhowardstone |
+|---|---|---|
+| ken_starr | `kenneth-starr` | — |
+| pam_bondi | `pamela-j-bondi` | — |
+| eva_dubin | `eva-andersson-dubin` | — |
+| prince_andrew | not found under Andrew/York/Mountbatten | registry has "Prince Andrew" (score 19), unmatched because our name is "Andrew Mountbatten-Windsor" |
+| virginia_giuffre | not found under Giuffre/Roberts | — |
+| steve_cohen | ambiguous (many Cohens, no Steve/Steven) | — |
+| philippe_laffont, alberto_gonzales, bart_stephens | no hits | — |
+
+rhowardstone also misses gordon_brown and james_comey, which Exposed matches.
+
+**Root cause:** `#Entity` has no `aliases` field, so the sweeps match on one display name only. Proposed fix goes to 03.
+
+**rhowardstone registry: 1,614 entries** (1,610 non-redacted). *Correction (2026-12-09, 02 research):* the registry was already this size in February. The 524 in `.kb/sources.cue` counts the curated knowledge graph, which grew to 606 in v6 (2026-11-22). The licence is now CC BY-NC-SA 4.0. 82/135 matched → **~1,528 unmatched registry entries** = the candidate pool for 03. Its top "not tracked" list includes surname-only duplicates of entities we already have ("Trump", "Clinton", "Wexner", "Prince Andrew"), so the pool needs dedup before it is usable. Real new candidates near the top: [withheld candidate] (score 116, 2 sources), Larry Visoski (95, 3 sources), [withheld candidate], Frederic Fekkai, [withheld candidate]. "Ross" (286) is ambiguous (adriana_ross?).

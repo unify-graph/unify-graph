@@ -52,4 +52,157 @@ _decisions: {
 		]
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
 	}
+
+	d004: core.#Decision & {
+		id:      "ADR-004"
+		title:   "Promotion rule — candidate to #Entity"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "The December 2026 refresh found ~1,528 unmatched rhowardstone registry entries and ~1,764 unmatched Epstein Exposed persons. ADR-002 said to flag untracked entities with 100+ doc mentions and keep the graph at ~140-150. Doc count turned out to measure how often someone appears in logs and inboxes (pilot Larry Visoski: 27,747 docs), not their place in the network. The raw pools also contain surname-only duplicates of existing entities ('Trump', 'Wexner') and alias misses ('Prince Andrew' vs 'Andrew Mountbatten-Windsor')."
+		decision: """
+			A candidate is promoted to #Entity only when all four hold:
+			1. It survives dedup against existing entity names and aliases.
+			2. It appears in at least 2 independent extractions (different parties; the same underlying corpus is allowed).
+			3. It has at least 1 connection to an existing entity, backed by at least 1 registered document.
+			4. A human approves it.
+			Doc and flight counts only rank the review queue. They are never a gate.
+			Excluded classes are never promoted: victims or alleged victims who have not publicly self-identified; minors; names redacted in the source; surname-only or unresolvable names; places or organisations with no connection to an existing entity; people whose only appearance is a contact book or phone list.
+			Staff (pilots, assistants, house managers) are not an excluded class.
+			"""
+		rationale: "Two independent extractions show the name is real and resolved. A documented connection to the existing graph shows it matters to this investigation and keeps it connected in the D3 views. Human review stays because the cost of a wrong or harmful addition (naming a victim, conflating two people) is high and hard to undo once published."
+		consequences: [
+			"Replaces ADR-002's '100+ doc mentions' clause and its ~140-150 ceiling; the rest of ADR-002 stands",
+			"#Entity gains `aliases?: [...string]`; every sweep matches on name + aliases, and dedup uses the same list",
+			"Sweeps emit a ranked candidate list (not CUE entities); promotion is a manual edit to people.cue/organizations.cue",
+			"Unmatched existing entities (prince_andrew, ken_starr, pam_bondi, eva_dubin) are fixed by adding aliases, not by fuzzy-match tuning",
+		]
+		related: {"ADR-002": true, "REJ-001": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
+
+	d005: core.#Decision & {
+		id:      "ADR-005"
+		title:   "Source roles, and evidence must resolve to a registered document"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "Sources contribute different things: identifiers, document citations, new names. This was implicit per script. Evidence citations were bare EFTA ID strings. documents.cue registers 14 documents while duggan_evidence.cue cites hundreds, so most citations are dangling and the dangling-evidence report is noise."
+		decision: """
+			Every source in .kb/sources.cue has a role: ID overlay, evidence, candidate feed, or a combination.
+			SRC-002 Epstein Archive: ID overlay, defunct and frozen. SRC-003 Epstein Exposed: ID overlay + candidate feed. SRC-004 rhowardstone: ID overlay + candidate feed. SRC-007 DugganUSA: evidence. SRC-008 OpenSanctions, SRC-009 LittleSis, SRC-010 Wikidata: ID overlay only.
+			An evidence citation counts only if its document is registered. Sweeps that cite documents also emit #Document stubs (doc_id, doc_type, source, mentions) into a generated file.
+			Connections that external sources assert between existing entities enter only as connection_details with confidence "low" and no rel_type, until a registered document backs them. They are never added to `connections` without a document.
+			A defunct source's ID overlay is kept frozen with a last-verified date. A successor dataset is a new source ID, not a rename.
+			"""
+		rationale: "Explicit roles stop an ID-overlay source from quietly adding entities or claims. Requiring resolvable documents makes the dangling-evidence report mean 'real gap'. Low-confidence staging keeps external connection claims visible without promoting them to fact."
+		consequences: [
+			"sources.cue entries gain role and status fields (the kg #SourceFile allows extension, or a local wrapper is needed)",
+			"Backfill #Document stubs for existing DugganUSA citations",
+			"duggan_sweep.py, and any future evidence-role sweep, emits documents_generated.cue alongside the evidence overlay",
+			"rhowardstone connections are NOT imported (reversed by ADR-008: CC BY-NC-SA licence); external connection staging applies to other sources",
+		]
+		related: {"ADR-001": true, "ADR-004": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
+
+	d006: core.#Decision & {
+		id:      "ADR-006"
+		title:   "Source onboarding, candidate lifecycle, and roles for SRC-012..021"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "The December 2026 refresh adds ten registered sources (SRC-012..021, catalogued in docs/sources/README.md) on top of eleven existing ones, and the candidate feeds produce thousands of unmatched names. Without a fixed onboarding bar and a persistent candidate record, each refresh would re-review the same names and new sources could change the graph before their terms or provenance are known."
+		decision: """
+			Onboarding: before a source's first sweep may change the graph, it needs (1) a .kb/sources.cue entry with role, status (active|defunct), licence and URL; (2) a #DataSource enum value; (3) an external_ids key if its role includes ID overlay; (4) a sweep script that emits ADR-001 provenance and writes its overlay to a file; (5) terms that allow redistributing what we store. Store IDs and short citations, never full text.
+			Candidates live in .kb/candidates.cue (package kb, outside the published graph) with status pending|promoted|rejected|excluded and a one-line reason. Rejected and excluded candidates stay suppressed. A sweep re-raises one only when it gains a new independent extraction or a new document.
+			Each refresh reviews at most 20 candidates, ranked by cross-source count and then doc count.
+			Only candidate feeds (SRC-003, SRC-004) raise candidates. Evidence sources, DugganUSA included, corroborate a candidate and count as an extraction under ADR-004. A name found only in an evidence source can be added by a human, under the same rule.
+			A fourth role, mirror: a mirror adds no citations or IDs. It only records alternate locations and snapshots for existing #Documents and flags documents removed from the original.
+			Roles: SRC-012 Palm Beach Clerk, SRC-014 Maxwell appeal, SRC-015 DOJ OPR/OIG, SRC-016 Senate Finance, SRC-020 MuckRock: evidence. SRC-013 Doe v. US: evidence + CourtListener ID overlay. SRC-017 USVI probate: evidence, deferred. SRC-018 FAA registry: evidence + N-number ID overlay for Aircraft entities only. SRC-019 SEC EDGAR: evidence + CIK ID overlay for organisations. SRC-021 Internet Archive/DocumentCloud: mirror. OpenCorporates (not yet registered): ID overlay for organisations only, never a candidate feed.
+			"""
+		rationale: "A fixed onboarding bar keeps provenance (ADR-001) and licensing checked once per source rather than per sweep. Persisting rejections makes review effort cumulative. The review cap keeps each refresh finishable. Restricting who may raise candidates stops dockets and corporate registries from flooding the queue with lawyers and directors. The mirror role keeps a second copy of SRC-001 from double-counting evidence."
+		consequences: [
+			"New #Candidate schema and .kb/candidates.cue",
+			"#DataSource enum gains values for SRC-012..021 as each is onboarded",
+			"external_ids gains faa (N-number) and sec_cik keys",
+			"#Document gains optional mirror fields (alternate URL, snapshot date, removed_from_origin)",
+			"Merge worktree-epstein-source-catalog before adding role/status fields to sources.cue",
+		]
+		related: {"ADR-001": true, "ADR-004": true, "ADR-005": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
+
+	d007: core.#Decision & {
+		id:      "ADR-007"
+		title:   "Undocumented entities are allowed and visibly tracked"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "ADR-004 rule 3 required a promoted candidate's connection to be backed by a registered document. Only 14 documents are registered, and on 2026-12-09 112 of the 135 existing entities had no evidence key resolving to a registered document (3 had no evidence at all). Requiring a document would block almost every promotion until the #Document backfill lands, while the entity itself may be well established by independent extractions."
+		decision: """
+			ADR-004 rule 3 becomes: at least 1 connection to an existing entity. The connection is staged in connection_details at confidence "low" (ADR-005) until a registered document backs it. Rules 1, 2 and 4 and the excluded classes are unchanged. This applies to people and organisations alike.
+			Whether an entity is documented is derived, never hand-set: an entity is documented when at least one of its evidence keys resolves to a registered #Document. CUE computes it and exports it with each entity.
+			Undocumented entities are visible and filterable: the D3 views draw them distinctly, the entity panel says so, a filter can hide or show them, and the validation report lists them as a gap (not an error).
+			"""
+		rationale: "A derived flag cannot drift from the document registry. Showing the state openly keeps the graph honest about how well each entity is sourced without blocking curation on the backfill. Keeping the connection requirement keeps new entities attached to the investigation."
+		consequences: [
+			"ADR-004 rule 3 amended as above",
+			"validate.cue/exports.cue compute a per-entity documented flag; a new undocumented_entities report section",
+			"Site: distinct styling, panel note, and a documented/undocumented filter in every view that lists entities",
+			"Expected starting state: 112/135 undocumented until the DugganUSA #Document backfill (ADR-005)",
+			"No automatic demotion: undocumented entities are reviewed first in each refresh, and a human keeps or demotes them",
+			"The filter defaults to show all; the DugganUSA #Document backfill is sequenced before the viz filter ticket",
+		]
+		related: {"ADR-004": true, "ADR-005": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
+
+	d008: core.#Decision & {
+		id:      "ADR-008"
+		title:   "Ingest shape for SRC-005/006 and source updates from the December 2026 research"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "Research for ticket 02 (docs/new-releases-2026-12-research.md) found: House Oversight items are PDFs at stable URLs, estate items carry HOUSE_OVERSIGHT_ Bates numbers, and there is no name index. The grand jury transcripts are EFTA-numbered DOJ Court Records PDFs behind an age check. epsteininvestigation.org retired in May 2026 with no successor. rhowardstone's structured data is now CC BY-NC-SA 4.0. Epstein Exposed has an anonymous v2 export. No new DOJ data set came out between 2026-04-25 and 2026-12-09."
+		decision: """
+			SRC-005 House Oversight (evidence): one #Document per item, keyed by Bates ID (HOUSE_OVERSIGHT_nnnnnn) where present, else a URL-derived slug (HOC-<witness>-<date>). doc_type deposition for transcribed interviews, plus a new report type. mentions come from matching entity names and aliases against the PDF text. We store IDs, URLs and short citations only. EFTA IDs cited in Oversight reports become citations to SRC-001 documents.
+			SRC-006 grand jury transcripts are not a separate sweep. They become a doc_type grand_jury_transcript tag on SRC-001 #Documents, from a hand-curated list of EFTA IDs. SRC-012 Palm Beach is deferred (the clerk blocks automated clients); use DOJ's EFTA re-hosts.
+			SRC-004 rhowardstone stays ID overlay + candidate feed (slugs and names, with attribution). Its connections and annotations are not imported, which reverses that part of ADR-005. Amended by ADR-009: v6 is a lead only and does not count as an extraction.
+			SRC-003 Epstein Exposed: the sweep moves to the anonymous v2 /export/persons CSV.
+			SRC-002 is defunct. Its frozen overlay's provenance points at the 2026-02-15 Wayback captures. It is not re-ingested.
+			New: rhowardstone/doj-rescan SHA-256 manifest registered as a mirror (SRC-022), the baseline for DOJ change detection. The Wyden 'Looking the Other Way' report falls under SRC-016 and the 2026 CourtListener cases (Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight) under SRC-011, both as evidence. Epstein Files Transparency Act II is watch-only; re-run 02 when it is signed.
+			Human nominations from the Oversight transcripts (Ted Waitt, Doug Band, Hillary Clinton, Tova Noel) enter .kb/candidates.cue as pending, nominated_by human.
+			"""
+		rationale: "Neither SRC-005 nor SRC-006 has a name index, so they are evidence sources that resolve to addressable documents, not entity feeds. Treating SRC-006 as a subset of SRC-001 avoids double-registering the same EFTA files. Copying rhowardstone's connection analysis could make the published dataset a ShareAlike adaptation; IDs and names are facts and need only attribution."
+		consequences: [
+			"#Document doc_type gains report and grand_jury_transcript",
+			"New sweep: house_oversight sweep emitting #Document stubs + evidence overlay",
+			"Hand-curated EFTA list for grand jury transcripts",
+			"epstein_exposed_sweep.py moves to API v2 export",
+			"Attribution for SRC-004 in sources.cue and on the site",
+			"CourtListener sweeps (SRC-011/013/014) are blocked on an API token from the maintainer",
+		]
+		related: {"ADR-005": true, "ADR-006": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
+
+	d009: core.#Decision & {
+		id:      "ADR-009"
+		title:   "Licence boundary: non-commercial sources are internal leads; published graph stays CC BY 4.0"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "The site publishes the graph under CC BY 4.0 (site/index.html), which lets anyone reuse it commercially. rhowardstone v6 is CC BY-NC-SA 4.0 and OpenSanctions data is non-commercial. The maintainer's own use is non-commercial, but the published licence would grant others rights we do not hold. ADR-007 allows undocumented entities and ADR-008 let rhowardstone names count as an extraction. The source-catalog session relayed a 'leads-only' decision for v6."
+		decision: """
+			Internal use is unrestricted: non-commercial sources (rhowardstone v6, OpenSanctions) may be used freely for matching, ranking, review sheets and gitignored caches.
+			Publication (package creeps, site/data) carries only facts from CC BY-compatible or public-domain sources (Epstein Exposed, DugganUSA, government and court documents, Wikidata), plus bare identifiers with attribution. The v3-era rhowardstone IDs (public-domain era) and OpenSanctions IDs stay as bare identifiers. No properties derived from non-commercial data are published.
+			rhowardstone v6 is a lead: it does not count as an extraction under ADR-004 rule 2. Undocumented entities (ADR-007) remain allowed, but their published name and connections must rest on a non-NC extraction or a primary document.
+			Excluded candidates in a protected class (victims who have not publicly self-identified, minors) are committed only as a salted hash. The name and salt live in a gitignored local file. Other rejected or excluded candidates stay in plain text.
+			"""
+		rationale: "Separating internal use from publication keeps all the research value of non-commercial sources without relicensing the site or publishing data we cannot sublicense. Hashing protected exclusions keeps suppression working without publishing the names the exclusion exists to protect."
+		consequences: [
+			"Amends ADR-008: SRC-004 v6 is leads-only, not an extraction",
+			"sources.cue: SRC-004 and SRC-008 get licence notes stating 'internal use; publish IDs only'",
+			"candidate_sweep.py tracks rhowardstone as a lead field, not in extractions",
+			"#Candidate gains a hashed key form for protected exclusions; a gitignored .kb/candidates.local.cue (or similar) holds names and salt",
+			"The source-catalog branch's SRC-004 description and catalog row align with this ADR",
+		]
+		related: {"ADR-004": true, "ADR-007": true, "ADR-008": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
 }
