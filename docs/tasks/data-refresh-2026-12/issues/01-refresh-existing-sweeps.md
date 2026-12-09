@@ -41,3 +41,25 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
   - High-volume API persons not in the graph (input for 03): [withheld candidate] (39,857 docs), Paul Morris (30,205), Stewart Oldfield (28,153), Larry Visoski (27,747 docs, 158 flights), Bella Klein (26,158), Vahe Stepanian (17,415), Brice Gordon (14,917), Merwin de la Cruz (14,481), [withheld candidate] (14,232), Tazia Smith (12,065).
 - **Entity count is 135**, not 132. Ticket texts and `.kb` descriptions still say 132.
 - **OpenSanctions:** the old ES 8.14.3 setup no longer works with yente 5.x. Rebuilt as `deploy/yente/compose.yml` (ES 9.4.10, yente 5.5.0, civic manifest). Use `just yente-up` → `just yente-ready` → `just opensanctions`. The first index of the `default` collection takes ~15–30 min. A red/yellow cluster during indexing is normal on a single node.
+
+### 2026-12-09 — alias check + rhowardstone dry-run
+
+`scripts/rhowardstone_merge.py` is also an existing sweep (missing from the command list above). Run it with `--dry-run` first; without the flag it emits the CUE overlay to stdout.
+
+**Unmatched people that the sources DO have, under another name** (Epstein Exposed `/api/v1/persons`, searched by surname):
+
+| Entity | Exposed slug | rhowardstone |
+|---|---|---|
+| ken_starr | `kenneth-starr` | — |
+| pam_bondi | `pamela-j-bondi` | — |
+| eva_dubin | `eva-andersson-dubin` | — |
+| prince_andrew | not found under Andrew/York/Mountbatten | registry has "Prince Andrew" (score 19), unmatched because our name is "Andrew Mountbatten-Windsor" |
+| virginia_giuffre | not found under Giuffre/Roberts | — |
+| steve_cohen | ambiguous (many Cohens, no Steve/Steven) | — |
+| philippe_laffont, alberto_gonzales, bart_stephens | no hits | — |
+
+rhowardstone also misses gordon_brown and james_comey, which Exposed matches.
+
+**Root cause:** `#Entity` has no `aliases` field, so the sweeps match on one display name only. Proposed fix goes to 03.
+
+**rhowardstone registry has grown:** 1,614 entries (1,610 non-redacted), not the 524 in `.kb/sources.cue`. 82/135 matched → **~1,528 unmatched registry entries** = the candidate pool for 03. Its top "not tracked" list includes surname-only duplicates of entities we already have ("Trump", "Clinton", "Wexner", "Prince Andrew"), so the pool needs dedup before it is usable. Real new candidates near the top: [withheld candidate] (score 116, 2 sources), Larry Visoski (95, 3 sources), [withheld candidate], Frederic Fekkai, [withheld candidate]. "Ross" (286) is ambiguous (adriana_ross?).
