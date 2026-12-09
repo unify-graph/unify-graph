@@ -26,7 +26,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 18 | [First promotion review](issues/18-first-promotion-review.md) | task | ready-for-human | 12, 17 |
 | 19 | [House Oversight sweep](issues/19-house-oversight-sweep.md) | task | ready-for-agent | 10, 11, 13 |
 | 20 | [Grand jury transcript list](issues/20-grand-jury-transcript-list.md) | task | ready-for-agent | 10, 13 |
-| 21 | [DOJ rescan mirror](issues/21-doj-rescan-mirror.md) | task | ready-for-agent | 09, 10, 13 |
+| 21 | [DOJ rescan mirror](issues/21-doj-rescan-mirror.md) | task | done | 09, 10, 13 |
 | 22 | [FAA registry overlay](issues/22-faa-registry-overlay.md) | task | done | 09, 10 |
 | 23 | [SEC EDGAR overlay](issues/23-sec-edgar-overlay.md) | task | done | 09, 10 |
 | 24 | [Senate Finance citations](issues/24-senate-finance-citations.md) | task | ready-for-agent | 09, 10, 13 |
