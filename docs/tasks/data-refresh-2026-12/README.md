@@ -37,4 +37,4 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 29 | [Littlesis read review file](issues/29-littlesis-read-review-file.md) | task | ready-for-agent | — |
 | 30 | [Review suggested aliases](issues/30-review-suggested-aliases.md) | task | ready-for-human | — |
 | 31 | [Site filter recompute](issues/31-site-filter-recompute.md) | task | needs-triage | 14 |
-| 32 | [Grand jury exhibits](issues/32-grand-jury-exhibits.md) | task | ready-for-agent | 20 |
+| 32 | [Grand jury exhibits](issues/32-grand-jury-exhibits.md) | task | done | 20 |
