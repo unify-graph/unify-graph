@@ -20,6 +20,11 @@ import time
 import urllib.error
 import urllib.request
 import urllib.parse
+import subprocess
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _match  # noqa: E402
 
 SEARCH_API = "https://projects.propublica.org/nonprofits/api/v2/search.json"
 ORG_API = "https://projects.propublica.org/nonprofits/api/v2/organizations/{ein}.json"
@@ -40,14 +45,6 @@ EXTRA_SEARCHES = {
     "terramar": "Terramar Project",
     "couq_foundation": "COUQ Foundation",
 }
-
-# Generic org-type words that should not count toward name matching
-STOP_WORDS = {
-    "foundation", "inc", "incorporated", "ltd", "limited", "corp",
-    "corporation", "trust", "fund", "the", "of", "and", "for",
-    "project", "institute", "organization", "association", "society",
-}
-
 
 def api_get(url):
     """GET a JSON endpoint, return parsed dict or None on error."""
@@ -104,59 +101,12 @@ def get_org_detail(ein):
     return None
 
 
-def name_similarity(search_name, result_name):
-    """Score how well a search name matches a result name.
-
-    Returns (total_score, substantive_matches) where substantive_matches
-    counts non-stop-word matches. This prevents "COUQ Foundation" from
-    matching "De La Cour Family Foundation" on just "Foundation".
-    """
-    a = set(w.lower() for w in search_name.split())
-    b = set(w.lower() for w in result_name.split())
-    if not a or not b:
-        return 0.0, 0
-
-    common = a & b
-    substantive = common - STOP_WORDS
-    score = len(common) / len(a)
-    return score, len(substantive)
-
-
-def pick_best(results, name):
-    """Pick the best match from search results by name similarity."""
-    if not results:
-        return None
-    name_lower = name.lower()
-
-    # Exact name match
-    for r in results:
-        if r.get("name", "").lower() == name_lower:
-            return r
-
-    # Score by word overlap; require at least one substantive word match
-    scored = []
-    for r in results:
-        rname = r.get("name", "")
-        score, substantive = name_similarity(name, rname)
-        if score >= 0.5 and substantive >= 1:
-            scored.append((score, substantive, r))
-
-    if scored:
-        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-        return scored[0][2]
-
-    # No good match found
-    return None
-
-
 def main():
-    # Load entities to find Foundation types
+    # Load entities (name + aliases) live from CUE
     try:
-        with open("site/data/entities.json") as f:
-            entities = json.load(f)
-    except FileNotFoundError:
-        print("ERROR: site/data/entities.json not found. Run ./build.sh first.",
-              file=sys.stderr)
+        entities = _match.load_entities()
+    except (FileNotFoundError, subprocess.CalledProcessError) as e:
+        print(f"ERROR: cue export of entities failed: {e}", file=sys.stderr)
         sys.exit(1)
 
     # Collect foundations from entity data
@@ -201,10 +151,11 @@ def main():
         hits = search_nonprofit(name)
         time.sleep(0.5)
 
-        best = pick_best(hits, name)
+        # Shared matcher (scripts/_match.py): name + aliases, no top-1 on ties
+        best, _score, competing = _match.best_result(entities.get(key, {"name": name}), hits)
         if not best:
             not_found.append(key)
-            print("NOT FOUND")
+            print(f"AMBIGUOUS {competing}" if competing else "NOT FOUND")
             continue
 
         ein = str(best.get("ein", ""))
