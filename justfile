@@ -35,9 +35,29 @@ check: vet kb-vet build check-counts
 # Fast checks for the pre-commit hook
 check-fast: vet kb-vet
 
-# Use the tracked hooks in scripts/hooks (pre-commit runs check-fast)
+# Use the tracked hooks in scripts/hooks (pre-commit runs check-fast; pre-push guards GitHub)
 install-hooks:
     git config core.hooksPath scripts/hooks
+
+# Build a copy of main for the public GitHub mirror with private drafts
+# (docs/*outreach-draft*.md) removed from all history, then print the push
+# command. Needs git-filter-repo (e.g. `uv tool install git-filter-repo`).
+# Pushing is left to a human: the rewritten history needs --force on origin.
+publish-github:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    command -v git-filter-repo >/dev/null || { echo "publish-github: install git-filter-repo first" >&2; exit 1; }
+    out=$(mktemp -d -t unify-graph-publish-XXXXXX)
+    git clone -q --no-local --single-branch --branch main . "$out"
+    cd "$out"
+    git filter-repo --force --invert-paths --path-glob 'docs/*outreach-draft*.md'
+    if git log --all --format=%h -- 'docs/*outreach-draft*.md' | grep -q .; then
+        echo "publish-github: drafts still present in $out; not publishing" >&2; exit 1
+    fi
+    git remote add origin "$(git -C "{{justfile_directory()}}" remote get-url origin)"
+    echo "Cleaned copy: $out (main = $(git rev-parse --short main))"
+    echo "Review it, then publish with:"
+    echo "  git -C $out push --force origin main"
 
 # Start self-hosted OpenSanctions yente (ES 9 + yente, civic manifest)
 yente-up:
