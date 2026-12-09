@@ -165,5 +165,6 @@ The highest-ranked plain sweep records with 2 extractions are listed here for ti
 
 **Open:**
 - DugganUSA API key (above). Without it `duggan_usa` stays empty.
+- ADR-006 re-raise on a **new document** is not implemented. A rejected or excluded record re-opens only on a new extraction source. Each source stores only the smallest matching ID, and hashed values hide changes. A fix would keep the full set of matched IDs in the local file and compare against it. No rejected or excluded records exist yet, so this changes no output today.
 - [UNCERTAIN] An exact full-name match can still hit a namesake, for example a common name in a long transcript. Ticket 18 should check each document hit.
 - Many hashed candidates are plainly public (bank executives, lawyers, academics). Ticket 18 can mark them `human_verified` one by one. Widening the category allow-list needs a decision first.
