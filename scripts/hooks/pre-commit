@@ -1,0 +1,9 @@
+#!/bin/sh
+# Pre-commit: vet the CUE model and the .kb module (`just check-fast`).
+# Enable with `just install-hooks`. Emergency bypass: git commit --no-verify
+# Full checks (build + count checks): just check
+if ! command -v just >/dev/null 2>&1; then
+    echo "pre-commit: 'just' not found; skipping checks (install just, or run them by hand)" >&2
+    exit 0
+fi
+exec just check-fast
