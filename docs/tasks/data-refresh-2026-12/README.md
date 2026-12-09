@@ -21,7 +21,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 13 | [DugganUSA document backfill](issues/13-duggan-document-backfill.md) | task | done | 10 |
 | 14 | [Site undocumented filter](issues/14-site-undocumented-filter.md) | task | ready-for-agent | 12, 13 |
 | 15 | [Candidate record](issues/15-candidate-record.md) | task | done | — |
-| 16 | [Epstein Exposed v2 export](issues/16-exposed-v2-export.md) | task | ready-for-agent | 11 |
+| 16 | [Epstein Exposed v2 export](issues/16-exposed-v2-export.md) | task | done | 11 |
 | 17 | [Candidate sweep](issues/17-candidate-sweep.md) | task | ready-for-agent | 11, 15, 16 |
 | 18 | [First promotion review](issues/18-first-promotion-review.md) | task | ready-for-human | 12, 17 |
 | 19 | [House Oversight sweep](issues/19-house-oversight-sweep.md) | task | ready-for-agent | 10, 11, 13 |
