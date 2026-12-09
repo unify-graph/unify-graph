@@ -1,5 +1,17 @@
 # unify-graph TODO
 
+## Data Refresh — December 2026 (active)
+
+Tickets: [`docs/tasks/data-refresh-2026-12/`](docs/tasks/data-refresh-2026-12/README.md). Last enrichment was 2026-04-25.
+
+- [ ] 01 Refresh existing sweeps (archive, exposed, Wikidata, LittleSis, DugganUSA, OpenSanctions) — needs keys + yente pod
+- [ ] 02 `/research` primary sources released 2026-04-25 → 2026-12-09
+- [ ] 03 `/grill-with-docs` intake policy: candidate → `#Entity` rule, per-source evidence/overlay/entity, SRC-005/006 ingest (blocked by 01, 02)
+- [ ] 04 `/to-spec` + `/to-tickets` in the same session as 03
+- [ ] 05 `/implement` per ticket (or `/implement-spec`)
+- [ ] 06 `/retro`
+- [ ] 07 Bump `.kb/manifest.cue` `cue_version` v0.15.4 → v0.18.0
+
 ## Build & Pipeline
 
 - [x] Add `scripts/analyze.py` to `build.sh` (run after CUE export, before serve)
