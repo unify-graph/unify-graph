@@ -31,4 +31,4 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 23 | [SEC EDGAR overlay](issues/23-sec-edgar-overlay.md) | task | done | 09, 10 |
 | 24 | [Senate Finance citations](issues/24-senate-finance-citations.md) | task | ready-for-agent | 09, 10, 13 |
 | 25 | [CourtListener re-sweep](issues/25-courtlistener-resweep.md) | task | ready-for-agent | 09, 13 |
-| 26 | [Verify source licences](issues/26-verify-source-licences.md) | research | ready-for-agent | — |
+| 26 | [Verify source licences](issues/26-verify-source-licences.md) | research | done | — |

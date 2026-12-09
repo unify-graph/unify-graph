@@ -58,7 +58,8 @@ _sources: {
 		origin:        "epstein-archive"
 		role:          ["id_overlay"]
 		status:        "defunct"
-		licence:       "unverified (site retired; terms not archived). Only the frozen name IDs in epstein_archive_ids.cue are kept"
+		licence:       "No named licence. Own terms (Wayback 2026-02-15 /download, 2026-02-17 /developers): free to use for research, journalism, academic work or any other lawful purpose; attribution requested (checked 2026-12-09). Only the frozen name IDs in epstein_archive_ids.cue are kept"
+		attribution:   "Epstein Document Archive (epsteininvestigation.org)"
 		defunct_since: "2026-05 (retired between 2026-05-27 and 2026-05-29; every /api path now 308s to the retirement notice)"
 		last_verified: "2026-02-15"
 		snapshots: [
@@ -124,7 +125,7 @@ _sources: {
 		origin:      "dugganusa"
 		role:        ["evidence"]
 		status:      "active"
-		licence:     "unverified (terms not recorded; ADR-009 treats it as publishable because citations are EFTA IDs from SRC-001)"
+		licence:     "unverified: only DRAFT terms exist (analytics.dugganusa.com/terms, 'pending legal review'), no open licence, and they say 'Do not pass it on to others' without written consent; unclear whether they cover the Epstein search API (checked 2026-12-09). EFTA IDs are DOJ identifiers (SRC-001) and stay publishable; DugganUSA doc_type labels and entity-document pairing await a maintainer decision (ticket 26)"
 		description: "DugganUSA EFTA API — duggan_evidence.cue holds 313 EFTA citations across 121 of 135 entities (counted 2026-12-09). Already integrated."
 	}
 
@@ -135,7 +136,7 @@ _sources: {
 		origin:      "opensanctions"
 		role:        ["id_overlay"]
 		status:      "active"
-		licence:     "non-commercial (OpenSanctions data licence; exact version not recorded). Internal use; publish IDs only (ADR-009)"
+		licence:     "CC BY-NC 4.0 (opensanctions.org/licensing; dataset default 20261209125437-tfx via yente civic manifest; checked 2026-12-09). Internal use; publish IDs only (ADR-009)"
 		attribution: "OpenSanctions (https://www.opensanctions.org)"
 		description: "OpenSanctions via self-hosted yente — 59 of 135 entities matched, 5 awaiting review. Needs re-sweep post-Transparency Act. Data is non-commercial (civic manifest). Internal use OK; publish IDs only (ADR-009, 2026-12-09)."
 	}
@@ -147,9 +148,9 @@ _sources: {
 		origin:      "littlesis"
 		role:        ["id_overlay"]
 		status:      "active"
-		licence:     "unverified (terms not recorded); publish IDs only until checked"
+		licence:     "CC BY-SA 4.0 (LittleSis Terms of Use and API meta, littlesis-rails@62d7fb0; checked 2026-12-09). Publish bare IDs only: LittleSis properties would make the published dataset a ShareAlike adaptation"
 		attribution: "LittleSis (https://littlesis.org)"
-		description: "LittleSis power network DB — 86 of 135 entities matched (sweep 2026-12-09)."
+		description: "LittleSis power network DB — 88 of 135 entities matched (sweep 2026-12-09; reviewed, see reconcile_review.littlesis)."
 	}
 
 	src010: {
@@ -170,7 +171,7 @@ _sources: {
 		origin:      "courtlistener"
 		role:        ["evidence", "id_overlay"]
 		status:      "active"
-		licence:     "public court records (CourtListener/Free Law Project terms unverified)"
+		licence:     "public court records; CourtListener bulk data under Public Domain Mark 1.0 (help/api/bulk-data). API terms (ToS last modified 2026-07-29) name no data licence and bar FCRA-type eligibility uses (checked 2026-12-09)"
 		description: "CourtListener — 6 cases, 7 entity IDs. API v4 needs a token. Needs re-sweep for new filings (habeas, grand jury unsealing) and the 2026 cases: Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight (ADR-008)."
 	}
 
@@ -273,7 +274,7 @@ _sources: {
 		origin:      "muckrock"
 		role:        ["evidence"]
 		status:      "active"
-		licence:     "FOIA releases are US government works; MuckRock's own site terms unverified"
+		licence:     "FOIA releases are US government works (17 USC 105). MuckRock ToS (Wayback 2026-12-07): limited non-transferable licence, no commercial or derivative use, no data mining or robots; MuckRock-authored metadata not publishable (checked 2026-12-09)"
 		description: "MuckRock — FOIA results from the FBI and Bureau of Prisons that never reach vault.fbi.gov. Deferred to a later refresh."
 	}
 
@@ -295,9 +296,9 @@ _sources: {
 		origin:       "doj-rescan"
 		role:         ["mirror"]
 		status:       "active"
-		licence:      "unverified (repo licence not checked; the hashes describe US government files). Store hashes, URLs and status only"
+		licence:      "none declared (GitHub license null, no LICENSE file, README and release notes silent; HEAD 73c0666, checked 2026-12-09). Not CC BY-NC-SA. Store and publish only SHA-256, HTTP status and the release tag: facts reproducible by hashing the DOJ files (maintainer decision pending, ticket 26)"
 		attribution:  "doj-rescan by Rye Howard-Stone (https://github.com/rhowardstone/doj-rescan)"
 		record_count: 1393164
-		description:  "rhowardstone/doj-rescan SHA-256 manifest of justice.gov Epstein files, release hashes-2026-09-14 (asset doj-rescan-hashes-2026-09-14.csv.gz, 67 MB). Columns efta, dataset, status, content_length, sha256, last_modified. 1,393,164 rows, 1,388,257 with a SHA-256, 4,901 HTTP 404 at scan time. Baseline for DOJ change detection (ADR-008, ticket 21). Adds no citations or IDs."
+		description:  "rhowardstone/doj-rescan SHA-256 manifest of justice.gov Epstein files, release hashes-2026-09-14 (asset doj-rescan-hashes-2026-09-14.csv.gz, 67 MB). 8 columns: efta, dataset, status, content_length, actual_bytes, sha256, content_type, last_modified. 1,393,164 rows, 1,388,257 with a SHA-256, 4,901 HTTP 404 at scan time, 6 other (too large or HTTP 502). Baseline for DOJ change detection (ADR-008, ticket 21). Adds no citations or IDs."
 	}
 }
