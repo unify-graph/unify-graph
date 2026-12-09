@@ -39,23 +39,54 @@ check-fast: vet kb-vet
 install-hooks:
     git config core.hooksPath scripts/hooks
 
-# Build a copy of main for the public GitHub mirror with private drafts
-# (docs/*outreach-draft*.md) removed from all history, then print the push
-# command. Needs git-filter-repo (e.g. `uv tool install git-filter-repo`).
-# Pushing is left to a human: the rewritten history needs --force on origin.
-publish-github:
+# Build the public GitHub copy of Forgejo main, then print the push command.
+# All history is rewritten: private drafts (docs/*outreach-draft*.md) removed,
+# authors mapped to the project identity, private paths and session links
+# scrubbed. The rules live outside the repo, because they name what they hide:
+#   ${UNIFY_PUBLISH_RULES:-~/.config/unify-graph/publish}/{mailmap,replace-text.txt,replace-message.txt}
+# Needs git-filter-repo (`pipx install git-filter-repo`). Pushing is left to a
+# human: the rewritten history needs --force on origin.
+publish-github ref="refs/remotes/forgejo/main":
     #!/usr/bin/env bash
     set -euo pipefail
     command -v git-filter-repo >/dev/null || { echo "publish-github: install git-filter-repo first" >&2; exit 1; }
+    rules="${UNIFY_PUBLISH_RULES:-${XDG_CONFIG_HOME:-$HOME/.config}/unify-graph/publish}"
+    for f in mailmap replace-text.txt replace-message.txt; do
+        [ -f "$rules/$f" ] || { echo "publish-github: missing $rules/$f" >&2; exit 1; }
+    done
+    src="{{justfile_directory()}}"
+    git -C "$src" fetch -q forgejo
     out=$(mktemp -d -t unify-graph-publish-XXXXXX)
-    git clone -q --no-local --single-branch --branch main . "$out"
+    git init -q --initial-branch=unborn "$out"
     cd "$out"
-    git filter-repo --force --invert-paths --path-glob 'docs/*outreach-draft*.md'
-    if git log --all --format=%h -- 'docs/*outreach-draft*.md' | grep -q .; then
-        echo "publish-github: drafts still present in $out; not publishing" >&2; exit 1
-    fi
-    git remote add origin "$(git -C "{{justfile_directory()}}" remote get-url origin)"
-    echo "Cleaned copy: $out (main = $(git rev-parse --short main))"
+    git fetch -q "$src" "+{{ref}}:refs/heads/main"
+    git checkout -q main
+    git filter-repo --force --quiet --invert-paths --path-glob 'docs/*outreach-draft*.md' \
+        --mailmap "$rules/mailmap" \
+        --replace-text "$rules/replace-text.txt" \
+        --replace-message "$rules/replace-message.txt"
+    # Verify; report counts only, never the private strings themselves.
+    fail=0
+    n=$(git log --all --format=%h -- 'docs/*outreach-draft*.md' | wc -l)
+    [ "$n" -eq 0 ] || { echo "publish-github: $n commits still touch outreach drafts" >&2; fail=1; }
+    allowed=$(grep -o '^[^<]*<[^>]*>' "$rules/mailmap" | grep -o '<[^>]*>' | tr -d '<>' | sort -u)
+    n=$(git log --format='%ae%n%ce' main | sort -u | { grep -v -x -F "$allowed" || true; } | wc -l)
+    [ "$n" -eq 0 ] || { echo "publish-github: $n identities not mapped to the project identity" >&2; fail=1; }
+    hist=$(git log -p --format='%an %ae %cn %ce%n%B' main)
+    i=0
+    while IFS= read -r rule; do
+        i=$((i+1)); [ -n "$rule" ] || continue
+        lhs="${rule%%==>*}"
+        case "$lhs" in
+            regex:*) pat="${lhs#regex:}"; pat="${pat//\\n/}"; n=$(printf '%s' "$hist" | grep -c -E -- "$pat" || true) ;;
+            literal:*) n=$(printf '%s' "$hist" | grep -c -F -- "${lhs#literal:}" || true) ;;
+            *) n=$(printf '%s' "$hist" | grep -c -F -- "$lhs" || true) ;;
+        esac
+        [ "$n" -eq 0 ] || { echo "publish-github: rule $i still matches $n lines" >&2; fail=1; }
+    done < <(cat "$rules/replace-text.txt" "$rules/replace-message.txt")
+    [ "$fail" -eq 0 ] || { echo "publish-github: not safe to publish; inspect $out" >&2; exit 1; }
+    git remote add origin "$(git -C "$src" remote get-url origin)"
+    echo "Cleaned copy: $out (main = $(git rev-parse --short main), $(git rev-list --count main) commits)"
     echo "Review it, then publish with:"
     echo "  git -C $out push --force origin main"
 
