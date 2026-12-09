@@ -80,8 +80,8 @@ import (
 	reason?:              string & !=""
 	excluded_class?:      #ExcludedClass
 	nominated_by:         "sweep" | "human"
-	extractions:          {[source=string]: string}        // source → that source's ID/slug; counts toward ADR-004 rule 2
-	leads?:               {[source=string]: string}        // NC sources: internal only, never counted (ADR-009)
+	extractions:          {[string]~(source,_): string}        // source → that source's ID/slug; counts toward ADR-004 rule 2
+	leads?:               {[string]~(source,_): string}        // NC sources: internal only, never counted (ADR-009)
 	key_hash?:            #KeyHash
 	doc_count?:           int & >=0
 	flight_count?:        int & >=0
@@ -137,7 +137,7 @@ import (
 // default so vet/export work without it.
 _candidatesLocal: {
 	salt:      *"" | =~"^[0-9a-f]{64}$"
-	protected: {[h=#KeyHash]: {name: string, key: #CandidateKey}}
+	protected: {[#KeyHash]~(h,_): {name: string, key: #CandidateKey}}
 }
 
 // With the local file present: every local entry must match a committed
@@ -151,7 +151,8 @@ _candidatesLocalCheck: {
 
 // Existence checks that must not fire on the bare #Candidate definition
 // (where every optional field is absent) are applied per record here.
-candidates: [K=string]: C={
+candidates: [string]~(K,_): {
+	let C = self
 	#Candidate
 	key: K
 	if !C._protected {
