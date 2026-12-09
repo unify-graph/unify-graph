@@ -38,6 +38,9 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir
+import _docs  # noqa: E402
+
 URL = "https://registry.faa.gov/database/ReleasableAircraft.zip"
 UA = "Mozilla/5.0 (X11; Linux x86_64) unify-graph-faa-overlay/1.0"
 SOURCE = "FAA Releasable Aircraft Registry"
@@ -207,7 +210,13 @@ def main():
     ids_cue += [f"\t{eid}: external_ids: faa: {cue_str(n)}" for eid, n in sorted(ids.items())] + ["}", ""]
 
     docs_cue = head + ["// Registry records cited as documentary evidence (ADR-005).", "package creeps", "", "documents: {"]
+    # Ticket 28: an ID another file owns gets only `mentions` here.
+    foreign = _docs.owned_elsewhere("faa_documents.cue")
     for doc_id, d in sorted(docs.items()):
+        if doc_id in foreign:
+            docs_cue.append(f"\t{cue_str(doc_id)}: mentions: {{"
+                            + ", ".join(f"{m}: true" for m in d["mentions"]) + "}")
+            continue
         docs_cue += [f"\t{cue_str(doc_id)}: {{",
                      f"\t\tdescription: {cue_str(d['description'])}",
                      '\t\tdoc_type:    "registry_record"',

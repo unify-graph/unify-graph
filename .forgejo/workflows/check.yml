@@ -1,6 +1,6 @@
 name: Check
 
-# Same steps as `just check`: vet, kb-vet, build, check-counts.
+# Same steps as `just check`: vet, kb-vet, build, check-counts, docs-test.
 on:
   push:
   pull_request:
@@ -49,3 +49,4 @@ jobs:
       - run: just kb-vet
       - run: just build
       - run: just check-counts
+      - run: just docs-test

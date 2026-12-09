@@ -29,8 +29,12 @@ check-counts:
     fi
     python3 -I scripts/check_counts.py
 
-# Everything CI runs: vet, kb-vet, build, check-counts
-check: vet kb-vet build check-counts
+# Document registry: no two files write conflicting #Document stubs (ticket 28)
+docs-test:
+    cd scripts && {{mx}} python3 -m unittest test_docs
+
+# Everything CI runs: vet, kb-vet, build, check-counts, docs-test
+check: vet kb-vet build check-counts docs-test
 
 # Fast checks for the pre-commit hook
 check-fast: vet kb-vet
