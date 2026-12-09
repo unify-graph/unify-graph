@@ -14,13 +14,13 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 06 | [Retro](issues/06-retro.md) | task | needs-triage | 05 |
 | 07 | [Fix stale cue_version in .kb manifest](issues/07-kb-manifest-cue-version.md) | task | done | — |
 | 08 | [Merge source catalog](issues/08-merge-source-catalog.md) | task | done | — |
-| 09 | [Source registry roles](issues/09-source-registry-roles.md) | task | ready-for-agent | 08 |
+| 09 | [Source registry roles](issues/09-source-registry-roles.md) | task | done | 08 |
 | 10 | [Schema additions](issues/10-schema-additions.md) | task | done | — |
 | 11 | [Aliases and matching](issues/11-aliases-and-matching.md) | task | ready-for-agent | 10 |
 | 12 | [Derived documented flag](issues/12-derived-documented-flag.md) | task | done | — |
 | 13 | [DugganUSA document backfill](issues/13-duggan-document-backfill.md) | task | ready-for-agent | 10 |
 | 14 | [Site undocumented filter](issues/14-site-undocumented-filter.md) | task | ready-for-agent | 12, 13 |
-| 15 | [Candidate record](issues/15-candidate-record.md) | task | ready-for-agent | — |
+| 15 | [Candidate record](issues/15-candidate-record.md) | task | done | — |
 | 16 | [Epstein Exposed v2 export](issues/16-exposed-v2-export.md) | task | ready-for-agent | 11 |
 | 17 | [Candidate sweep](issues/17-candidate-sweep.md) | task | ready-for-agent | 11, 15, 16 |
 | 18 | [First promotion review](issues/18-first-promotion-review.md) | task | ready-for-human | 12, 17 |
