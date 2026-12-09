@@ -92,7 +92,10 @@ reconcile_review: opensanctions: {
 	marie_villafana: rejected: Q69898508:                                         "Mari Carmen Maeztu, Spanish politician."
 	martin_nowak: rejected: "pl-wanted-04d1be47a2547de9e2d61e1dfb2bc13b93a103ee": "Polish wanted list, \"NOWAK MARCIN\" born 1987; not the Harvard professor."
 	philippe_laffont: rejected: Q65587193:                                        "Frédéric Laffont, French politician."
-	richard_branson: rejected: "usplum-6a84238ab637bd0effbcb649c5f342737667b657": "Plum Book entry for Richard Brandon, CFTC CFO."
+	richard_branson: rejected: {
+		"usplum-6a84238ab637bd0effbcb649c5f342737667b657": "Plum Book entry for Richard Brandon, CFTC CFO."
+		"plural-c80052d90d153e3b624cd745bb05ee969419a0b5": "Brandon Prichard, North Dakota state legislator born 2001; kept by the earlier review, caught by the 2026-12-09 sanity sweep."
+	}
 	robert_maxwell: rejected: {
 		Q333246:  "Robert Sheckley, sci-fi author. The right Maxwell is Q333468, not in the civic index."
 		Q2743288: "Kenneth Maxwell, historian."
