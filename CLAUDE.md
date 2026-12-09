@@ -12,7 +12,7 @@ Run `just check` before every push (vet, `.kb` vet, build, published-figure chec
 
 ## Remotes
 
-`forgejo` is the primary remote and where branches go. `origin` is the GitHub mirror that deploys Pages: push there only when asked.
+`forgejo` is the primary remote and where branches go. `origin` is the public GitHub mirror that deploys Pages: push there only when asked, and publish main with `just publish-github`. Forgejo history still holds private outreach drafts, which the pre-push hook refuses to send to GitHub. Correspondence drafts live outside the repo.
 
 ## Sources
 
