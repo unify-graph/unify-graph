@@ -44,3 +44,17 @@ Use `model: "haiku"` with the Task tool for cheap research (~20x cheaper than Op
 
 - **Haiku** (delegate): Counting, grepping, file lookups, build runs, simple cross-references
 - **Opus** (keep): Multi-file edits, architectural decisions, complex debugging, security-sensitive code
+
+## Agent skills
+
+### Issue tracker
+
+Local markdown under `docs/tasks/` (one directory per feature, one file per ticket). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), recorded as a `Status:` line. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
