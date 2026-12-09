@@ -13,7 +13,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 05 | [Implement tickets](issues/05-implement.md) | task | ready-for-human | 08–25 |
 | 06 | [Retro](issues/06-retro.md) | task | needs-triage | 05 |
 | 07 | [Fix stale cue_version in .kb manifest](issues/07-kb-manifest-cue-version.md) | task | done | — |
-| 08 | [Merge source catalog](issues/08-merge-source-catalog.md) | task | ready-for-human | — |
+| 08 | [Merge source catalog](issues/08-merge-source-catalog.md) | task | done | — |
 | 09 | [Source registry roles](issues/09-source-registry-roles.md) | task | ready-for-agent | 08 |
 | 10 | [Schema additions](issues/10-schema-additions.md) | task | done | — |
 | 11 | [Aliases and matching](issues/11-aliases-and-matching.md) | task | ready-for-agent | 10 |
