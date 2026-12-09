@@ -140,10 +140,11 @@ Run `./build.sh` first: the DugganUSA script reads `site/data/entities.json`. Th
 ```bash
 ./build.sh
 
-# Epstein Exposed — prints the overlay to stdout; write to a temp file, review, then replace
-.venv/bin/python3 scripts/epstein_exposed_sweep.py > /tmp/epstein_exposed_ids.cue
-diff epstein_exposed_ids.cue /tmp/epstein_exposed_ids.cue
-mv /tmp/epstein_exposed_ids.cue epstein_exposed_ids.cue
+# Epstein Exposed (v2 CSV export, cached in .cache/exposed/; --refresh re-downloads,
+# one request, anonymous limit 100/h). Writes epstein_exposed_ids.cue and keeps
+# existing IDs; --stdout prints the overlay instead, --dry-run only reports.
+python3 -I scripts/epstein_exposed_sweep.py --refresh
+git diff epstein_exposed_ids.cue
 
 just wikidata                                     # → external_ids.cue, scripts/wikidata_qids.json, review queue
 .venv/bin/python3 scripts/littlesis_enrich.py     # → littlesis_ids.cue

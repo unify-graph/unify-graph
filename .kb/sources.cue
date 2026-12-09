@@ -73,14 +73,14 @@ _sources: {
 
 	src003: {
 		id:          "SRC-003"
-		file:        "https://epsteinexposed.com/api-docs"
-		format:      "json"
+		file:        "https://epsteinexposed.com/api/v2/export/persons"
+		format:      "csv"
 		origin:      "epstein-exposed"
 		role:        ["id_overlay", "candidate_feed"]
 		status:      "active"
 		licence:     "Public Interest — Attribution Requested (API licence field; site terms updated 2026-02-17)"
 		attribution: "Epstein Exposed (https://epsteinexposed.com)"
-		description: "Epstein Exposed — API v2 (anonymous, 100 req/h) with anonymous CSV exports; 1,850 persons on 2026-12-09. The sweep moves to /api/v2/export/persons (ADR-008). 82 of 135 entities carry an ID."
+		description: "Epstein Exposed — API v2 (anonymous, 100 req/h) with anonymous CSV exports; 1,850 persons on 2026-12-09. The sweep reads the /api/v2/export/persons CSV (ADR-008, ticket 16; fetched 2026-12-09, 1,850 rows). 86 of 135 entities carry an ID."
 	}
 
 	src004: {

@@ -18,14 +18,14 @@ _protocols: {
 
 	proto002: ext.#CollectionProtocol & {
 		id:          "PROTO-002"
-		name:        "Epstein Exposed API pagination"
+		name:        "Epstein Exposed v2 persons export"
 		system:      "epsteinexposed.com"
 		method:      "api_pull"
 		schedule:    "on_demand"
-		description: "Paginate /api/v1/persons endpoint. Match against 132 entities. Emit epstein_exposed_ids.cue overlay. Rate limit: 100 req/min."
+		description: "Download the anonymous /api/v2/export/persons CSV (one request; anonymous limit 100 req/h), cached in .cache/exposed/ with its fetch date. Match entities on name + aliases (scripts/_match.py), keep existing IDs, write epstein_exposed_ids.cue with a provenance header (ADR-001, ADR-008)."
 		authority:   3
-		format:      "json"
-		endpoint:    "https://epsteinexposed.com/api/v1/persons"
+		format:      "csv"
+		endpoint:    "https://epsteinexposed.com/api/v2/export/persons"
 	}
 
 	proto003: ext.#CollectionProtocol & {
