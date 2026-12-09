@@ -13,8 +13,8 @@ LittleSis API docs:
 
 No authentication required. Rate-limited to 1.5s between requests.
 """
-import difflib
 import json
+import subprocess
 import sys
 import time
 import urllib.error
@@ -22,6 +22,9 @@ import urllib.request
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _match  # noqa: E402
 
 API_BASE = "https://littlesis.org/api"
 ENTITY_SEARCH = f"{API_BASE}/entities/search"
@@ -96,41 +99,17 @@ def get_relationships(entity_id):
     return []
 
 
-def name_similarity_ratio(name1, name2):
-    """Return similarity ratio (0.0-1.0) between two names using SequenceMatcher."""
-    return difflib.SequenceMatcher(None, name1.lower(), name2.lower()).ratio()
-
-
-def pick_best_match(results, name, threshold=0.85):
-    """Pick the best match from search results by name similarity.
-
-    Returns (match_dict, ratio) or (None, 0.0) if no good match found.
-    """
-    if not results:
-        return None, 0.0
-
-    name_lower = name.lower()
-
-    # Exact match gets priority
-    for r in results:
-        result_name = r.get("name", "")
-        if result_name.lower() == name_lower:
-            return r, 1.0
-
-    # Score by similarity ratio
-    scored = []
-    for r in results:
-        result_name = r.get("name", "")
-        ratio = name_similarity_ratio(name, result_name)
-        if ratio >= threshold:
-            scored.append((ratio, r))
-
-    if scored:
-        scored.sort(key=lambda x: x[0], reverse=True)
-        best_ratio, best_result = scored[0]
-        return best_result, best_ratio
-
-    return None, 0.0
+def search_all_names(entity):
+    """Search LittleSis for the entity's name and each alias; dedupe by ID."""
+    seen, out = set(), []
+    for i, q in enumerate(_match.entity_names(entity)):
+        if i:
+            time.sleep(RATE_LIMIT_SECONDS)
+        for r in search_littlesis(q):
+            if r["id"] not in seen:
+                seen.add(r["id"])
+                out.append(r)
+    return out
 
 
 def extract_notable_relationships(relationships):
@@ -154,13 +133,11 @@ def extract_notable_relationships(relationships):
 
 
 def main():
-    # Load entities
+    # Load entities (name + aliases) live from CUE
     try:
-        with open("site/data/entities.json") as f:
-            entities = json.load(f)
-    except FileNotFoundError:
-        print("ERROR: site/data/entities.json not found. Run ./build.sh first.",
-              file=sys.stderr)
+        entities = _match.load_entities()
+    except (FileNotFoundError, subprocess.CalledProcessError) as e:
+        print(f"ERROR: cue export of entities failed: {e}", file=sys.stderr)
         sys.exit(1)
 
     # Filter for Person-type entities only (to stay within rate limits)
@@ -185,13 +162,23 @@ def main():
 
         try:
             # Search for entity
-            results = search_littlesis(name)
+            results = search_all_names(entity)
             time.sleep(RATE_LIMIT_SECONDS)
 
-            best_match, ratio = pick_best_match(results, name, threshold=0.85)
+            # An ID already in littlesis_ids.cue is kept (same policy as the
+            # reconcile scripts). Otherwise the shared matcher picks: name +
+            # aliases, no top-1 on ties (LittleSis lists namesakes, e.g. two
+            # "Donald Trump" records).
+            current = str((entity.get("external_ids") or {}).get("littlesis") or "")
+            if current:
+                kept = [r for r in results if str(r.get("id")) == current]
+                best_match = kept[0] if kept else {"id": current, "name": name}
+                ratio, competing = 1.0, []
+            else:
+                best_match, ratio, competing = _match.best_result(entity, results)
             if not best_match:
                 no_match.append(key)
-                print(f"NO MATCH (best ratio: {ratio:.2f})")
+                print(f"AMBIGUOUS {competing}" if competing else "NO MATCH")
                 continue
 
             ls_id = best_match.get("id")

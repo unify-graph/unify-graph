@@ -15,36 +15,18 @@ policy, enforced here:
 from __future__ import annotations
 
 import json
-import shutil
-import subprocess
 import sys
-import unicodedata
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _match  # noqa: E402
+
+REPO_ROOT = _match.REPO_ROOT
 
 
-def _cue_cmd() -> List[str]:
-    if shutil.which("mise"):
-        return ["mise", "exec", "--", "cue"]
-    return ["cue"]
-
-
-def cue_export(expr: str) -> dict:
-    """Export one expression from the root `creeps` package as JSON."""
-    out = subprocess.run(
-        _cue_cmd() + ["export", "-e", expr, "."],
-        cwd=REPO_ROOT,
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    return json.loads(out.stdout)
-
-
-def load_entities() -> Dict[str, dict]:
-    return cue_export("entities")
+cue_export = _match.cue_export
+load_entities = _match.load_entities
 
 
 def load_review(source: str) -> Dict[str, dict]:
@@ -61,35 +43,11 @@ def accepted_ids(entities: Dict[str, dict], source: str) -> Dict[str, str]:
 
 
 # ── name agreement ───────────────────────────────────────────────
+# The agreement check lives in the shared matcher (scripts/_match.py) so no
+# sweep keeps its own name matcher. It is unchanged and takes the display
+# name only: it gates the exact-QID auto-accept path.
 
-_STOP = {"the", "of", "and", "inc", "llc", "ltd", "co", "corp", "company",
-         "group", "jr", "sr", "ii", "iii", "mr", "mrs", "dr", "sir", "lord"}
-
-
-def _tokens(s: str) -> set:
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
-    out = set()
-    for raw in s.lower().replace("-", " ").replace(".", " ").replace(",", " ").split():
-        t = "".join(ch for ch in raw if ch.isalnum())
-        if len(t) > 2 and t not in _STOP:
-            out.add(t)
-    return out
-
-
-def names_agree(entity_name: str, candidate_names: Iterable[str]) -> bool:
-    """True when the candidate carries the entity's surname-ish tokens.
-
-    Every significant token of the entity's name must appear in at least
-    one candidate name. Conservative on purpose: a miss sends the
-    candidate to review, it never rejects it.
-    """
-    want = _tokens(entity_name)
-    if not want:
-        return False
-    for n in candidate_names:
-        if want <= _tokens(n):
-            return True
-    return False
+names_agree = _match.names_agree
 
 
 def years_conflict(entity_birth: Optional[str], candidate_births: Iterable[str]) -> bool:

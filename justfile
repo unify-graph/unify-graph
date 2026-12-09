@@ -66,3 +66,4 @@ wikidata:
 # Unit tests for the reconcile review policy
 reconcile-test:
     cd scripts && python3 -m unittest test_reconcile_common
+    python3 scripts/_match.py --selftest

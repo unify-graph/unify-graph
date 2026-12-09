@@ -207,14 +207,10 @@ def main():
         if idx + 1 < len(sys.argv):
             threshold = int(sys.argv[idx + 1])
 
-    # Load entities
-    try:
-        with open("site/data/entities.json") as f:
-            entities = json.load(f)
-    except FileNotFoundError:
-        print("ERROR: site/data/entities.json not found. Run ./build.sh first.",
-              file=sys.stderr)
-        sys.exit(1)
+    # Load entities (name + aliases) live from CUE via the shared matcher
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import _match
+    entities = _match.load_entities()
 
     # Filter to low-mention entities
     targets = {}
@@ -237,8 +233,12 @@ def main():
         sys.stdout.write(f"  {key:<30} {name:<30} (was {old_mentions}) ... ")
         sys.stdout.flush()
 
-        resp = api_search(name)
-        time.sleep(RATE_LIMIT)
+        resp = None
+        for q in _match.entity_names(ent):  # name, then each alias
+            r = api_search(q)
+            time.sleep(RATE_LIMIT)
+            if r is not None and (resp is None or extract_hits(r)[0] > extract_hits(resp)[0]):
+                resp = r  # keep the query with the most hits
 
         if resp is None:
             errors.append(key)

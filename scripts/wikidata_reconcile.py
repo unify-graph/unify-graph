@@ -7,7 +7,8 @@ reconcile_common.py:
   1. reconcile_review.wikidata `confirmed` wins; `rejected` QIDs are never
      used; `none` means the entity has no valid item and is not searched.
   2. A QID already in external_ids.cue is kept.
-  3. Entities with neither are searched on Wikidata, and the hits go to the
+  3. Entities with neither are searched on Wikidata under their name and
+     each alias, and the hits go to the
      review queue in scripts/wikidata_results.json. Search hits are never
      written to the overlay: the top hit for an ambiguous name is often
      someone else (George Mitchell the coach, Steve Cohen the congressman).
@@ -34,6 +35,7 @@ from pathlib import Path
 from typing import Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _match  # noqa: E402
 import reconcile_common as rc  # noqa: E402
 
 SOURCE = "wikidata"
@@ -81,8 +83,15 @@ def main() -> int:
         if r.get("none") or args.no_search:
             continue
         rejected = set((r.get("rejected") or {}).keys())
-        hits = [h for h in search_wikidata(entities[k]["name"]) if h["id"] not in rejected]
-        time.sleep(0.2)
+        # Search the name and every alias (scripts/_match.py); the union only
+        # widens the review queue, it is never written to the overlay.
+        hits, seen = [], set()
+        for q in _match.entity_names(entities[k]):
+            for h in search_wikidata(q):
+                if h["id"] not in rejected and h["id"] not in seen:
+                    seen.add(h["id"])
+                    hits.append(h)
+            time.sleep(0.2)
         if hits:
             queue[k] = {
                 "name": entities[k]["name"],
