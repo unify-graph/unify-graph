@@ -1,7 +1,7 @@
 # 23 — SEC EDGAR overlay
 
 Type: task
-Status: needs-info
+Status: ready-for-agent
 Blocked by: 09, 10
 
 Spec: [spec.md](../spec.md)
@@ -36,3 +36,11 @@ Notes:
 - `company_tickers.json` lists only currently listed companies, so Bear Stearns, Credit Suisse and pre-2021 Victoria's Secret are absent.
 - Apollo has two CIKs (the pre-2022 LLC and the current Inc.); a human picks one.
 - Generic names such as "Southern Trust" need a human check.
+
+### 2026-12-09 — unblocked; new approach (maintainer decision)
+
+- **User-Agent:** read `SEC_USER_AGENT` from `a local env file outside the repo` (mode 600, outside the repo). Add a `just sec` recipe that sources it, and fail clearly if it's missing. Never commit, log or print the value.
+- **EDGAR is the main source.** Use `company_tickers.json` plus EDGAR company search for private filers (Form D, 13F, broker-dealers). Stay at ≤ 10 requests/s, with a cache.
+- **Wikidata P5531 is the cross-check.** 14 organisations have it today (query of 2026-12-09). Write an ID automatically only when EDGAR and Wikidata agree, or when EDGAR has an exact, unique normalised name match and Wikidata has none. Put disagreements and multi-CIK cases (Apollo, Credit Suisse) in Comments for a human.
+- Filings as `#Document`s (doc_type `financial_record`) stay optional, and only where they're cleanly addressable.
+
