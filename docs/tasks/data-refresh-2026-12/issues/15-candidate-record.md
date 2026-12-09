@@ -1,7 +1,7 @@
 # 15 — Candidate record
 
 Type: task
-Status: ready-for-agent
+Status: needs-info
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -18,3 +18,10 @@ ADR-006. Create `.kb/candidates.cue` (package `kb`) with the `#Candidate` schema
 
 - `cue export .kb -e candidateQueue` lists the four nominations
 - `cue vet ./...` and `./build.sh` pass; `.kb` passes `cue vet -c=false .`
+
+## Pending decisions (2026-12-09)
+
+Don't implement until these are settled under ticket 03 Comments:
+
+1. **Privacy of excluded records:** this repo pushes to GitHub and Pages. Should `excluded` records for victims and minors live in a gitignored local file, or be stored only under a non-reversible key?
+2. **rhowardstone v6 is leads-only** (reported by the source-catalog session as a user decision): can v6 names still count as an extraction toward ADR-004 rule 2, or only as a lead?

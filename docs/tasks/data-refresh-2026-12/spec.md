@@ -31,7 +31,7 @@ Make intake rule-driven and repeatable:
 
 - `#Entity.aliases?: [...string]`
 - `#Entity.external_ids` gains `faa?` (N-number) and `sec_cik?`
-- `#Document.doc_type` gains `"report"` and `"grand_jury_transcript"`
+- `#Document.doc_type` gains `"report"`, `"grand_jury_transcript"` and `"registry_record"`
 - `#Document` gains optional `mirror?: {url?: string, snapshot?: string, sha256?: string, removed_from_origin?: bool}`
 - `#DataSource` gains values for each newly onboarded source (`faa`, `sec_edgar`, `senate_finance`, `doj_rescan`)
 

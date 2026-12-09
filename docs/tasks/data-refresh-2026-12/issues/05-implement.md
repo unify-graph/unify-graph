@@ -2,7 +2,9 @@
 
 Type: task
 Status: ready-for-human
-Blocked by: 08–25 (umbrella: done when all are done)
+Blocked by: 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25
+
+Umbrella: done when every ticket it lists is done.
 
 Either per ticket, clearing context between each:
 
