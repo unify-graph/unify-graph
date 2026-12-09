@@ -17,12 +17,12 @@ flows: {
 		destination: "epstein"
 		amount:      "$158M+"
 		flow_type:   "payment"
-		period:      "2000-2015"
+		period:      "2012-2017"
 		evidence: {
 			"DB-SDNY-0002962": true
 			"EFTA02730996":    true
 		}
-		notes: "$158M+ over ~15 years. For what services? Tax advice? Financial management? Something else?"
+		notes: "$158M per the 2021 Dechert review for Apollo; the Senate Finance report (2026, p. cited in senate_finance_evidence.cue) gives $169.8M over 2012-2017 from Bank of America SARs. Period corrected 2026-12-09 (was 2000-2015). For what services? Tax advice? Financial management? Something else?"
 	}
 
 	thiel_to_valar: {
@@ -120,7 +120,7 @@ flows: {
 		flow_type:   "transfer"
 		period:      "1998-2013"
 		evidence: {}
-		notes: "JP Morgan banking relationship ~15 years. Jes Staley managed the account. $290M settlement with USVI. $75M settlement with Epstein victims."
+		notes: "JP Morgan banking relationship ~15 years. Jes Staley managed the account. $290M settlement with Epstein victims (2023); $75M settlement with USVI (2023)."
 	}
 
 	epstein_bear_stearns: {
@@ -168,17 +168,17 @@ flows: {
 	jp_morgan_usvi_settlement: {
 		source:      "jp_morgan"
 		destination: "epstein"
-		amount:      "$290M"
+		amount:      "$75M"
 		flow_type:   "settlement"
 		date:        "2023-06"
 		evidence: {}
-		notes: "Settlement with US Virgin Islands AG. JP Morgan admitted no wrongdoing. Separate $75M settlement with Epstein victims."
+		notes: "Settlement with US Virgin Islands AG (Sept 2023). JP Morgan admitted no wrongdoing. Separate $290M settlement with Epstein victims. Amounts corrected 2026-12-09 per Senate Finance report p.58 (were swapped)."
 	}
 
 	jp_morgan_victim_settlement: {
 		source:      "jp_morgan"
 		destination: "virginia_giuffre"
-		amount:      "$75M"
+		amount:      "$290M"
 		flow_type:   "settlement"
 		date:        "2023-11"
 		evidence: {}
