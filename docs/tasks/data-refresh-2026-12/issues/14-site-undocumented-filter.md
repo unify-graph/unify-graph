@@ -19,3 +19,9 @@ ADR-007, on the site (`site/index.html`).
 
 - Toggle works in every view; default shows all; screenshot of graph view in both states attached under Comments
 - `cue vet ./...` and `./build.sh` pass; `.kb` passes `cue vet -c=false .`
+
+## Comments
+
+### 2026-12-09
+
+`site/index.html:199` still says evidence coverage is "intentionally low (11.4%)". `report.summary.evidence_coverage_pct` is now 97.8, but it counts any evidence key, including dangling ones. Replace that text with the documented share from ticket 12 (23/135 at baseline), and explain the difference between cited and documented.
