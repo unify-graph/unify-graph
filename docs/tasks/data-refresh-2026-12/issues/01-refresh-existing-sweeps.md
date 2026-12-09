@@ -1,7 +1,7 @@
 # 01 — Refresh existing sweeps
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: —
 
 Re-run the scripts that only refresh overlays already in the repo. No policy decisions needed. `git diff --stat` afterwards measures how stale the graph is, which feeds 03.
@@ -72,3 +72,17 @@ rhowardstone also misses gordon_brown and james_comey, which Exposed matches.
 **Root cause:** `#Entity` has no `aliases` field, so the sweeps match on one display name only. Proposed fix goes to 03.
 
 **rhowardstone registry: 1,614 entries** (1,610 non-redacted). *Correction (2026-12-09, 02 research):* the registry was already this size in February. The 524 in `.kb/sources.cue` counts the curated knowledge graph, which grew to 606 in v6 (2026-11-22). The licence is now CC BY-NC-SA 4.0. 82/135 matched → **~1,528 unmatched registry entries** = the candidate pool for 03. Its top "not tracked" list includes surname-only duplicates of entities we already have ("Trump", "Clinton", "Wexner", "Prince Andrew"), so the pool needs dedup before it is usable. Real new candidates near the top: [withheld candidate] (score 116, 2 sources), Larry Visoski (95, 3 sources), [withheld candidate], Frederic Fekkai, [withheld candidate]. "Ross" (286) is ambiguous (adriana_ross?).
+
+## Answer
+
+Closed 2026-12-09. The remaining refreshes moved into the tickets that rewrite those sweeps, so re-running the old scripts now would be wasted work.
+
+| Sweep | State | Where it continues |
+|---|---|---|
+| `epstein_archive_sweep.py` (SRC-002) | Done: reads the 2026-02-15 Wayback capture (`522f316`); source defunct | — |
+| `wikidata_reconcile.py` (SRC-010) | Done with namesake guards + `reconcile_review.cue` (`68466c2`, `5eefaf2`) | 11 (aliases → re-run in review mode) |
+| `opensanctions_reconcile.py` (SRC-008) | Done, same guards | 11 |
+| `littlesis_enrich.py` (SRC-009) | Refreshed 2026-12-09 (`6274f93`) | 11 |
+| `epstein_exposed_sweep.py` (SRC-003) | Last overlay 2026-04-25; v1 run gave 82/135, overlay not replaced | 16 (v2 export, after 11) |
+| `duggan_sweep.py` (SRC-007) | Last run 2026-02-07 | 13 (also registers `#Document` stubs) |
+| `rhowardstone_merge.py` (SRC-004) | Dry-run only; not refreshed, since v6 is leads-only (ADR-009); v3-era IDs stay | 17 (as leads) |
