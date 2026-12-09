@@ -1,10 +1,11 @@
 // Human review decisions for the reconcile scripts.
 //
-// scripts/wikidata_reconcile.py and scripts/opensanctions_reconcile.py read
-// this field (cue export -e reconcile_review .) and never write it. It is the
-// only place a review decision lives: the overlays they generate
-// (external_ids.cue, opensanctions_ids.cue) are rebuilt from the accepted IDs
-// plus this file, so a rerun cannot undo a decision.
+// scripts/wikidata_reconcile.py, opensanctions_reconcile.py, littlesis_enrich.py
+// and sec_edgar.py read this field (cue export -e reconcile_review .) through
+// scripts/reconcile_common.py and never write it. It is the only place a
+// review decision lives: the overlays they generate (external_ids.cue,
+// opensanctions_ids.cue, littlesis_ids.cue, sec_ids.cue) are rebuilt from the
+// accepted IDs plus this file, so a rerun cannot undo a decision.
 //
 // Per entity, per source:
 //   confirmed: ID to use, overriding whatever the script finds.
@@ -13,9 +14,11 @@
 //   notes:     free text, copied into the overlay as comments.
 //
 // Scripts keep every ID already in an overlay unless it is rejected here, and
-// refuse to change or drop one without a matching entry. New IDs are added
-// automatically only for an exact Wikidata QID match whose names agree; every
-// name-only candidate goes to the review queue in the script's results JSON.
+// refuse to change or drop one without a matching entry. What a script may
+// add on its own differs: Wikidata/OpenSanctions only an exact QID match whose
+// names agree (name-only candidates go to the review queue in the results
+// JSON); LittleSis a unique shared-matcher hit; SEC an EDGAR/Wikidata
+// agreement or an exact unique EDGAR match (see each script's docstring).
 package creeps
 
 #ReviewDecision: {
@@ -112,7 +115,7 @@ reconcile_review: opensanctions: {
 
 // LittleSis: reviewed 2026-12-09 against every same-name LittleSis entry
 // (namesakes surfaced by the shared matcher's tie guard, ticket 11).
-// littlesis_enrich.py keeps existing IDs; this records why they are right.
+// littlesis_enrich.py applies these through reconcile_common (ticket 29).
 reconcile_review: littlesis: {
 	trump: {confirmed: "15108", rejected: {"102193": "Donald Trump Jr.", "47307": "Donald L Trump, Roswell Park CEO"}}
 	peter_thiel: {confirmed: "15408", rejected: {"323139": "Peter Thiel, AutoNation VP"}}
@@ -137,8 +140,9 @@ reconcile_review: littlesis: {
 }
 
 // SEC EDGAR CIKs: maintainer decisions 2026-12-09 on ticket 23's review list,
-// checked against EDGAR submissions records. Confirmed IDs are applied in
-// sec_ids_reviewed.cue; a sweep that writes a different CIK fails cue vet.
+// checked against EDGAR submissions records. sec_edgar.py writes confirmed
+// CIKs into sec_ids.cue and refuses to change an accepted CIK without an
+// entry here (ticket 29; the hand file sec_ids_reviewed.cue is gone).
 reconcile_review: sec: {
 	apollo: {
 		confirmed: "0001411494"
