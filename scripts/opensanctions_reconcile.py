@@ -15,6 +15,7 @@ Output:
 Note: Only matches with score >= 0.7 are included. Rate-limited to 1 req/sec.
 """
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -23,7 +24,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-API = "http://localhost:8000/match/default"
+# Self-hosted yente: `just yente-up` (deploy/yente/compose.yml). Override for a remote host.
+YENTE_URL = os.environ.get("YENTE_URL", "http://localhost:8000").rstrip("/")
+API = f"{YENTE_URL}/match/default"
 UA = "unify-graph/1.0 (https://github.com/unify-graph/unify-graph; entity reconciliation)"
 MIN_SCORE = 0.7
 

@@ -1,0 +1,42 @@
+# Self-hosted OpenSanctions yente for scripts/opensanctions_reconcile.py
+#
+# Versions pinned from upstream opensanctions/yente docker-compose.yml (2026-12-09).
+# yente 5.x needs Elasticsearch 9.x; the old ES 8.14.3 setup fails with
+# "Accept version must be either version 8 or 7, but found 9".
+#
+# civic.yml = non-commercial manifest, `default` collection, no delivery token.
+# Ports bind to 127.0.0.1 only.
+#
+# Run via the justfile: just yente-up / yente-ready / yente-down
+name: yente
+
+services:
+  index:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.4.10
+    container_name: yente-index
+    environment:
+      - node.name=index
+      - cluster.name=opensanctions-index
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms4g -Xmx4g"
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - yente-index-data:/usr/share/elasticsearch/data
+
+  app:
+    image: ghcr.io/opensanctions/yente:5.5.0
+    container_name: yente-app
+    depends_on:
+      - index
+    restart: on-failure
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      YENTE_INDEX_TYPE: "elasticsearch"
+      YENTE_INDEX_URL: "http://index:9200"
+      YENTE_MANIFEST: "/app/manifests/civic.yml"
+
+volumes:
+  yente-index-data:
