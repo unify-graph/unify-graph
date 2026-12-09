@@ -4,7 +4,7 @@
 
 ## Context budget
 
-`site/data/*.json` is regenerated build output, some of it large. Inspect structure with `head -c 500`, or query the CUE directly with `mise exec -- cue export -e <expr> ./...`.
+Never read these whole: `discovery.json`, `discovery2.json` (raw discovery data, up to 1.1 MB), `graph.json`, `report.json`, `insights.json`, `analysis_export.json`, `scripts/*_results.json`. `site/data/*.json` is regenerated build output, some of it large. Inspect structure with `head -c 500`, or query the CUE directly with `mise exec -- cue export -e <expr> ./...`.
 
 ## Checks
 
