@@ -141,8 +141,8 @@ reconcile_review: littlesis: {
 // sec_ids_reviewed.cue; a sweep that writes a different CIK fails cue vet.
 reconcile_review: sec: {
 	apollo: {
-		confirmed: "0001858681"
-		notes: ["Apollo Global Management, Inc. (current). 0001411494 is the former Apollo Global Management LLC/Inc. (renamed Apollo Asset Management, Inc. in 2022), the legal entity during the Leon Black era; switch if the historical entity is wanted."]
+		confirmed: "0001411494"
+		notes: ["Former Apollo Global Management LLC/Inc. (renamed Apollo Asset Management, Inc. in 2022): the legal entity during the Leon Black era. 0001858681 is the current Apollo Global Management, Inc. (post-2022 holding company)."]
 	}
 	credit_suisse: {confirmed: "0001159510", notes: ["CREDIT SUISSE GROUP AG (parent). 0001321482 'CREDIT SUISSE' is a 13G filer alias."]}
 	ubs: {confirmed: "0001114446", notes: ["UBS AG (the bank). Wikidata lists 0001610520 UBS Group AG, the holding company."]}

@@ -57,9 +57,9 @@ Done on branch `ticket/14-site-undocumented-filter` (from `data/2026-12-batch4`)
 - Ran Playwright with headless Chromium against `python3 -m http.server -d site 8080`. In every view with the switch on and off there were no JS errors. The only console error was a 401 from the live DugganUSA API call in the panel.
 - The switch hides 3 graph nodes and their links, writes the hash, and survives a reload with `#undocumented=hide`. The legend and panel note render.
 - Screenshots:
-  - [graph, switch on, panel on Pam Bondi](14-screenshots/graph-show-undocumented-on.png)
-  - [graph, switch off](14-screenshots/graph-show-undocumented-off.png)
-  - [Gap Dashboard card](14-screenshots/gap-dashboard-undocumented-card.png)
+  - graph, switch on, panel on Pam Bondi (`graph-show-undocumented-on.png`, kept outside the repo)
+  - graph, switch off (`graph-show-undocumented-off.png`, kept outside the repo)
+  - Gap Dashboard card (`gap-dashboard-undocumented-card.png`, kept outside the repo)
 
 Manual test steps:
 1. `./build.sh && python3 -m http.server -d site 8080`.

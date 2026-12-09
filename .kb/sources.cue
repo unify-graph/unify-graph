@@ -125,7 +125,7 @@ _sources: {
 		origin:      "dugganusa"
 		role:        ["evidence"]
 		status:      "active"
-		licence:     "unverified: only DRAFT terms exist (analytics.dugganusa.com/terms, 'pending legal review'), no open licence, and they say 'Do not pass it on to others' without written consent; unclear whether they cover the Epstein search API (checked 2026-12-09). EFTA IDs are DOJ identifiers (SRC-001) and stay publishable; DugganUSA doc_type labels and entity-document pairing await a maintainer decision (ticket 26)"
+		licence:     "no open licence; DRAFT terms only (analytics.dugganusa.com/terms, 'pending legal review', checked 2026-12-09). Published on a facts-only basis (ADR-010): EFTA IDs (DOJ identifiers), which DOJ document mentions which entity, and document-type labels; never DugganUSA text. Attribute."
 		description: "DugganUSA EFTA API — duggan_evidence.cue holds 313 EFTA citations across 121 of 135 entities (counted 2026-12-09). Already integrated."
 	}
 
@@ -296,7 +296,7 @@ _sources: {
 		origin:       "doj-rescan"
 		role:         ["mirror"]
 		status:       "active"
-		licence:      "none declared (GitHub license null, no LICENSE file, README and release notes silent; HEAD 73c0666, checked 2026-12-09). Not CC BY-NC-SA. Store and publish only SHA-256, HTTP status and the release tag: facts reproducible by hashing the DOJ files (maintainer decision pending, ticket 26)"
+		licence:      "none declared (no LICENSE file, checked 2026-12-09). Hashes and scan dates are reproducible facts about public DOJ files; published with attribution (ADR-010)"
 		attribution:  "doj-rescan by Rye Howard-Stone (https://github.com/rhowardstone/doj-rescan)"
 		record_count: 1393164
 		description:  "rhowardstone/doj-rescan SHA-256 manifest of justice.gov Epstein files, release hashes-2026-09-14 (asset doj-rescan-hashes-2026-09-14.csv.gz, 67 MB). 8 columns: efta, dataset, status, content_length, actual_bytes, sha256, content_type, last_modified. 1,393,164 rows, 1,388,257 with a SHA-256, 4,901 HTTP 404 at scan time, 6 other (too large or HTTP 502). Baseline for DOJ change detection (ADR-008, ticket 21). Adds no citations or IDs."

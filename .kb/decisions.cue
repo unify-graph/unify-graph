@@ -205,4 +205,30 @@ _decisions: {
 		related: {"ADR-004": true, "ADR-007": true, "ADR-008": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
 	}
+
+	d010: core.#Decision & {
+		id:      "ADR-010"
+		title:   "Publish facts, never expression: maximally permissive licence stance"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "Ticket 26 (docs/source-licences-2026-12-research.md) verified each source's terms. DugganUSA has only draft terms ('do not pass it on', no open licence), which conflicts with ADR-009 treating it as CC BY-compatible. The doj-rescan manifest has no licence. MuckRock bans scraping and derivative use. The maintainer asked to be as permissive as possible without infringing."
+		decision: """
+			Rule: we publish facts and identifiers from any source, with attribution, and never copy a source's expression (its prose, descriptions, summaries, curated selections or annotations). Facts are not copyrightable. Government records (DOJ EFTA, court filings, Congress) are public domain and may be quoted briefly.
+			DugganUSA (SRC-007): publish the EFTA IDs (DOJ's own), the fact that a DOJ document mentions an entity, and a document-type label. These are verifiable from the DOJ record itself. Attribute 'citations found via DugganUSA'. Never publish DugganUSA-authored text. Stub descriptions are either generic or one short line of the DOJ document's own text. Amends ADR-009, which called DugganUSA CC BY-compatible: it is 'facts-only, attributed'.
+			doj-rescan (SRC-022): publish SHA-256 hashes and scan dates (reproducible facts about public DOJ files), attributed.
+			LittleSis (SRC-009, CC BY-SA 4.0) and OpenSanctions (SRC-008, CC BY-NC 4.0): bare IDs plus attribution only (unchanged, ADR-009).
+			rhowardstone v6 (SRC-004): leads only (unchanged, ADR-009).
+			CourtListener (SRC-011): docket IDs and filing metadata are published. Bulk data is under the Public Domain Mark; the API terms' FCRA restriction does not apply to this use.
+			MuckRock (SRC-020): no automated sweeps. Individual FOIA-released government documents may be cited by hand.
+			"""
+		rationale: "Copyright protects expression, not facts (Feist). Separating facts from expression lets every source contribute what it legitimately can to a CC BY 4.0 site. The contractual 'do not pass it on' in DugganUSA's draft terms is addressed by publishing only facts verifiable in the DOJ record."
+		consequences: [
+			"ADR-009's DugganUSA classification is amended: facts-only, attributed",
+			"duggan_sweep.py online-mode descriptions are capped at one short line of DOJ text; never DugganUSA prose",
+			"sources.cue licence/attribution text for SRC-007 and SRC-022 states the facts-only basis",
+			"Asking DugganUSA for explicit permission would remove the remaining contractual ambiguity",
+		]
+		related: {"ADR-009": true, "ADR-006": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
 }
