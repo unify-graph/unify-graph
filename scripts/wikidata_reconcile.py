@@ -1,106 +1,128 @@
 #!/usr/bin/env python3
-"""Batch Wikidata QID reconciliation for all entities.
+"""Wikidata QID reconciliation.
 
-Queries the Wikidata search API for each entity name and outputs
-a CUE overlay file (external_ids.cue) with wikidata QIDs.
+Rebuilds external_ids.cue and scripts/wikidata_qids.json under the policy in
+reconcile_common.py:
+
+  1. reconcile_review.wikidata `confirmed` wins; `rejected` QIDs are never
+     used; `none` means the entity has no valid item and is not searched.
+  2. A QID already in external_ids.cue is kept.
+  3. Entities with neither are searched on Wikidata, and the hits go to the
+     review queue in scripts/wikidata_results.json. Search hits are never
+     written to the overlay: the top hit for an ambiguous name is often
+     someone else (George Mitchell the coach, Steve Cohen the congressman).
+
+To accept a queued QID, add `confirmed` for the entity in reconcile_review.cue
+and rerun. The write is refused if it would change or drop an accepted QID
+without a review entry. --out-dir writes outputs elsewhere instead (dry run).
 
 Usage:
-  Local:  .venv/bin/python3 scripts/wikidata_reconcile.py
-  CI:     triggered manually via 'wikidata-reconcile' job in .gitlab-ci.yml
-
-IMPORTANT: Always review output diffs before committing.
-Wikidata's top-1 search result can be wrong for ambiguous names
-(e.g., "George Mitchell" returns a coach, not the senator).
-The corrections in scripts/wikidata_qids.json are the reviewed truth.
+  python3 scripts/wikidata_reconcile.py                 (searches wikidata.org)
+  python3 scripts/wikidata_reconcile.py --no-search     (apply review only)
+  python3 scripts/wikidata_reconcile.py --out-dir /tmp/wd-dry
 """
+from __future__ import annotations
+
+import argparse
 import json
 import sys
 import time
-import urllib.request
 import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Dict, List
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import reconcile_common as rc  # noqa: E402
+
+SOURCE = "wikidata"
 API = "https://www.wikidata.org/w/api.php"
+UA = "unify-graph/1.0 (entity reconciliation)"
 
-UA = "unify-graph/1.0 (https://github.com/unify-graph/unify-graph; entity reconciliation)"
+CUE_OVERLAY = rc.REPO_ROOT / "external_ids.cue"
+QIDS_JSON = rc.REPO_ROOT / "scripts" / "wikidata_qids.json"
+RESULTS_FILE = rc.REPO_ROOT / "scripts" / "wikidata_results.json"
 
-def search_wikidata(name: str, limit: int = 3) -> list[dict]:
+
+def search_wikidata(name: str, limit: int = 3) -> List[dict]:
     params = urllib.parse.urlencode({
-        "action": "wbsearchentities",
-        "search": name,
-        "language": "en",
-        "format": "json",
-        "limit": limit,
+        "action": "wbsearchentities", "search": name, "language": "en",
+        "format": "json", "limit": limit,
     })
-    url = f"{API}?{params}"
+    req = urllib.request.Request(f"{API}?{params}", headers={"User-Agent": UA})
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read())
-            return data.get("search", [])
-    except Exception as e:
-        print(f"  ERROR: {e}", file=sys.stderr)
+            return json.loads(resp.read()).get("search", [])
+    except Exception as e:  # network errors only skip the search
+        print(f"  ERROR searching {name!r}: {e}", file=sys.stderr)
         return []
 
-def pick_best(results: list[dict], name: str) -> dict | None:
-    if not results:
-        return None
-    # Exact label match gets priority
-    for r in results:
-        if r.get("label", "").lower() == name.lower():
-            return r
-    # Otherwise first result
-    return results[0]
 
-def main():
-    # Load entities from CUE export
-    with open("site/data/entities.json") as f:
-        entities = json.load(f)
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out-dir", type=Path, help="dry run: write outputs here instead of the repo")
+    ap.add_argument("--no-search", action="store_true", help="skip wikidata.org; only apply the review file")
+    args = ap.parse_args()
 
-    print(f"Reconciling {len(entities)} entities against Wikidata...\n")
+    entities = rc.load_entities()
+    reviews = rc.load_review(SOURCE)
+    old = rc.accepted_ids(entities, SOURCE)
 
-    results = {}
-    skipped = []
-    ambiguous = []
+    final: Dict[str, str] = {}
+    queue: Dict[str, dict] = {}
 
-    for key, entity in sorted(entities.items()):
-        name = entity["name"]
-        sys.stdout.write(f"  {key}: {name} ... ")
-        sys.stdout.flush()
+    for k in sorted(entities):
+        r = reviews.get(k, {})
+        pick = rc.decide(k, old.get(k), None, r)
+        if pick:
+            final[k] = pick
+            continue
+        if r.get("none") or args.no_search:
+            continue
+        rejected = set((r.get("rejected") or {}).keys())
+        hits = [h for h in search_wikidata(entities[k]["name"]) if h["id"] not in rejected]
+        time.sleep(0.2)
+        if hits:
+            queue[k] = {
+                "name": entities[k]["name"],
+                "candidates": [{"id": h["id"], "label": h.get("label"),
+                                "description": h.get("description", "")} for h in hits],
+            }
+            print(f"  {k}: REVIEW {hits[0]['id']} ({hits[0].get('description', '')})", file=sys.stderr)
 
-        hits = search_wikidata(name)
-        time.sleep(0.2)  # Be nice to the API
+    header = [
+        "External identifiers — Wikidata QIDs for entity reconciliation.",
+        "Generated by scripts/wikidata_reconcile.py; do not edit by hand.",
+        "Review decisions live in reconcile_review.cue and are copied here as comments.",
+    ]
+    text = rc.render_overlay(SOURCE, header, final, reviews, entities.keys())
+    try:
+        overlay = rc.write_outputs(CUE_OVERLAY, text, old=old, new=final, reviews=reviews,
+                                   out_dir=args.out_dir)
+    except rc.ReviewGuardError as err:
+        print(f"\nERROR: {err}", file=sys.stderr)
+        return 2
 
-        best = pick_best(hits, name)
-        if best:
-            qid = best["id"]
-            desc = best.get("description", "")
-            results[key] = {"qid": qid, "description": desc}
-            print(f"{qid} ({desc})")
-        else:
-            skipped.append(key)
-            print("NOT FOUND")
+    out = args.out_dir or None
+    qids_path = (out / QIDS_JSON.name) if out else QIDS_JSON
+    qids_path.write_text(json.dumps(dict(sorted(final.items())), indent=2) + "\n")
+    results_path = (out / RESULTS_FILE.name) if out else RESULTS_FILE
+    results_path.write_text(json.dumps({
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "review_queue": queue,
+    }, indent=2, ensure_ascii=False) + "\n")
 
-    # Write JSON mapping
-    mapping = {k: v["qid"] for k, v in results.items()}
-    with open("scripts/wikidata_qids.json", "w") as f:
-        json.dump(mapping, f, indent=2)
+    added = sorted(set(final) - set(old))
+    dropped = sorted(set(old) - set(final))
+    print(f"\nDone: {len(final)} QIDs (+{len(added)} -{len(dropped)}), {len(queue)} for review", file=sys.stderr)
+    for k in added:
+        print(f"  + {k}: {final[k]}", file=sys.stderr)
+    for k in dropped:
+        print(f"  - {k}: {old[k]}", file=sys.stderr)
+    print(f"\nOutput:\n  {overlay}\n  {qids_path}\n  {results_path}", file=sys.stderr)
+    return 0
 
-    # Write CUE overlay
-    with open("external_ids.cue", "w") as f:
-        f.write("// External identifiers — Wikidata QIDs for entity reconciliation.\n")
-        f.write("// Auto-generated by scripts/wikidata_reconcile.py\n")
-        f.write("package creeps\n\n")
-        f.write("entities: {\n")
-        for key in sorted(results.keys()):
-            qid = results[key]["qid"]
-            f.write(f'\t{key}: external_ids: wikidata: "{qid}"\n')
-        f.write("}\n")
-
-    print(f"\nDone: {len(results)} matched, {len(skipped)} skipped")
-    print(f"Skipped: {', '.join(skipped)}")
-    print(f"\nOutput:")
-    print(f"  scripts/wikidata_qids.json  (raw mapping)")
-    print(f"  external_ids.cue            (CUE overlay)")
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

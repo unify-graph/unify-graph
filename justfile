@@ -18,6 +18,14 @@ yente-logs:
 yente-ready:
     curl -sf -o /dev/null http://localhost:8000/readyz && echo ready
 
-# Re-run OpenSanctions reconciliation (needs yente-ready)
+# Re-run OpenSanctions reconciliation (needs yente-ready); decisions live in reconcile_review.cue
 opensanctions: yente-ready
     .venv/bin/python3 scripts/opensanctions_reconcile.py
+
+# Re-run Wikidata reconciliation (searches wikidata.org; hits go to the review queue)
+wikidata:
+    .venv/bin/python3 scripts/wikidata_reconcile.py
+
+# Unit tests for the reconcile review policy
+reconcile-test:
+    cd scripts && python3 -m unittest test_reconcile_common
