@@ -43,3 +43,6 @@ __pycache__/
 
 # Candidate protected-exclusion names + salt (ADR-009; see .kb/candidates.cue)
 .kb/candidates.local.cue
+
+# FAA registry ZIP + extract (untrusted; scripts/faa_registry.py)
+.cache/
