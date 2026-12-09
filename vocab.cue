@@ -124,7 +124,7 @@ import "list"
 	doc_type: "efta_release" | "court_filing" | "financial_record" |
 		"deposition" | "fbi_report" | "text_message" | "email" |
 		"flight_log" | "photograph" | "investment_record" | "report" |
-		"grand_jury_transcript" | "registry_record" | *"unknown"
+		"grand_jury_transcript" | "grand_jury_exhibit" | "registry_record" | *"unknown"
 
 	// Which entities this document mentions (struct-as-set)
 	mentions: {[string]: true}
