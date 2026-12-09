@@ -163,7 +163,7 @@ _decisions: {
 		decision: """
 			SRC-005 House Oversight (evidence): one #Document per item, keyed by Bates ID (HOUSE_OVERSIGHT_nnnnnn) where present, else a URL-derived slug (HOC-<witness>-<date>). doc_type deposition for transcribed interviews, plus a new report type. mentions come from matching entity names and aliases against the PDF text. We store IDs, URLs and short citations only. EFTA IDs cited in Oversight reports become citations to SRC-001 documents.
 			SRC-006 grand jury transcripts are not a separate sweep. They become a doc_type grand_jury_transcript tag on SRC-001 #Documents, from a hand-curated list of EFTA IDs. SRC-012 Palm Beach is deferred (the clerk blocks automated clients); use DOJ's EFTA re-hosts.
-			SRC-004 rhowardstone stays ID overlay + candidate feed (slugs and names, with attribution). Its connections and annotations are not imported, which reverses that part of ADR-005.
+			SRC-004 rhowardstone stays ID overlay + candidate feed (slugs and names, with attribution). Its connections and annotations are not imported, which reverses that part of ADR-005. Amended by ADR-009: v6 is a lead only and does not count as an extraction.
 			SRC-003 Epstein Exposed: the sweep moves to the anonymous v2 /export/persons CSV.
 			SRC-002 is defunct. Its frozen overlay's provenance points at the 2026-02-15 Wayback captures. It is not re-ingested.
 			New: rhowardstone/doj-rescan SHA-256 manifest registered as a mirror (SRC-022), the baseline for DOJ change detection. The Wyden 'Looking the Other Way' report falls under SRC-016 and the 2026 CourtListener cases (Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight) under SRC-011, both as evidence. Epstein Files Transparency Act II is watch-only; re-run 02 when it is signed.
@@ -179,6 +179,30 @@ _decisions: {
 			"CourtListener sweeps (SRC-011/013/014) are blocked on an API token from the maintainer",
 		]
 		related: {"ADR-005": true, "ADR-006": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
+
+	d009: core.#Decision & {
+		id:      "ADR-009"
+		title:   "Licence boundary: non-commercial sources are internal leads; published graph stays CC BY 4.0"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "The site publishes the graph under CC BY 4.0 (site/index.html), which lets anyone reuse it commercially. rhowardstone v6 is CC BY-NC-SA 4.0 and OpenSanctions data is non-commercial. The maintainer's own use is non-commercial, but the published licence would grant others rights we do not hold. ADR-007 allows undocumented entities and ADR-008 let rhowardstone names count as an extraction. The source-catalog session relayed a 'leads-only' decision for v6."
+		decision: """
+			Internal use is unrestricted: non-commercial sources (rhowardstone v6, OpenSanctions) may be used freely for matching, ranking, review sheets and gitignored caches.
+			Publication (package creeps, site/data) carries only facts from CC BY-compatible or public-domain sources (Epstein Exposed, DugganUSA, government and court documents, Wikidata), plus bare identifiers with attribution. The v3-era rhowardstone IDs (public-domain era) and OpenSanctions IDs stay as bare identifiers. No properties derived from non-commercial data are published.
+			rhowardstone v6 is a lead: it does not count as an extraction under ADR-004 rule 2. Undocumented entities (ADR-007) remain allowed, but their published name and connections must rest on a non-NC extraction or a primary document.
+			Excluded candidates in a protected class (victims who have not publicly self-identified, minors) are committed only as a salted hash. The name and salt live in a gitignored local file. Other rejected or excluded candidates stay in plain text.
+			"""
+		rationale: "Separating internal use from publication keeps all the research value of non-commercial sources without relicensing the site or publishing data we cannot sublicense. Hashing protected exclusions keeps suppression working without publishing the names the exclusion exists to protect."
+		consequences: [
+			"Amends ADR-008: SRC-004 v6 is leads-only, not an extraction",
+			"sources.cue: SRC-004 and SRC-008 get licence notes stating 'internal use; publish IDs only'",
+			"candidate_sweep.py tracks rhowardstone as a lead field, not in extractions",
+			"#Candidate gains a hashed key form for protected exclusions; a gitignored .kb/candidates.local.cue (or similar) holds names and salt",
+			"The source-catalog branch's SRC-004 description and catalog row align with this ADR",
+		]
+		related: {"ADR-004": true, "ADR-007": true, "ADR-008": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
 	}
 }

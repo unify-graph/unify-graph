@@ -61,6 +61,10 @@ _Avoid_: backup, archive (when meaning the role)
 One run of matching a source against the graph's entities and aliases.
 _Avoid_: scrape, crawl, sync
 
+**Lead**:
+A hint from a source we may use internally but not publish (non-commercial licence). It points at where to look but does not count as an extraction.
+_Avoid_: tip, signal
+
 **Candidate**:
 A name from a candidate feed that is not an existing entity or alias, awaiting review.
 _Avoid_: untracked entity, lead

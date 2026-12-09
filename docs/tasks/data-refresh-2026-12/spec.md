@@ -20,7 +20,7 @@ Make intake rule-driven and repeatable:
 ## Non-goals
 
 - Ingesting candidate pools wholesale (REJ-001 stands).
-- Importing rhowardstone connections or annotations (CC BY-NC-SA; ADR-008).
+- Publishing anything derived from non-commercial sources (rhowardstone v6, OpenSanctions) beyond bare IDs (ADR-008, ADR-009). Internal use is fine.
 - Storing document full text.
 - Automatic promotion or demotion of entities.
 - Sources deferred from this batch: SRC-012 Palm Beach Clerk (blocks automated clients), SRC-015 DOJ OPR/OIG, SRC-017 USVI probate, SRC-020 MuckRock, OpenCorporates. Each gets a ticket in a later refresh.
@@ -59,6 +59,8 @@ Each entry gains `role: [...("id_overlay"|"evidence"|"candidate_feed"|"mirror")]
 	reason?:       string           // required unless pending
 	nominated_by:  "sweep" | "human"
 	extractions:   {[source=string]: string}   // source → that source's ID/slug
+	leads?:        {[source=string]: string}   // NC sources (rhowardstone v6): internal only, not counted (ADR-009)
+	key_hash?:     string           // protected exclusions: salted hash only; name/salt in a gitignored local file
 	doc_count?:    int
 	flight_count?: int
 	proposed_connection?: {to: string, document?: string}

@@ -22,6 +22,7 @@ Implements ADR-005, ADR-006 and ADR-008 in `.kb/sources.cue`.
   - SRC-008, SRC-009, SRC-010: id_overlay
   - SRC-011: evidence + id_overlay
   - SRC-012..021: as listed in ADR-006
+- ADR-009: SRC-004 and SRC-008 licence notes say "internal use; publish IDs only". The SRC-004 description states v6 is leads-only and v3-era IDs stay.
 - Register SRC-022 `rhowardstone/doj-rescan` SHA-256 manifest, role mirror.
 - Fix stale descriptions: "132" → current count; rhowardstone "524 entities" → "606 curated entities, 1,614-person registry (v6, 2026-11-22)".
 - Add a SRC-004 attribution line to the site's sources/about text.
