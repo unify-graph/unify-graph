@@ -135,7 +135,7 @@ python3 -m http.server -d site 8080     # serve locally
 
 ## Refreshing enrichments
 
-Run `./build.sh` first: the Wikidata, DugganUSA and OpenSanctions scripts read `site/data/entities.json`.
+Run `./build.sh` first: the DugganUSA script reads `site/data/entities.json`. The Wikidata and OpenSanctions scripts read entities straight from CUE (`cue export -e entities .`), so they never see a stale build.
 
 ```bash
 ./build.sh
@@ -145,7 +145,7 @@ Run `./build.sh` first: the Wikidata, DugganUSA and OpenSanctions scripts read `
 diff epstein_exposed_ids.cue /tmp/epstein_exposed_ids.cue
 mv /tmp/epstein_exposed_ids.cue epstein_exposed_ids.cue
 
-.venv/bin/python3 scripts/wikidata_reconcile.py   # → scripts/wikidata_qids.json
+just wikidata                                     # → external_ids.cue, scripts/wikidata_qids.json, review queue
 .venv/bin/python3 scripts/littlesis_enrich.py     # → littlesis_ids.cue
 .venv/bin/python3 scripts/duggan_sweep.py         # → scripts/duggan_sweep_results.json
 
@@ -165,6 +165,18 @@ just yente-ready      # prints "ready" once yente can answer /match (fails until
 just opensanctions    # run the reconcile → opensanctions_ids.cue + scripts/opensanctions_results.json
 just yente-down       # stop it (the index volume is kept for next time)
 ```
+
+### Review decisions for Wikidata and OpenSanctions IDs
+
+Name matching alone can't tell namesakes apart. yente scores Donald Trump and Donald Trump Jr. both at 1.00 for "Donald Trump", and Wikidata's top search hit for "Steve Cohen" is the congressman. So both reconcile scripts follow one policy (`scripts/reconcile_common.py`):
+
+- `reconcile_review.cue` holds every human decision, per entity and source: `confirmed` (use this ID), `rejected` (never use these IDs, with a reason), `none` (no valid ID exists) and `notes`. The scripts read it and never write it.
+- IDs already in `external_ids.cue` / `opensanctions_ids.cue` are kept unless rejected.
+- The only IDs added automatically are OpenSanctions records whose ID is the entity's exact Wikidata QID, with agreeing names and birth years.
+- Every other candidate goes to the review queue in `scripts/opensanctions_results.json` / `scripts/wikidata_results.json`. To accept one, add `confirmed` in `reconcile_review.cue` and rerun. To silence a namesake, add it under `rejected`.
+- A run that would change or drop an accepted ID with no review entry refuses to write. `--out-dir DIR` writes to DIR instead (dry run).
+
+`just reconcile-test` runs the policy's unit tests.
 
 To use yente on another host, set `YENTE_URL` (default `http://localhost:8000`):
 

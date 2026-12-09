@@ -1,0 +1,106 @@
+// Human review decisions for the reconcile scripts.
+//
+// scripts/wikidata_reconcile.py and scripts/opensanctions_reconcile.py read
+// this field (cue export -e reconcile_review .) and never write it. It is the
+// only place a review decision lives: the overlays they generate
+// (external_ids.cue, opensanctions_ids.cue) are rebuilt from the accepted IDs
+// plus this file, so a rerun cannot undo a decision.
+//
+// Per entity, per source:
+//   confirmed: ID to use, overriding whatever the script finds.
+//   rejected:  {ID: reason}. The script never accepts these IDs.
+//   none:      reason no valid ID exists. The script proposes nothing.
+//   notes:     free text, copied into the overlay as comments.
+//
+// Scripts keep every ID already in an overlay unless it is rejected here, and
+// refuse to change or drop one without a matching entry. New IDs are added
+// automatically only for an exact Wikidata QID match whose names agree; every
+// name-only candidate goes to the review queue in the script's results JSON.
+package creeps
+
+#ReviewDecision: {
+	confirmed?: string
+	rejected?: [string]: string
+	none?:  string
+	notes?: [...string]
+}
+
+reconcile_review: {
+	wikidata: [string]:      #ReviewDecision
+	opensanctions: [string]: #ReviewDecision
+}
+
+// Every review key must name a defined entity.
+_unknownReviewKeys: [
+	for src, m in reconcile_review for id, _ in m if entities[id] == _|_ {"\(src).\(id)"},
+] & []
+
+_noWikidata: "No valid Wikidata item found in the 2026-02-06 review."
+
+reconcile_review: wikidata: {
+	adriana_ross: none:      _noWikidata
+	alfredo_rodriguez: none: _noWikidata
+	bart_stephens: none:     _noWikidata
+	brad_edwards: none:      _noWikidata
+	butterfly_trust: none:   _noWikidata
+	couq_foundation: none:   _noWikidata
+	el_brillo_way: none:     _noWikidata
+	emmy_taylor: none:       _noWikidata
+	gratitude_america: none: _noWikidata
+	honeycomb: none:         _noWikidata
+	jack_scarola: none:      _noWikidata
+	janusz_banasiak: none:   _noWikidata
+	juan_alessi: none:       _noWikidata
+	kyara: none:             _noWikidata
+	laura_menninger: none:   _noWikidata
+	marie_villafana: none:   _noWikidata
+	mc2_agency: none:        _noWikidata
+	southern_trust: none:    _noWikidata
+
+	// Top-1 search hits from the unreviewed rerun swept into 6274f93,
+	// each replacing a reviewed QID.
+	steve_cohen: rejected: Q512330:              "Steve Cohen, US congressman; Steven A. Cohen is Q590212."
+	gordon_brown: rejected: Q651186:             "Replaced reviewed Q10648 (Gordon Brown, UK PM) in 6274f93."
+	george_mitchell: rejected: Q108531605:       "Replaced reviewed Q368920 (George J. Mitchell, US senator) in 6274f93."
+	george_stephanopoulos: rejected: Q102115615: "Replaced reviewed Q1655924 (George Stephanopoulos) in 6274f93."
+	martin_nowak: rejected: Q1904662:            "Replaced reviewed Q87451 (Harvard professor) in 6274f93."
+	paul_cassell: rejected: Q26197347:           "Replaced reviewed Q7150777 (Paul G. Cassell, federal judge) in 6274f93."
+	pam_bondi: {
+		confirmed: "Q7128915"
+		notes:     ["Pam Bondi, Florida Attorney General 2011-2019, born 1965-11-17 (verified in yente 2026-12-09)."]
+	}
+	boris_nikolic: notes: ["Q115276076 is right (Wikidata notes: Scientific Adviser, bgC3); OpenSanctions merges it with an unrelated Montenegrin official."]
+}
+
+reconcile_review: opensanctions: {
+	adam_back: rejected: "pl-wanted-af0f9dea2c49ac98b2706aace7c32bf6b1d53775": "Polish wanted list, \"PEK ADAM\" born 1980; not the British cryptographer."
+	adriana_ross: {
+		rejected: Q75448879: "Ross Adrian Knatchbull-Hugessen, born 1969."
+		notes: ["Earlier run: za-pmg (South African parliament) match, also a different person."]
+	}
+	alfredo_rodriguez: rejected: "us-finra-a064dfc6c866e561cc3ff801399fb8e46432740b": "FINRA-barred \"ALFRED RODRIGUEZ\"; different name and person."
+	bill_gates: rejected: Q4912157:                                                   "Billy Bates, baseball player born 1963."
+	boris_nikolic: rejected: Q115276076:                                              "yente merges the right Wikidata item with me-gov-39e3b23600bae5bff0ae1cee4c568b8ce17326fe, a Montenegrin tourism official, so the record shows a false PEP position."
+	brad_edwards: rejected: "us-fed-excl-brad-edward-joseph-15241-pittsburgh":        "HHS/SAM exclusion for \"Brad Edward Joseph\", a Pittsburgh chiropractor; not the Florida attorney."
+	brunel: notes: ["Earlier run: cz-person \"Jean-Luc Tuzes\" (score 0.71), not Jean-Luc Brunel."]
+	epstein: rejected: "us-finra-jeffrey-r-epstein":                              "FINRA action against \"JEFFREY R. EPSTEIN\"; Jeffrey E. Epstein is Q2904131."
+	gordon_brown: rejected: Q3110844:                                             "Gord Brown, Canadian MP; Gordon Brown is Q10648."
+	honeycomb: rejected: "NK-Poq3A5s28W42jiYD6bPeQv":                             "Honeycomb Portal LLC (FINRA/SEC); not Steve Cohen's Honeycomb fund."
+	janusz_banasiak: rejected: Q97665614:                                         "Janusz Basiak, Polish politician born 1938."
+	juan_alessi: rejected: "br-pep-92020a0707bd109a0f80cacbfa6711fe5275a4cc":     "Brazilian PEP \"JUAN ALEX TESTONI\"; not Epstein's house manager."
+	leon_botstein: rejected: Q16105285:                                           "David Bornstein, Australian politician."
+	marie_villafana: rejected: Q69898508:                                         "Mari Carmen Maeztu, Spanish politician."
+	martin_nowak: rejected: "pl-wanted-04d1be47a2547de9e2d61e1dfb2bc13b93a103ee": "Polish wanted list, \"NOWAK MARCIN\" born 1987; not the Harvard professor."
+	philippe_laffont: rejected: Q65587193:                                        "Frédéric Laffont, French politician."
+	richard_branson: rejected: "usplum-6a84238ab637bd0effbcb649c5f342737667b657": "Plum Book entry for Richard Brandon, CFTC CFO."
+	robert_maxwell: rejected: {
+		Q333246:  "Robert Sheckley, sci-fi author. The right Maxwell is Q333468, not in the civic index."
+		Q2743288: "Kenneth Maxwell, historian."
+	}
+	sarah_ferguson: rejected: Q16728956:                                      "Sarah Ferguson, Jersey politician; the Duchess of York is Q55720."
+	sarah_kellen: rejected: "us-fed-excl-sarah-da-salvia-keller-33186-miami": "HHS/SAM exclusion for \"SARAH DA SALVIA KELLER\"; different person."
+	sergey_brin: rejected: Q120855335:                                        "\"Birin Sergej Yurevich\", Wagner PMC member born 1991; Sergey Brin is Q92764."
+	stephen_hawking: rejected: Q7326327:                                      "Richard Hawkins, Bishop of Crediton."
+	steve_cohen: rejected: Q512330:                                           "Steve Cohen, US congressman; Steven A. Cohen is Q590212."
+	trump: rejected: Q3713655:                                                "Donald Trump Jr.; Donald Trump is Q22686."
+}
