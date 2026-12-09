@@ -172,7 +172,7 @@ _sources: {
 		role:        ["evidence", "id_overlay"]
 		status:      "active"
 		licence:     "public court records; CourtListener bulk data under Public Domain Mark 1.0 (help/api/bulk-data). API terms (ToS last modified 2026-07-29) name no data licence and bar FCRA-type eligibility uses (checked 2026-12-09)"
-		description: "CourtListener — 6 cases, 7 entity IDs. API v4 needs a token. Needs re-sweep for new filings (habeas, grand jury unsealing) and the 2026 cases: Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight (ADR-008)."
+		description: "CourtListener — re-swept 2026-12-09 (ticket 25, `just courtlistener`): 11 dockets incl. the 2026 cases (Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight; ADR-008), 17 key filings in courtlistener_documents.cue, docket IDs on 8 party entities, plus 6 legacy opinion clusters. API v4 needs a token (COURTLISTENER_TOKEN)."
 	}
 
 	// Sources added 2026-12-09 (see docs/sources/README.md). Not yet
