@@ -1,5 +1,7 @@
 # Task: Schema.org Submission
 
+Status: needs-info — blocked on a publication decision: the GitHub repo is private and GitHub Pages is gone (2026-12-09); there is no public site to publish from.
+
 ## Goal
 Submit unify-graph JSON-LD context and dataset schema to Schema.org community group for standardization and interoperability feedback. Contribute vocabulary extensions if needed.
 
