@@ -6,7 +6,9 @@
 //
 // Lifecycle: pending → promoted | rejected | excluded. Rejected and excluded
 // records stay so the sweep keeps them suppressed; it re-raises one only when
-// it gains a new independent extraction (ADR-006).
+// it gains a new independent extraction or a new document (ADR-006). The
+// sweep implements the first half only: it re-raises on a new extraction
+// source; re-raising on a new document is not implemented yet (ticket 17).
 //
 // extractions vs leads (ADR-009, ADR-011): `extractions` holds sources that
 // count toward ADR-004 rule 2: the candidate feed epstein_exposed (slug),
