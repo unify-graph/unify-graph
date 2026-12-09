@@ -103,4 +103,52 @@ _decisions: {
 		related: {"ADR-001": true, "ADR-004": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
 	}
+
+	d006: core.#Decision & {
+		id:      "ADR-006"
+		title:   "Source onboarding, candidate lifecycle, and roles for SRC-012..021"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "The December 2026 refresh adds ten registered sources (SRC-012..021, catalogued in docs/sources/README.md) on top of eleven existing ones, and the candidate feeds produce thousands of unmatched names. Without a fixed onboarding bar and a persistent candidate record, each refresh would re-review the same names and new sources could change the graph before their terms or provenance are known."
+		decision: """
+			Onboarding: before a source's first sweep may change the graph, it needs (1) a .kb/sources.cue entry with role, status (active|defunct), licence and URL; (2) a #DataSource enum value; (3) an external_ids key if its role includes ID overlay; (4) a sweep script that emits ADR-001 provenance and writes its overlay to a file; (5) terms that allow redistributing what we store. Store IDs and short citations, never full text.
+			Candidates live in .kb/candidates.cue (package kb, outside the published graph) with status pending|promoted|rejected|excluded and a one-line reason. Rejected and excluded candidates stay suppressed. A sweep re-raises one only when it gains a new independent extraction or a new document.
+			Each refresh reviews at most 20 candidates, ranked by cross-source count and then doc count.
+			Only candidate feeds (SRC-003, SRC-004) raise candidates. Evidence sources, DugganUSA included, corroborate a candidate and count as an extraction under ADR-004. A name found only in an evidence source can be added by a human, under the same rule.
+			A fourth role, mirror: a mirror adds no citations or IDs. It only records alternate locations and snapshots for existing #Documents and flags documents removed from the original.
+			Roles: SRC-012 Palm Beach Clerk, SRC-014 Maxwell appeal, SRC-015 DOJ OPR/OIG, SRC-016 Senate Finance, SRC-020 MuckRock: evidence. SRC-013 Doe v. US: evidence + CourtListener ID overlay. SRC-017 USVI probate: evidence, deferred. SRC-018 FAA registry: evidence + N-number ID overlay for Aircraft entities only. SRC-019 SEC EDGAR: evidence + CIK ID overlay for organisations. SRC-021 Internet Archive/DocumentCloud: mirror. OpenCorporates (not yet registered): ID overlay for organisations only, never a candidate feed.
+			"""
+		rationale: "A fixed onboarding bar keeps provenance (ADR-001) and licensing checked once per source rather than per sweep. Persisting rejections makes review effort cumulative. The review cap keeps each refresh finishable. Restricting who may raise candidates stops dockets and corporate registries from flooding the queue with lawyers and directors. The mirror role keeps a second copy of SRC-001 from double-counting evidence."
+		consequences: [
+			"New #Candidate schema and .kb/candidates.cue",
+			"#DataSource enum gains values for SRC-012..021 as each is onboarded",
+			"external_ids gains faa (N-number) and sec_cik keys",
+			"#Document gains optional mirror fields (alternate URL, snapshot date, removed_from_origin)",
+			"Merge worktree-epstein-source-catalog before adding role/status fields to sources.cue",
+		]
+		related: {"ADR-001": true, "ADR-004": true, "ADR-005": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
+
+	d007: core.#Decision & {
+		id:      "ADR-007"
+		title:   "Undocumented entities are allowed and visibly tracked"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "ADR-004 rule 3 required a promoted candidate's connection to be backed by a registered document. Only 14 documents are registered, and on 2026-12-09 112 of the 135 existing entities had no evidence key resolving to a registered document (3 had no evidence at all). Requiring a document would block almost every promotion until the #Document backfill lands, while the entity itself may be well established by independent extractions."
+		decision: """
+			ADR-004 rule 3 becomes: at least 1 connection to an existing entity. The connection is staged in connection_details at confidence "low" (ADR-005) until a registered document backs it. Rules 1, 2 and 4 and the excluded classes are unchanged. This applies to people and organisations alike.
+			Whether an entity is documented is derived, never hand-set: an entity is documented when at least one of its evidence keys resolves to a registered #Document. CUE computes it and exports it with each entity.
+			Undocumented entities are visible and filterable: the D3 views draw them distinctly, the entity panel says so, a filter can hide or show them, and the validation report lists them as a gap (not an error).
+			"""
+		rationale: "A derived flag cannot drift from the document registry. Showing the state openly keeps the graph honest about how well each entity is sourced without blocking curation on the backfill. Keeping the connection requirement keeps new entities attached to the investigation."
+		consequences: [
+			"ADR-004 rule 3 amended as above",
+			"validate.cue/exports.cue compute a per-entity documented flag; a new undocumented_entities report section",
+			"Site: distinct styling, panel note, and a documented/undocumented filter in every view that lists entities",
+			"Expected starting state: 112/135 undocumented until the DugganUSA #Document backfill (ADR-005)",
+		]
+		related: {"ADR-004": true, "ADR-005": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
 }

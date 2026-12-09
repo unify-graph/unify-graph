@@ -27,6 +27,10 @@ _Avoid_: source, reference, mention
 **Dangling citation**:
 An evidence citation whose document is not registered.
 
+**Documented entity**:
+An entity with at least one evidence citation that resolves to a registered document. An **undocumented entity** has none, and is still part of the graph.
+_Avoid_: verified, confirmed, sourced
+
 ## Intake
 
 **Source**:
@@ -47,7 +51,11 @@ A source's contribution limited to external identifiers on existing entities.
 _Avoid_: enrichment (too broad)
 
 **Candidate feed**:
-A source allowed to propose new entities.
+A source allowed to propose new entities. Other sources may only corroborate.
+
+**Mirror**:
+A source that holds copies of another source's documents. It adds no facts, only alternate locations and removal signals.
+_Avoid_: backup, archive (when meaning the role)
 
 **Sweep**:
 One run of matching a source against the graph's entities and aliases.
