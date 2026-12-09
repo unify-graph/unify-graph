@@ -22,3 +22,17 @@ Blocked by: —
 ## Done when
 
 A cited markdown file exists in the repo and is linked here under `## Answer`.
+
+## Answer
+
+[`docs/epstein-primary-sources-2026-research.md`](../../../epstein-primary-sources-2026-research.md)
+(researched 2026-12-09). The full source list is in [`docs/sources/README.md`](../../../sources/README.md),
+and SRC-012..021 were added to `.kb/sources.cue`.
+
+- No new DOJ data set since 2026-04-25. New material came from House Oversight (transcripts,
+  a majority report on 11-10), Senate Finance (Wyden report, 08-04), new 2026 CourtListener
+  cases, rhowardstone v6 (11-22) and rhowardstone/doj-rescan (09-14).
+- epsteininvestigation.org (SRC-002) was retired in late May 2026, not moved. The sweep now
+  reads the Wayback capture from 2026-02-15.
+- rhowardstone (SRC-004) is now CC BY-NC-SA 4.0. This conflicts with the CC BY 4.0 declared
+  for the site, so it needs a decision before v6 data is used.

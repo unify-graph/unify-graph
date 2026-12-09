@@ -1,0 +1,61 @@
+# Source catalog
+
+**Updated:** 2026-12-09
+
+Every external source unify-graph uses or is considering. The typed registry is
+[`.kb/sources.cue`](../../.kb/sources.cue): each row's `SRC-` id points to its entry there.
+Add a source to both places.
+
+Findings on what changed between 2026-04-25 and 2026-12-09 go in
+[`docs/epstein-primary-sources-2026-research.md`](../epstein-primary-sources-2026-research.md).
+That note is on branch `worktree-agent-a0085b509e89a305f`, so the link works once both branches are merged.
+
+New sources the note found that aren't registered yet: the Oversight majority report
+(2026-11-10), rhowardstone v6 (SQLite, 2026-11-22), the rhowardstone/doj-rescan hash
+manifest (2026-09-14), and the new 2026 cases (Phang v. Blanche, New Mexico v. DOJ,
+Doe v. FirstBank Puerto Rico, Black v. House Oversight).
+
+## Already integrated
+
+| SRC | Source | Entry point | Format | Access | Repo hooks |
+|---|---|---|---|---|---|
+| 001 | DOJ Epstein Files Transparency Act data sets | https://www.justice.gov/epstein/doj-disclosures | PDF / OCR | Bulk download by data set | `documents.cue` |
+| 002 | epsteininvestigation.org entity export | https://www.epsteininvestigation.org/api/download/entities | CSV | **Retired** in late May 2026, not moved. All API paths return a 308 redirect to `/`. The last copy is a Wayback capture from 2026-02-15 (`20260215114518id_`), which the sweep now reads | `scripts/epstein_archive_sweep.py`, `epstein_archive_ids.cue` |
+| 003 | Epstein Exposed | https://epsteinexposed.com/api-docs | JSON | API, no auth | none |
+| 004 | rhowardstone/Epstein-research-data | https://github.com/rhowardstone/Epstein-research-data | CSV, SQLite (v6) | Git clone / raw files / releases. **Licence: CC BY-NC-SA 4.0**, no longer public domain. **Internal use OK; publish IDs only** (ADR-009): v6 is a lead, and published facts need a non-NC extraction or a primary document | `scripts/rhowardstone_merge.py`, `rhowardstone_ids.cue` |
+| 005 | House Oversight Committee releases | https://oversight.house.gov/ | PDF | Per-release downloads | none |
+| 006 | Unsealed grand jury transcripts: SDNY 2019, Maxwell 2020, FL 2005/2007 | various courts | PDF | Per-document | none |
+| 007 | DugganUSA EFTA API | (DugganUSA) | JSON | API | `duggan_evidence.cue` |
+| 008 | OpenSanctions (self-hosted yente) | local yente stack | JSON | API. **Non-commercial** data: internal use OK; publish IDs only (ADR-009) | `opensanctions_ids.cue` |
+| 009 | LittleSis | littlesis.org API | JSON | API | `scripts/littlesis_enrich.py`, `littlesis_ids.cue` |
+| 010 | Wikidata | SPARQL endpoint | JSON | API | `scripts/wikidata_*.py`, `wikidata_bio.cue` |
+| 011 | CourtListener | https://www.courtlistener.com/api/rest/v4/ | JSON | REST API (token) | `courtlistener_ids.cue` |
+
+The [research note](../epstein-primary-sources-2026-research.md) covers SRC-001, 002 and
+004 to 006, CourtListener dockets (011), and the FBI vault (vault.fbi.gov) and US Virgin
+Islands releases. It also covers SRC-012, 013, 016, 018 and 021 below.
+
+## Candidates
+
+These are not integrated yet. The entry points are from memory and their status between
+April and December 2026 is **unconfirmed** until the research note says otherwise.
+
+| SRC | Source | Why it matters | Entry point | Format | Access | Priority |
+|---|---|---|---|---|---|---|
+| 012 | Palm Beach County Clerk | The court released the 2006 state grand jury records in 2024. The clerk holds the official copy of the FL material in SRC-006. | https://www.mypalmbeachclerk.com/ | PDF | Per-document | **now** |
+| 013 | Doe v. United States, S.D. Fla. 9:08-cv-80736 | The victims' lawsuit over the 2008 non-prosecution deal. It names prosecutors and lawyers. | CourtListener/RECAP | JSON + PDF | CourtListener API | **now** |
+| 014 | Maxwell appeal: 2nd Circuit and Supreme Court | Appeal orders and any later records about her sentence or custody | CourtListener | JSON + PDF | CourtListener API | later |
+| 015 | DOJ OPR report (2020) and DOJ OIG report (2023) | Official findings on the deal and the jail death that name officials | https://www.justice.gov/opr, https://oig.justice.gov/ | PDF | Single documents | later |
+| 016 | Senate Finance Committee (Wyden) | Treasury suspicious-activity report and bank-record findings that touch the financial organizations | https://www.finance.senate.gov/ | PDF | Press releases | **now** |
+| 017 | USVI Superior Court probate and estate filings | Estate payouts, the co-executors (Indyke, Kahn), the victims' compensation fund | USVI Superior Court | PDF | Mostly offline | later |
+| 018 | FAA aircraft registry | Who owned the aircraft and when (N908JE, N212JE and others); supports the flight-log edges | https://registry.faa.gov/database/ReleasableAircraft.zip | CSV in ZIP | Bulk download | **now** |
+| 019 | SEC EDGAR | Filings for financial organizations already in the graph | https://www.sec.gov/edgar | JSON | Full API | later |
+| 020 | MuckRock | FOIA results from the FBI and Bureau of Prisons that never reach the FBI vault | https://www.muckrock.com/ | PDF | Website and API | later |
+| 021 | Internet Archive / DocumentCloud mirrors of SRC-001 | Fallback copies if DOJ replaces or removes files, and a way to see what changed | https://web.archive.org/cdx/search/cdx, DocumentCloud API | JSON | APIs | **now** |
+
+## Adding a source
+
+1. Add an `srcNNN: ext.#SourceFile & {…}` entry to `.kb/sources.cue` and check it:
+   `cd .kb && mise exec -- cue vet -c=false .`
+2. Add a row to this file under **Candidates**, and move it to **Already integrated** once a
+   script or `*_ids.cue` file uses it.
