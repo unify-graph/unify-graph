@@ -24,7 +24,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 16 | [Epstein Exposed v2 export](issues/16-exposed-v2-export.md) | task | done | 11 |
 | 17 | [Candidate sweep](issues/17-candidate-sweep.md) | task | ready-for-agent | 11, 15, 16 |
 | 18 | [First promotion review](issues/18-first-promotion-review.md) | task | ready-for-human | 12, 17 |
-| 19 | [House Oversight sweep](issues/19-house-oversight-sweep.md) | task | ready-for-agent | 10, 11, 13 |
+| 19 | [House Oversight sweep](issues/19-house-oversight-sweep.md) | task | done | 10, 11, 13 |
 | 20 | [Grand jury transcript list](issues/20-grand-jury-transcript-list.md) | task | ready-for-agent | 10, 13 |
 | 21 | [DOJ rescan mirror](issues/21-doj-rescan-mirror.md) | task | done | 09, 10, 13 |
 | 22 | [FAA registry overlay](issues/22-faa-registry-overlay.md) | task | done | 09, 10 |
@@ -32,3 +32,8 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 24 | [Senate Finance citations](issues/24-senate-finance-citations.md) | task | ready-for-agent | 09, 10, 13 |
 | 25 | [CourtListener re-sweep](issues/25-courtlistener-resweep.md) | task | ready-for-agent | 09, 13 |
 | 26 | [Verify source licences](issues/26-verify-source-licences.md) | research | done | — |
+| 27 | [Oversight estate load file](issues/27-oversight-estate-load-file.md) | task | needs-triage | 19 |
+| 28 | [Document registry single source](issues/28-document-registry-single-source.md) | task | ready-for-agent | — |
+| 29 | [Littlesis read review file](issues/29-littlesis-read-review-file.md) | task | ready-for-agent | — |
+| 30 | [Review suggested aliases](issues/30-review-suggested-aliases.md) | task | ready-for-human | — |
+| 31 | [Site filter recompute](issues/31-site-filter-recompute.md) | task | needs-triage | 14 |
