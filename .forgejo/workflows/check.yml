@@ -1,0 +1,51 @@
+name: Check
+
+# Same steps as `just check`: vet, kb-vet, build, check-counts.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  # "latest" resolves to the current release tag; set e.g. v0.18.0 to pin one run.
+  CUE_VERSION: "latest"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CUE
+        run: |
+          set -eu
+          tag="$CUE_VERSION"
+          if [ "$tag" = "latest" ]; then
+            url=$(curl -sSLo /dev/null -w '%{url_effective}' https://github.com/cue-lang/cue/releases/latest)
+            tag="${url##*/}"
+          fi
+          echo "Installing CUE $tag"
+          mkdir -p "$HOME/.local/bin"
+          curl -sSfL "https://github.com/cue-lang/cue/releases/download/${tag}/cue_${tag}_linux_amd64.tar.gz" | tar xz -C "$HOME/.local/bin" cue
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install just
+        run: curl -sSf https://just.systems/install.sh | bash -s -- --to "$HOME/.local/bin"
+
+      - name: Python venv for build.sh analysis
+        run: |
+          if python3 -m venv .venv 2>/dev/null; then
+            .venv/bin/pip install -q -r requirements.txt
+          else
+            echo "python3 venv unavailable; build.sh will skip the NetworkX/TOON/FtM steps"
+          fi
+
+      - name: Versions
+        run: |
+          cue version
+          just --version
+
+      - run: just vet
+      - run: just kb-vet
+      - run: just build
+      - run: just check-counts
