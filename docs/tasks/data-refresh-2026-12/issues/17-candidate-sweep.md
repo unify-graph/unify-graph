@@ -37,3 +37,7 @@ Don't implement until these are settled under ticket 03 Comments:
 
 1. Protected exclusions (victims not publicly self-identified, minors) are committed only as a salted hash. The name and salt go in a gitignored local file; add it to `.gitignore`.
 2. rhowardstone v6 is a **lead**, not an extraction. Record it in a `leads` field, not in `extractions`, and don't count it toward ADR-004 rule 2.
+
+### 2026-12-09 — reopened (ADR-011)
+
+The first sweep (branch `ticket/17-candidate-sweep`, 637490d) found 0 candidates with 2 extractions and committed names in plain text. It is **not merged**. Rework per ADR-011: corroboration from held document text plus a bounded DugganUSA query, extractions filled on human nominations, and hashes by default for every candidate not verified as a public figure.

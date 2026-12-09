@@ -231,4 +231,26 @@ _decisions: {
 		related: {"ADR-009": true, "ADR-006": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
 	}
+
+	d011: core.#Decision & {
+		id:      "ADR-011"
+		title:   "Candidate corroboration from held documents; unverified candidate names committed only as hashes"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "Ticket 17's first sweep produced 1,930 candidates and none with the two independent extractions ADR-004 rule 2 requires. ADR-009 makes rhowardstone v6 a lead, DugganUSA was not queried, and the four human nominations were not given their Epstein Exposed slugs. The committed .kb/candidates.cue also carried sweep-raised names in plain text. Only one registry entry was tagged as a victim, so a victim who never self-identified could appear by name in a committed file."
+		decision: """
+			Corroboration (ADR-004 rule 2): besides candidate feeds, an extraction may come from (1) a registered document in the graph whose own text names the candidate, read from the sweeps' gitignored text caches (House Oversight transcripts and report, Senate Finance report, CourtListener filings, grand jury transcripts); and (2) a DugganUSA name search, bounded to the top 100 pending candidates by Exposed document count, recording EFTA IDs only (facts, ADR-010). Each such extraction records its document ID. rhowardstone v6 stays a lead.
+			Human nominations: the sweep may fill extractions (not status) on human-nominated candidates.
+			Privacy: a sweep-raised candidate is committed in plain text only if the source itself marks the person as a public figure or role holder (e.g. Exposed category, a named role in a public record) or a human has verified public self-identification. Every other candidate is committed only under its salted key_hash. The plain name and salt stay in the gitignored .kb/candidates.local.cue. Promotion review (ticket 18) reads names locally.
+			"""
+		rationale: "Documents we already hold are independent of the candidate feeds and are primary records, so they are the strongest corroboration available. A bounded DugganUSA query adds coverage without a bulk sweep. Hashing by default is the only safe setting when victim status cannot be reliably detected from the data, and costs reviewers nothing because names stay available locally."
+		consequences: [
+			"Amends ADR-004 rule 2's sources and ADR-006's candidate record; ADR-009 unchanged",
+			"candidate_sweep.py gains document-text corroboration and a bounded DugganUSA query",
+			"Committed candidates.cue holds mostly hashes; candidateQueue shows names only when the local file is present",
+			"Ticket 17 reworked before merge; its earlier branch with plain names is not merged",
+		]
+		related: {"ADR-004": true, "ADR-006": true, "ADR-009": true, "ADR-010": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
 }
