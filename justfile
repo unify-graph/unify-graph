@@ -118,6 +118,10 @@ wikidata:
 exposed *ARGS:
     python3 -I scripts/epstein_exposed_sweep.py {{ARGS}}
 
+# Candidate sweep (ticket 17, ADR-011): Exposed + rhowardstone + held document text (+ DugganUSA with --duggan) -> .kb/candidates.cue
+candidates *ARGS:
+    python3 -I scripts/candidate_sweep.py {{ARGS}}
+
 # Unit tests for the reconcile review policy
 reconcile-test:
     cd scripts && python3 -m unittest test_reconcile_common
