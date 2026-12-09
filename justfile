@@ -2,6 +2,43 @@
 
 yente_compose := "deploy/yente/compose.yml"
 
+# CUE is installed only through mise. Run it via `mise exec --` when mise exists,
+# so recipes (and the git hook) work outside a mise-activated shell; CI has no
+# mise and uses the cue on PATH.
+mx := `command -v mise >/dev/null 2>&1 && echo "mise exec --" || true`
+
+# Validate the CUE model
+vet:
+    {{mx}} cue vet ./...
+
+# Validate the .kb knowledge-base module (separate CUE module, non-concrete allowed)
+kb-vet:
+    cd .kb && {{mx}} cue vet -c=false .
+
+# Export CUE to site/data and run the Python analysis (build.sh)
+build:
+    {{mx}} ./build.sh
+
+# Check the counts quoted in docs/site against the graph
+check-counts:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -f scripts/check_counts.py ]; then
+        echo "check-counts: scripts/check_counts.py not found" >&2
+        exit 1
+    fi
+    python3 -I scripts/check_counts.py
+
+# Everything CI runs: vet, kb-vet, build, check-counts
+check: vet kb-vet build check-counts
+
+# Fast checks for the pre-commit hook
+check-fast: vet kb-vet
+
+# Use the tracked hooks in scripts/hooks (pre-commit runs check-fast)
+install-hooks:
+    git config core.hooksPath scripts/hooks
+
 # Start self-hosted OpenSanctions yente (ES 9 + yente, civic manifest)
 yente-up:
     podman-compose -f {{yente_compose}} up -d
