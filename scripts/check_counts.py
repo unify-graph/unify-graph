@@ -10,9 +10,10 @@ Ground truth comes from a single `cue export` of the repo root. Every figure
 found in the scanned files ends up in exactly one bucket:
 
   checked   tied to a metric below; a mismatch is an error (exit 1)
-  warned    a figure the CUE data can't produce (NetworkX output, or the
-            evidence-coverage figures that tickets 12/14 are redefining);
-            printed with file:line, never fails the run
+  warned    a figure the CUE data can't produce (NetworkX output), or a
+            percentage on an evidence line (the retired evidence_coverage_pct;
+            quote the documented share instead); printed with file:line,
+            never fails the run
   ignored   not about this graph (other projects' sizes, date ranges);
             counted in the summary, listed with -v
 
@@ -29,6 +30,13 @@ Metrics (all from CUE):
                         from Epstein
   beyond_hop1           total_reachable - hop_0 - hop_1 (entities reached
                         only through an intermediary)
+  documented            entities whose derived `documented` flag is true
+                        (ADR-007: an evidence key resolves to a registered
+                        document)
+  documents             registered documents, len(documents)
+  duggan_docs           registered documents generated from DugganUSA
+                        citations (documents_generated.cue, source
+                        "DOJ EFTA via DugganUSA"); stubs, not reviewed
 
 In site/index.html, figures wrapped in <span data-count="KEY">N</span> are
 filled at runtime from site/data/*.json; this script checks the literal
@@ -55,6 +63,9 @@ CUE_EXPR = """{
   n_wikidata: len([for k, e in entities if e.external_ids.wikidata != _|_ {k}])
   n_sole: analysis.sole_connectors.count
   reach: analysis.hop_distance.from_epstein.reachability
+  n_documented: len([for k, e in entities if e.documented {k}])
+  n_documents: len(documents)
+  n_duggan_docs: len([for k, d in documents if d.source == "DOJ EFTA via DugganUSA" {k}])
 }"""
 
 
@@ -85,6 +96,9 @@ def load_metrics():
         "sole_connector_pairs": d["n_sole"],
         "hop1_pct": round(100 * r["hop_1"] / total) if total else 0,
         "beyond_hop1": total - r["hop_0"] - r["hop_1"],
+        "documented": d["n_documented"],
+        "documents": d["n_documents"],
+        "duggan_docs": d["n_duggan_docs"],
     }
 
 
@@ -103,20 +117,22 @@ CHECK_RULES = [
     r"(?P<sole_connector_pairs>\d+) cluster pairs depend on a single",
     r"(?P<hop1_pct>\d+)% of entities are 1 hop away",
     r"connect the remaining (?P<beyond_hop1>\d+)",
+    r"(?P<documented>\d+)/(?P<entities>\d+) entities (?:are )?documented",
+    r"(?P<duggan_docs>\d+) of (?:the )?(?P<documents>\d+) registered documents",
 ]
 
-TICKET14 = ("evidence coverage: report.summary.evidence_coverage_pct counts "
-            "dangling evidence keys; tickets 12/14 replace it with the documented "
-            "share. Not checked until then")
+EVIDENCE_PCT = ("evidence percentage: report.summary.evidence_coverage_pct "
+                "counts dangling evidence keys and is not published (ticket 14); "
+                "quote the documented share (metric `documented`) instead")
 NETWORKX = ("NetworkX output (scripts/analyze.py -> site/data/networkx.json), "
             "not computable from CUE")
 
 # Warned figures: (regex, reason). The whole match is reported.
 # A "(?i)evidence" line filter applies to percentages: any percentage on a line
-# that talks about evidence is the coverage figure tickets 12/14 own.
+# that talks about evidence is probably the retired coverage figure.
 EVIDENCE_LINE = re.compile(r"evidence", re.I)
 WARN_RULES = [
-    (r"\b\d+(?:\.\d+)?%", TICKET14),
+    (r"\b\d+(?:\.\d+)?%", EVIDENCE_PCT),
     (r"\b\d+/\d+ entities (?:structurally belong|mismatch)", NETWORKX),
     (r"\b\d+ communities", NETWORKX),
     (r"Community \d+ alone spans \d+ entities across \d+ clusters", NETWORKX),
@@ -133,7 +149,8 @@ IGNORE_RULES = [
 CATCH_ALL = re.compile(
     r"\b\d+/\d+\b"
     r"|\b\d[\d,]*\s+(?:hand-curated\s+|curated\s+|manual\s+)?"
-    r"(?:entities|connections|clusters|communities|QIDs|cluster pairs|nodes)\b"
+    r"(?:entities|connections|clusters|communities|QIDs|cluster pairs|nodes|"
+    r"(?:registered\s+)?documents)\b"
     r"|\b\d+(?:\.\d+)?% of entities"
 )
 DATA_COUNT = re.compile(r'data-count="(?P<key>\w+)">(?P<val>\d+)<')
@@ -207,7 +224,7 @@ def scan(metrics):
                         taken.append(m.span())
                         ignored.append(f"{rel}:{n}: {m.group(0)!r} ({reason})")
             for rule, reason in WARN_RULES:
-                if reason is TICKET14 and not EVIDENCE_LINE.search(line):
+                if reason is EVIDENCE_PCT and not EVIDENCE_LINE.search(line):
                     continue
                 for m in re.finditer(rule, line):
                     if not overlaps(m.span(), taken):
