@@ -47,3 +47,6 @@ __pycache__/
 
 # FAA registry ZIP + extract (untrusted; scripts/faa_registry.py)
 .cache/
+
+# Private correspondence drafts: keep outside the repo (a private directory outside the repo)
+*outreach-draft*.md
