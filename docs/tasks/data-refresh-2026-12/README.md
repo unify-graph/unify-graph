@@ -19,7 +19,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 11 | [Aliases and matching](issues/11-aliases-and-matching.md) | task | done | 10 |
 | 12 | [Derived documented flag](issues/12-derived-documented-flag.md) | task | done | — |
 | 13 | [DugganUSA document backfill](issues/13-duggan-document-backfill.md) | task | done | 10 |
-| 14 | [Site undocumented filter](issues/14-site-undocumented-filter.md) | task | ready-for-agent | 12, 13 |
+| 14 | [Site undocumented filter](issues/14-site-undocumented-filter.md) | task | done | 12, 13 |
 | 15 | [Candidate record](issues/15-candidate-record.md) | task | done | — |
 | 16 | [Epstein Exposed v2 export](issues/16-exposed-v2-export.md) | task | done | 11 |
 | 17 | [Candidate sweep](issues/17-candidate-sweep.md) | task | ready-for-agent | 11, 15, 16 |
