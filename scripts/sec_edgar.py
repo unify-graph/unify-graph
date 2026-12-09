@@ -39,8 +39,9 @@ Responses are cached under .cache/sec/ (gitignored), keyed by query or CIK.
 --offline uses only the cache (Wikidata P5531 included) and fails on a miss.
 --out-dir writes sec_ids.cue there instead (dry run).
 
-Usage: just sec [--offline] [--out-dir DIR]
-       (or: SEC_USER_AGENT=... python3 -I scripts/sec_edgar.py ...)
+Usage: just sec [--out-dir DIR]
+       (or: SEC_USER_AGENT=... python3 -I scripts/sec_edgar.py [--out-dir DIR])
+       python3 -I scripts/sec_edgar.py --offline [--out-dir DIR]   (cache only, no sec.env)
 """
 import argparse
 import json
