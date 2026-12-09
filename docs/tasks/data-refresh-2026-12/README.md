@@ -30,7 +30,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 22 | [FAA registry overlay](issues/22-faa-registry-overlay.md) | task | done | 09, 10 |
 | 23 | [SEC EDGAR overlay](issues/23-sec-edgar-overlay.md) | task | done | 09, 10 |
 | 24 | [Senate Finance citations](issues/24-senate-finance-citations.md) | task | done | 09, 10, 13 |
-| 25 | [CourtListener re-sweep](issues/25-courtlistener-resweep.md) | task | ready-for-agent | 09, 13 |
+| 25 | [CourtListener re-sweep](issues/25-courtlistener-resweep.md) | task | done | 09, 13 |
 | 26 | [Verify source licences](issues/26-verify-source-licences.md) | research | done | — |
 | 27 | [Oversight estate load file](issues/27-oversight-estate-load-file.md) | task | needs-triage | 19 |
 | 28 | [Document registry single source](issues/28-document-registry-single-source.md) | task | done | — |

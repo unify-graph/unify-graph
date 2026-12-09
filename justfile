@@ -147,3 +147,21 @@ sec *ARGS:
         exit 1
     fi
     python3 -I scripts/sec_edgar.py {{ARGS}}
+
+# The token comes only from COURTLISTENER_TOKEN in a local env file outside the repo
+# (mode 600, outside the repo). Responses are cached in .cache/courtlistener/.
+# CourtListener re-sweep (SRC-011/013/014; writes courtlistener_{ids,documents,evidence}.cue)
+courtlistener *ARGS:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    env_file="$HOME/.config/unify-graph/courtlistener.env"
+    if [ ! -r "$env_file" ]; then
+        echo "courtlistener: $env_file not found; create it (chmod 600) with COURTLISTENER_TOKEN=<token>" >&2
+        exit 1
+    fi
+    set -a; . "$env_file"; set +a
+    if [ -z "${COURTLISTENER_TOKEN:-}" ]; then
+        echo "courtlistener: COURTLISTENER_TOKEN is not set in $env_file" >&2
+        exit 1
+    fi
+    python3 -I scripts/courtlistener_sweep.py {{ARGS}}
