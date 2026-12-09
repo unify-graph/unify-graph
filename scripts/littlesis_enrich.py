@@ -165,8 +165,17 @@ def main():
             results = search_all_names(entity)
             time.sleep(RATE_LIMIT_SECONDS)
 
-            # Shared matcher: name + aliases, no top-1 on ties
-            best_match, ratio, competing = _match.best_result(entity, results)
+            # An ID already in littlesis_ids.cue is kept (same policy as the
+            # reconcile scripts). Otherwise the shared matcher picks: name +
+            # aliases, no top-1 on ties (LittleSis lists namesakes, e.g. two
+            # "Donald Trump" records).
+            current = str((entity.get("external_ids") or {}).get("littlesis") or "")
+            if current:
+                kept = [r for r in results if str(r.get("id")) == current]
+                best_match = kept[0] if kept else {"id": current, "name": name}
+                ratio, competing = 1.0, []
+            else:
+                best_match, ratio, competing = _match.best_result(entity, results)
             if not best_match:
                 no_match.append(key)
                 print(f"AMBIGUOUS {competing}" if competing else "NO MATCH")
