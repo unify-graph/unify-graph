@@ -22,11 +22,11 @@ Doe v. FirstBank Puerto Rico, Black v. House Oversight).
 | 001 | DOJ Epstein Files Transparency Act data sets | https://www.justice.gov/epstein/doj-disclosures | PDF / OCR | Bulk download by data set | `documents.cue` |
 | 002 | epsteininvestigation.org entity export | https://www.epsteininvestigation.org/api/download/entities | CSV | **Retired** in late May 2026, not moved. All API paths return a 308 redirect to `/`. The last copy is a Wayback capture from 2026-02-15 (`20260215114518id_`), which the sweep now reads | `scripts/epstein_archive_sweep.py`, `epstein_archive_ids.cue` |
 | 003 | Epstein Exposed | https://epsteinexposed.com/api-docs | JSON | API, no auth | none |
-| 004 | rhowardstone/Epstein-research-data | https://github.com/rhowardstone/Epstein-research-data | CSV, SQLite (v6) | Git clone / raw files / releases. **Licence: CC BY-NC-SA 4.0**, no longer public domain. **Leads only:** v6 data isn't imported; new entities and connections must cite the primary DOJ or court document (decided 2026-12-09) | `scripts/rhowardstone_merge.py`, `rhowardstone_ids.cue` |
+| 004 | rhowardstone/Epstein-research-data | https://github.com/rhowardstone/Epstein-research-data | CSV, SQLite (v6) | Git clone / raw files / releases. **Licence: CC BY-NC-SA 4.0**, no longer public domain. **Internal use OK; publish IDs only** (ADR-009): v6 is a lead, and published facts need a non-NC extraction or a primary document | `scripts/rhowardstone_merge.py`, `rhowardstone_ids.cue` |
 | 005 | House Oversight Committee releases | https://oversight.house.gov/ | PDF | Per-release downloads | none |
 | 006 | Unsealed grand jury transcripts: SDNY 2019, Maxwell 2020, FL 2005/2007 | various courts | PDF | Per-document | none |
 | 007 | DugganUSA EFTA API | (DugganUSA) | JSON | API | `duggan_evidence.cue` |
-| 008 | OpenSanctions (self-hosted yente) | local yente stack | JSON | API | `opensanctions_ids.cue` |
+| 008 | OpenSanctions (self-hosted yente) | local yente stack | JSON | API. **Non-commercial** data: internal use OK; publish IDs only (ADR-009) | `opensanctions_ids.cue` |
 | 009 | LittleSis | littlesis.org API | JSON | API | `scripts/littlesis_enrich.py`, `littlesis_ids.cue` |
 | 010 | Wikidata | SPARQL endpoint | JSON | API | `scripts/wikidata_*.py`, `wikidata_bio.cue` |
 | 011 | CourtListener | https://www.courtlistener.com/api/rest/v4/ | JSON | REST API (token) | `courtlistener_ids.cue` |

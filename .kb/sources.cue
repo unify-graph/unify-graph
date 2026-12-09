@@ -34,7 +34,7 @@ _sources: {
 		file:        "https://github.com/rhowardstone/Epstein-research-data"
 		format:      "csv"
 		origin:      "rhowardstone"
-		description: "Structured forensic analysis of 218GB DOJ release — 524 entities, 2,096 connections (v3.0 counts). Licence now CC BY-NC-SA 4.0 (LICENSE file, checked 2026-12-09), not public domain: attribution, non-commercial, share-alike. v6 (2026-11-22) has 1,614 persons. Decision 2026-12-09: v6 is used only as a list of leads; each new entity or connection must cite a primary DOJ or court document, so the published graph stays CC BY 4.0. v3.0-era IDs stay. A request to relicense is in a private file."
+		description: "Structured forensic analysis of 218GB DOJ release — 524 entities, 2,096 connections (v3.0 counts). Licence now CC BY-NC-SA 4.0 (LICENSE file, checked 2026-12-09), not public domain: attribution, non-commercial, share-alike. v6 (2026-11-22) has 1,614 persons. Internal use OK; publish IDs only (ADR-009, 2026-12-09): only bare IDs plus attribution are published, and the site stays CC BY 4.0. v6 is a lead, not an extraction: published facts must rest on a non-NC extraction or a primary DOJ or court document. v3.0-era IDs stay. A request to relicense is in a private file."
 	}
 
 	src005: ext.#SourceFile & {
@@ -66,7 +66,7 @@ _sources: {
 		file:        "opensanctions-yente"
 		format:      "json"
 		origin:      "opensanctions"
-		description: "OpenSanctions via self-hosted yente — 64/132 matched. Needs re-sweep post-Transparency Act."
+		description: "OpenSanctions via self-hosted yente — 64/132 matched. Needs re-sweep post-Transparency Act. Data is non-commercial (civic manifest). Internal use OK; publish IDs only (ADR-009, 2026-12-09)."
 	}
 
 	src009: ext.#SourceFile & {
