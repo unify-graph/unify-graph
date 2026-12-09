@@ -71,7 +71,7 @@ _documented: {
 
 // Attach the derived flag to every entity, so `cue export -e entities`
 // and every projection over `entities` carry it.
-entities: [Name=string]: documented: _documented[Name]
+entities: [string]~(Name,_): documented: _documented[Name]
 
 _undocumentedEntities: [
 	for ename, e in entities

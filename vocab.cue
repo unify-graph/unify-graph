@@ -224,10 +224,10 @@ import "list"
 // ═══════════════════════════════════════════════════════════════
 
 #Network: {
-	entities:  {[Name=string]: #Entity & {id: Name}}
-	documents: {[ID=string]: #Document & {doc_id: ID}}
-	flows:     {[ID=string]: #Flow & {id: ID}}
-	events:    {[ID=string]: #Event & {id: ID}}
+	entities:  {[string]~(Name,_): #Entity & {id: Name}}
+	documents: {[string]~(ID,_): #Document & {doc_id: ID}}
+	flows:     {[string]~(ID,_): #Flow & {id: ID}}
+	events:    {[string]~(ID,_): #Event & {id: ID}}
 }
 
 // ═══════════════════════════════════════════════════════════════

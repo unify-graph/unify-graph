@@ -5,12 +5,13 @@ import "quicue.ca/kg/ext@v0"
 
 // #Source extends the vendored ext.#SourceFile (a closed definition) with the
 // intake fields from ADR-005, ADR-006, ADR-008 and ADR-009. Embedding keeps the
-// result closed, so a misspelt field is still rejected. Don't edit the vendored
+// result closed, so a misspelt field is still rejected. (v0.18: the `...` after the
+// embed opens ext.#SourceFile; #Source itself is a definition and stays closed.) Don't edit the vendored
 // kg types; add fields here.
 #SourceRole: "id_overlay" | "evidence" | "candidate_feed" | "mirror"
 
 #Source: {
-	ext.#SourceFile
+	ext.#SourceFile...
 
 	// What the source may contribute (GLOSSARY: source role). At least one.
 	role: [#SourceRole, ...#SourceRole]
