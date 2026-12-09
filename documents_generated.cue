@@ -1,0 +1,293 @@
+// DugganUSA #Document stubs (ADR-005). GENERATED; do not edit.
+// Regenerate: mise exec -- python3 scripts/duggan_sweep.py --offline
+// Source: EFTA IDs cited in duggan_evidence.cue. documents.cue stays
+// authoritative: IDs registered there get only `mentions` here.
+// Stubs: 284 (282 new, 2 hand-registered)
+package creeps
+
+documents: {
+	"EFTA00007097": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {bear_stearns: true}}
+	"EFTA00007582": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {alberto_gonzales: true}}
+	"EFTA00008870": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {naomi_campbell: true}}
+	"EFTA00009859": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {mark_epstein: true}}
+	"EFTA00009865": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {sigrid_mccawley: true}}
+	"EFTA00009966": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {harvard_university: true}}
+	"EFTA00010136": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {acosta: true}}
+	"EFTA00010240": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {jack_scarola: true}}
+	"EFTA00010243": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {mar_a_lago: true}}
+	"EFTA00010249": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brunel: true}}
+	"EFTA00010305": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {kushner: true, michael_milken: true}}
+	"EFTA00010710": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {apollo: true, josh_harris: true, kushner: true, robert_mueller: true}}
+	"EFTA00010724": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {kushner: true}}
+	"EFTA00010819": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {blockchain_capital: true}}
+	"EFTA00011074": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {josh_harris: true}}
+	"EFTA00011084": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {josh_harris: true}}
+	"EFTA00013440": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {bill_barr: true}}
+	"EFTA00013605": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {dershowitz: true}}
+	"EFTA00013635": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {chelsea_clinton: true, richard_branson: true, sergey_brin: true, steve_cohen: true}}
+	"EFTA00013640": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {george_mitchell: true, kevin_spacey: true}}
+	"EFTA00013834": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {dershowitz: true}}
+	"EFTA00014033": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {jack_scarola: true}}
+	"EFTA00014067": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {brad_edwards: true}}
+	"EFTA00014073": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brad_edwards: true}}
+	"EFTA00014133": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {paul_cassell: true}}
+	"EFTA00014164": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {mort_zuckerman: true}}
+	"EFTA00014526": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {l_brands: true}}
+	"EFTA00014652": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brad_edwards: true}}
+	"EFTA00015286": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {bill_clinton: true}}
+	"EFTA00015560": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {paul_cassell: true}}
+	"EFTA00015687": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {bill_barr: true}}
+	"EFTA00016311": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {jack_scarola: true}}
+	"EFTA00016732": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {trump: true}}
+	"EFTA00016800": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {victoria_secret: true}}
+	"EFTA00017070": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {virginia_giuffre: true}}
+	"EFTA00018147": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {james_comey: true}}
+	"EFTA00018180": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {adriana_ross: true}}
+	"EFTA00018441": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {stephen_hawking: true, steven_pinker: true}}
+	"EFTA00018466": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {stephen_hawking: true}}
+	"EFTA00018632": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {george_stephanopoulos: true}}
+	"EFTA00019755": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {bank_of_america: true}}
+	"EFTA00020167": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {citibank: true}}
+	"EFTA00020171": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {wells_fargo: true}}
+	"EFTA00020322": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {laura_menninger: true}}
+	"EFTA00020515": {mentions: {cantor_fitzgerald: true}}
+	"EFTA00020535": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {harvey_weinstein: true}}
+	"EFTA00020596": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {katie_couric: true}}
+	"EFTA00020711": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {marie_villafana: true}}
+	"EFTA00020911": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brunel: true}}
+	"EFTA00020923": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {bill_gates: true}}
+	"EFTA00021073": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {virginia_giuffre: true}}
+	"EFTA00021202": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {melania_trump: true, steve_cohen: true}}
+	"EFTA00021294": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {mark_epstein: true}}
+	"EFTA00022059": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {prince_andrew: true}}
+	"EFTA00022133": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {george_mitchell: true}}
+	"EFTA00022363": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {ubs: true}}
+	"EFTA00022364": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {maxwell: true}}
+	"EFTA00022365": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {maxwell: true}}
+	"EFTA00022367": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {ubs: true}}
+	"EFTA00022383": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {ubs: true}}
+	"EFTA00023021": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {mark_epstein: true}}
+	"EFTA00023409": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {prince_andrew: true}}
+	"EFTA00024275": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {naomi_campbell: true}}
+	"EFTA00026723": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {clinton_foundation: true, l_brands: true}}
+	"EFTA00027019": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {blockchain_capital: true, blockstream: true, rothschild_geneva: true, valar_ventures: true}}
+	"EFTA00027442": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {prince_andrew: true}}
+	"EFTA00028039": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {juan_alessi: true}}
+	"EFTA00028292": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {james_comey: true}}
+	"EFTA00028594": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {bill_richardson: true}}
+	"EFTA00028716": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {trump: true}}
+	"EFTA00029435": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {jes_staley: true}}
+	"EFTA00029524": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {chelsea_clinton: true}}
+	"EFTA00030021": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {laura_menninger: true}}
+	"EFTA00030419": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {maxwell: true}}
+	"EFTA00030938": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {bill_gates: true}}
+	"EFTA00031733": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {reid_hoffman: true}}
+	"EFTA00031936": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {mort_zuckerman: true}}
+	"EFTA00032341": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {donald_barr: true}}
+	"EFTA00032417": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {melania_trump: true}}
+	"EFTA00032459": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {elon_musk: true}}
+	"EFTA00032465": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {laura_menninger: true}}
+	"EFTA00032518": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {clinton_foundation: true, valar_ventures: true}}
+	"EFTA00032642": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {robert_mueller: true}}
+	"EFTA00032932": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {robert_mueller: true}}
+	"EFTA00035412": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {mcc_manhattan: true}}
+	"EFTA00036037": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {mcc_manhattan: true}}
+	"EFTA00036067": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {mcc_manhattan: true}}
+	"EFTA00037125": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {bill_clinton: true}}
+	"EFTA00037126": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {bill_clinton: true}}
+	"EFTA00037129": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {elon_musk: true}}
+	"EFTA00037157": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {adam_back: true}}
+	"EFTA00037161": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {adam_back: true}}
+	"EFTA00037176": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {peter_mandelson: true}}
+	"EFTA00037679": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {lolita_express: true}}
+	"EFTA00037790": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {juan_alessi: true}}
+	"EFTA00038980": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {robert_maxwell: true}}
+	"EFTA00039421": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {alberto_gonzales: true}}
+	"EFTA00040089": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {adriana_ross: true, nadia_marcinkova: true, sarah_kellen: true}}
+	"EFTA01265180": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {bank_of_america: true}}
+	"EFTA01265225": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {citibank: true}}
+	"EFTA01265245": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {citibank: true}}
+	"EFTA01266268": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {kathryn_ruemmler: true}}
+	"EFTA01266278": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {kathryn_ruemmler: true}}
+	"EFTA01273257": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {terramar: true}}
+	"EFTA01279501": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {wells_fargo: true}}
+	"EFTA01279505": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {wells_fargo: true}}
+	"EFTA01279842": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {morgan_stanley: true}}
+	"EFTA01282012": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {deutsche_bank: true}}
+	"EFTA01282015": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {deutsche_bank: true}}
+	"EFTA01282018": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {nadia_marcinkova: true}}
+	"EFTA01282041": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {butterfly_trust: true}}
+	"EFTA01282282": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {butterfly_trust: true}}
+	"EFTA01282292": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {butterfly_trust: true}}
+	"EFTA01282376": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {deutsche_bank: true}}
+	"EFTA01284548": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {mc2_agency: true}}
+	"EFTA01285141": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {kyara: true}}
+	"EFTA01286529": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {kyara: true}}
+	"EFTA01287458": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {gratitude_america: true}}
+	"EFTA01287619": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {honeycomb: true}}
+	"EFTA01287877": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {kyara: true}}
+	"EFTA01288136": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {honeycomb: true}}
+	"EFTA01288327": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {honeycomb: true}}
+	"EFTA01295154": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {gratitude_america: true}}
+	"EFTA01295770": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {richard_branson: true}}
+	"EFTA01296684": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {dalton_school: true}}
+	"EFTA01296860": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {dalton_school: true, george_stephanopoulos: true, katie_couric: true, sarah_ferguson: true}}
+	"EFTA01297066": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {bart_stephens: true, dalton_school: true, sarah_ferguson: true}}
+	"EFTA01297081": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {southern_trust: true}}
+	"EFTA01297125": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {katie_couric: true, sarah_ferguson: true}}
+	"EFTA01297437": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {alberto_gonzales: true, gratitude_america: true, tony_blair: true}}
+	"EFTA01297785": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {trump: true}}
+	"EFTA01298152": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {southern_trust: true}}
+	"EFTA01298391": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {southern_trust: true}}
+	"EFTA01299334": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {lolita_express: true}}
+	"EFTA01299337": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {lolita_express: true}}
+	"EFTA01299580": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {glenn_dubin: true}}
+	"EFTA01300143": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {jes_staley: true}}
+	"EFTA01300284": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {gordon_brown: true}}
+	"EFTA01300331": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {bill_gates: true}}
+	"EFTA01300353": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {tony_blair: true}}
+	"EFTA01300433": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {obama: true}}
+	"EFTA01300468": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {obama: true}}
+	"EFTA01300502": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {tom_pritzker: true}}
+	"EFTA01301206": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {barclays: true}}
+	"EFTA01304453": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {naomi_campbell: true}}
+	"EFTA01311028": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {sarah_kellen: true}}
+	"EFTA01311727": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brock_pierce: true}}
+	"EFTA01313724": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {casey_wasserman: true}}
+	"EFTA01313738": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {brock_pierce: true}}
+	"EFTA01314029": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {wexner: true}}
+	"EFTA01314827": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {emmy_taylor: true}}
+	"EFTA01315473": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {adriana_ross: true}}
+	"EFTA01315570": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {richard_branson: true}}
+	"EFTA01317840": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {casey_wasserman: true}}
+	"EFTA01318259": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {wexner: true}}
+	"EFTA01319106": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {emmy_taylor: true}}
+	"EFTA01319582": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {wexner: true}}
+	"EFTA01325031": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {marie_villafana: true}}
+	"EFTA01325051": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {marie_villafana: true}}
+	"EFTA01326054": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {alfredo_rodriguez: true}}
+	"EFTA01326080": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {alfredo_rodriguez: true}}
+	"EFTA01333242": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {dershowitz: true}}
+	"EFTA01333681": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {nadia_marcinkova: true, sarah_kellen: true}}
+	"EFTA01334040": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brock_pierce: true, casey_wasserman: true, kevin_spacey: true}}
+	"EFTA01334055": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {kevin_spacey: true}}
+	"EFTA01334058": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brett_ratner: true}}
+	"EFTA01334067": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {mort_zuckerman: true}}
+	"EFTA01340455": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {virginia_giuffre: true}}
+	"EFTA01344075": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {hsbc: true}}
+	"EFTA01344106": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {hsbc: true}}
+	"EFTA01344220": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {bart_stephens: true}}
+	"EFTA01344336": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {hsbc: true}}
+	"EFTA01346062": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {tony_blair: true}}
+	"EFTA01458789": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {bart_stephens: true}}
+	"EFTA01463036": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {coatue_management: true}}
+	"EFTA01463058": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {coatue_management: true}}
+	"EFTA01463144": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {coatue_management: true}}
+	"EFTA01477506": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {morgan_stanley: true}}
+	"EFTA01479853": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {emmy_taylor: true}}
+	"EFTA01483486": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {barclays: true}}
+	"EFTA01483636": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {barclays: true}}
+	"EFTA01483667": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {mc2_agency: true}}
+	"EFTA01488889": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {goldman_sachs: true}}
+	"EFTA01489619": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {goldman_sachs: true}}
+	"EFTA01490113": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {goldman_sachs: true}}
+	"EFTA01492256": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {financial_trust: true}}
+	"EFTA01492257": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {financial_trust: true}}
+	"EFTA01492258": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {financial_trust: true}}
+	"EFTA01500707": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {marvin_minsky: true}}
+	"EFTA01500794": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {couq_foundation: true}}
+	"EFTA01500847": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {couq_foundation: true}}
+	"EFTA01500867": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {couq_foundation: true}}
+	"EFTA01511635": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brett_ratner: true}}
+	"EFTA01511679": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {liquid_funding: true}}
+	"EFTA01511781": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {liquid_funding: true}}
+	"EFTA01517939": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {terramar: true}}
+	"EFTA01522191": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {cantor_fitzgerald: true}}
+	"EFTA01522783": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {cantor_fitzgerald: true}}
+	"EFTA01548501": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {marvin_minsky: true}}
+	"EFTA01556184": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {liquid_funding: true}}
+	"EFTA01557220": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {morgan_stanley: true}}
+	"EFTA01578922": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {marvin_minsky: true}}
+	"EFTA01579713": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {terramar: true}}
+	"EFTA01580480": {description: "EFTA document cited by DugganUSA", doc_type: "financial_record", source: "DOJ EFTA via DugganUSA", mentions: {mc2_agency: true}}
+	"EFTA01581710": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {highbridge_capital: true}}
+	"EFTA01581713": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {glenn_dubin: true}}
+	"EFTA01581731": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {glenn_dubin: true}}
+	"EFTA01581816": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {credit_suisse: true}}
+	"EFTA01581818": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {credit_suisse: true}}
+	"EFTA01581819": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {credit_suisse: true}}
+	"EFTA01581851": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {highbridge_capital: true}}
+	"EFTA01581856": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {highbridge_capital: true}}
+	"EFTA01582819": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {jp_morgan: true}}
+	"EFTA01582826": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {robert_maxwell: true}}
+	"EFTA01582836": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {robert_maxwell: true}}
+	"EFTA01584902": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {jp_morgan: true}}
+	"EFTA01584905": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {jp_morgan: true}}
+	"EFTA01738841": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {palantir: true}}
+	"EFTA01738851": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {leon_botstein: true}}
+	"EFTA01738856": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {reid_hoffman: true}}
+	"EFTA01738859": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {peter_mandelson: true}}
+	"EFTA01738862": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {peter_mandelson: true}}
+	"EFTA01922996": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {ehud_barak: true}}
+	"EFTA01923788": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {boris_nikolic: true}}
+	"EFTA01923839": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {joichi_ito: true}}
+	"EFTA01923848": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {joichi_ito: true}}
+	"EFTA01924763": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {ehud_barak: true}}
+	"EFTA01924767": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {boris_nikolic: true}}
+	"EFTA02214630": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {janusz_banasiak: true}}
+	"EFTA02215166": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {lawrence_krauss: true}}
+	"EFTA02215417": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {rothschild_geneva: true}}
+	"EFTA02215706": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {eva_dubin: true}}
+	"EFTA02215878": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {eva_dubin: true}}
+	"EFTA02218296": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {peter_thiel: true}}
+	"EFTA02218488": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {philippe_laffont: true}}
+	"EFTA02218503": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {philippe_laffont: true}}
+	"EFTA02218754": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {peter_thiel: true}}
+	"EFTA02219414": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {philippe_laffont: true}}
+	"EFTA02220396": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {andrew_farkas: true}}
+	"EFTA02220447": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {andrew_farkas: true}}
+	"EFTA02220973": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {joichi_ito: true}}
+	"EFTA02222354": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {brett_ratner: true}}
+	"EFTA02222910": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {tom_pritzker: true}}
+	"EFTA02223183": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {leon_botstein: true}}
+	"EFTA02223525": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {janusz_banasiak: true}}
+	"EFTA02223742": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {kathryn_ruemmler: true}}
+	"EFTA02224006": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {peggy_siegal: true}}
+	"EFTA02224091": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {lawrence_krauss: true}}
+	"EFTA02224414": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {peggy_siegal: true}}
+	"EFTA02224439": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {andrew_farkas: true}}
+	"EFTA02225097": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {woody_allen: true}}
+	"EFTA02225120": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {woody_allen: true}}
+	"EFTA02225125": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {seth_lloyd: true}}
+	"EFTA02225325": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {woody_allen: true}}
+	"EFTA02225716": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {seth_lloyd: true}}
+	"EFTA02225726": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {seth_lloyd: true}}
+	"EFTA02225841": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {leon_botstein: true}}
+	"EFTA02226976": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {eva_dubin: true}}
+	"EFTA02227924": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {janusz_banasiak: true}}
+	"EFTA02228655": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {lawrence_krauss: true}}
+	"EFTA02229607": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {howard_lutnick: true}}
+	"EFTA02229720": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {howard_lutnick: true}}
+	"EFTA02229793": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {tom_pritzker: true}}
+	"EFTA02229831": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {ken_starr: true}}
+	"EFTA02229881": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {howard_lutnick: true}}
+	"EFTA02229905": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {peter_thiel: true}}
+	"EFTA02230065": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {peggy_siegal: true}}
+	"EFTA02230144": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {ken_starr: true}}
+	"EFTA02230151": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {ken_starr: true}}
+	"EFTA02233990": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {larry_summers: true}}
+	"EFTA02234529": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {ehud_barak: true}}
+	"EFTA02234530": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {martin_nowak: true}}
+	"EFTA02234771": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {gordon_brown: true}}
+	"EFTA02237347": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {martin_nowak: true}}
+	"EFTA02237368": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {martin_nowak: true}}
+	"EFTA02237584": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {larry_summers: true}}
+	"EFTA02238386": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {larry_summers: true}}
+	"EFTA02238650": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {reid_hoffman: true}}
+	"EFTA02239084": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {jeff_bezos: true, sergey_brin: true}}
+	"EFTA02730265": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {boris_nikolic: true}}
+	"EFTA02730996": {mentions: {apollo: true}}
+	"EFTA02731018": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {apollo: true}}
+	"EFTA02731226": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {victoria_secret: true}}
+	"EFTA02731420": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {george_mitchell: true}}
+}
