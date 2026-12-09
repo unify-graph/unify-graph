@@ -18,23 +18,25 @@ Oversight) under SRC-011 (ADR-008).
 
 Each registry entry also records its `role` (`id_overlay`, `evidence`, `candidate_feed`,
 `mirror`), `status` (`active` or `defunct`), `licence`, and an `attribution` line where
-one is owed (ADR-005, ADR-006, ADR-009).
+one is owed (ADR-005, ADR-006, ADR-009). The licences of SRC-002, 007, 008, 009, 011, 020
+and 022 were checked on 2026-12-09; the citations are in
+[`docs/source-licences-2026-12-research.md`](../source-licences-2026-12-research.md).
 
 ## Already integrated
 
 | SRC | Source | Entry point | Format | Access | Repo hooks |
 |---|---|---|---|---|---|
 | 001 | DOJ Epstein Files Transparency Act data sets | https://www.justice.gov/epstein/doj-disclosures | PDF / OCR | Bulk download by data set | `documents.cue` |
-| 002 | epsteininvestigation.org entity export | https://www.epsteininvestigation.org/api/download/entities | CSV | **Retired** in late May 2026, not moved. All API paths return a 308 redirect to `/`. The last copy is a Wayback capture from 2026-02-15 (`20260215114518id_`), which the sweep now reads | `scripts/epstein_archive_sweep.py`, `epstein_archive_ids.cue` |
+| 002 | epsteininvestigation.org entity export | https://www.epsteininvestigation.org/api/download/entities | CSV | **Retired** in late May 2026, not moved. All API paths return a 308 redirect to `/`. The last copy is a Wayback capture from 2026-02-15 (`20260215114518id_`), which the sweep now reads. **Licence:** none named; its own terms allowed use for research, journalism or any lawful purpose with attribution, so the frozen IDs stay, credited | `scripts/epstein_archive_sweep.py`, `epstein_archive_ids.cue` |
 | 003 | Epstein Exposed | https://epsteinexposed.com/api-docs | JSON | API, no auth | none |
 | 004 | rhowardstone/Epstein-research-data | https://github.com/rhowardstone/Epstein-research-data | CSV, SQLite (v6) | Git clone / raw files / releases. **Licence: CC BY-NC-SA 4.0**, no longer public domain. **Internal use OK; publish IDs only** (ADR-009): v6 is a lead, and published facts need a non-NC extraction or a primary document | `scripts/rhowardstone_merge.py`, `rhowardstone_ids.cue` |
 | 005 | House Oversight Committee releases | https://oversight.house.gov/ | PDF | Per-release downloads | none |
 | 006 | Unsealed grand jury transcripts: SDNY 2019, Maxwell 2020, FL 2005/2007 | various courts | PDF | Per-document | none |
-| 007 | DugganUSA EFTA API | (DugganUSA) | JSON | API | `duggan_evidence.cue` |
-| 008 | OpenSanctions (self-hosted yente) | local yente stack | JSON | API. **Non-commercial** data: internal use OK; publish IDs only (ADR-009) | `opensanctions_ids.cue` |
-| 009 | LittleSis | littlesis.org API | JSON | API | `scripts/littlesis_enrich.py`, `littlesis_ids.cue` |
+| 007 | DugganUSA EFTA API | https://analytics.dugganusa.com/api/v1/search | JSON | API. **Licence unverified:** only draft terms exist and they bar passing the data on. EFTA IDs are DOJ's and stay publishable; DugganUSA doc-type labels await a maintainer decision (ticket 26) | `duggan_evidence.cue` |
+| 008 | OpenSanctions (self-hosted yente) | local yente stack | JSON | API. **CC BY-NC 4.0** data: internal use OK; publish IDs only (ADR-009) | `opensanctions_ids.cue` |
+| 009 | LittleSis | littlesis.org API | JSON | API. **CC BY-SA 4.0**: publish bare IDs only, since properties would trigger ShareAlike | `scripts/littlesis_enrich.py`, `littlesis_ids.cue` |
 | 010 | Wikidata | SPARQL endpoint | JSON | API | `scripts/wikidata_*.py`, `wikidata_bio.cue` |
-| 011 | CourtListener | https://www.courtlistener.com/api/rest/v4/ | JSON | REST API (token) | `courtlistener_ids.cue` |
+| 011 | CourtListener | https://www.courtlistener.com/api/rest/v4/ | JSON | REST API (token). Court records are public domain; bulk data is under the **Public Domain Mark 1.0**. The ToS bar FCRA-type uses | `courtlistener_ids.cue` |
 
 The [research note](../epstein-primary-sources-2026-research.md) covers SRC-001, 002 and
 004 to 006, CourtListener dockets (011), and the FBI vault (vault.fbi.gov) and US Virgin
@@ -55,9 +57,9 @@ April and December 2026 is **unconfirmed** until the research note says otherwis
 | 017 | USVI Superior Court probate and estate filings | Estate payouts, the co-executors (Indyke, Kahn), the victims' compensation fund | USVI Superior Court | PDF | Mostly offline | later |
 | 018 | FAA aircraft registry | Who owned the aircraft and when (N908JE, N212JE and others); supports the flight-log edges | https://registry.faa.gov/database/ReleasableAircraft.zip | CSV in ZIP | Bulk download | **now** |
 | 019 | SEC EDGAR | Filings for financial organizations already in the graph | https://www.sec.gov/edgar | JSON | Full API | later |
-| 020 | MuckRock | FOIA results from the FBI and Bureau of Prisons that never reach the FBI vault | https://www.muckrock.com/ | PDF | Website and API | later |
+| 020 | MuckRock | FOIA results from the FBI and Bureau of Prisons that never reach the FBI vault | https://www.muckrock.com/ | PDF | Website and API. FOIA releases are US government works, but the **ToS bar commercial and derivative use and data mining**; MuckRock's own metadata is not publishable | later |
 | 021 | Internet Archive / DocumentCloud mirrors of SRC-001 | Fallback copies if DOJ replaces or removes files, and a way to see what changed | https://web.archive.org/cdx/search/cdx, DocumentCloud API | JSON | APIs | **now** |
-| 022 | rhowardstone/doj-rescan SHA-256 manifest of justice.gov (mirror) | Baseline for DOJ change detection: per-file status, size, SHA-256 and Last-Modified for 1,393,164 files | https://github.com/rhowardstone/doj-rescan/releases/tag/hashes-2026-09-14 | CSV.gz | GitHub release asset. Licence unverified | **now** |
+| 022 | rhowardstone/doj-rescan SHA-256 manifest of justice.gov (mirror) | Baseline for DOJ change detection: per-file status, size, SHA-256 and Last-Modified for 1,393,164 files | https://github.com/rhowardstone/doj-rescan/releases/tag/hashes-2026-09-14 | CSV.gz | GitHub release asset. **No licence declared** (not CC BY-NC-SA); publishing hashes awaits a maintainer decision (ticket 26) | **now** |
 
 ## Adding a source
 
