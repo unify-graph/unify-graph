@@ -2,20 +2,22 @@
 """Match unify-graph entities against rhowardstone/Epstein-research-data.
 
 Downloads the persons_registry.json from the GitHub repo (~1,500 identified
-individuals), matches against our 132 entities, and emits a CUE overlay with
-rhowardstone slug IDs.
+individuals), matches our entities on name + aliases (scripts/_match.py),
+and emits a CUE overlay with rhowardstone slug IDs.
 
 Usage:
   python3 scripts/rhowardstone_merge.py             # emit CUE to stdout
   python3 scripts/rhowardstone_merge.py --dry-run    # preview matches only
 """
-import difflib
 import json
 import subprocess
 import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _match  # noqa: E402
 
 REGISTRY_URL = (
     "https://raw.githubusercontent.com/rhowardstone/"
@@ -46,108 +48,59 @@ def fetch_registry():
 
 
 def load_local_entities():
-    """Run cue export to get our entity list, return list of node dicts."""
+    """Load entities (name + aliases) live from CUE."""
     try:
-        result = subprocess.run(
-            ["cue", "export", "-e", "graph.nodes", "./..."],
-            capture_output=True, text=True, timeout=30,
-            cwd=str(Path(__file__).resolve().parent.parent),
-        )
-        if result.returncode != 0:
-            print(f"ERROR: cue export failed:\n{result.stderr}",
-                  file=sys.stderr)
-            sys.exit(1)
-        return json.loads(result.stdout)
+        return _match.load_entities()
     except FileNotFoundError:
         print("ERROR: 'cue' command not found. Install CUE first.",
               file=sys.stderr)
         sys.exit(1)
-    except subprocess.TimeoutExpired:
-        print("ERROR: cue export timed out after 30s.", file=sys.stderr)
+    except subprocess.CalledProcessError as e:
+        print(f"ERROR: cue export failed:\n{e.stderr}", file=sys.stderr)
         sys.exit(1)
 
 
-def normalize(name):
-    """Lowercase, strip whitespace for comparison."""
-    return " ".join(name.lower().split())
+def _redacted(name):
+    """Redacted entries like "(b) (6)"."""
+    return name.startswith("(") and ")" in name
 
 
-def match_entities(local_nodes, registry):
-    """Match local entities against registry entries.
+def match_entities(local_entities, registry):
+    """Match local entities (name + aliases) against registry entries
+    (name + aliases) with the shared matcher (scripts/_match.py).
 
     Returns:
         matches: list of (entity_id, entity_name, slug, registry_name, method)
-        unmatched_local: list of (entity_id, entity_name)
+        unmatched_local: list of (entity_id, entity_name, competing names)
         unmatched_registry: list of registry entries not matched
     """
-    # Build lookup tables from registry
-    reg_by_norm = {}        # normalized name -> registry entry
-    reg_by_alias = {}       # normalized alias -> registry entry
-    for entry in registry:
-        name = entry.get("name", "")
-        slug = entry.get("slug", "")
-        if not name or not slug:
-            continue
-        # Skip redacted entries like "(b) (6)"
-        if name.startswith("(") and ")" in name:
-            continue
-
-        norm = normalize(name)
-        reg_by_norm[norm] = entry
-
-        for alias in entry.get("aliases", []) or []:
-            alias_norm = normalize(alias)
-            if alias_norm:
-                reg_by_alias[alias_norm] = entry
-
-    # All registry names for fuzzy matching
-    reg_names = list(reg_by_norm.keys())
+    usable = [e for e in registry
+              if e.get("name") and e.get("slug") and not _redacted(e["name"])]
+    matcher = _match.Matcher(
+        usable, lambda e: [e["name"]] + list(e.get("aliases") or []),
+        ident=lambda e: e["slug"])
+    res = matcher.match_entities(local_entities)
 
     matches = []
-    unmatched_local = []
     matched_slugs = set()
+    for eid, m in res.matches.items():
+        method = m.method
+        if method == "exact" and _match.normalize(m.source_name) != _match.normalize(m.record["name"]):
+            method = "alias"   # matched one of the registry's own aliases
+        if method == "fuzzy":
+            method = f"fuzzy({m.score:.2f})"
+        matches.append((eid, local_entities[eid]["name"], m.record["slug"],
+                        m.record["name"], method))
+        matched_slugs.add(m.record["slug"])
 
-    for node in local_nodes:
-        entity_id = node["id"]
-        entity_name = node["name"]
-        norm_name = normalize(entity_name)
-
-        # Pass 1: exact name match
-        if norm_name in reg_by_norm:
-            entry = reg_by_norm[norm_name]
-            matches.append((entity_id, entity_name, entry["slug"],
-                            entry["name"], "exact"))
-            matched_slugs.add(entry["slug"])
-            continue
-
-        # Pass 2: alias match
-        if norm_name in reg_by_alias:
-            entry = reg_by_alias[norm_name]
-            matches.append((entity_id, entity_name, entry["slug"],
-                            entry["name"], "alias"))
-            matched_slugs.add(entry["slug"])
-            continue
-
-        # Pass 3: fuzzy match against all registry names
-        best_matches = difflib.get_close_matches(
-            norm_name, reg_names, n=1, cutoff=0.85)
-        if best_matches:
-            best = best_matches[0]
-            entry = reg_by_norm[best]
-            ratio = difflib.SequenceMatcher(
-                None, norm_name, best).ratio()
-            matches.append((entity_id, entity_name, entry["slug"],
-                            entry["name"], f"fuzzy({ratio:.2f})"))
-            matched_slugs.add(entry["slug"])
-            continue
-
-        unmatched_local.append((entity_id, entity_name))
+    unmatched_local = [(eid, local_entities[eid]["name"], res.ambiguous.get(eid))
+                       for eid in res.unmatched]
 
     # Find unmatched registry entries (for discovery)
     unmatched_registry = [
         e for e in registry
         if e.get("slug") and e["slug"] not in matched_slugs
-        and not (e.get("name", "").startswith("(") and ")" in e.get("name", ""))
+        and not _redacted(e.get("name", ""))
     ]
 
     return matches, unmatched_local, unmatched_registry
@@ -182,8 +135,9 @@ def print_summary(matches, unmatched_local, unmatched_registry, local_nodes):
 
     if unmatched_local:
         print(f"\nUnmatched local entities:", file=sys.stderr)
-        for eid, ename in sorted(unmatched_local):
-            print(f"  {eid:<35} {ename}", file=sys.stderr)
+        for eid, ename, competing in sorted(unmatched_local):
+            amb = f"  AMBIGUOUS: {competing}" if competing else ""
+            print(f"  {eid:<35} {ename}{amb}", file=sys.stderr)
 
     # Match methods breakdown
     methods = {}

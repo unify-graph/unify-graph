@@ -2,7 +2,8 @@
 """Match unify-graph entities against the Epstein Exposed API.
 
 Paginates https://epsteinexposed.com/api/v1/persons, matches against
-the 132 entities in unify-graph (exact then fuzzy), and emits a CUE
+the graph's entities on name + aliases (scripts/_match.py: exact, alias,
+then fuzzy; ties are reported as ambiguous, never matched), and emits a CUE
 overlay file to stdout.
 
 Usage:
@@ -12,7 +13,6 @@ Usage:
 API: https://epsteinexposed.com/api/v1/persons
 No authentication required. Rate limit: 100 req/min.
 """
-import difflib
 import json
 import pathlib
 import subprocess
@@ -21,11 +21,13 @@ import time
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import _match  # noqa: E402
+
 API_BASE = "https://epsteinexposed.com/api/v1/persons"
 UA = "unify-graph/1.0 (Epstein network research)"
 PER_PAGE = 100
 RATE_DELAY = 0.7  # seconds between paginated requests
-FUZZY_THRESHOLD = 0.85
 
 
 def fetch_page(page):
@@ -81,75 +83,31 @@ def fetch_all_persons():
 
 
 def load_entities():
-    """Load entity list from CUE export."""
+    """Load entities (name + aliases) live from CUE."""
     try:
-        proc = subprocess.run(
-            ["cue", "export", "-e", "graph.nodes", "./..."],
-            capture_output=True, text=True, timeout=30,
-            cwd=str(pathlib.Path(__file__).resolve().parent.parent),
-        )
-        if proc.returncode != 0:
-            print(f"ERROR: cue export failed:\n{proc.stderr}", file=sys.stderr)
-            sys.exit(1)
-        nodes = json.loads(proc.stdout)
+        return _match.load_entities()
     except FileNotFoundError:
         print("ERROR: 'cue' not found. Is CUE installed?", file=sys.stderr)
         sys.exit(1)
-    except subprocess.TimeoutExpired:
-        print("ERROR: cue export timed out", file=sys.stderr)
+    except subprocess.CalledProcessError as e:
+        print(f"ERROR: cue export failed:\n{e.stderr}", file=sys.stderr)
         sys.exit(1)
-
-    entities = {}
-    for node in nodes:
-        entities[node["id"]] = node["name"]
-    return entities
 
 
 def match_entities(entities, persons):
-    """Match entities to API persons. Returns dict of entity_id -> person."""
-    # Build lookup: lowercase name -> list of persons
-    name_index = {}
-    for p in persons:
-        key = p.get("name", "").strip().lower()
-        if key:
-            name_index.setdefault(key, []).append(p)
+    """Match entities to API persons on name + aliases (scripts/_match.py).
 
-    matches = {}
-    unmatched_ids = set(entities.keys())
-
-    # Pass 1: exact (case-insensitive)
-    for eid, ename in entities.items():
-        normalized = ename.strip().lower()
-        if normalized in name_index:
-            matches[eid] = {
-                "person": name_index[normalized][0],
-                "method": "exact",
-                "score": 1.0,
-            }
-            unmatched_ids.discard(eid)
-
-    # Pass 2: fuzzy on remaining
-    person_names = list(name_index.keys())
-    for eid in list(unmatched_ids):
-        ename = entities[eid].strip().lower()
-        best_match = None
-        best_score = 0.0
-
-        for pname in person_names:
-            score = difflib.SequenceMatcher(None, ename, pname).ratio()
-            if score > best_score:
-                best_score = score
-                best_match = pname
-
-        if best_match and best_score >= FUZZY_THRESHOLD:
-            matches[eid] = {
-                "person": name_index[best_match][0],
-                "method": "fuzzy",
-                "score": best_score,
-            }
-            unmatched_ids.discard(eid)
-
-    return matches, unmatched_ids
+    Returns (matches, unmatched_ids, ambiguous); ambiguous entities are
+    unmatched and list the competing API names.
+    """
+    matcher = _match.Matcher(persons, lambda p: [p.get("name", "")],
+                             ident=lambda p: p.get("slug") or p.get("id"))
+    res = matcher.match_entities(entities)
+    matches = {
+        eid: {"person": m.record, "method": m.method, "score": m.score}
+        for eid, m in res.matches.items()
+    }
+    return matches, set(res.unmatched), res.ambiguous
 
 
 def emit_cue(matches):
@@ -164,25 +122,30 @@ def emit_cue(matches):
         score_note = ""
         if method == "fuzzy":
             score_note = f"  // fuzzy {m['score']:.2f}: \"{person['name']}\""
+        elif method == "alias":
+            score_note = f"  // alias: \"{person['name']}\""
         print(f'\t{eid}: external_ids: epstein_exposed: "{slug}"{score_note}')
     print("}")
 
 
-def print_summary(matches, unmatched_ids, entities, persons):
+def print_summary(matches, unmatched_ids, entities, persons, ambiguous):
     """Print match summary and top untracked persons to stderr."""
     print(f"\n--- Summary ---", file=sys.stderr)
     print(f"Matched:   {len(matches)}/{len(entities)}", file=sys.stderr)
     print(f"Unmatched: {len(unmatched_ids)}/{len(entities)}", file=sys.stderr)
 
     exact = sum(1 for m in matches.values() if m["method"] == "exact")
+    alias = sum(1 for m in matches.values() if m["method"] == "alias")
     fuzzy = sum(1 for m in matches.values() if m["method"] == "fuzzy")
     print(f"  Exact:  {exact}", file=sys.stderr)
+    print(f"  Alias:  {alias}", file=sys.stderr)
     print(f"  Fuzzy:  {fuzzy}", file=sys.stderr)
 
     if unmatched_ids:
         print(f"\nUnmatched entities:", file=sys.stderr)
         for eid in sorted(unmatched_ids):
-            print(f"  - {eid} ({entities[eid]})", file=sys.stderr)
+            amb = f"  AMBIGUOUS: {ambiguous[eid]}" if eid in ambiguous else ""
+            print(f"  - {eid} ({entities[eid]['name']}){amb}", file=sys.stderr)
 
     # Top 10 persons in API that we don't track
     matched_slugs = {m["person"].get("slug") for m in matches.values()}
@@ -213,9 +176,9 @@ def main():
     print(f"  {len(entities)} entities loaded\n", file=sys.stderr)
 
     persons = fetch_all_persons()
-    matches, unmatched_ids = match_entities(entities, persons)
+    matches, unmatched_ids, ambiguous = match_entities(entities, persons)
 
-    print_summary(matches, unmatched_ids, entities, persons)
+    print_summary(matches, unmatched_ids, entities, persons, ambiguous)
 
     if dry_run:
         print("\n--- Dry run: matched entities ---", file=sys.stderr)

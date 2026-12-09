@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _match  # noqa: E402
 import reconcile_common as rc  # noqa: E402
 
 SOURCE = "opensanctions"
@@ -104,7 +105,9 @@ def exact_qid_match(entity: dict, qid: str) -> tuple[Optional[str], Optional[str
 
 
 def name_candidates(entity: dict, schema: str, rejected: set) -> List[dict]:
-    props: Dict[str, List[str]] = {"name": [entity["name"]]}
+    # Name + aliases (scripts/_match.py). Widens the review queue only; the
+    # tie and birth-year flags below still apply to every candidate.
+    props: Dict[str, List[str]] = {"name": _match.entity_names(entity)}
     if entity.get("birth_date") and schema == "Person":
         props["birthDate"] = [entity["birth_date"]]
     resp = _http_json(f"{YENTE}/match/default",

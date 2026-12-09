@@ -2,7 +2,7 @@
 """Epstein Document Archive entity reconciliation.
 
 Downloads the entity CSV from epsteininvestigation.org and matches against
-the 132 entities in unify-graph, emitting a CUE overlay file with archive IDs.
+the graph entities on name + aliases (scripts/_match.py), emitting a CUE overlay file with archive IDs.
 
 Usage:
   python3 scripts/epstein_archive_sweep.py             # emit CUE to stdout
@@ -15,37 +15,28 @@ Source: https://www.epsteininvestigation.org/api/download/entities
   not change. See docs/epstein-primary-sources-2026-research.md.
 """
 import csv
-import difflib
 import gzip
 import io
-import json
 import pathlib
 import subprocess
 import sys
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import _match  # noqa: E402
+
 LIVE_URL = "https://www.epsteininvestigation.org/api/download/entities"  # retired 2026-05
 ARCHIVE_URL = f"https://web.archive.org/web/20260215114518id_/{LIVE_URL}"
 UA = "unify-graph/1.0 (Epstein network research)"
-FUZZY_THRESHOLD = 0.85
 
 
 def load_graph_nodes():
-    """Load entity list from CUE export."""
+    """Load entities (name + aliases) live from CUE."""
     try:
-        result = subprocess.run(
-            ["cue", "export", "-e", "graph.nodes", "./..."],
-            capture_output=True, text=True, check=True,
-            cwd=str(pathlib.Path(__file__).resolve().parent.parent),
-        )
-        nodes = json.loads(result.stdout)
-        return {n["id"]: n["name"] for n in nodes}
+        return _match.load_entities()
     except subprocess.CalledProcessError as e:
         print(f"ERROR: cue export failed: {e.stderr.strip()}", file=sys.stderr)
-        sys.exit(1)
-    except (json.JSONDecodeError, KeyError) as e:
-        print(f"ERROR: failed to parse CUE output: {e}", file=sys.stderr)
         sys.exit(1)
 
 
@@ -120,70 +111,30 @@ def parse_archive_csv(raw_csv):
 
 
 def match_entities(graph_nodes, archive_entries):
-    """Match graph entities against archive entries.
+    """Match graph entities (name + aliases) against archive entries with the
+    shared matcher (scripts/_match.py); ties are left unmatched.
 
     Returns:
       matches: dict of {entity_id: {archive_id, archive_name, method, score}}
       unmatched_graph: list of (entity_id, name) with no match
       unmatched_archive: list of archive entries with no match
     """
-    # Build lookup: lowercase name -> archive entry
-    archive_by_name = {}
-    for entry in archive_entries:
-        key = entry["name"].lower().strip()
-        archive_by_name[key] = entry
-
-    archive_names_lower = list(archive_by_name.keys())
-
+    matcher = _match.Matcher(archive_entries, lambda e: [e["name"]],
+                             ident=lambda e: e.get("id") or e["name"])
+    res = matcher.match_entities(graph_nodes)
     matches = {}
-    matched_archive_names = set()
-
-    # Pass 1: exact match (case-insensitive)
-    for eid, name in sorted(graph_nodes.items()):
-        name_lower = name.lower().strip()
-        if name_lower in archive_by_name:
-            ae = archive_by_name[name_lower]
-            matches[eid] = {
-                "archive_id": ae.get("id", ""),
-                "archive_name": ae["name"],
-                "method": "exact",
-                "score": 1.0,
-                "doc_count": ae.get("doc_count"),
-            }
-            matched_archive_names.add(name_lower)
-
-    # Pass 2: fuzzy match for remaining
-    remaining = {eid: name for eid, name in graph_nodes.items()
-                 if eid not in matches}
-    remaining_archive = [n for n in archive_names_lower
-                         if n not in matched_archive_names]
-
-    for eid, name in sorted(remaining.items()):
-        name_lower = name.lower().strip()
-        best = difflib.get_close_matches(
-            name_lower, remaining_archive, n=1, cutoff=FUZZY_THRESHOLD
-        )
-        if best:
-            match_name = best[0]
-            ae = archive_by_name[match_name]
-            score = difflib.SequenceMatcher(
-                None, name_lower, match_name
-            ).ratio()
-            matches[eid] = {
-                "archive_id": ae.get("id", ""),
-                "archive_name": ae["name"],
-                "method": "fuzzy",
-                "score": round(score, 3),
-                "doc_count": ae.get("doc_count"),
-            }
-            matched_archive_names.add(match_name)
-            remaining_archive.remove(match_name)
-
-    unmatched_graph = [(eid, graph_nodes[eid]) for eid in sorted(graph_nodes)
-                       if eid not in matches]
-    unmatched_archive = [e for e in archive_entries
-                         if e["name"].lower().strip() not in matched_archive_names]
-
+    for eid, m in res.matches.items():
+        ae = m.record
+        matches[eid] = {
+            "archive_id": ae.get("id", ""),
+            "archive_name": ae["name"],
+            "method": m.method,
+            "score": round(m.score, 3),
+            "doc_count": ae.get("doc_count"),
+        }
+    matched = {id(m.record) for m in res.matches.values()}
+    unmatched_graph = [(eid, graph_nodes[eid]["name"]) for eid in res.unmatched]
+    unmatched_archive = [e for e in archive_entries if id(e) not in matched]
     return matches, unmatched_graph, unmatched_archive
 
 
@@ -204,6 +155,8 @@ def emit_cue(matches):
         method_note = ""
         if m["method"] == "fuzzy":
             method_note = f'  // fuzzy {m["score"]:.0%} -> {m["archive_name"]}'
+        elif m["method"] == "alias":
+            method_note = f'  // alias -> {m["archive_name"]}'
         print(f'\t{eid}: external_ids: epstein_archive: "{aid}"{method_note}')
     print("}")
 
@@ -211,10 +164,11 @@ def emit_cue(matches):
 def print_summary(matches, unmatched_graph, unmatched_archive):
     """Print reconciliation summary to stderr."""
     exact = sum(1 for m in matches.values() if m["method"] == "exact")
+    alias = sum(1 for m in matches.values() if m["method"] == "alias")
     fuzzy = sum(1 for m in matches.values() if m["method"] == "fuzzy")
 
     print(f"\n--- Epstein Archive Reconciliation ---", file=sys.stderr)
-    print(f"Matched:   {len(matches)} ({exact} exact, {fuzzy} fuzzy)",
+    print(f"Matched:   {len(matches)} ({exact} exact, {alias} alias, {fuzzy} fuzzy)",
           file=sys.stderr)
     print(f"Unmatched: {len(unmatched_graph)} graph entities",
           file=sys.stderr)

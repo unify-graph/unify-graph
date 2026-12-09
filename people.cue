@@ -135,6 +135,7 @@ entities: {
 
 	prince_andrew: {
 		name: "Andrew Mountbatten-Windsor"
+		aliases: ["Prince Andrew", "Duke of York"]
 		"@type": {Person: true, Allegations: true, GovernmentOfficial: true}
 		cluster: "allegations"
 		mention_count: 441
@@ -433,6 +434,7 @@ entities: {
 
 	ken_starr: {
 		name: "Ken Starr"
+		aliases: ["Kenneth Starr", "Kenneth W. Starr"]
 		"@type": {Person: true, LegalProtection: true}
 		cluster: "legal"
 		mention_count: 57
@@ -845,6 +847,7 @@ entities: {
 
 	steve_cohen: {
 		name: "Steve Cohen"
+		aliases: ["Steven A. Cohen"]
 		"@type": {Person: true, FinancialEnabler: true}
 		cluster: "hedge_fund"
 		mention_count: 746
@@ -886,6 +889,7 @@ entities: {
 
 	virginia_giuffre: {
 		name: "Virginia Giuffre"
+		aliases: ["Virginia Roberts Giuffre", "Virginia Roberts"]
 		"@type": {Person: true, Victim: true}
 		cluster: "victim"
 		mention_count: 289
@@ -923,6 +927,7 @@ entities: {
 
 	eva_dubin: {
 		name: "Eva Dubin"
+		aliases: ["Eva Andersson-Dubin"]
 		"@type": {Person: true}
 		cluster: "allegations"
 		mention_count: 178
@@ -1180,6 +1185,7 @@ entities: {
 
 	pam_bondi: {
 		name:    "Pam Bondi"
+		aliases: ["Pamela Bondi", "Pamela J. Bondi", "Pamela Jo Bondi"]
 		"@type": {Person: true, GovernmentOfficial: true, Politician: true}
 		cluster: "cabinet"
 		role:    "U.S. Attorney General (2025-Apr 2026), fired over Epstein files handling"
