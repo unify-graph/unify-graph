@@ -46,9 +46,11 @@ Notes:
 
 ### 2026-12-09 — done
 
-`just sec` runs `scripts/sec_edgar.py`. The recipe loads `SEC_USER_AGENT` from `a local env file outside the repo`, and the script exits if the variable is unset. The value is never printed or written. Responses are cached under `.cache/sec/` (gitignored), keyed by query or CIK. Requests are spaced at least 0.15 s apart. EDGAR sources: `company_tickers.json`, efts company search, browse-edgar prefix search, and `submissions/CIK*.json` for current and former names and addresses. Wikidata P5531 comes from `wbgetentities`, because WDQS was rate-limiting. Names are matched with `_match.Matcher` after stripping EDGAR state tags and legal-form suffixes (inc, corp, llc, plc, ag, …). "co", "company", "group", "capital" and "management" are kept, so funds and subsidiaries don't collapse onto parents. No entities, candidates or `#Document`s were added.
+`just sec` runs `scripts/sec_edgar.py`. The recipe loads `SEC_USER_AGENT` from `a local env file outside the repo`, and the script exits if the variable is unset. The value is never printed or written. Responses are cached under `.cache/sec/` (gitignored), keyed by query or CIK. Requests are spaced at least 0.15 s apart. EDGAR sources: `company_tickers.json`, efts company search, browse-edgar prefix search (a single-company hit comes back as that company's filings feed and is parsed as one result), and `submissions/CIK*.json` for current and former names and addresses. Wikidata P5531 comes from `wbgetentities`, because WDQS was rate-limiting. Names are matched with `_match.Matcher` after stripping EDGAR state tags and legal-form suffixes (inc, corp, llc, plc, ag, …). "co", "company", "group", "capital" and "management" are kept, so funds and subsidiaries don't collapse onto parents. No entities, candidates or `#Document`s were added.
 
-**Auto-written to `sec_ids.cue` (15)**
+**Auto-written to `sec_ids.cue` (14)**
+
+With one Wikidata CIK, an ID is written only if the EDGAR records with an exact matching name include that CIK. If none of them is that CIK, it's a disagreement and goes to a human.
 
 EDGAR and Wikidata agree (the EDGAR submissions record carries the entity name, current or former):
 - bank_of_america 0000070858 BANK OF AMERICA CORP
@@ -60,7 +62,6 @@ EDGAR and Wikidata agree (the EDGAR submissions record carries the entity name, 
 - l_brands 0000701985 Bath & Body Works, Inc. (formerly L Brands)
 - morgan_stanley 0000895421 MORGAN STANLEY
 - palantir 0001321655 Palantir Technologies Inc.
-- ubs 0001610520 UBS Group AG
 - wells_fargo 0000072971 WELLS FARGO & COMPANY
 
 EDGAR exact unique match, no Wikidata P5531 (entity has a QID and isn't a shell or foundation):
@@ -69,7 +70,8 @@ EDGAR exact unique match, no Wikidata P5531 (entity has a QID and isn't a shell 
 - coatue_management 0001135730 COATUE MANAGEMENT LLC
 - dechert_llp 0000894579 DECHERT LLP
 
-**Needs a human (9)**
+**Needs a human (10)**
+- ubs: disagreement. Wikidata has 0001610520 UBS Group AG (the holding company), while EDGAR's exact "UBS" matches are 0001114446 UBS AG (Zurich) and 0001076958 UBS AG/NY. A human picks the holding company or the bank.
 - apollo: Wikidata has two CIKs, 0001411494 Apollo Asset Management, Inc. (the pre-2022 entity) and 0001858681 Apollo Global Management, Inc. (current).
 - credit_suisse: Wikidata has two CIKs, 0001159510 CREDIT SUISSE GROUP AG and 0001321482 CREDIT SUISSE.
 - victoria_secret: EDGAR and Wikidata agree on 0001856437 Victoria's Secret & Co., the 2021 spin-off. The graph entity is the pre-2021 L Brands subsidiary, which had no CIK of its own, so it was held.

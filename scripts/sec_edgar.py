@@ -155,6 +155,12 @@ def browse(q):
             cik, name = ci.findtext("{*}cik"), ci.findtext("{*}name")
             if cik and name:
                 out.append({"cik": pad(cik), "name": name, "via": "search"})
+        # Exactly one company matched: EDGAR returns that company's filings
+        # feed instead, with company-info at feed level (entries are filings).
+        top = root.find("{*}company-info")
+        if not out and top is not None and top.findtext("{*}cik"):
+            out.append({"cik": pad(top.findtext("{*}cik")), "name": top.findtext("{*}conformed-name")
+                        or top.findtext("{*}name") or "", "via": "search"})
     return out, len(out)
 
 
@@ -229,6 +235,8 @@ def main():
         m = Matcher(recs, lambda r: [clean(r["name"])], ident=lambda r: r["cik"])
         hit, competing = m.match_one([clean(n) for n in names])
         exact = hit.record["cik"] if hit and hit.method in ("exact", "alias") else None
+        # Every CIK whose cleaned name equals one of the entity's names (a tie included).
+        exact_ciks = sorted({cik for n in names for cik in m.index.get(clean(n), {})})
 
         wciks = sorted(wd.get(qid[eid] or "", ()))
         tag = f"{eid} ({e['name']}; {qid[eid] or 'no QID'})"
@@ -244,9 +252,9 @@ def main():
             sub_names = ([sub["name"]] + sub["former"]) if sub else []
             agree = bool(sub) and (names_agree(e["name"], sub_names)
                                    or bool({clean(n) for n in sub_names} & {clean(x) for x in names}))
-            if exact and exact != c:
-                human.append(f"{tag}: disagreement: Wikidata {label(c, sub)}; EDGAR exact match "
-                             f"{label(exact, submissions(exact))}")
+            if exact_ciks and c not in exact_ciks:
+                human.append(f"{tag}: disagreement: Wikidata {label(c, sub)}; EDGAR exact-name match(es): "
+                             + "; ".join(label(x, submissions(x)) for x in exact_ciks[:6]))
             elif not agree:
                 human.append(f"{tag}: Wikidata {label(c, sub)} but the EDGAR record's names "
                              f"({'; '.join(sub_names) or 'none'}) do not carry the entity name")
