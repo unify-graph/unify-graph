@@ -143,6 +143,17 @@ tr.clickable { cursor: pointer; }
 #loading .spinner { width: 32px; height: 32px; border: 3px solid #2a2a3a; border-top-color: #6ea8fe; border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 #loading .load-text { color: #888; font-size: 12px; }
+/* Undocumented entities (ADR-007) */
+.undoc-mark { stroke-dasharray: 3 2 !important; stroke-width: 1.5px; opacity: 0.45; }
+.undoc-hidden { display: none !important; }
+tr.undoc-row td { opacity: 0.55; }
+tr.undoc-row td:first-child { border-left: 2px dashed #888; }
+.badge.undoc-badge { border: 1px dashed #888 !important; opacity: 0.6; }
+.undoc-swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px dashed #c8c8d0; opacity: 0.6; vertical-align: middle; margin-right: 3px; }
+.undoc-note { color: #888; font-size: 11px; }
+.undoc-panel-note { margin: 6px 0 10px; padding: 5px 8px; border: 1px dashed #888; border-radius: 3px; color: #c8c8d0; font-size: 11px; }
+.undoc-toggle { display: flex; align-items: center; gap: 4px; color: #888; font-size: 11px; cursor: pointer; white-space: nowrap; }
+.undoc-toggle input { accent-color: #6ea8fe; cursor: pointer; }
 .error-banner { background: #2a1a1a; border: 1px solid #5a3a3a; color: #f85149; padding: 12px 16px; margin: 16px; border-radius: 4px; }
 </style>
 <script type="application/ld+json">
@@ -184,6 +195,9 @@ tr.clickable { cursor: pointer; }
     <h1>Epstein Network — CUE Investigation Model</h1>
     <div class="stats" id="stats"></div>
     <div style="display:flex;gap:8px;align-items:center">
+      <label class="undoc-toggle" title="Undocumented: no evidence citation resolves to a registered document (ADR-007)">
+        <input type="checkbox" id="undoc-toggle" checked> Show undocumented
+      </label>
       <div class="search-box">
         <input type="text" id="search" placeholder="Search entities..." aria-label="Search entities">
       </div>
@@ -196,12 +210,16 @@ tr.clickable { cursor: pointer; }
     schema violations become leads. Dangling references = unknown persons. Missing evidence = unverified claims.
     Type inconsistencies = logical gaps. All analysis is pre-computed at export time — the browser renders static JSON.
     <br><br>
-    <strong style="color:#e8e8f0">Current state:</strong> <span data-count="entities">135</span> entities, <span data-count="connections">487</span> connections. Evidence coverage is intentionally low (11.4%) — most entities
-    were added from structural relationships before evidence was linked. The gap is the work queue, not a surprise.
+    <strong style="color:#e8e8f0">Current state:</strong> <span data-count="entities">135</span> entities, <span data-count="connections">487</span> connections.
+    <span data-count="documented">132</span>/<span data-count="entities">135</span> entities are <em>documented</em>: at least one of their evidence citations resolves to a registered document.
+    <em>Cited</em> is weaker: an entity can cite a document ID that isn't registered, and that doesn't count.
+    Documented isn't <em>reviewed</em> either: <span data-count="duggan_docs">282</span> of the <span data-count="documents">309</span> registered documents
+    are stubs generated from DugganUSA citations, which nobody here has read yet.
+    Undocumented entities stay in the graph, drawn dashed and faded; the <strong style="color:#e8e8f0">Show undocumented</strong> switch in the header hides them in every view.
     The structural analysis is more revealing: most cross-cluster relationships depend on a single bridge entity.
     Discredit that person and the connection between those worlds disappears from the public record.
     <br><br>
-    <strong style="color:#e8e8f0">Reading the graph:</strong> Node size = degree. Opacity = evidence (opaque = documented, ghost = unverified).
+    <strong style="color:#e8e8f0">Reading the graph:</strong> Node size = degree. Dashed, faded node = undocumented (no registered document yet).
     Red/orange rings = gap severity. Solid lines = bidirectional. Dashed = one-way claims.
     Toggle buttons switch between manual <strong style="color:#e8e8f0">Clusters</strong> (<span data-count="clusters">18</span> curated),
     algorithmic <strong style="color:#e8e8f0">Communities</strong> (<span data-count="communities">12</span> from NetworkX — stroke shows cluster for comparison),
@@ -281,6 +299,55 @@ function nodeDomain(d) {
   return null;
 }
 let maxBottleneck = 1;
+
+// ── Undocumented entities (ADR-007) ──
+// `documented` is derived in validate.cue and exported on every graph node.
+// One global switch, persisted in the URL hash as #undocumented=hide
+// (absent = show all, the default), applies to every view.
+let showUndocumented = true;
+let currentView = 'graph';
+function readHashState() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  showUndocumented = p.get('undocumented') !== 'hide';
+}
+function writeHashState() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (showUndocumented) p.delete('undocumented'); else p.set('undocumented', 'hide');
+  const h = p.toString();
+  history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+}
+const isUndoc = n => !!n && n.documented === false;
+const undocId = id => isUndoc(graphData._nodeMap[id]);
+// Is this entity visible under the current switch? Unknown ids stay visible.
+const shown = id => showUndocumented || !undocId(id);
+const undocRow = id => undocId(id) ? 'undoc-row' : '';
+const undocBadge = id => undocId(id) ? 'undoc-badge' : '';
+function undocCount() { return graphData.nodes.filter(isUndoc).length; }
+function undocLabel() {
+  return `undocumented (${undocCount()}${showUndocumented ? '' : ', hidden'})`;
+}
+function undocLegendItem() {
+  return `<div class="legend-item" title="No registered document yet"><span class="undoc-swatch"></span>${undocLabel()}</div>`;
+}
+// One-line legend for the views that don't show the graph legend.
+function undocNote() {
+  return `<span class="undoc-note"><span class="undoc-swatch"></span>dashed/faded = ${undocLabel()}: no registered document yet</span>`;
+}
+function applyUndocGraph() {
+  if (!window._graphNode) return;
+  window._graphNode.classed('undoc-hidden', d => !shown(d.id));
+  window._graphLink.classed('undoc-hidden', l =>
+    !shown(l.source.id || l.source) || !shown(l.target.id || l.target));
+}
+function setShowUndocumented(v) {
+  showUndocumented = v;
+  document.getElementById('undoc-toggle').checked = v;
+  writeHashState();
+  applyUndocGraph();
+  filterByDomain(currentDomainFilter);  // also refreshes the graph legend
+  if (currentView !== 'graph') switchView(currentView);
+}
+
 const COMMUNITY_COLORS = ['#4e79a7','#f28e2b','#e15759','#76b7b2','#59a14f','#edc948','#b07aa1','#ff9da7','#9c755f','#bab0ac','#86bcb6','#8cd17d'];
 
 async function loadData() {
@@ -315,10 +382,13 @@ async function loadData() {
     maxBottleneck = Math.max(...Object.values(bottleneckScores), 1);
 
     document.getElementById('loading').remove();
+    readHashState();
+    document.getElementById('undoc-toggle').checked = showUndocumented;
     renderStats();
     renderDataCounts();
     renderLegend();
     renderGraph();
+    applyUndocGraph();
     renderDashboard();
   } catch (err) {
     const loading = document.getElementById('loading');
@@ -342,7 +412,7 @@ function renderStats() {
   const s = reportData.summary;
   document.getElementById('stats').innerHTML = `
     <div class="stat"><span class="stat-val">${s.total_entities}</span> entities</div>
-    <div class="stat"><span class="stat-val ${s.evidence_coverage_pct < 50 ? 'stat-bad' : ''}">${s.evidence_coverage_pct.toFixed(1)}%</span> evidence</div>
+    <div class="stat" title="Documented: at least one evidence citation resolves to a registered document (ADR-007)"><span class="stat-val ${s.undocumented_entities > 0 ? 'stat-bad' : ''}">${s.total_entities - s.undocumented_entities}/${s.total_entities}</span> documented</div>
     <div class="stat"><span class="stat-val stat-bad">${s.orphan_entities}</span> orphans</div>
     <div class="stat"><span class="stat-val stat-bad">${s.unidirectional_connections}</span> one-way</div>
     <div class="stat"><span class="stat-val">${analysisData.hop_distance.from_epstein.reachability.total_reachable}</span> reachable from Epstein</div>
@@ -357,6 +427,9 @@ function renderDataCounts() {
     connections: graphData.links.length,
     clusters: Object.keys(reportData.coverage?.clusters || {}).length,
     communities: networkxData?.communities?.length,
+    documented: graphData.nodes.filter(n => n.documented).length,
+    documents: Object.keys(docsData || {}).length,
+    duggan_docs: Object.values(docsData || {}).filter(d => d.source === 'DOJ EFTA via DugganUSA').length,
   };
   document.querySelectorAll('[data-count]').forEach(el => {
     const v = counts[el.dataset.count];
@@ -373,7 +446,7 @@ function renderLegend() {
   document.getElementById('legend').innerHTML = Object.entries(clusters)
     .sort((a,b) => b[1] - a[1])
     .map(([c, n]) => `<div class="legend-item"><div class="legend-dot" style="background:${CLUSTER_COLORS[c] || '#636e72'}"></div>${c} (${n})</div>`)
-    .join('');
+    .join('') + undocLegendItem();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -430,7 +503,8 @@ function renderGraph() {
   node.append('circle')
     .attr('r', d => nodeRadius(d))
     .attr('fill', d => CLUSTER_COLORS[d.cluster] || '#636e72')
-    .attr('fill-opacity', d => d.has_evidence ? 0.9 : 0.25)
+    .attr('fill-opacity', d => d.documented ? 0.9 : 0.25)
+    .classed('undoc-mark', isUndoc)
     .attr('stroke', d => {
       if (d.gap_count >= 3) return '#f85149';
       if (d.gap_count >= 1) return '#f0ad4e';
@@ -483,7 +557,8 @@ function renderGraph() {
       .style('left', (e.pageX + 12) + 'px').style('top', (e.pageY - 12) + 'px')
       .html(`<strong>${esc(d.name)}</strong> [${esc(d.cluster)}]<br>
         ${d.connection_count} out / ${d.inbound_count} in / ${d.gap_count} gaps
-        ${d.mention_count > 0 ? '<br>' + d.mention_count + ' corpus mentions' : ''}`);
+        ${d.mention_count > 0 ? '<br>' + d.mention_count + ' corpus mentions' : ''}
+        ${isUndoc(d) ? '<br><em>No registered document yet</em>' : ''}`);
   }
   function hideTooltip() { tooltip.style('display', 'none'); }
 }
@@ -513,7 +588,7 @@ function recolorNodes(mode) {
     .attr('fill-opacity', d => {
       if (mode === 'bottleneck') return Math.max(0.15, (bottleneckScores[d.id] || 0) / maxBottleneck);
       if (mode === 'communities') return 0.8;
-      return d.has_evidence ? 0.9 : 0.25;
+      return d.documented ? 0.9 : 0.25;
     })
     .attr('stroke', d => {
       if (mode === 'communities') return CLUSTER_COLORS[d.cluster] || '#636e72';
@@ -546,13 +621,13 @@ function updateLegend(mode) {
       .sort((a, b) => b[1] - a[1])
       .map(([c, n]) => `<div class="legend-item"><div class="legend-dot" style="background:${COMMUNITY_COLORS[c % COMMUNITY_COLORS.length]}"></div>C${c} (${n})</div>`)
       .join('') +
-      `<div class="legend-item" style="margin-left:8px;color:#f0ad4e">${disagreements} cluster/community mismatches</div>`;
+      `<div class="legend-item" style="margin-left:8px;color:#f0ad4e">${disagreements} cluster/community mismatches</div>` + undocLegendItem();
   } else if (mode === 'bottleneck') {
     legend.innerHTML =
       '<div class="legend-item"><div class="legend-dot" style="background:#1a1a2a;border:1px solid #333"></div>0</div>' +
       '<div class="legend-item"><div class="legend-dot" style="background:' + d3.interpolateYlOrRd(0.35) + '"></div>low</div>' +
       '<div class="legend-item"><div class="legend-dot" style="background:' + d3.interpolateYlOrRd(0.6) + '"></div>med</div>' +
-      '<div class="legend-item"><div class="legend-dot" style="background:' + d3.interpolateYlOrRd(1.0) + '"></div>high (' + maxBottleneck + ')</div>';
+      '<div class="legend-item"><div class="legend-dot" style="background:' + d3.interpolateYlOrRd(1.0) + '"></div>high (' + maxBottleneck + ')</div>' + undocLegendItem();
   } else {
     renderLegend();
   }
@@ -608,7 +683,7 @@ function filterByDomain(domain) {
   if (!isAll) {
     const types = DOMAIN_MAP[domain]?.types || [];
     const legend = document.getElementById('legend');
-    legend.innerHTML = `<div class="legend-item" style="color:#aaa">${domain.charAt(0).toUpperCase() + domain.slice(1)}: ${domainCount} entities (${types.join(', ')})</div>`;
+    legend.innerHTML = `<div class="legend-item" style="color:#aaa">${domain.charAt(0).toUpperCase() + domain.slice(1)}: ${domainCount} entities (${types.join(', ')})</div>` + undocLegendItem();
   } else {
     updateLegend(currentColorMode);
   }
@@ -660,6 +735,7 @@ function selectNode(d) {
   panel.innerHTML = `
     <div class="entity-name">${esc(d.name)}</div>
     <div class="entity-id">${esc(d.id)}${extIds.wikidata ? ` · <a href="https://www.wikidata.org/wiki/${esc(extIds.wikidata)}" target="_blank" style="color:#6ea8fe;font-size:11px">${esc(extIds.wikidata)}</a>` : ''}</div>
+    ${isUndoc(d) ? `<div class="undoc-panel-note"><span class="undoc-swatch"></span>No registered document yet${!showUndocumented ? ' (hidden by "Show undocumented")' : ''}</div>` : ''}
 
     <div class="inspector-section">
       <h3>Known</h3>
@@ -847,10 +923,26 @@ function renderDugganResults(container, data) {
 
 function renderDashboard() {
   // Flatten all nodes with gap info into a sortable table
-  const rows = graphData.nodes.map(n => ({
+  const rows = graphData.nodes.filter(n => shown(n.id)).map(n => ({
     ...n,
     total_degree: n.connection_count + n.inbound_count,
   })).sort((a, b) => b.gap_count - a.gap_count || b.mention_count - a.mention_count);
+
+  // Undocumented card: report.undocumented_entities (validate.cue, ADR-007).
+  // Always lists every undocumented entity, whatever the switch says.
+  const ud = reportData.undocumented_entities || {count: 0, no_evidence: 0, details: []};
+  const total = reportData.summary.total_entities;
+  const undocCard = `
+    <div style="background:#12121a;border:1px dashed #888;padding:10px;border-radius:4px;margin-bottom:12px">
+      <div style="color:#888;font-size:10px">UNDOCUMENTED</div>
+      <div style="color:${ud.count ? '#f0ad4e' : '#4caf50'};font-size:20px;font-weight:600">${ud.count} <span style="font-size:12px;color:#888;font-weight:normal">of ${total} entities</span></div>
+      <div style="color:#666;font-size:10px;margin-bottom:6px">No evidence citation resolves to a registered document (ADR-007). A gap, not an error.
+        ${ud.no_evidence} cite nothing at all; ${ud.count - ud.no_evidence} cite only unregistered IDs.
+        ${showUndocumented ? '' : '<strong style="color:#c8c8d0">Hidden in every view by the "Show undocumented" switch.</strong>'}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">
+        ${ud.details.map(u => `<span class="badge badge-cluster cluster-${esc(u.cluster)} undoc-badge" style="cursor:pointer" title="${esc(u.message)}" onclick="switchToGraphAndSelect('${esc(u.entity)}')">${esc(u.entity_name)} · ${u.evidence_count} cited</span>`).join('')}
+      </div>
+    </div>`;
 
   // Identify top leads: high mentions + zero evidence
   const leads = rows
@@ -860,6 +952,7 @@ function renderDashboard() {
 
   const dashboard = document.getElementById('dashboard');
   dashboard.innerHTML = `
+    ${undocCard}
     ${leads.length > 0 ? `<div class="lead-callout">
       <h3>Top Investigative Leads — high mentions, zero evidence</h3>
       ${leads.map(l => `<span class="lead-card" onclick="switchToGraphAndSelect('${esc(l.id)}')">
@@ -875,6 +968,8 @@ function renderDashboard() {
       <button class="dash-filter" data-filter="cluster_isolated">Cluster isolated <span class="count">${rows.filter(r => r.gap_categories.includes('cluster_isolated')).length}</span></button>
       <button class="dash-filter" data-filter="type_inconsistent">Type mismatch <span class="count">${rows.filter(r => r.gap_categories.includes('type_inconsistent')).length}</span></button>
       <button class="dash-filter" data-filter="has_evidence">Has evidence <span class="count">${rows.filter(r => r.has_evidence).length}</span></button>
+      <button class="dash-filter" data-filter="undocumented">Undocumented <span class="count">${rows.filter(isUndoc).length}</span></button>
+      ${undocNote()}
     </div>
     <table>
       <thead><tr>
@@ -898,12 +993,13 @@ function renderDashboard() {
   function renderRows() {
     let filtered = rows;
     if (currentFilter === 'has_evidence') filtered = rows.filter(r => r.has_evidence);
+    else if (currentFilter === 'undocumented') filtered = rows.filter(isUndoc);
     else if (currentFilter !== 'all') filtered = rows.filter(r => r.gap_categories.includes(currentFilter));
     filtered.sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : -1) * sortDir);
 
     document.getElementById('dash-body').innerHTML = filtered.map(r => `
-      <tr class="clickable" onclick="switchToGraphAndSelect('${esc(r.id)}')">
-        <td><strong>${esc(r.name)}</strong></td>
+      <tr class="clickable ${undocRow(r.id)}" onclick="switchToGraphAndSelect('${esc(r.id)}')">
+        <td><strong>${esc(r.name)}</strong>${isUndoc(r) ? ' <span class="undoc-swatch" title="No registered document yet"></span>' : ''}</td>
         <td><span class="badge badge-cluster cluster-${esc(r.cluster)}">${esc(r.cluster)}</span></td>
         <td>${r.mention_count}</td>
         <td>${r.total_degree}</td>
@@ -937,6 +1033,13 @@ function renderDashboard() {
   renderRows();
 }
 
+// Cluster badge for an entity id, dashed when undocumented; '' when hidden.
+function entityBadge(id, label) {
+  if (!shown(id)) return '';
+  const n = graphData._nodeMap[id];
+  return `<span class="badge badge-cluster cluster-${esc(n?.cluster || 'unclassified')} ${undocBadge(id)}" style="cursor:pointer" onclick="switchToGraphAndSelect('${esc(id)}')">${esc(label || entitiesData[id]?.name || id)}</span>`;
+}
+
 function switchToGraphAndSelect(id) {
   switchView('graph');
   const node = graphData._nodeMap[id];
@@ -950,16 +1053,16 @@ function switchToGraphAndSelect(id) {
 function renderBridges() {
   const dashboard = document.getElementById('dashboard');
   const sc = analysisData.sole_connectors;
-  const byEntity = sc.by_entity.sort((a, b) => b.pair_count - a.pair_count);
+  const byEntity = sc.by_entity.filter(e => shown(e.entity)).sort((a, b) => b.pair_count - a.pair_count);
 
   dashboard.innerHTML = `
     <h2 style="margin-bottom:12px;color:#f0ad4e">Sole Connectors — ${sc.count} cluster pairs depend on a single entity</h2>
-    <p style="margin-bottom:16px;color:#888">These entities are the ONLY bridge between two cluster worlds. Removing them disconnects those communities.</p>
+    <p style="margin-bottom:16px;color:#888">These entities are the ONLY bridge between two cluster worlds. Removing them disconnects those communities. ${undocNote()}</p>
     <table>
       <thead><tr><th>Entity</th><th>Cluster</th><th>Bridge Pairs</th><th>#</th></tr></thead>
       <tbody>
         ${byEntity.map(e => `
-          <tr class="clickable" onclick="switchToGraphAndSelect('${esc(e.entity)}')">
+          <tr class="clickable ${undocRow(e.entity)}" onclick="switchToGraphAndSelect('${esc(e.entity)}')">
             <td><strong>${esc(e.name)}</strong></td>
             <td><span class="badge badge-cluster cluster-${esc(e.cluster)}">${esc(e.cluster)}</span></td>
             <td>${e.sole_bridge_pairs.map(p => `<span class="badge badge-bridge">${p.replace('|', ' → ')}</span>`).join(' ')}</td>
@@ -981,15 +1084,18 @@ function renderCascade() {
 
   dashboard.innerHTML = `
     <h2 style="margin-bottom:12px;color:#f85149">Exposure Cascades — If someone cooperates, who's at risk?</h2>
-    <p style="margin-bottom:16px;color:#888">Wave 1 = directly named in testimony. Wave 2 = second-degree exposure through wave 1 connections.</p>
-    ${Object.entries(ec).map(([key, c]) => `
-      <div style="margin-bottom:24px;padding:12px;background:#12121a;border:1px solid #2a2a3a;border-radius:4px">
-        <h3 style="color:#e8e8f0;margin-bottom:8px">${entitiesData[c.target]?.name || c.target} cooperates</h3>
-        <div class="field"><span class="field-label">Total exposed</span><span class="field-value" style="color:#f85149;font-weight:600">${c.total_exposed} entities</span></div>
-        <div class="field"><span class="field-label">Wave 1 (direct)</span><span class="field-value">${c.wave_1.length}: ${c.wave_1.sort().map(e => `<span class="badge badge-cluster cluster-${graphData._nodeMap[e]?.cluster}" style="cursor:pointer" onclick="switchToGraphAndSelect('${e}')">${entitiesData[e]?.name || e}</span>`).join(' ')}</span></div>
-        <div class="field"><span class="field-label">Wave 2 (2nd deg)</span><span class="field-value">${c.wave_2.length}: ${c.wave_2.sort().map(e => `<span class="badge badge-cluster cluster-${graphData._nodeMap[e]?.cluster}" style="cursor:pointer" onclick="switchToGraphAndSelect('${e}')">${entitiesData[e]?.name || e}</span>`).join(' ')}</span></div>
-      </div>
-    `).join('')}
+    <p style="margin-bottom:16px;color:#888">Wave 1 = directly named in testimony. Wave 2 = second-degree exposure through wave 1 connections. ${undocNote()}</p>
+    ${Object.entries(ec).filter(([, c]) => shown(c.target)).map(([key, c]) => {
+      const w1 = c.wave_1.filter(shown).sort(), w2 = c.wave_2.filter(shown).sort();
+      const hidden = c.wave_1.length + c.wave_2.length - w1.length - w2.length;
+      return `
+      <div style="margin-bottom:24px;padding:12px;background:#12121a;border:1px ${undocId(c.target) ? 'dashed #888' : 'solid #2a2a3a'};border-radius:4px">
+        <h3 style="color:#e8e8f0;margin-bottom:8px">${esc(entitiesData[c.target]?.name || c.target)} cooperates</h3>
+        <div class="field"><span class="field-label">Total exposed</span><span class="field-value" style="color:#f85149;font-weight:600">${c.total_exposed} entities${hidden ? ` <span class="undoc-note">(${hidden} undocumented hidden below)</span>` : ''}</span></div>
+        <div class="field"><span class="field-label">Wave 1 (direct)</span><span class="field-value">${w1.length}: ${w1.map(e => entityBadge(e)).join(' ')}</span></div>
+        <div class="field"><span class="field-label">Wave 2 (2nd deg)</span><span class="field-value">${w2.length}: ${w2.map(e => entityBadge(e)).join(' ')}</span></div>
+      </div>`;
+    }).join('')}
   `;
 }
 
@@ -1001,16 +1107,18 @@ function renderCascade() {
 
 function renderGapScatter() {
   const dashboard = document.getElementById('dashboard');
-  const noEvidence = graphData.nodes.filter(n => !n.has_evidence).length;
-  const withEvidence = graphData.nodes.filter(n => n.has_evidence).length;
+  const visible = graphData.nodes.filter(n => shown(n.id));
+  const noEvidence = visible.filter(n => !n.has_evidence).length;
+  const withEvidence = visible.filter(n => n.has_evidence).length;
 
   dashboard.innerHTML = `
-    <h2 style="margin-bottom:4px;color:#f85149">Evidence Gaps — Corpus Presence vs. Documentation</h2>
-    <p style="margin-bottom:4px;color:#888">X = mentions in 71k-doc DugganUSA corpus. Y = linked evidence citations. Dot size = connection degree. Opacity = evidence status.</p>
+    <h2 style="margin-bottom:4px;color:#f85149">Evidence Gaps — Corpus Presence vs. Citations</h2>
+    <p style="margin-bottom:4px;color:#888">X = mentions in 71k-doc DugganUSA corpus. Y = evidence citations (registered or not). Dot size = connection degree. ${undocNote()}</p>
     <p style="margin-bottom:12px;color:#666;font-size:11px">
-      <span style="color:#f85149;font-weight:600">${noEvidence} entities</span> below the line (undocumented) vs.
-      <span style="color:#4caf50;font-weight:600">${withEvidence}</span> above (documented).
-      High-mention entities below the line are the best candidates for evidence linking — the corpus already found them.
+      <span style="color:#f85149;font-weight:600">${noEvidence}</span> below the line (no citations) vs.
+      <span style="color:#4caf50;font-weight:600">${withEvidence}</span> above (cited).
+      Cited is not documented: a citation counts as documentation only when its ID resolves to a registered document.
+      High-mention entities low on the chart are the best candidates for evidence linking — the corpus already found them.
     </p>
     <div id="scatter-container" style="width:100%;height:calc(100vh - 180px);position:relative"></div>
   `;
@@ -1028,7 +1136,7 @@ function _renderScatter(container) {
 
   // Prepare data — jitter y=0 entities slightly for visibility
   const rng = d3.randomNormal(0, 0.15);
-  const dots = graphData.nodes.map(n => ({
+  const dots = graphData.nodes.filter(n => shown(n.id)).map(n => ({
     ...n,
     total_degree: n.connection_count + n.inbound_count,
     jitteredEvidence: n.evidence_count > 0 ? n.evidence_count : Math.min(0, rng()),
@@ -1067,14 +1175,14 @@ function _renderScatter(container) {
     .attr('x', innerW - 8).attr('y', y(maxEvidence) + 14)
     .attr('text-anchor', 'end')
     .attr('fill', '#4caf50').attr('font-size', '10px').attr('opacity', 0.7)
-    .text('DOCUMENTED');
+    .text('CITED');
 
   // Danger zone label
   g.append('text')
     .attr('x', innerW - 8).attr('y', y(-0.6))
     .attr('text-anchor', 'end')
     .attr('fill', '#f85149').attr('font-size', '10px').attr('opacity', 0.7)
-    .text('UNDOCUMENTED');
+    .text('NO CITATIONS');
 
   // Threshold line
   g.append('line')
@@ -1124,6 +1232,7 @@ function _renderScatter(container) {
     .attr('fill-opacity', d => d.has_evidence ? 0.85 : 0.3)
     .attr('stroke', d => d.has_evidence ? '#4caf50' : (d.gap_count >= 3 ? '#f85149' : '#555'))
     .attr('stroke-width', d => d.has_evidence ? 2 : 1)
+    .classed('undoc-mark', isUndoc)
     .attr('cursor', 'pointer')
     .on('click', (e, d) => switchToGraphAndSelect(d.id))
     .on('mouseover', (e, d) => {
@@ -1132,7 +1241,8 @@ function _renderScatter(container) {
         .html(`<strong>${esc(d.name)}</strong> [${d.cluster}]<br>
           ${d.mention_count} corpus mentions<br>
           ${d.evidence_count} evidence citations<br>
-          ${d.total_degree} connections / ${d.gap_count} gaps`);
+          ${d.total_degree} connections / ${d.gap_count} gaps
+          ${isUndoc(d) ? '<br><em>No registered document yet</em>' : ''}`);
     })
     .on('mouseout', () => tip.style('display', 'none'));
 
@@ -1167,7 +1277,10 @@ function renderChordDiagram() {
   dashboard.innerHTML = `
     <h2 style="margin-bottom:4px;color:#6ea8fe">Cluster Connectivity Map</h2>
     <p style="margin-bottom:4px;color:#888">Chord thickness = number of cross-cluster connections. <span style="color:#f0ad4e">Orange dashed</span> = sole connector (SPOF — only one entity bridges these clusters).</p>
-    <p style="margin-bottom:12px;color:#666;font-size:11px">${sc.count} cluster pairs depend on a single bridge entity. Hover for details.</p>
+    <p style="margin-bottom:12px;color:#666;font-size:11px">${sc.count} cluster pairs depend on a single bridge entity. Hover for details.
+      This view draws clusters, not entities: ${showUndocumented
+        ? `undocumented entities (${undocCount()}) are counted in arcs and chords; hover an arc for its share.`
+        : `the ${undocCount()} undocumented entities are left out of arcs and chords (SPOF marks still come from the full graph).`}</p>
     <div id="chord-container" style="width:100%;height:calc(100vh - 180px);display:flex;align-items:center;justify-content:center;position:relative"></div>
   `;
 
@@ -1183,9 +1296,10 @@ function _renderChord(container) {
   const innerRadius = outerRadius - 24;
 
   // Build cluster list (only clusters with entities)
-  const clusterCounts = {};
-  graphData.nodes.forEach(n => {
+  const clusterCounts = {}, clusterUndoc = {};
+  graphData.nodes.filter(n => shown(n.id)).forEach(n => {
     clusterCounts[n.cluster] = (clusterCounts[n.cluster] || 0) + 1;
+    if (isUndoc(n)) clusterUndoc[n.cluster] = (clusterUndoc[n.cluster] || 0) + 1;
   });
   const clusters = Object.keys(clusterCounts).sort((a, b) => clusterCounts[b] - clusterCounts[a]);
   const n = clusters.length;
@@ -1197,6 +1311,7 @@ function _renderChord(container) {
   graphData.links.forEach(l => {
     const src = l.source.id || l.source;
     const tgt = l.target.id || l.target;
+    if (!shown(src) || !shown(tgt)) return;
     const srcCluster = graphData._nodeMap[src]?.cluster;
     const tgtCluster = graphData._nodeMap[tgt]?.cluster;
     if (srcCluster && tgtCluster && srcCluster !== tgtCluster) {
@@ -1266,7 +1381,7 @@ function _renderChord(container) {
     .on('mouseover', (e, d) => {
       tip.style('display', 'block')
         .style('left', (e.offsetX + 14) + 'px').style('top', (e.offsetY - 14) + 'px')
-        .html(`<strong>${clusters[d.index]}</strong><br>${clusterCounts[clusters[d.index]]} entities`);
+        .html(`<strong>${clusters[d.index]}</strong><br>${clusterCounts[clusters[d.index]]} entities${clusterUndoc[clusters[d.index]] ? ` (${clusterUndoc[clusters[d.index]]} undocumented)` : ''}`);
     })
     .on('mouseout', () => tip.style('display', 'none'));
 
@@ -1342,14 +1457,14 @@ function _renderChord(container) {
 function renderStructural() {
   const dashboard = document.getElementById('dashboard');
   const st = analysisData.structural;
-  const nodes = graphData.nodes;
+  const nodes = graphData.nodes.filter(n => shown(n.id));
 
   // Pre-sort data for each section
   const byCC = [...nodes].filter(n => (n.connection_count + n.inbound_count) >= 2)
     .sort((a, b) => a.clustering_coeff - b.clustering_coeff);
   const byPA = [...nodes].filter(n => (n.connection_count + n.inbound_count) >= 2)
     .sort((a, b) => b.power_asymmetry - a.power_asymmetry);
-  const orphans = [...st.cascading_orphans].sort((a, b) => b.orphan_count - a.orphan_count);
+  const orphans = st.cascading_orphans.filter(o => shown(o.entity)).sort((a, b) => b.orphan_count - a.orphan_count);
   const densities = Object.entries(st.cluster_density)
     .sort((a, b) => b[1].density_pct - a[1].density_pct);
   const pairs = Object.entries(st.cluster_pair_bridges);
@@ -1359,7 +1474,8 @@ function renderStructural() {
 
   dashboard.innerHTML = `
     <h2 style="margin-bottom:4px;color:#6ea8fe">Structural Analysis — Pure Topology</h2>
-    <p style="margin-bottom:12px;color:#888">All metrics derived from graph structure alone. No external data, no inference — just set operations over the adjacency matrix at CUE compile time.</p>
+    <p style="margin-bottom:12px;color:#888">All metrics derived from graph structure alone. No external data, no inference — just set operations over the adjacency matrix at CUE compile time.
+      Metrics are computed on the full graph; the switch only hides rows. ${undocNote()}</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:16px">
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
@@ -1379,7 +1495,7 @@ function renderStructural() {
       </div>
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
         <div style="color:#888;font-size:10px">LOW AFFINITY</div>
-        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${st.low_affinity.length}</div>
+        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${st.low_affinity.filter(a => shown(a.entity)).length}</div>
         <div style="color:#666;font-size:10px">entities &lt;30% in declared cluster</div>
       </div>
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
@@ -1414,7 +1530,7 @@ function renderStructural() {
           <th>Entity</th><th>Cluster</th><th>CC%</th><th>Degree</th><th>Bridges</th><th>Gaps</th>
         </tr></thead><tbody>
           ${byCC.map(n => `
-            <tr class="clickable" onclick="switchToGraphAndSelect('${esc(n.id)}')">
+            <tr class="clickable ${undocRow(n.id)}" onclick="switchToGraphAndSelect('${esc(n.id)}')">
               <td><strong>${esc(n.name)}</strong></td>
               <td><span class="badge badge-cluster cluster-${esc(n.cluster)}">${esc(n.cluster)}</span></td>
               <td style="color:${n.clustering_coeff === 0 ? '#f0ad4e' : n.clustering_coeff < 30 ? '#c8c8d0' : '#4caf50'}">${Math.round(n.clustering_coeff)}%</td>
@@ -1432,7 +1548,7 @@ function renderStructural() {
           <th>Entity</th><th>Cluster</th><th>Asymmetry</th><th>Inbound</th><th>Outbound</th><th>Reciprocity</th>
         </tr></thead><tbody>
           ${byPA.map(n => `
-            <tr class="clickable" onclick="switchToGraphAndSelect('${esc(n.id)}')">
+            <tr class="clickable ${undocRow(n.id)}" onclick="switchToGraphAndSelect('${esc(n.id)}')">
               <td><strong>${esc(n.name)}</strong></td>
               <td><span class="badge badge-cluster cluster-${esc(n.cluster)}">${esc(n.cluster)}</span></td>
               <td style="color:${n.power_asymmetry > 0 ? '#4caf50' : n.power_asymmetry < -50 ? '#f85149' : '#f0ad4e'}">${n.power_asymmetry > 0 ? '+' : ''}${Math.round(n.power_asymmetry)}</td>
@@ -1477,7 +1593,7 @@ function renderStructural() {
                 <td><span class="badge badge-cluster cluster-${esc(c1)}">${esc(c1)}</span> → <span class="badge badge-cluster cluster-${esc(c2)}">${esc(c2)}</span></td>
                 <td style="color:${color};font-weight:600">${v.bridge_count}</td>
                 <td style="color:${color}">${status}</td>
-                <td>${v.bridge_entities.map(e => `<span class="badge badge-cluster" style="cursor:pointer" onclick="switchToGraphAndSelect('${esc(e)}')">${entitiesData[e]?.name || e}</span>`).join(' ')}</td>
+                <td>${v.bridge_entities.map(e => entityBadge(e)).join(' ')}</td>
               </tr>
             `;
           }).join('')}
@@ -1493,7 +1609,7 @@ function renderStructural() {
               <span class="badge badge-cluster cluster-${esc(o.cluster)}">${esc(o.cluster)}</span>
             </div>
             <div style="color:#f85149;margin-bottom:4px">${o.orphan_count} entities would become orphans:</div>
-            <div>${o.would_orphan.map(e => `<span class="badge badge-cluster cluster-${graphData._nodeMap[e]?.cluster}" style="cursor:pointer" onclick="switchToGraphAndSelect('${esc(e)}')">${entitiesData[e]?.name || e}</span>`).join(' ')}</div>
+            <div>${o.would_orphan.map(e => entityBadge(e)).join(' ')}</div>
           </div>
         `).join('')}
       `;
@@ -1504,7 +1620,7 @@ function renderStructural() {
           <th>Entity</th><th>Declared Cluster</th><th>Affinity</th><th>In-Cluster / Total</th><th>Bridges To</th>
         </tr></thead><tbody>
           ${[...nodes].filter(n => n.connection_count >= 2).sort((a, b) => a.cluster_affinity - b.cluster_affinity).map(n => `
-            <tr class="clickable" onclick="switchToGraphAndSelect('${esc(n.id)}')">
+            <tr class="clickable ${undocRow(n.id)}" onclick="switchToGraphAndSelect('${esc(n.id)}')">
               <td><strong>${esc(n.name)}</strong></td>
               <td><span class="badge badge-cluster cluster-${esc(n.cluster)}">${esc(n.cluster)}</span></td>
               <td style="color:${n.cluster_affinity === 0 ? '#f85149' : n.cluster_affinity < 30 ? '#f0ad4e' : '#4caf50'}">${Math.round(n.cluster_affinity)}%</td>
@@ -1540,8 +1656,8 @@ function renderStructural() {
         <table><thead><tr>
           <th data-sort="score">Score</th><th>Entity</th><th>Cluster</th><th>Inbound</th><th>Sole Bridge</th><th>Wave 1</th><th>Wave 2</th><th>Total Cascade</th>
         </tr></thead><tbody>
-          ${bottlenecks.map(b => `
-            <tr class="clickable" onclick="switchToGraphAndSelect('${esc(b.entity)}')">
+          ${bottlenecks.filter(b => shown(b.entity)).map(b => `
+            <tr class="clickable ${undocRow(b.entity)}" onclick="switchToGraphAndSelect('${esc(b.entity)}')">
               <td style="color:#f85149;font-weight:600">${b.score}</td>
               <td><strong>${esc(b.name)}</strong></td>
               <td><span class="badge badge-cluster cluster-${esc(b.cluster)}">${esc(b.cluster)}</span></td>
@@ -1625,8 +1741,8 @@ function renderStructural() {
         <table><thead><tr>
           <th>Entity</th><th>Ratio</th><th>Betweenness</th><th>Degree</th><th style="width:120px">Bar</th>
         </tr></thead><tbody>
-          ${brokers.map(b => `
-            <tr class="clickable" onclick="switchToGraphAndSelect('${esc(b.entity)}')">
+          ${brokers.filter(b => shown(b.entity)).map(b => `
+            <tr class="clickable ${undocRow(b.entity)}" onclick="switchToGraphAndSelect('${esc(b.entity)}')">
               <td><strong>${esc(entitiesData[b.entity]?.name || b.entity)}</strong></td>
               <td style="color:#f0ad4e;font-weight:600">${b.ratio.toFixed(3)}</td>
               <td>${b.betweenness.toFixed(4)}</td>
@@ -1639,7 +1755,7 @@ function renderStructural() {
         <h3 style="color:#6ea8fe;margin:16px 0 8px;font-size:13px">Core Members (k-core = ${sig.core_periphery?.max_k_core || '?'})</h3>
         <p style="color:#888;margin-bottom:8px;font-size:11px">${core.length} entities in the ${sig.core_periphery?.max_k_core}-core (each connected to at least ${sig.core_periphery?.max_k_core} others in the core). Core density: ${Math.round((sig.core_periphery?.core_density || 0) * 100)}%. Periphery density: ${(sig.core_periphery?.periphery_density * 100)?.toFixed(1) || '?'}%.</p>
         <div style="display:flex;flex-wrap:wrap;gap:4px">
-          ${core.map(id => `<span class="badge badge-cluster cluster-${esc(entitiesData[id]?.cluster || 'unclassified')}" style="cursor:pointer" onclick="switchToGraphAndSelect('${esc(id)}')">${esc(entitiesData[id]?.name || id)}</span>`).join('')}
+          ${core.map(id => entityBadge(id)).join('')}
         </div>
       `;
     }
@@ -1670,7 +1786,8 @@ function renderRadialBFS() {
       <span style="color:#6ea8fe;font-weight:600">${hop.wave_0.length}</span> center &middot;
       <span style="color:#6ea8fe;font-weight:600">${hop.wave_1.length}</span> at hop 1 (${Math.round(hop.wave_1.length / hop.reachability.total_reachable * 100)}%) &middot;
       <span style="color:#6ea8fe;font-weight:600">${hop.wave_2.length}</span> at hop 2 &middot;
-      <span style="color:#4caf50;font-weight:600">${hop.reachability.total_reachable}</span> total reachable
+      <span style="color:#4caf50;font-weight:600">${hop.reachability.total_reachable}</span> total reachable &middot;
+      ${undocNote()}
     </p>
     <div id="radial-container" style="width:100%;height:calc(100vh - 180px);position:relative;display:flex;align-items:center;justify-content:center"></div>
   `;
@@ -1700,6 +1817,7 @@ function _renderRadial(container) {
   const posMap = {};
   waves.forEach(wave => {
     const sorted = wave.ids
+      .filter(shown)
       .map(id => graphData._nodeMap[id])
       .filter(Boolean)
       .sort((a, b) => a.cluster.localeCompare(b.cluster) || (b.connection_count + b.inbound_count) - (a.connection_count + a.inbound_count));
@@ -1775,7 +1893,8 @@ function _renderRadial(container) {
   nodes.append('circle')
     .attr('r', nodeR)
     .attr('fill', d => CLUSTER_COLORS[d.cluster] || '#636e72')
-    .attr('fill-opacity', d => d.has_evidence ? 0.9 : 0.25)
+    .attr('fill-opacity', d => d.documented ? 0.9 : 0.25)
+    .classed('undoc-mark', isUndoc)
     .attr('stroke', d => {
       if (d.gap_count >= 3) return '#f85149';
       if (d.gap_count >= 1) return '#f0ad4e';
@@ -1796,7 +1915,8 @@ function _renderRadial(container) {
         .html(`<strong>${esc(d.name)}</strong> [${esc(d.cluster)}]<br>
           Hop ${d.wave} from Epstein<br>
           ${d.connection_count} out / ${d.inbound_count} in / ${d.gap_count} gaps
-          ${d.mention_count > 0 ? '<br>' + d.mention_count + ' corpus mentions' : ''}`);
+          ${d.mention_count > 0 ? '<br>' + d.mention_count + ' corpus mentions' : ''}
+          ${isUndoc(d) ? '<br><em>No registered document yet</em>' : ''}`);
     })
     .on('mouseout', () => {
       edges.attr('stroke', '#2a2a3a').attr('stroke-opacity', 0.4).attr('stroke-width', 0.8);
@@ -1824,7 +1944,7 @@ function renderEvidenceMap() {
   const dashboard = document.getElementById('dashboard');
 
   // Build doc → entity mapping from documents data
-  const docEntries = Object.entries(documentsData || {});
+  const docEntries = Object.entries(docsData || {});
   const entityEvidence = {}; // entity_id → [doc_ids]
   const docEntities = {};    // doc_id → [entity_ids]
 
@@ -1846,13 +1966,16 @@ function renderEvidenceMap() {
     });
   });
 
+  // Hidden (undocumented, switch off) entities drop out of both sides
+  Object.keys(docEntities).forEach(d => { docEntities[d] = docEntities[d].filter(shown); });
+
   // Filter to docs and entities that have at least one link
   const activeDocs = Object.keys(docEntities).filter(d => docEntities[d].length > 0).sort();
-  const activeEntities = Object.keys(entityEvidence).sort((a, b) => (entityEvidence[b].length - entityEvidence[a].length));
+  const activeEntities = Object.keys(entityEvidence).filter(shown).sort((a, b) => (entityEvidence[b].length - entityEvidence[a].length));
 
   // Stats
   const fragile = activeEntities.filter(e => entityEvidence[e].length === 1);
-  const noEvidence = graphData.nodes.filter(n => !n.has_evidence).length;
+  const noEvidence = graphData.nodes.filter(n => !n.has_evidence && shown(n.id)).length;
 
   dashboard.innerHTML = `
     <h2 style="margin-bottom:4px;color:#6ea8fe">Evidence Dependency Map</h2>
@@ -1861,7 +1984,8 @@ function renderEvidenceMap() {
       <span style="color:#6ea8fe;font-weight:600">${activeDocs.length}</span> documents &middot;
       <span style="color:#4caf50;font-weight:600">${activeEntities.length}</span> entities with evidence &middot;
       <span style="color:#f0ad4e;font-weight:600">${fragile.length}</span> single-source (fragile) &middot;
-      <span style="color:#f85149;font-weight:600">${noEvidence}</span> no evidence at all
+      <span style="color:#f85149;font-weight:600">${noEvidence}</span> no evidence at all &middot;
+      ${undocNote()}
     </p>
     <div id="evidence-container" style="width:100%;height:calc(100vh - 180px);overflow:hidden"></div>
   `;
@@ -1925,7 +2049,7 @@ function _renderEvidenceMap(container, activeDocs, activeEntities, docEntities, 
     .attr('text-anchor', 'end')
     .attr('fill', '#888').attr('font-size', '9px')
     .text(d => {
-      const doc = documentsData[d];
+      const doc = docsData[d];
       if (!doc) return d.length > 20 ? d.slice(0, 20) + '...' : d;
       const desc = doc.description || d;
       return desc.length > 28 ? desc.slice(0, 28) + '...' : desc;
@@ -1939,7 +2063,9 @@ function _renderEvidenceMap(container, activeDocs, activeEntities, docEntities, 
 
   entNodes.append('circle')
     .attr('r', d => Math.max(3, Math.min(8, (entityEvidence[d]?.length || 1) * 2.5)))
-    .attr('fill', d => entityEvidence[d]?.length === 1 ? '#f0ad4e' : '#4caf50');
+    .attr('fill', d => entityEvidence[d]?.length === 1 ? '#f0ad4e' : '#4caf50')
+    .attr('stroke', '#c8c8d0').attr('stroke-width', d => undocId(d) ? 1.5 : 0)
+    .classed('undoc-mark', undocId);
 
   entNodes.append('text')
     .attr('x', 8).attr('dy', 3)
@@ -2007,7 +2133,7 @@ function _renderEvidenceMap(container, activeDocs, activeEntities, docEntities, 
 
 function renderMap() {
   const dash = document.getElementById('dashboard');
-  dash.innerHTML = '<h2 style="margin-bottom:16px">Geographic Map</h2><div id="map-container" style="width:100%;height:calc(100vh - 140px)"></div>';
+  dash.innerHTML = '<h2 style="margin-bottom:4px">Geographic Map</h2><p style="margin-bottom:12px">' + undocNote() + '</p><div id="map-container" style="width:100%;height:calc(100vh - 140px)"></div>';
 
   const container = document.getElementById('map-container');
   const width = container.clientWidth || 900;
@@ -2015,6 +2141,7 @@ function renderMap() {
 
   // Collect entities with location data
   const locations = graphData.nodes.filter(n => {
+    if (!shown(n.id)) return false;
     const ent = entitiesData?.[n.id];
     return ent?.location?.lat && ent?.location?.lon;
   }).map(n => {
@@ -2032,6 +2159,7 @@ function renderMap() {
   locations.forEach(loc => {
     const conns = Object.keys(entitiesData[loc.id]?.connections || {});
     locationConnections[loc.id] = conns.filter(c => {
+      if (!shown(c)) return false;
       const e = entitiesData[c];
       return e && !e.location; // people, not other locations
     });
@@ -2107,7 +2235,8 @@ function renderMap() {
       .attr('fill', d => CLUSTER_COLORS[d.cluster] || '#636e72')
       .attr('stroke', d => d.has_evidence ? '#4caf50' : '#f0ad4e')
       .attr('stroke-width', 1.5)
-      .attr('opacity', 0.9);
+      .attr('opacity', 0.9)
+      .classed('undoc-mark', isUndoc);
 
     // Labels
     markers.append('text')
@@ -2171,7 +2300,8 @@ function renderMap() {
       .attr('r', 6)
       .attr('fill', d => CLUSTER_COLORS[d.cluster] || '#636e72')
       .attr('stroke', '#4caf50')
-      .attr('stroke-width', 1.5);
+      .attr('stroke-width', 1.5)
+      .classed('undoc-mark', isUndoc);
   });
 }
 
@@ -2181,7 +2311,7 @@ function renderMap() {
 
 function renderTimeline() {
   const dash = document.getElementById('dashboard');
-  dash.innerHTML = '<h2 style="margin-bottom:16px">Network Timeline</h2><div id="timeline-container" style="width:100%;height:calc(100vh - 140px);overflow-y:auto"></div>';
+  dash.innerHTML = '<h2 style="margin-bottom:4px">Network Timeline</h2><p style="margin-bottom:12px">' + undocNote() + '</p><div id="timeline-container" style="width:100%;height:calc(100vh - 140px);overflow-y:auto"></div>';
 
   const container = document.getElementById('timeline-container');
   const width = container.clientWidth || 900;
@@ -2196,6 +2326,7 @@ function renderTimeline() {
 
   // Collect entities with temporal data
   const temporal = graphData.nodes.filter(n => {
+    if (!shown(n.id)) return false;
     const ent = entitiesData?.[n.id];
     return ent?.first_appearance || ent?.last_appearance;
   }).map(n => {
@@ -2315,7 +2446,9 @@ function renderTimeline() {
     .attr('height', rowHeight - 10)
     .attr('rx', 3)
     .attr('fill', d => CLUSTER_COLORS[d.cluster] || '#636e72')
-    .attr('opacity', d => d.has_evidence ? 0.8 : 0.35)
+    .attr('opacity', d => d.documented ? 0.8 : 0.35)
+    .attr('stroke', d => isUndoc(d) ? '#c8c8d0' : null)
+    .classed('undoc-mark', isUndoc)
     .style('cursor', 'pointer')
     .on('click', (e, d) => { selectNode(d); e.stopPropagation(); });
 
@@ -2333,7 +2466,7 @@ function renderTimeline() {
   svg.append('text')
     .attr('x', marginLeft).attr('y', height - 5)
     .attr('fill', '#666').attr('font-size', '10px').attr('font-family', 'inherit')
-    .text(`${temporal.length} entities with temporal data | ${knownEvents.length} key events | opacity = evidence strength`);
+    .text(`${temporal.length} entities with temporal data | ${knownEvents.length} key events | dashed, faded bar = undocumented`);
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -2346,6 +2479,7 @@ function switchView(view) {
   const inspector = document.getElementById('inspector');
   const dashboard = document.getElementById('dashboard');
   const legend = document.getElementById('legend');
+  currentView = view;
 
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
 
@@ -2399,6 +2533,17 @@ document.getElementById('search').addEventListener('input', e => {
     const tgt = l.target.id || l.target;
     return matches.has(src) && matches.has(tgt) ? null : 'none';
   });
+});
+
+// "Show undocumented" switch (ADR-007): one global filter for every view
+document.getElementById('undoc-toggle').addEventListener('change', e => {
+  if (graphData) setShowUndocumented(e.target.checked);
+});
+window.addEventListener('hashchange', () => {
+  if (!graphData) return;
+  const before = showUndocumented;
+  readHashState();
+  if (showUndocumented !== before) setShowUndocumented(showUndocumented);
 });
 
 // About panel toggle
