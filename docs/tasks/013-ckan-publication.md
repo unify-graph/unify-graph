@@ -1,6 +1,6 @@
 # Task: Publish Dataset on CKAN
 
-Status: needs-info — blocked on a publication decision: the GitHub repo is private and GitHub Pages is gone (2026-12-09); there is no public site to publish from.
+Status: ready-for-human — unblocked 2026-12-10: the site is public again at https://unify-graph.github.io/unify-graph/
 
 ## Goal
 Publish unify-graph dataset on CKAN (Comprehensive Knowledge Archive Network) or similar open data platform to increase discoverability and enable federated data pipelines.

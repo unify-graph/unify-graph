@@ -121,7 +121,7 @@ Entities → Typed Schema → Constraint Violations → Structured leads
 
 This project consumes DugganUSA's API (via `scripts/discover.py`) to get corpus mention counts for each entity. Layer 1–3 projects tell you what's *in* the documents. This project adds typed modeling on top — enforcing completeness requirements that surface what's still incomplete. It depends on those layers, not replaces them.
 
-See the full interactive comparison in [`site/compare.html`](site/compare.html) (serve `site/` locally; there is no public site at the moment).
+See the [full interactive comparison](https://unify-graph.github.io/unify-graph/compare.html) on the project site (source: [`site/compare.html`](site/compare.html)).
 
 ## Build & run
 

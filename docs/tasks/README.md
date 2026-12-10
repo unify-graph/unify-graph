@@ -24,8 +24,8 @@ Concise task plans for remaining TODO items in unify-graph. Each file follows a 
 - **[010-jupyter-companion-notebook.md](010-jupyter-companion-notebook.md)** — Interactive notebooks for analysis (S)
 
 ### Outreach & Community
-- **[013-ckan-publication.md](013-ckan-publication.md)** — Publish on CKAN open data (S) — *needs-info: no public site*
-- **[014-schema-org-submission.md](014-schema-org-submission.md)** — Submit context to Schema.org (S) — *needs-info: no public site*
+- **[013-ckan-publication.md](013-ckan-publication.md)** — Publish on CKAN open data (S)
+- **[014-schema-org-submission.md](014-schema-org-submission.md)** — Submit context to Schema.org (S)
 
 ## Effort Legend
 - **S** = Small (1-2 days)
