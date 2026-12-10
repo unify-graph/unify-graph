@@ -22,9 +22,10 @@ from typing import Dict, Iterable, List
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _match  # noqa: E402
 import _parquet  # noqa: E402
+import _cache  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-CACHE = REPO / ".cache" / "doj-ocr"
+CACHE = _cache.cache_dir("doj-ocr")
 MANIFEST = "manifest.json"
 
 DATASET = "kabasshouse/epstein-data"

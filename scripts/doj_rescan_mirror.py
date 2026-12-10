@@ -38,6 +38,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir
+import _cache  # noqa: E402
 import _docs  # noqa: E402
 
 SNAPSHOT = "hashes-2026-09-14"
@@ -46,7 +47,7 @@ URL = f"https://github.com/rhowardstone/doj-rescan/releases/download/{SNAPSHOT}/
 DIGEST = "16807fed1aca55885486138d4f780d73cbd76f72572e12a3ee922e352b8115b7"
 UA = "unify-graph-doj-rescan-mirror/1.0"
 REPO = Path(__file__).resolve().parent.parent
-CACHE = REPO / ".cache" / "doj-rescan"
+CACHE = _cache.cache_dir("doj-rescan")
 OUT = REPO / "documents_mirror.cue"
 
 EFTA_RE = re.compile(r"^EFTA\d{8}$")
