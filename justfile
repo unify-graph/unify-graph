@@ -60,6 +60,16 @@ release ticket:
 ci-status branch="":
     python3 -I scripts/ci_status.py {{branch}}
 
+# Stacking branches onto an integration branch, on throwaway repos (ticket 41)
+stack-test:
+    cd scripts && {{mx}} python3 -m unittest test_stack
+
+# In a temp worktree: merge, check_counts --fix, `just check`, push to forgejo only, print
+# the main fast-forward. Flags: --dry-run (plan only), --main (also fast-forward forgejo/main), --keep.
+# Merge BRANCH into ONTO (default integration/<UTC date>) and push it to forgejo (ticket 41)
+stack branch *ARGS:
+    {{mx}} python3 -I scripts/stack.py {{branch}} {{ARGS}}
+
 # List claimed tickets on forgejo/main
 claims:
     {{mx}} python3 -I scripts/claim_ticket.py status
@@ -76,8 +86,8 @@ doj-ocr-test:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, build, check-counts, docs-test, schema-test, hooks-test, claim-test, ticket-table-test, doj-ocr-test, upstream-check
-check: vet kb-vet ticket-table build check-counts docs-test schema-test hooks-test claim-test ticket-table-test doj-ocr-test upstream-check
+# Everything CI runs: vet, kb-vet, ticket-table, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, doj-ocr-test, upstream-check
+check: vet kb-vet ticket-table build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test doj-ocr-test upstream-check
 
 # Fast checks for the pre-commit hook
 check-fast: vet kb-vet ticket-table
