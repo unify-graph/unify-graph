@@ -2,7 +2,7 @@
 // External identifiers — OpenSanctions IDs for entity reconciliation.
 // Review decisions live in reconcile_review.cue and are copied here as comments.
 //
-// 59 entities matched; 5 candidates awaiting review (scripts/opensanctions_results.json)
+// 59 entities matched; 10 candidates awaiting review (scripts/opensanctions_results.json)
 package creeps
 
 entities: {
