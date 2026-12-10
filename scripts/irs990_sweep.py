@@ -28,6 +28,12 @@ Foundation without a confirmed EIN is checked against the IRS index and EO
 BMF under the lead's EIN, and the outcome printed. Nothing from ProPublica is
 written.
 
+It also writes scripts/irs990_summary.json (ticket 78), which build.sh
+publishes as site/data/irs990_summary.json: per foundation and tax year, the
+filed totals, grants to organisations that are graph entities, and the
+registered document ID. Every key is in IRS990_* of
+scripts/enrichment_allowlist.py, and no person is named.
+
 Cache: $UNIFY_CACHE_DIR/irs990/ (scripts/_irs990.py). It also writes
 irs990/filings.json (document ID -> object ID) for candidate_sweep.py.
 
@@ -52,9 +58,14 @@ import _cache  # noqa: E402
 import _irs990  # noqa: E402
 import _match  # noqa: E402
 import candidate_sweep as cs  # noqa: E402
+import enrichment_allowlist as allow  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 OVERLAY = "irs990_documents.cue"
+SUMMARY = "scripts/irs990_summary.json"
+SUMMARY_ATTRIBUTION = ("IRS Form 990 Series Downloads "
+                       "(https://www.irs.gov/charities-non-profits/form-990-series-downloads): "
+                       "public-disclosure records (IRC 6104), facts only")
 SCRIPT = "scripts/irs990_sweep.py"
 SOURCE = "IRS Form 990 Series Downloads (e-file XML)"
 
@@ -150,9 +161,9 @@ def exact(m, name, person=False):
 
 def build(entities, filings, today):
     """filings: [(entity id, index row, parsed return, zip url)].
-    Returns {documents, entities, flows, manifest, stats}."""
+    Returns {documents, entities, flows, manifest, summary, stats}."""
     orgs, people = matcher(entities, "Organization"), matcher(entities, "Person")
-    docs, ents, flows, manifest = {}, {}, {}, {}
+    docs, ents, flows, manifest, summary = {}, {}, {}, {}, {}
     stats = {"returns": 0, "grants_org": 0, "grants_org_matched": 0, "grants_individual": 0,
              "grants_fuzzy_or_tie": 0, "people": 0, "people_matched": 0,
              "people_fuzzy_or_tie": 0, "final_returns": 0}
@@ -215,12 +226,39 @@ def build(entities, filings, today):
         }
         manifest[did] = {"object_id": row["OBJECT_ID"], "ein": p["ein"],
                          "tax_period": row["TAX_PERIOD"], "form": p["form"], "entity": eid}
+        summary.setdefault(eid, {"ein": p["ein"], "filings": []})["filings"].append(
+            summary_filing(did, p, by_recipient))
     for e in ents.values():
         for k in ("connections", "connection_details"):
             if not e[k]:
                 del e[k]
     return {"documents": docs, "entities": ents, "flows": flows, "manifest": manifest,
-            "stats": stats}
+            "summary": summary, "stats": stats}
+
+
+def _only(rec, keys):
+    """rec restricted to the allowlisted keys, in allowlist order."""
+    return {k: rec[k] for k in keys if k in rec}
+
+
+def summary_filing(did, p, by_recipient):
+    """One allowlisted filing record: totals and grants to graph entities."""
+    t = p["totals"]
+    rec = {"document_id": did, "form": p["form"], "tax_year": int(p["period_end"][:4]),
+           "tax_period_end": p["period_end"],
+           "revenue": t.get("revenue"), "expenses": t.get("expenses"),
+           "assets_eoy": t.get("assets_eoy"), "grants_paid": t.get("grants_paid"),
+           "grants": [_only({"recipient": rid, "amount": amt}, allow.IRS990_GRANT)
+                      for rid, amt in sorted(by_recipient.items())]}
+    return _only(rec, allow.IRS990_FILING)
+
+
+def render_summary(model):
+    """scripts/irs990_summary.json text: no retrieval date, so a re-run is a no-op."""
+    data = {"source": "SRC-025", "attribution": SUMMARY_ATTRIBUTION,
+            "foundations": {eid: _only(f, allow.IRS990_FOUNDATION)
+                            for eid, f in sorted(model["summary"].items())}}
+    return json.dumps(_only(data, allow.IRS990_SUMMARY), indent=1, ensure_ascii=False) + "\n"
 
 
 def _connect(e, entities, eid, other, did, rel, note):
@@ -353,7 +391,7 @@ def main(argv=None):
     out = REPO / OVERLAY
     if missing:
         print(f"offline: {len(missing)} files not cached; "
-              f"{'kept the existing ' + OVERLAY if out.exists() else 'nothing written'}")
+              f"{'kept the existing ' + OVERLAY + ' and ' + SUMMARY if out.exists() else 'nothing written'}")
         return 0
     model = build(entities, filings, a.date)
     for g in gaps:
@@ -370,6 +408,12 @@ def main(argv=None):
     else:
         out.write_text(text)
         print(f"wrote {OVERLAY}")
+    summ, stext = REPO / SUMMARY, render_summary(model)
+    if summ.exists() and summ.read_text() == stext:
+        print(f"{SUMMARY}: unchanged")
+    else:
+        summ.write_text(stext)
+        print(f"wrote {SUMMARY}")
     _irs990.private_write(root / "filings.json",
                           json.dumps(model["manifest"], indent=1, sort_keys=True).encode())
     return 0

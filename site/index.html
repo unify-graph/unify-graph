@@ -256,6 +256,13 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
     },
     {
       "@type": "DataDownload",
+      "name": "irs990_summary.json",
+      "description": "IRS Form 990 totals per foundation and tax year, grants to graph entities, and the registered filing's document ID (IRS public-disclosure records)",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/irs990_summary.json"
+    },
+    {
+      "@type": "DataDownload",
       "name": "networkx.json",
       "description": "NetworkX measures: betweenness, PageRank, eigenvector, k-core, communities",
       "encodingFormat": "application/json",
@@ -355,7 +362,8 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
     by Rye Howard-Stone, now CC BY-NC-SA 4.0. unify-graph reuses identifiers only, matched against v3.0.
     Document hashes from <a href="https://github.com/rhowardstone/doj-rescan">doj-rescan</a> by Rye Howard-Stone.
     Candidate corroboration uses DOJ OCR text from <a href="https://huggingface.co/datasets/kabasshouse/epstein-data">epstein-data</a> by kabasshouse (CC BY 4.0); only EFTA IDs are kept.
-    Foundation inspectors link to their IRS Form 990 filings on <a href="https://projects.propublica.org/nonprofits/">ProPublica Nonprofit Explorer</a>; no ProPublica data is republished here.
+    Foundation figures (revenue, expenses, assets, grants) come from the IRS's own e-filed returns, the <a href="https://www.irs.gov/charities-non-profits/form-990-series-downloads">IRS Form 990 Series Downloads</a> (Internal Revenue Service; public-disclosure records, facts only).
+    Foundation inspectors also link to <a href="https://projects.propublica.org/nonprofits/">ProPublica Nonprofit Explorer</a>; no ProPublica data is republished here.
     <!-- attribution:end -->
     <br><br>
     <span style="color:#888">CUE files are the source of truth. <a href="https://github.com/unify-graph/unify-graph">Source on GitHub</a> · <a href="https://cuelang.org">cuelang.org</a></span>
@@ -410,15 +418,16 @@ const CLUSTER_COLORS = {
 };
 
 // IRS employer identification numbers (public identifiers) of the foundations
-// in the graph, used only for links to ProPublica Nonprofit Explorer. The 990
-// figures stay internal and are not published (SRC-024).
+// in the graph, used for links to ProPublica Nonprofit Explorer. ProPublica's
+// own data stays internal (SRC-024); the 990 figures shown come from the IRS
+// e-file summary in data/irs990_summary.json (SRC-025).
 const NONPROFIT_EINS = {
   clinton_foundation: '311580204',
   gratitude_america: '660789697',
   terramar: '455091884',
   wexner_foundation: '237320631',
 };
-let graphData, reportData, insightsData, analysisData, entitiesData, flowsData, docsData, networkxData, enrichedData;
+let graphData, reportData, insightsData, analysisData, entitiesData, flowsData, docsData, networkxData, enrichedData, irs990Data;
 let selectedNode = null;
 let currentColorMode = 'clusters';
 let currentDomainFilter = 'all';
@@ -535,6 +544,10 @@ async function loadData() {
       const wd = await fetch('data/wikidata_enriched.json').then(r => r.ok ? r.json() : {});
       Object.assign(enrichedData, wd);
     } catch(e) { /* enrichment data not available */ }
+    irs990Data = {};
+    try {
+      irs990Data = await fetch('data/irs990_summary.json').then(r => r.ok ? r.json() : {});
+    } catch(e) { /* IRS 990 summary not available */ }
 
     // Build node lookup
     graphData._nodeMap = {};
@@ -992,12 +1005,27 @@ function selectNode(d) {
     })()}
 
     ${(() => {
-      // Link to the foundation's ProPublica Nonprofit Explorer page by IRS EIN.
-      // ProPublica's 990 figures are not republished here (SRC-024).
-      const ein = NONPROFIT_EINS[d.id];
+      // Filed totals per tax year from the IRS's own e-filed returns
+      // (data/irs990_summary.json, SRC-025), plus a link to the foundation's
+      // ProPublica Nonprofit Explorer page by EIN. ProPublica's data is not
+      // republished here (SRC-024).
+      const s = ((irs990Data && irs990Data.foundations) || {})[d.id];
+      const ein = (s && s.ein) || NONPROFIT_EINS[d.id];
       if (!ein) return '';
+      const usd = v => (v === null || v === undefined) ? '—' : '$' + Number(v).toLocaleString('en-US');
+      const name = id => esc((graphData._nodeMap[id] && graphData._nodeMap[id].name) || id);
+      const filings = (s && Array.isArray(s.filings)) ? [...s.filings].sort((a, b) => b.tax_year - a.tax_year) : [];
+      const rows = filings.map(f => `
+        <div class="field" style="flex-direction:column;align-items:flex-start;margin-top:4px">
+          <span class="field-label">TY${esc(String(f.tax_year))} · Form ${esc(f.form)} · <span style="font-size:10px">${esc(f.document_id)}</span></span>
+          <span class="field-value" style="font-size:11px">Revenue ${usd(f.revenue)} · Expenses ${usd(f.expenses)} · Assets ${usd(f.assets_eoy)}${f.grants_paid !== null && f.grants_paid !== undefined ? ' · Grants paid ' + usd(f.grants_paid) : ''}</span>
+          ${(f.grants || []).map(g => `<span class="field-value" style="font-size:11px">Grant to ${name(g.recipient)}: ${usd(g.amount)}</span>`).join('')}
+        </div>`).join('');
+      const credit = filings.length ? `<div class="field"><span class="field-value" style="font-size:10px;color:#888">Source: <a href="https://www.irs.gov/charities-non-profits/form-990-series-downloads" target="_blank" rel="noopener">IRS Form 990 Series Downloads</a> (Internal Revenue Service), e-filed returns · <a href="data/irs990_summary.json" target="_blank">irs990_summary.json</a></span></div>` : '';
       return `<div class="inspector-section"><h3>IRS Form 990</h3>
-        <div class="field"><span class="field-label">EIN</span><span class="field-value"><a href="https://projects.propublica.org/nonprofits/organizations/${ein}" target="_blank" rel="noopener">${ein} on ProPublica Nonprofit Explorer</a></span></div>
+        <div class="field"><span class="field-label">EIN</span><span class="field-value">${esc(ein)}</span></div>
+        ${rows}${credit}
+        <div class="field"><span class="field-value"><a href="https://projects.propublica.org/nonprofits/organizations/${esc(ein)}" target="_blank" rel="noopener">${esc(ein)} on ProPublica Nonprofit Explorer</a></span></div>
       </div>`;
     })()}
 

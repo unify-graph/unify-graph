@@ -14,6 +14,11 @@ Checks (maintainer decisions 2026-12-10):
   - Every key in site/data/wikidata_enriched.json is allowlisted (ticket 72):
     each record holds only qid/properties, and each property name is in
     scripts/enrichment_allowlist.py. Adding a property means editing that file.
+  - site/data/irs990_summary.json (SRC-025, ticket 78) holds only the keys in
+    IRS990_* of scripts/enrichment_allowlist.py; every foundation and grant
+    recipient is an entity ID in entities.json and every document_id is in
+    documents.json, so no name outside the graph (such as a hashed candidate
+    from a 990) can be published through it. Amounts are integers or null.
 Exit 1 with one line per problem; exit 0 when clean.
 """
 import json
@@ -65,6 +70,73 @@ def _unlisted_keys(wd, data):
                 yield f"{wd}: $.{ent}.properties.{k}: property {k!r} not allowlisted (scripts/enrichment_allowlist.py)"
 
 
+def _irs990_problems(data_dir):
+    """Yield a problem for each key, ID or value outside the 990 summary rules."""
+    f = data_dir / "irs990_summary.json"
+    if not f.exists():
+        return
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+        ents = json.loads((data_dir / "entities.json").read_text(encoding="utf-8"))
+        docs = json.loads((data_dir / "documents.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        yield f"{f}: cannot read it, entities.json or documents.json: {e}"
+        return
+
+    def keys(path, rec, allowed):
+        if not isinstance(rec, dict):
+            yield f"{f}: {path}: expected an object"
+            return
+        for k in rec:
+            if k not in allowed:
+                yield f"{f}: {path}.{k}: key {k!r} not allowlisted (scripts/enrichment_allowlist.py)"
+
+    def entity(path, eid):
+        if not isinstance(eid, str) or eid not in ents:
+            yield f"{f}: {path}: {eid!r} is not an entity ID in entities.json"
+
+    def amount(path, v):
+        if v is not None and (not isinstance(v, int) or isinstance(v, bool)):
+            yield f"{f}: {path}: expected an integer amount or null"
+
+    yield from keys("$", data, allowlist.IRS990_SUMMARY)
+    if not isinstance(data, dict):
+        return
+    founds = data.get("foundations", {})
+    if not isinstance(founds, dict):
+        yield f"{f}: $.foundations: expected an object"
+        return
+    for eid, rec in founds.items():
+        base = f"$.foundations.{eid}"
+        yield from entity(base, eid)
+        yield from keys(base, rec, allowlist.IRS990_FOUNDATION)
+        if not isinstance(rec, dict):
+            continue
+        filings = rec.get("filings", [])
+        if not isinstance(filings, list):
+            yield f"{f}: {base}.filings: expected a list"
+            continue
+        for i, fl in enumerate(filings):
+            fp = f"{base}.filings[{i}]"
+            yield from keys(fp, fl, allowlist.IRS990_FILING)
+            if not isinstance(fl, dict):
+                continue
+            if fl.get("document_id") not in docs:
+                yield f"{f}: {fp}.document_id: {fl.get('document_id')!r} is not in documents.json"
+            for k in ("revenue", "expenses", "assets_eoy", "grants_paid"):
+                yield from amount(f"{fp}.{k}", fl.get(k))
+            grants = fl.get("grants", [])
+            if not isinstance(grants, list):
+                yield f"{f}: {fp}.grants: expected a list"
+                continue
+            for j, g in enumerate(grants):
+                gp = f"{fp}.grants[{j}]"
+                yield from keys(gp, g, allowlist.IRS990_GRANT)
+                if isinstance(g, dict):
+                    yield from entity(f"{gp}.recipient", g.get("recipient"))
+                    yield from amount(f"{gp}.amount", g.get("amount"))
+
+
 def problems(data_dir):
     data_dir = pathlib.Path(data_dir)
     for name in FORBIDDEN_FILES:
@@ -73,6 +145,7 @@ def problems(data_dir):
     for f in sorted(data_dir.glob("*")):
         if f.is_file() and f.stat().st_size == 0:
             yield f"{f}: empty export (0 bytes)"
+    yield from _irs990_problems(data_dir)
     wd = data_dir / "wikidata_enriched.json"
     if not wd.exists():
         return

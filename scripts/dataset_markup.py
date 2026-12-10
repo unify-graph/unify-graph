@@ -76,6 +76,7 @@ DESCRIPTIONS = {
     "graph.graphml": "The graph in GraphML",
     "entities.ftm.jsonl": "Entities, documents and links as FollowTheMoney entities, one JSON object per line",
     "wikidata_enriched.json": "Wikidata QIDs and selected statements per entity",
+    "irs990_summary.json": "IRS Form 990 totals per foundation and tax year, grants to graph entities, and the registered filing's document ID (IRS public-disclosure records)",
     "context.jsonld": "JSON-LD context mapping terms to Schema.org, Dublin Core and FOAF",
 }
 

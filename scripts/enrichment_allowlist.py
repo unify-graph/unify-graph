@@ -74,6 +74,37 @@ PROPUBLICA_FILING = {
 }
 
 
+# --- IRS Form 990 summary (scripts/irs990_sweep.py -> scripts/irs990_summary.json,
+# copied to site/data/irs990_summary.json by build.sh, published; SRC-025,
+# ticket 78). Built from the IRS e-file XML in the shared cache, never from
+# ProPublica. No person is ever named: foundations and grant recipients are
+# graph entity IDs, and check_site_data checks them against entities.json.
+# {key: reason}
+IRS990_SUMMARY = {
+    "source": "the .kb source ID the figures come from (SRC-025)",
+    "attribution": "IRS credit shown with the figures",
+    "foundations": "one record per foundation entity with an IRS-confirmed EIN",
+}
+IRS990_FOUNDATION = {
+    "ein": "the IRS identifier the filings are listed under",
+    "filings": "one record per e-filed return, by tax year",
+}
+IRS990_FILING = {
+    "document_id": "the registered #Document (IRS990-<EIN>-<YYYYMM>) the figures cite",
+    "form": "990, 990-PF or 990-EZ: which totals the return reports",
+    "tax_year": "year the tax period ends in",
+    "tax_period_end": "end date of the tax period",
+    "revenue": "total revenue for the tax year",
+    "expenses": "total expenses for the tax year",
+    "assets_eoy": "total assets at the end of the tax year",
+    "grants_paid": "total grants paid, as reported on the return",
+    "grants": "grants to organisations that are graph entities (Schedule I or 990-PF)",
+}
+IRS990_GRANT = {
+    "recipient": "graph entity ID of the recipient organisation (never a person)",
+    "amount": "cash plus non-cash grant amount in US dollars, summed per recipient",
+}
+
 def wikidata_props(group=None):
     """{PID: output key} for one group, or for all groups when group is None."""
     groups = [WIKIDATA[group]] if group else WIKIDATA.values()

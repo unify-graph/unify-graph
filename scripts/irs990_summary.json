@@ -1,0 +1,120 @@
+{
+ "source": "SRC-025",
+ "attribution": "IRS Form 990 Series Downloads (https://www.irs.gov/charities-non-profits/form-990-series-downloads): public-disclosure records (IRC 6104), facts only",
+ "foundations": {
+  "clinton_foundation": {
+   "ein": "311580204",
+   "filings": [
+    {
+     "document_id": "IRS990-311580204-201812",
+     "form": "990",
+     "tax_year": 2018,
+     "tax_period_end": "2018-12-31",
+     "revenue": 30703366,
+     "expenses": 47510175,
+     "assets_eoy": 299540673,
+     "grants_paid": 1766027,
+     "grants": []
+    },
+    {
+     "document_id": "IRS990-311580204-202012",
+     "form": "990",
+     "tax_year": 2020,
+     "tax_period_end": "2020-12-31",
+     "revenue": 28953184,
+     "expenses": 39537235,
+     "assets_eoy": 328318812,
+     "grants_paid": 4160430,
+     "grants": []
+    },
+    {
+     "document_id": "IRS990-311580204-202212",
+     "form": "990",
+     "tax_year": 2022,
+     "tax_period_end": "2022-12-31",
+     "revenue": 32598951,
+     "expenses": 49335460,
+     "assets_eoy": 306402788,
+     "grants_paid": 1184233,
+     "grants": []
+    },
+    {
+     "document_id": "IRS990-311580204-202312",
+     "form": "990",
+     "tax_year": 2023,
+     "tax_period_end": "2023-12-31",
+     "revenue": 30509666,
+     "expenses": 57597174,
+     "assets_eoy": 304045623,
+     "grants_paid": 2806493,
+     "grants": []
+    },
+    {
+     "document_id": "IRS990-311580204-202412",
+     "form": "990",
+     "tax_year": 2024,
+     "tax_period_end": "2024-12-31",
+     "revenue": 48558213,
+     "expenses": 54299364,
+     "assets_eoy": 317117567,
+     "grants_paid": 2758969,
+     "grants": []
+    }
+   ]
+  },
+  "gratitude_america": {
+   "ein": "660789697",
+   "filings": [
+    {
+     "document_id": "IRS990-660789697-201812",
+     "form": "990-PF",
+     "tax_year": 2018,
+     "tax_period_end": "2018-12-31",
+     "revenue": 95237,
+     "expenses": 952887,
+     "assets_eoy": 8052247,
+     "grants_paid": 891440,
+     "grants": []
+    },
+    {
+     "document_id": "IRS990-660789697-202012",
+     "form": "990-PF",
+     "tax_year": 2020,
+     "tax_period_end": "2020-12-31",
+     "revenue": 0,
+     "expenses": 8400,
+     "assets_eoy": 8175884,
+     "grants_paid": 0,
+     "grants": []
+    },
+    {
+     "document_id": "IRS990-660789697-202212",
+     "form": "990-PF",
+     "tax_year": 2022,
+     "tax_period_end": "2022-12-31",
+     "revenue": 0,
+     "expenses": 0,
+     "assets_eoy": 8175884,
+     "grants_paid": 0,
+     "grants": []
+    }
+   ]
+  },
+  "terramar": {
+   "ein": "455091884",
+   "filings": [
+    {
+     "document_id": "IRS990-455091884-201812",
+     "form": "990-EZ",
+     "tax_year": 2018,
+     "tax_period_end": "2018-12-31",
+     "revenue": 24979,
+     "expenses": 26172,
+     "assets_eoy": 10252,
+     "grants_paid": null,
+     "grants": []
+    }
+   ]
+  }
+ }
+}

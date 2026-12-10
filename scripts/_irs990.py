@@ -227,11 +227,13 @@ def xml_for(root, row, urls_by_year, offline, opener=_default_open):
     src = root / "xml" / (member_name(row["OBJECT_ID"]) + ".src")
     if path.exists():
         return path.read_bytes(), (src.read_text().strip() if src.exists() else None)
-    if offline:
-        raise Offline(path.name)
+    # Offline, a return that the cached ZIP listings show is in no batch is
+    # absent, not missing; locate raises Offline when a listing is uncached.
     url, name = locate(root, row, urls_by_year, offline, opener)
     if url is None:
         return None, None
+    if offline:
+        raise Offline(path.name)
     with open_remote_zip(url, opener) as z:
         data = z.read(name)
     private_write(path, data)

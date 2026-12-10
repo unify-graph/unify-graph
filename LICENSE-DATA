@@ -13,7 +13,9 @@ What this covers
 
 - The root *.cue files (package creeps: entities, connections, documents,
   evidence and ID overlays).
-- The generated files in site/data/ built from them by build.sh.
+- The generated files in site/data/ built from them by build.sh, including
+  irs990_summary.json (IRS Form 990 figures per foundation and tax year,
+  generated as scripts/irs990_summary.json; see "IRS Form 990" below).
 - Not covered and not published: propublica_enriched.json, an internal
   file kept in the shared cache outside the repository (see "ProPublica"
   below).
@@ -45,6 +47,10 @@ no copied prose, descriptions, summaries, curated selections or annotations
 
 - Government and court records (US Department of Justice, Congress, the
   courts, the FAA, the SEC) are US government works in the public domain.
+- IRS Form 990 returns (SRC-025) are public-disclosure records (IRC 6104).
+  The IRS-compiled index and EO BMF files are US government works; return
+  content is filer-authored, so only facts are taken: EINs, tax periods,
+  filed totals, grant amounts and recipient organisations, never narrative.
 - Non-commercial and share-alike sources contribute bare identifiers only,
   with attribution. They are used internally for matching and review; no
   property derived from them is published (ADR-009). This applies to
@@ -84,9 +90,25 @@ credits every published source with an attribution line in .kb/sources.cue.
 - SRC-022: doj-rescan by Rye Howard-Stone
   (https://github.com/rhowardstone/doj-rescan). SHA-256 hashes and scan dates
   of DOJ files; no licence declared, reproducible facts, attributed.
+- SRC-025: IRS Form 990 Series Downloads, Internal Revenue Service
+  (https://www.irs.gov/charities-non-profits/form-990-series-downloads).
+  E-filed 990, 990-PF and 990-EZ returns; public-disclosure records, facts
+  only.
 - SRC-023: DOJ OCR text from epstein-data by kabasshouse
   (https://huggingface.co/datasets/kabasshouse/epstein-data), CC BY 4.0.
   unify-graph records only EFTA IDs found through it.
+
+IRS Form 990
+------------
+
+site/data/irs990_summary.json lists, per foundation entity and tax year, the
+totals filed on its e-filed IRS Form 990, 990-PF or 990-EZ return (revenue,
+expenses, total assets at year end, grants paid), grants to organisations
+that are entities in the graph (entity ID and amount), and the ID of the
+registered document for the return. Every figure is read from the IRS's own
+e-file XML (SRC-025), never from ProPublica. It is part of the dataset under
+CC BY 4.0; credit the IRS Form 990 Series Downloads (Internal Revenue
+Service) as its source. It names no person.
 
 ProPublica
 ----------

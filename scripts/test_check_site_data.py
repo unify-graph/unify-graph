@@ -88,6 +88,67 @@ class SiteData(unittest.TestCase):
         self.assertEqual(csd.main(["x", str(self.dir)]), 1)
 
 
+def _summary(recipient="org_b", extra=None):
+    filing = {"document_id": "IRS990-000000001-202012", "form": "990", "tax_year": 2020,
+              "tax_period_end": "2020-12-31", "revenue": 10, "expenses": 5,
+              "assets_eoy": 7, "grants_paid": None,
+              "grants": [{"recipient": recipient, "amount": 3}]}
+    filing.update(extra or {})
+    return {"source": "SRC-025", "attribution": "IRS",
+            "foundations": {"org_a": {"ein": "000000001", "filings": [filing]}}}
+
+
+class Irs990Summary(unittest.TestCase):
+    def setUp(self):
+        self.dir = pathlib.Path(tempfile.mkdtemp())
+        (self.dir / "entities.json").write_text(json.dumps({"org_a": {}, "org_b": {}}))
+        (self.dir / "documents.json").write_text(json.dumps({"IRS990-000000001-202012": {}}))
+
+    def check(self, data):
+        (self.dir / "irs990_summary.json").write_text(json.dumps(data))
+        return list(csd.problems(self.dir))
+
+    def test_clean_ok(self):
+        self.assertEqual(self.check(_summary()), [])
+
+    def test_unlisted_filing_key_fails(self):
+        p = self.check(_summary(extra={"officers": ["A Person"]}))
+        self.assertEqual(len(p), 1)
+        self.assertIn("'officers' not allowlisted", p[0])
+
+    def test_unlisted_top_key_fails(self):
+        d = _summary()
+        d["filer_name"] = "X"
+        p = self.check(d)
+        self.assertEqual(len(p), 1)
+        self.assertIn("'filer_name' not allowlisted", p[0])
+
+    def test_recipient_not_an_entity_fails(self):
+        # a name outside the graph (e.g. a 990-named person) never passes
+        p = self.check(_summary(recipient="Some Person"))
+        self.assertEqual(len(p), 1)
+        self.assertIn("not an entity ID", p[0])
+
+    def test_unregistered_document_fails(self):
+        p = self.check(_summary(extra={"document_id": "IRS990-9-1"}))
+        self.assertEqual(len(p), 1)
+        self.assertIn("not in documents.json", p[0])
+
+    def test_non_integer_amount_fails(self):
+        p = self.check(_summary(extra={"revenue": "$10"}))
+        self.assertEqual(len(p), 1)
+        self.assertIn("integer", p[0])
+
+    def test_committed_summary_passes_against_build(self):
+        # the file build.sh copies, checked against the built site/data
+        data = REPO / "site" / "data"
+        if not (data / "entities.json").exists():
+            self.skipTest("needs `just build`")
+        for name in ("entities.json", "documents.json"):
+            (self.dir / name).write_text((data / name).read_text(encoding="utf-8"))
+        src = REPO / "scripts" / "irs990_summary.json"
+        self.assertEqual(self.check(json.loads(src.read_text(encoding="utf-8"))), [])
+
 class Allowlist(unittest.TestCase):
     def test_wikidata_script_reads_allowlist(self):
         self.assertEqual(wikidata_enrich.PERSON_PROPS, allowlist.wikidata_props("person"))
@@ -136,6 +197,9 @@ class Allowlist(unittest.TestCase):
     def test_every_entry_has_reason(self):
         entries = [e for g in allowlist.WIKIDATA.values() for e in g.values()]
         entries += list(allowlist.PROPUBLICA_ORG.values()) + list(allowlist.PROPUBLICA_FILING.values())
+        for d in (allowlist.IRS990_SUMMARY, allowlist.IRS990_FOUNDATION,
+                  allowlist.IRS990_FILING, allowlist.IRS990_GRANT):
+            entries += list(d.items())
         for key, reason in entries:
             with self.subTest(key=key):
                 self.assertTrue(reason.strip())
