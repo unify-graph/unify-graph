@@ -162,7 +162,7 @@ td:last-child { font-weight: 600; }
   <span class="highlight-text">"Here's what we DON'T know"</span>
 </div>
 
-<p>148 hand-curated entities modeled in <a href="https://cuelang.org">CUE</a> — a configuration language designed for infrastructure-as-code. The CUE compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something <em>doesn't</em> satisfy the schema, that's not a bug — it's a lead.</p>
+<p>164 hand-curated entities modeled in <a href="https://cuelang.org">CUE</a> — a configuration language designed for infrastructure-as-code. The CUE compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something <em>doesn't</em> satisfy the schema, that's not a bug — it's a lead.</p>
 
 <div class="lead-grid">
   <div class="lead-card">
@@ -198,11 +198,11 @@ td:last-child { font-weight: 600; }
   <div class="lead-card">
     <div class="lead-title">Community vs Cluster Mismatch</div>
     <div class="lead-desc">NetworkX greedy-modularity community detection disagrees with the manual cluster label.</div>
-    <div class="lead-example">→ 90/148 entities structurally belong to a different group than their label says. Either the label is wrong or the entity operates across domains.</div>
+    <div class="lead-example">→ 98/164 entities structurally belong to a different group than their label says. Either the label is wrong or the entity operates across domains.</div>
   </div>
   <div class="lead-card">
     <div class="lead-title">Entity Reconciliation</div>
-    <div class="lead-desc">115/148 entities linked to Wikidata QIDs. CUE validates the mapping at compile time.</div>
+    <div class="lead-desc">115/164 entities linked to Wikidata QIDs. CUE validates the mapping at compile time.</div>
     <div class="lead-example">→ QIDs enable federated queries: SPARQL can pull in all linked identifiers (OpenCorporates, LittleSis, court records) from a single ID.</div>
   </div>
 </div>
@@ -267,7 +267,7 @@ td:last-child { font-weight: 600; }
       <td>30+</td>
       <td>86k</td>
       <td>—</td>
-      <td class="col-ug">148 (typed, curated)</td>
+      <td class="col-ug">164 (typed, curated)</td>
     </tr>
     <tr>
       <td>Entity method</td>
@@ -300,7 +300,7 @@ td:last-child { font-weight: 600; }
       <td>—</td>
       <td>—</td>
       <td>—</td>
-      <td class="col-ug">115/148 Wikidata QIDs</td>
+      <td class="col-ug">115/164 Wikidata QIDs</td>
     </tr>
     <tr>
       <td>Completeness enforcement</td>
@@ -382,11 +382,11 @@ td:last-child { font-weight: 600; }
 
 <table style="max-width:700px">
   <tbody>
-    <tr><td>Documentation</td><td><strong>148/148 entities are documented</strong>: at least one evidence citation resolves to a registered document. That is not review: 282 of the 482 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The rest is the work queue, not a discovery about the network.</td></tr>
+    <tr><td>Documentation</td><td><strong>164/164 entities are documented</strong>: at least one evidence citation resolves to a registered document. That is not review: 282 of the 484 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The rest is the work queue, not a discovery about the network.</td></tr>
     <tr><td>Fragility</td><td>Most cross-cluster relationships depend on a single bridge entity. Discredit that person and the connection between those worlds disappears from the public record. <em>This is a genuine structural finding</em> — the graph looks dense but is actually hub-and-spoke.</td></tr>
     <tr><td>Directionality bias</td><td>Almost all connections are one-way — the model reflects who investigators connected to whom, not mutual relationships. The graph shows the investigation's perspective, not the network's actual topology.</td></tr>
     <tr><td>Reachability</td><td>Everyone is within 2 hops of Epstein. This is a mathematical consequence of hub-and-spoke structure, not an investigative finding — it would be true of any network built around a central figure.</td></tr>
-    <tr><td>Cluster validation</td><td>NetworkX greedy-modularity detection found 12 communities vs. 19 manual clusters. 90/148 entities mismatch. Community 0 alone spans 48 entities across 14 clusters, and no one cluster holds more than 8 of them. <em>This validates the model's usefulness</em> — the disagreements identify cross-domain operators and potential misclassifications.</td></tr>
+    <tr><td>Cluster validation</td><td>NetworkX greedy-modularity detection found 14 communities vs. 19 manual clusters. 98/164 entities mismatch. Community 0 alone spans 53 entities across 14 clusters, and no one cluster holds more than 10 of them. <em>This validates the model's usefulness</em> — the disagreements identify cross-domain operators and potential misclassifications.</td></tr>
   </tbody>
 </table>
 
