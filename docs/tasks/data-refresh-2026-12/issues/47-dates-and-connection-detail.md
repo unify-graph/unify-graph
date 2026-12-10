@@ -1,4 +1,4 @@
-# 39 — Check dates as #Date; close #ConnectionDetail
+# 47 — Check dates as #Date; close #ConnectionDetail
 
 Type: task
 Status: ready-for-agent
