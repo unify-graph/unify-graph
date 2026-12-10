@@ -23,8 +23,14 @@ The manifest is untrusted data: it lives in a gitignored cache
 CSV, and every value written to CUE is checked against a strict pattern.
 Run with `python3 -I`.
 
+Drift check (ticket 55, `just check-mirror`, part of `just check`): --check
+regenerates in memory and fails when documents_mirror.cue differs (a registered
+EFTA ID with a manifest fact but no mirror entry, a stale entry, or stale
+counts). It never fetches: without the cached manifest (e.g. in CI) it prints a
+note and passes. A cached manifest with the wrong digest fails.
+
 Usage:
-  python3 -I scripts/doj_rescan_mirror.py [--csv PATH] [--dry-run]
+  python3 -I scripts/doj_rescan_mirror.py [--csv PATH] [--dry-run | --check]
 """
 import argparse
 import csv
@@ -133,27 +139,16 @@ def render(mirrors, counts):
     return "\n".join(lines) + "\n"
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--csv", type=Path, default=CACHE / ASSET,
-                    help="manifest .csv.gz (default: cached release asset)")
-    ap.add_argument("--dry-run", action="store_true", help="print counts only")
-    args = ap.parse_args()
-
-    if not args.csv.exists():
-        if args.csv != CACHE / ASSET:
-            sys.exit(f"{args.csv}: not found")
-        print(f"fetching {URL}", file=sys.stderr)
-        fetch(args.csv)
-    got = sha256_file(args.csv)
+def build(path):
+    """(text, counts, missing, skipped) for the manifest at `path` (digest-checked)."""
+    got = sha256_file(path)
     if got != DIGEST:
-        sys.exit(f"{args.csv}: sha256 {got} != pinned {DIGEST}")
-
+        sys.exit(f"{path}: sha256 {got} != pinned {DIGEST}")
     wanted = registered_efta()
     bad = sorted(k for k in wanted if not EFTA_RE.match(k))
     if bad:
         sys.exit(f"malformed EFTA document keys: {bad}")
-    rows, total = read_manifest(args.csv, wanted)
+    rows, total = read_manifest(path, wanted)
 
     mirrors, skipped = {}, []
     for efta, (status, sha) in rows.items():
@@ -170,16 +165,68 @@ def main():
         "missing": len(missing),
     }
     print(f"manifest rows: {total}", file=sys.stderr)
+    return render(mirrors, counts), counts, missing, sorted(skipped)
+
+
+def entry_ids(text):
+    """EFTA IDs that have a mirror line in a rendered documents_mirror.cue."""
+    return {m.group(1) for m in re.finditer(r'^\t"(EFTA\d{8})": mirror:', text, re.M)}
+
+
+def check(path):
+    """Drift check (ticket 55): exit 1 when documents_mirror.cue differs from a
+    regeneration against the cached manifest; skip (exit 0) when not cached.
+    Never fetches."""
+    if not path.exists():
+        print(f"check-mirror: skipped, manifest not cached ({_cache.display(path)}); "
+              "run `python3 -I scripts/doj_rescan_mirror.py` to fetch it", file=sys.stderr)
+        return 0
+    want, counts, _, _ = build(path)
+    have = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+    if have == want:
+        print(f"check-mirror: ok, {OUT.name} is current {json.dumps(counts)}", file=sys.stderr)
+        return 0
+    w, h = entry_ids(want), entry_ids(have)
+    print(f"check-mirror: {OUT.name} is out of date with the registered EFTA documents",
+          file=sys.stderr)
+    for efta in sorted(w - h):
+        print(f"  missing mirror entry: {efta}", file=sys.stderr)
+    for efta in sorted(h - w):
+        print(f"  stale mirror entry: {efta}", file=sys.stderr)
+    if w == h:
+        print("  same IDs; header counts or field values differ", file=sys.stderr)
+    print("  re-run: mise exec -- python3 -I scripts/doj_rescan_mirror.py", file=sys.stderr)
+    return 1
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--csv", type=Path, default=CACHE / ASSET,
+                    help="manifest .csv.gz (default: cached release asset)")
+    ap.add_argument("--dry-run", action="store_true", help="print counts only")
+    ap.add_argument("--check", action="store_true",
+                    help="fail if documents_mirror.cue is not current; skip if the manifest isn't cached")
+    args = ap.parse_args()
+
+    if args.check:
+        return check(args.csv)
+    if not args.csv.exists():
+        if args.csv != CACHE / ASSET:
+            sys.exit(f"{args.csv}: not found")
+        print(f"fetching {URL}", file=sys.stderr)
+        fetch(args.csv)
+    text, counts, missing, skipped = build(args.csv)
     print(json.dumps(counts), file=sys.stderr)
     for efta in missing:
         print(f"not in manifest: {efta}", file=sys.stderr)
-    for efta, status in sorted(skipped):
+    for efta, status in skipped:
         print(f"skipped (status {status!r}): {efta}", file=sys.stderr)
     if args.dry_run:
-        return
-    OUT.write_text(render(mirrors, counts), encoding="utf-8")
+        return 0
+    OUT.write_text(text, encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}", file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

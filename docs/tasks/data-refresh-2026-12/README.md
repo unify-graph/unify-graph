@@ -59,9 +59,9 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 50 | [Refresh drifted generator outputs (DOJ mirror, OpenSanctions, LittleSis, Epstein Archive)](issues/50-refresh-drifted-overlays.md) | task | done | — |
 | 51 | [Promotion review, batch 2](issues/51-promotion-review-batch-2.md) | task | done | — |
 | 52 | [Review the OpenSanctions queue (10 candidates)](issues/52-opensanctions-review-queue.md) | task | done | — |
-| 53 | [Move ticket claims off main](issues/53-claims-branch.md) | task | claimed | — |
+| 53 | [Move ticket claims off main](issues/53-claims-branch.md) | task | done | — |
 | 54 | [sec_edgar --offline fails on uncached names](issues/54-sec-offline-cache.md) | task | claimed | — |
-| 55 | [Refresh doj-rescan mirror for newly registered EFTA documents](issues/55-doj-mirror-refresh.md) | task | claimed | — |
+| 55 | [Refresh doj-rescan mirror for newly registered EFTA documents](issues/55-doj-mirror-refresh.md) | task | done | — |
 | 56 | [OpenSanctions accepted IDs that 404 publicly](issues/56-opensanctions-dead-accepted-ids.md) | task | ready-for-agent | — |
 | 57 | [Fuzzy dedup drops pending candidates without review](issues/57-fuzzy-dedup-drops-candidates.md) | task | ready-for-agent | — |
 <!-- ticket-table:end -->
