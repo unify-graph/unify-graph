@@ -1,7 +1,7 @@
 # 31 — Site filter recompute
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: 14
 
 Spec: [spec.md](../spec.md)
@@ -86,3 +86,5 @@ Done on branch `ticket/31-site-switch-caveat`, in three commits. Only `site/inde
   - It serves `site/` on a free port and stubs the DugganUSA API.
   - Node `playwright` isn't installed here, so it uses the Python Playwright venv and the NSS libraries extracted for ticket 14. It records no trace, so `--trace off` doesn't apply.
   - Screenshots, kept outside the repo, confirmed the header layout at 1400 and 1100 px.
+
+**2026-12-09 (human):** keep the full-graph Cluster Map (commit d5cb609); this supersedes ticket 14's chord behaviour.
