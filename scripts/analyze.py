@@ -113,7 +113,15 @@ def compute_degree_centrality(
 
 
 def detect_communities(G: nx.Graph) -> List[frozenset]:
-    """Detect communities using greedy modularity optimization."""
+    """Detect communities using greedy modularity optimization.
+
+    Deterministic: greedy modularity uses no random state, so the same graph
+    (same node/edge insertion order, from graph.json) and networkx version give
+    the same communities, largest first. scripts/check_counts.py checks the
+    published community figures against this output (ticket 45); switching to
+    a randomized method such as Louvain would need a fixed seed to keep
+    `just check` stable.
+    """
     try:
         if len(G) == 0:
             return []
