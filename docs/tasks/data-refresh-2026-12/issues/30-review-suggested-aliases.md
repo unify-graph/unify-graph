@@ -1,7 +1,7 @@
 # 30 — Review suggested aliases
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
