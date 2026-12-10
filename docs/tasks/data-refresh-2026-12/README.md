@@ -59,4 +59,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 50 | [Refresh drifted generator outputs (DOJ mirror, OpenSanctions, LittleSis, Epstein Archive)](issues/50-refresh-drifted-overlays.md) | task | done | — |
 | 51 | [Promotion review, batch 2](issues/51-promotion-review-batch-2.md) | task | claimed | — |
 | 52 | [Review the OpenSanctions queue (10 candidates)](issues/52-opensanctions-review-queue.md) | task | ready-for-human | — |
+| 53 | [Move ticket claims off main](issues/53-claims-branch.md) | task | needs-triage | — |
 <!-- ticket-table:end -->
