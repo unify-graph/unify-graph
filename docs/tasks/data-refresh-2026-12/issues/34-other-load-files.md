@@ -1,7 +1,7 @@
 # 34 — Other Oversight load files
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: 27
 
 Spec: [spec.md](../spec.md)
@@ -34,3 +34,5 @@ Ticket 27 covers only `HOUSE_OVERSIGHT_009.csv`, the one load file located (thir
 - Nothing registered.
 
 **For the human:** close as done (nothing further with party metadata exists), or file a follow-up to match the DOJ load file on filenames only.
+
+**2026-12-10 (human):** closed as done. No further load file with party metadata exists; filename-only matching of the DOJ load file is not worth a ticket.

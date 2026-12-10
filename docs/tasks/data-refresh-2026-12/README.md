@@ -40,7 +40,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 31 | [Site filter recompute](issues/31-site-filter-recompute.md) | task | done | 14 |
 | 32 | [Grand jury exhibits (Data Set 6)](issues/32-grand-jury-exhibits.md) | task | done | 20 |
 | 33 | [GitHub push guard](issues/33-github-push-guard.md) | task | done | — |
-| 34 | [Other Oversight load files](issues/34-other-load-files.md) | task | ready-for-human | 27 |
+| 34 | [Other Oversight load files](issues/34-other-load-files.md) | task | done | 27 |
 | 35 | [Validate entities against the schema](issues/35-validate-entities-against-schema.md) | task | done | — |
 | 36 | [Alias matched inside a longer organisation name](issues/36-alias-inside-longer-name.md) | task | done | — |
 | 37 | [Close #Document, #Flow and #Event](issues/37-close-document-flow-event.md) | task | done | 35 |
@@ -58,7 +58,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 49 | [.kb rule: each source names its script and overlay](issues/49-kb-source-script-overlay.md) | task | done | 48 |
 | 50 | [Refresh drifted generator outputs (DOJ mirror, OpenSanctions, LittleSis, Epstein Archive)](issues/50-refresh-drifted-overlays.md) | task | done | — |
 | 51 | [Promotion review, batch 2](issues/51-promotion-review-batch-2.md) | task | done | — |
-| 52 | [Review the OpenSanctions queue (10 candidates)](issues/52-opensanctions-review-queue.md) | task | claimed | — |
+| 52 | [Review the OpenSanctions queue (10 candidates)](issues/52-opensanctions-review-queue.md) | task | done | — |
 | 53 | [Move ticket claims off main](issues/53-claims-branch.md) | task | claimed | — |
 | 54 | [sec_edgar --offline fails on uncached names](issues/54-sec-offline-cache.md) | task | claimed | — |
 | 55 | [Refresh doj-rescan mirror for newly registered EFTA documents](issues/55-doj-mirror-refresh.md) | task | claimed | — |
