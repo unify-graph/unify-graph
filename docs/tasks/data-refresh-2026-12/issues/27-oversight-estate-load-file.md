@@ -74,7 +74,7 @@ Ticket 19 registered the Oversight transcripts, the majority report and the one 
 | 026755 | epstein | Email To | msg, 2017 | email to Epstein | drop | Epstein only |
 | 026794 | deutsche_bank | Subject, Title | pdf, 2015 | slide template | drop | template name, not about the bank |
 | 026854 | darren_indyke | Author | pdf, none | document he authored | **keep** | author → `documentary` |
-| 028801 | epstein | Subject, Filename | msg, 2019 | news digest email | drop | Epstein only; news headline (also refers to `acosta` and `trump` in short forms the matcher does not use) |
+| 028801 | epstein | Subject, Filename | msg, 2019 | news digest email | drop | Epstein only; news headline |
 | 029452 | peter_thiel | Filename | pdf, none | saved news article | drop | news headline |
 | 029622 | epstein | Email To | msg, 2019 | email to Epstein | drop | Epstein only |
 | 030333 | prince_andrew | Filename | pdf, 2015 | news clipping | drop | news headline |
@@ -95,6 +95,19 @@ Ticket 19 registered the Oversight transcripts, the majority report and the one 
 
 **Proposed KEEP: 12 rows.** Registered documents 453 → 465. 6 new citations, all `documentary`, on 4 entities: `lawrence_krauss` (3), `tom_pritzker`, `darren_indyke`, `ken_starr`.
 
+**Departure from the default, for the human to decide:** six proposed rows are title/filename-only hits: 010715, 019849, 019864 (`peggy_siegal`), 012103 (`virginia_giuffre`), 015650 (`dershowitz`) and 024271 (`blockchain_capital`). This ticket says to drop title-only hits "such as template names and news headlines". I read that as dropping templates and headlines, not every title hit. These six are the entity's own material or a court record about them, so I propose keeping them as `mentions` only, with no citation. The strict reading drops all six, leaving 6 rows. Then `peggy_siegal`, `virginia_giuffre`, `dershowitz` and `blockchain_capital` gain nothing. To apply it, delete the six from `KEEP` and re-run.
+
 **Entities gaining a document (mentions): 8.** `peggy_siegal`, `virginia_giuffre`, `dershowitz`, `blockchain_capital`, `lawrence_krauss`, `tom_pritzker`, `darren_indyke`, `ken_starr`. None was undocumented: all 135 entities were already documented, so the documented figure is unchanged at 135/135.
 
 Checks: dangling evidence 0 (every key resolves; `cue export`), `python3 -I scripts/check_counts.py --fix` run (documents 453 → 465 in README and site), `just check` passes.
+
+**Code review (2026-12-09, standards + spec), fixed on the branch:**
+- The generated header said "a human kept each one" before that had happened. It now says the rows are listed in the hand-maintained `KEEP` set.
+- Clarity: `EMAIL_PARTY_COLUMNS` replaces a `PARTY_COLUMNS[1:]` slice. The cache path is derived from `CACHE` and is no longer stored twice. A comment states that `email` outranks `documentary` for an author who is also a party. The load-file block in `main()` moved into `apply_load_file()`. Constants moved to the section head, and test imports to the module top.
+- A content note in the 028801 row was removed, and the 010715 reason says "filename" rather than "title".
+
+**Review points left open:**
+- `Status:` stays `ready-for-agent` as instructed. The remaining step is the human's KEEP confirmation, so `ready-for-human` may fit better.
+- The retrieval date is the cached file's mtime, the same convention as the PDFs. With `--load-file PATH`, it is that copy's mtime.
+- The sweep needs the cached CSV on every run while `KEEP` is non-empty. This is deliberate, so that a plain run never drops kept rows.
+- The KEEP reasons and this table describe each row by category (newsletter, court filing, presentation). A human should confirm that this is acceptably far from the filenames.

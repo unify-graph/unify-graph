@@ -4,7 +4,9 @@ cd scripts && python3 -m unittest test_oversight_load_file
 Fixtures are synthetic (addresses spelled out, no "@"): no name, address,
 subject or filename from the real load file appears here.
 """
+import hashlib
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -106,11 +108,9 @@ class LoadFileDocuments(unittest.TestCase):
 
 class ReadLoadFile(unittest.TestCase):
     def setUp(self):
-        import tempfile
         self.dir = tempfile.TemporaryDirectory()
         self.path = Path(self.dir.name) / "load.csv"
         self.path.write_text("Bates Begin,Bates End,Author\nB1,B2,\"Alpha, Alice\"\n")
-        import hashlib
         self.sha = hashlib.sha256(self.path.read_bytes()).hexdigest()
 
     def tearDown(self):
