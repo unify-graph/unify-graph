@@ -46,7 +46,7 @@ def main():
     links = graph["links"]
 
     lines = []
-    lines.append("# unify-graph TOON export — 132 entities, 398 connections")
+    lines.append(f"# unify-graph TOON export — {len(nodes)} entities, {len(links)} connections")
     lines.append("# Generated from site/data/{graph,networkx}.json")
     lines.append("")
 
