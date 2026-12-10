@@ -48,7 +48,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-06-30"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/07/Band-Final-Transcript-7.16.26.pdf"
-		mentions:    {bill_clinton: true, bill_gates: true, bill_richardson: true, brunel: true, casey_wasserman: true, chelsea_clinton: true, clinton_foundation: true, darren_indyke: true, david_copperfield: true, dershowitz: true, ehud_barak: true, elon_musk: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, kevin_spacey: true, larry_summers: true, larry_visoski: true, leon_black: true, lesley_groff: true, little_st_james: true, martin_nowak: true, michael_wolff: true, mort_zuckerman: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_branson: true, richard_kahn: true, sarah_ferguson: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, tony_blair: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true}
+		mentions:    {bill_clinton: true, bill_gates: true, bill_richardson: true, brunel: true, casey_wasserman: true, chelsea_clinton: true, clinton_foundation: true, darren_indyke: true, david_copperfield: true, dershowitz: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, kevin_spacey: true, larry_summers: true, larry_visoski: true, leon_black: true, lesley_groff: true, little_st_james: true, martin_nowak: true, maxwell: true, michael_wolff: true, mort_zuckerman: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_branson: true, richard_kahn: true, sarah_ferguson: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, tony_blair: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true}
 	}
 	"HOC-barr-2025-08-18": {
 		description: "House Oversight deposition of William Barr (2025-08-18)"
@@ -56,7 +56,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2025-08-18"
 		url:         "https://oversight.house.gov/wp-content/uploads/2025/09/Barr-Transcript.pdf"
-		mentions:    {bill_barr: true, bill_clinton: true, bill_gates: true, bill_richardson: true, dalton_school: true, david_copperfield: true, dershowitz: true, epstein: true, george_mitchell: true, glenn_dubin: true, leon_black: true, mar_a_lago: true, pam_bondi: true, prince_andrew: true, trump: true, virginia_giuffre: true}
+		mentions:    {bill_barr: true, bill_clinton: true, bill_gates: true, bill_richardson: true, dalton_school: true, david_copperfield: true, dershowitz: true, epstein: true, george_mitchell: true, glenn_dubin: true, leon_black: true, mar_a_lago: true, maxwell: true, pam_bondi: true, prince_andrew: true, trump: true, virginia_giuffre: true}
 	}
 	"HOC-bill-clinton-2026-02-27": {
 		description: "House Oversight deposition of Bill Clinton (2026-02-27)"
@@ -64,7 +64,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-02-27"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/WJC-Final-Transcript.pdf"
-		mentions:    {bill_clinton: true, bill_gates: true, bill_richardson: true, brad_edwards: true, brunel: true, casey_wasserman: true, clinton_foundation: true, couq_foundation: true, darren_indyke: true, dershowitz: true, ehud_barak: true, george_mitchell: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, jp_morgan: true, kathryn_ruemmler: true, kevin_spacey: true, larry_summers: true, leon_black: true, lesley_groff: true, little_st_james: true, lolita_express: true, mar_a_lago: true, naomi_campbell: true, pam_bondi: true, paul_morris: true, peggy_siegal: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_branson: true, richard_kahn: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, terramar: true, tony_blair: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true, zorro_ranch: true}
+		mentions:    {bill_clinton: true, bill_gates: true, bill_richardson: true, brad_edwards: true, brunel: true, casey_wasserman: true, clinton_foundation: true, couq_foundation: true, darren_indyke: true, dershowitz: true, ehud_barak: true, epstein: true, george_mitchell: true, glenn_dubin: true, howard_lutnick: true, jack_scarola: true, jeff_bezos: true, jes_staley: true, jp_morgan: true, kathryn_ruemmler: true, kevin_spacey: true, larry_summers: true, leon_black: true, lesley_groff: true, little_st_james: true, lolita_express: true, mar_a_lago: true, maxwell: true, naomi_campbell: true, pam_bondi: true, paul_morris: true, peggy_siegal: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_branson: true, richard_kahn: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, terramar: true, tony_blair: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true, zorro_ranch: true}
 	}
 	"HOC-black-2026-06-26": {
 		description: "House Oversight transcribed interview of Leon Black (2026-06-26)"
@@ -96,7 +96,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-06-10"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/06/Bill-Gates-Transcript.pdf"
-		mentions:    {bill_clinton: true, bill_gates: true, boris_nikolic: true, brunel: true, darren_indyke: true, dershowitz: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, harvey_weinstein: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, josh_harris: true, jp_morgan: true, kathryn_ruemmler: true, larry_summers: true, leon_black: true, lesley_groff: true, little_st_james: true, michael_wolff: true, mort_zuckerman: true, obama: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, sarah_kellen: true, sergey_brin: true, southern_trust: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, trump: true, wexner: true, woody_allen: true, zorro_ranch: true}
+		mentions:    {bill_clinton: true, bill_gates: true, boris_nikolic: true, brunel: true, darren_indyke: true, dershowitz: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, harvey_weinstein: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, josh_harris: true, jp_morgan: true, kathryn_ruemmler: true, larry_summers: true, leon_black: true, lesley_groff: true, little_st_james: true, maxwell: true, michael_wolff: true, mort_zuckerman: true, obama: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, sarah_kellen: true, sergey_brin: true, southern_trust: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, trump: true, wexner: true, woody_allen: true, zorro_ranch: true}
 	}
 	"HOC-groff-2026-06-09": {
 		description: "House Oversight transcribed interview of Lesley Groff (2026-06-09)"
@@ -104,7 +104,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-06-09"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/06/Lesley-Groff-Transcript.pdf"
-		mentions:    {bill_clinton: true, bill_gates: true, brunel: true, butterfly_trust: true, darren_indyke: true, david_copperfield: true, dershowitz: true, east_71st: true, ehud_barak: true, elon_musk: true, eva_dubin: true, faith_kates: true, george_mitchell: true, glenn_dubin: true, harry_beller: true, harvey_weinstein: true, howard_lutnick: true, jes_staley: true, kathryn_ruemmler: true, larry_summers: true, larry_visoski: true, leon_black: true, leon_botstein: true, lesley_groff: true, little_st_james: true, lolita_express: true, mar_a_lago: true, martin_nowak: true, marvin_minsky: true, maxwell: true, mc2_agency: true, melania_trump: true, michael_wolff: true, mort_zuckerman: true, naomi_campbell: true, peter_mandelson: true, prince_andrew: true, richard_branson: true, richard_kahn: true, sarah_ferguson: true, sarah_kellen: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, trump: true, virginia_giuffre: true, wexner: true, zorro_ranch: true}
+		mentions:    {bill_clinton: true, bill_gates: true, brunel: true, butterfly_trust: true, darren_indyke: true, david_copperfield: true, dershowitz: true, east_71st: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, faith_kates: true, george_mitchell: true, glenn_dubin: true, harry_beller: true, harvey_weinstein: true, howard_lutnick: true, jes_staley: true, kathryn_ruemmler: true, larry_summers: true, larry_visoski: true, leon_black: true, leon_botstein: true, lesley_groff: true, little_st_james: true, lolita_express: true, mar_a_lago: true, martin_nowak: true, marvin_minsky: true, maxwell: true, mc2_agency: true, melania_trump: true, michael_wolff: true, mort_zuckerman: true, naomi_campbell: true, peter_mandelson: true, prince_andrew: true, richard_branson: true, richard_kahn: true, sarah_ferguson: true, sarah_kellen: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, trump: true, virginia_giuffre: true, wexner: true, zorro_ranch: true}
 	}
 	"HOC-hillary-clinton-2026-02-26": {
 		description: "House Oversight deposition of Hillary Clinton (2026-02-26)"
@@ -112,7 +112,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-02-26"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/HRC-Final-Transcript.pdf"
-		mentions:    {acosta: true, alberto_gonzales: true, bill_clinton: true, bill_gates: true, bill_richardson: true, brunel: true, cantor_fitzgerald: true, casey_wasserman: true, clinton_foundation: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, ehud_barak: true, elon_musk: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harvey_weinstein: true, howard_lutnick: true, james_comey: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, larry_summers: true, larry_visoski: true, leon_black: true, lesley_groff: true, little_st_james: true, lolita_express: true, pam_bondi: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_kahn: true, robert_maxwell: true, robert_mueller: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, terramar: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true}
+		mentions:    {acosta: true, alberto_gonzales: true, bill_clinton: true, bill_gates: true, bill_richardson: true, brunel: true, cantor_fitzgerald: true, casey_wasserman: true, clinton_foundation: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harvey_weinstein: true, howard_lutnick: true, james_comey: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, larry_summers: true, larry_visoski: true, leon_black: true, lesley_groff: true, little_st_james: true, lolita_express: true, maxwell: true, pam_bondi: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_kahn: true, robert_maxwell: true, robert_mueller: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, terramar: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true}
 	}
 	"HOC-indyke-2026-03-19": {
 		description: "House Oversight deposition of Darren Indyke (2026-03-19)"
@@ -120,7 +120,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-03-19"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/Indyke-Final-Transcript.pdf"
-		mentions:    {acosta: true, bank_of_america: true, bear_stearns: true, bill_gates: true, brunel: true, butterfly_trust: true, cantor_fitzgerald: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, financial_trust: true, glenn_dubin: true, gratitude_america: true, howard_lutnick: true, hsbc: true, jes_staley: true, jp_morgan: true, ken_starr: true, leon_black: true, little_st_james: true, mort_zuckerman: true, prince_andrew: true, southern_trust: true, trump: true, valar_ventures: true, victoria_secret: true, wexner: true, zorro_ranch: true}
+		mentions:    {acosta: true, bank_of_america: true, bear_stearns: true, bill_gates: true, brunel: true, butterfly_trust: true, cantor_fitzgerald: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, ehud_barak: true, epstein: true, financial_trust: true, glenn_dubin: true, gratitude_america: true, harry_beller: true, howard_lutnick: true, hsbc: true, jes_staley: true, jp_morgan: true, ken_starr: true, leon_black: true, lesley_groff: true, little_st_james: true, maxwell: true, mort_zuckerman: true, prince_andrew: true, richard_kahn: true, sarah_kellen: true, southern_trust: true, trump: true, valar_ventures: true, victoria_secret: true, wexner: true, zorro_ranch: true}
 	}
 	"HOC-kahn-2026-03-11": {
 		description: "House Oversight deposition of Richard Kahn (2026-03-11)"
@@ -128,7 +128,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-03-11"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/Kahn-Final-Transcript.pdf"
-		mentions:    {bank_of_america: true, bear_stearns: true, bella_klein: true, brunel: true, butterfly_trust: true, cecile_de_jongh: true, clinton_foundation: true, couq_foundation: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, east_71st: true, ehud_barak: true, eva_dubin: true, glenn_dubin: true, gratitude_america: true, highbridge_capital: true, howard_lutnick: true, hsbc: true, jes_staley: true, jp_morgan: true, kathryn_ruemmler: true, leon_black: true, lesley_groff: true, little_st_james: true, mark_epstein: true, mc2_agency: true, melania_trump: true, mort_zuckerman: true, paul_morris: true, prince_andrew: true, richard_kahn: true, sarah_kellen: true, southern_trust: true, stewart_oldfield: true, trump: true, wexner: true, zorro_ranch: true}
+		mentions:    {bank_of_america: true, bear_stearns: true, bella_klein: true, bill_gates: true, brunel: true, butterfly_trust: true, cecile_de_jongh: true, clinton_foundation: true, couq_foundation: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, east_71st: true, ehud_barak: true, epstein: true, eva_dubin: true, glenn_dubin: true, gratitude_america: true, harry_beller: true, highbridge_capital: true, howard_lutnick: true, hsbc: true, jes_staley: true, jp_morgan: true, kathryn_ruemmler: true, leon_black: true, lesley_groff: true, little_st_james: true, mark_epstein: true, maxwell: true, mc2_agency: true, melania_trump: true, mort_zuckerman: true, paul_morris: true, prince_andrew: true, richard_kahn: true, sarah_kellen: true, southern_trust: true, stewart_oldfield: true, trump: true, wexner: true, zorro_ranch: true}
 	}
 	"HOC-kellen-2026-05-21": {
 		description: "House Oversight transcribed interview of Sarah Kellen (2026-05-21)"
@@ -144,7 +144,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-05-06"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/05/Lutnick-Transcript.pdf"
-		mentions:    {bill_clinton: true, cantor_fitzgerald: true, darren_indyke: true, east_71st: true, epstein: true, eva_dubin: true, howard_lutnick: true, leon_black: true, little_st_james: true, maxwell: true, melania_trump: true, richard_kahn: true, trump: true, wexner: true, woody_allen: true}
+		mentions:    {bill_clinton: true, cantor_fitzgerald: true, darren_indyke: true, east_71st: true, epstein: true, eva_dubin: true, howard_lutnick: true, leon_black: true, lesley_groff: true, little_st_james: true, maxwell: true, melania_trump: true, richard_kahn: true, trump: true, wexner: true, woody_allen: true}
 	}
 	"HOC-majority-report-2026-11-10": {
 		description: "House Oversight majority staff report: A Review of the Federal Government's Mishandling of the Epstein and Maxwell Criminal Investigations"
@@ -160,7 +160,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-02-09"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/Maxwell-Final-Transcript.pdf"
-		mentions:    {maxwell: true, trump: true}
+		mentions:    {epstein: true, maxwell: true, trump: true}
 	}
 	"HOC-noel-2026-05-18": {
 		description: "House Oversight transcribed interview of Tova Noel (2026-05-18)"
@@ -168,7 +168,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-05-18"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/06/Tova-Noel-Transcript.pdf"
-		mentions:    {jp_morgan: true, maxwell: true, mcc_manhattan: true}
+		mentions:    {epstein: true, jp_morgan: true, maxwell: true, mcc_manhattan: true}
 	}
 	"HOC-ruemmler-2026-07-15": {
 		description: "House Oversight transcribed interview of Kathryn Ruemmler (2026-07-15)"
@@ -176,7 +176,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-07-15"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/07/Ruemmler-Final-Transcript_Redact-7.28.26.pdf"
-		mentions:    {bella_klein: true, bill_clinton: true, bill_gates: true, brunel: true, darren_indyke: true, david_copperfield: true, dershowitz: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harry_beller: true, harvey_weinstein: true, jes_staley: true, kathryn_ruemmler: true, ken_starr: true, larry_summers: true, laura_menninger: true, leon_black: true, lesley_groff: true, little_st_james: true, martin_nowak: true, maxwell: true, mcc_manhattan: true, obama: true, peter_mandelson: true, prince_andrew: true, richard_branson: true, richard_kahn: true, sarah_kellen: true, steve_bannon: true, tom_pritzker: true, trump: true, virginia_giuffre: true, wexner: true, zorro_ranch: true}
+		mentions:    {bella_klein: true, bill_clinton: true, bill_gates: true, brunel: true, darren_indyke: true, david_copperfield: true, dershowitz: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harry_beller: true, harvey_weinstein: true, jes_staley: true, kathryn_ruemmler: true, ken_starr: true, larry_summers: true, laura_menninger: true, leon_black: true, lesley_groff: true, little_st_james: true, martin_nowak: true, maxwell: true, mcc_manhattan: true, obama: true, peter_mandelson: true, prince_andrew: true, richard_branson: true, richard_kahn: true, sarah_kellen: true, steve_bannon: true, tom_pritzker: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true, zorro_ranch: true}
 	}
 	"HOC-staley-2026-07-24": {
 		description: "House Oversight transcribed interview of Jes Staley (2026-07-24)"
@@ -184,7 +184,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-07-24"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/08/Jes-Staley-Final-Transcript_Redacted-8.26.26.pdf"
-		mentions:    {andrew_farkas: true, barclays: true, bill_clinton: true, bill_gates: true, bill_richardson: true, boris_nikolic: true, brett_ratner: true, brunel: true, darren_indyke: true, deutsche_bank: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harvey_weinstein: true, highbridge_capital: true, jes_staley: true, john_duffy: true, jp_morgan: true, kathryn_ruemmler: true, ken_starr: true, larry_summers: true, leon_black: true, lesley_groff: true, little_st_james: true, mary_erdoes: true, maxwell: true, mcc_manhattan: true, mort_zuckerman: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_kahn: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, wexner: true, woody_allen: true, zorro_ranch: true}
+		mentions:    {andrew_farkas: true, barclays: true, bill_clinton: true, bill_gates: true, bill_richardson: true, boris_nikolic: true, brett_ratner: true, brunel: true, darren_indyke: true, deutsche_bank: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harvey_weinstein: true, highbridge_capital: true, jamie_dimon: true, jes_staley: true, john_duffy: true, jp_morgan: true, kathryn_ruemmler: true, ken_starr: true, larry_summers: true, leon_black: true, lesley_groff: true, little_st_james: true, mary_erdoes: true, maxwell: true, mcc_manhattan: true, mort_zuckerman: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_kahn: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, wexner: true, woody_allen: true, zorro_ranch: true}
 	}
 	"HOC-waitt-2026-04-30": {
 		description: "House Oversight transcribed interview of Ted Waitt (2026-04-30)"
@@ -200,7 +200,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-02-18"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/Wexner-Final-Transcript.pdf"
-		mentions:    {bear_stearns: true, bill_clinton: true, bill_gates: true, brunel: true, couq_foundation: true, darren_indyke: true, dershowitz: true, east_71st: true, ehud_barak: true, eva_dubin: true, financial_trust: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, l_brands: true, larry_summers: true, leon_black: true, lesley_groff: true, mark_epstein: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, richard_kahn: true, robert_maxwell: true, sarah_kellen: true, trump: true, victoria_secret: true, virginia_giuffre: true, wexner: true}
+		mentions:    {bear_stearns: true, bill_clinton: true, bill_gates: true, brunel: true, couq_foundation: true, darren_indyke: true, dershowitz: true, east_71st: true, ehud_barak: true, epstein: true, eva_dubin: true, financial_trust: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, l_brands: true, larry_summers: true, leon_black: true, lesley_groff: true, mark_epstein: true, maxwell: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, richard_kahn: true, robert_maxwell: true, sarah_kellen: true, trump: true, victoria_secret: true, virginia_giuffre: true, wexner: true}
 	}
 	"HOUSE_OVERSIGHT_000400": {
 		description: "Epstein estate production pages (address book) reproduced in the 2026-11-10 majority report"

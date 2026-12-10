@@ -42,7 +42,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 33 | [GitHub push guard](issues/33-github-push-guard.md) | task | done | — |
 | 34 | [Other Oversight load files](issues/34-other-load-files.md) | task | needs-info | 27 |
 | 35 | [Validate entities against the schema](issues/35-validate-entities-against-schema.md) | task | done | — |
-| 36 | [Alias matched inside a longer organisation name](issues/36-alias-inside-longer-name.md) | task | claimed | — |
+| 36 | [Alias matched inside a longer organisation name](issues/36-alias-inside-longer-name.md) | task | done | — |
 | 37 | [Close #Document, #Flow and #Event](issues/37-close-document-flow-event.md) | task | done | 35 |
 | 38 | [Claim step](issues/38-claim-step.md) | task | done | — |
 | 39 | [Privacy and secrets scan](issues/39-privacy-secrets-scan.md) | task | claimed | — |
