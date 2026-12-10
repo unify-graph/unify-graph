@@ -23,7 +23,12 @@
 //   HOC-barr-2025-08-18  retrieved 2026-12-09  sha256 df2b311310593be15e39d8e846ec207e3f408c692b1884e2a724dbffa0f84a26
 //   HOC-acosta-2025-09-19  retrieved 2026-12-09  sha256 a49064bcacf7fc0932df1e42e1fcb10eccd06f92001684fd49b6ef6963323207
 //   HOC-majority-report-2026-11-10  retrieved 2026-12-09  sha256 549f38337f556f309c695b9608e820eff121fa7b0149a2189bb4523eab76b5bc
-// Items: 21 transcripts/report, 1 Bates item, 58 EFTA stubs (+1 registered elsewhere: mentions only).
+//   HOUSE_OVERSIGHT_009.csv  gist https://gist.github.com/segyges/aff315da48c09c779f6a754a3b18c57b revision b7ec2e8356ca2ca11a3f766a7ea74ad8ebe4801b (created 2025-11-13)
+//     raw https://gist.githubusercontent.com/segyges/aff315da48c09c779f6a754a3b18c57b/raw/34a3b70ea23e87740403dee95d0de778c9f5d982/HOUSE_OVERSIGHT_009.csv
+//     retrieved 2026-12-09  sha256 001bf8d91b8e571f15f203a2005faedb8efddc7c3e23cbc0086ba6228b9d4f64
+// Items: 21 transcripts/report, 1 Bates item, 58 EFTA stubs (+1 registered elsewhere: mentions only), 12 estate load-file rows (KEEP).
+// Load-file rows: metadata (author, email parties, titles) names an entity; a human kept
+// each one. Only Bates IDs, dates, extensions and entity keys come from the load file.
 // mentions: exact name/alias matches (scripts/_match.py) plus each transcript's witness.
 package creeps
 
@@ -203,6 +208,100 @@ documents: {
 		bates_range: "HOUSE_OVERSIGHT_000400-HOUSE_OVERSIGHT_000401"
 		date:        "2025-09-08"
 		mentions:    {epstein: true}
+	}
+	"HOUSE_OVERSIGHT_010715": {
+		description: "Epstein estate file (pdf) whose title or filename names Peggy Siegal (2014)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_010715-HOUSE_OVERSIGHT_010722"
+		date:        "2014-03-20"
+		mentions:    {peggy_siegal: true}
+	}
+	"HOUSE_OVERSIGHT_012103": {
+		description: "Epstein estate file (pdf) whose title or filename names Virginia Giuffre (2011)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_012103-HOUSE_OVERSIGHT_012129"
+		date:        "2011-05-17"
+		mentions:    {virginia_giuffre: true}
+	}
+	"HOUSE_OVERSIGHT_015650": {
+		description: "Epstein estate file (pdf) whose title or filename names Alan Dershowitz (2016)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_015650-HOUSE_OVERSIGHT_015670"
+		date:        "2016-02-08"
+		mentions:    {dershowitz: true}
+	}
+	"HOUSE_OVERSIGHT_019849": {
+		description: "Epstein estate file (docx) whose title or filename names Peggy Siegal (2017)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_019849-HOUSE_OVERSIGHT_019855"
+		date:        "2017-03-13"
+		mentions:    {peggy_siegal: true}
+	}
+	"HOUSE_OVERSIGHT_019864": {
+		description: "Epstein estate file (pdf) whose title or filename names Peggy Siegal (2017)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_019864-HOUSE_OVERSIGHT_019870"
+		date:        "2017-03-30"
+		mentions:    {peggy_siegal: true}
+	}
+	"HOUSE_OVERSIGHT_023120": {
+		description: "Epstein estate file (docx) authored by Lawrence Krauss (2018)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_023120-HOUSE_OVERSIGHT_023120"
+		date:        "2018-04-21"
+		mentions:    {lawrence_krauss: true}
+	}
+	"HOUSE_OVERSIGHT_023121": {
+		description: "Epstein estate file (docx) authored by Lawrence Krauss (2018)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_023121-HOUSE_OVERSIGHT_023122"
+		date:        "2018-04-21"
+		mentions:    {lawrence_krauss: true}
+	}
+	"HOUSE_OVERSIGHT_023123": {
+		description: "Epstein estate file (docx) authored by Lawrence Krauss (2018)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_023123-HOUSE_OVERSIGHT_023124"
+		date:        "2018-04-21"
+		mentions:    {lawrence_krauss: true}
+	}
+	"HOUSE_OVERSIGHT_024271": {
+		description: "Epstein estate file (pdf) whose title or filename names Blockchain Capital"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_024271-HOUSE_OVERSIGHT_024293"
+		mentions:    {blockchain_capital: true}
+	}
+	"HOUSE_OVERSIGHT_025797": {
+		description: "Epstein estate file (doc) authored by Tom Pritzker (2012)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_025797-HOUSE_OVERSIGHT_025811"
+		date:        "2012-08-04"
+		mentions:    {tom_pritzker: true}
+	}
+	"HOUSE_OVERSIGHT_026854": {
+		description: "Epstein estate file (pdf) authored by Darren Indyke"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_026854-HOUSE_OVERSIGHT_026855"
+		mentions:    {darren_indyke: true}
+	}
+	"HOUSE_OVERSIGHT_031533": {
+		description: "Epstein estate file (docx) authored by Ken Starr (2016)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_031533-HOUSE_OVERSIGHT_031539"
+		date:        "2016-11-29"
+		mentions:    {ken_starr: true}
 	}
 	"EFTA00001954": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00128267": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}

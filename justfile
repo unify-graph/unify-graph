@@ -29,9 +29,10 @@ check-counts:
     fi
     python3 -I scripts/check_counts.py
 
-# Document registry: no two files write conflicting #Document stubs (ticket 28)
+# Document registry: no two files write conflicting #Document stubs (ticket 28);
+# Oversight load-file matching and registration (ticket 27)
 docs-test:
-    cd scripts && {{mx}} python3 -m unittest test_docs
+    cd scripts && {{mx}} python3 -m unittest test_docs test_oversight_load_file
 
 # GitHub push guard: pre-push hook + shared publish checks, on throwaway repos (ticket 33)
 hooks-test:
