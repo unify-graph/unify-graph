@@ -48,7 +48,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 39 | [Privacy and secrets scan](issues/39-privacy-secrets-scan.md) | task | claimed | — |
 | 40 | [One canonical local names file](issues/40-canonical-local-names-file.md) | task | done | — |
 | 41 | [just stack](issues/41-just-stack.md) | task | done | — |
-| 42 | [Shared cache directory](issues/42-shared-cache-dir.md) | task | ready-for-agent | — |
+| 42 | [Shared cache directory](issues/42-shared-cache-dir.md) | task | claimed | — |
 | 43 | [CI status from the CLI](issues/43-ci-status.md) | task | done | — |
 | 44 | [Generated ticket table](issues/44-generated-ticket-table.md) | task | done | — |
 | 45 | [NetworkX figures in check](issues/45-networkx-figures-in-check.md) | task | done | — |
