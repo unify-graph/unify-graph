@@ -1036,8 +1036,13 @@ function selectNode(d) {
     </div>
   `;
 
-  // Live DugganUSA API search
-  fetchDugganResults(d.name, d.id);
+  // DugganUSA search runs only when asked: it sends the entity name to a third party.
+  const dr = document.getElementById('duggan-results');
+  if (_dugganCache[d.id]) fetchDugganResults(d.name, d.id);
+  else if (dr) {
+    dr.innerHTML = '<button class="dash-filter" id="duggan-go">Search DugganUSA</button><div style="color:#666;font-size:10px;margin-top:4px">Sends this name to analytics.dugganusa.com</div>';
+    document.getElementById('duggan-go').addEventListener('click', () => fetchDugganResults(d.name, d.id));
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1091,7 +1096,7 @@ function renderDugganResults(container, data) {
     </div>`;
   }).join('');
 
-  container.innerHTML = `<div style="color:#888;font-size:10px;margin-bottom:6px">${total.toLocaleString()} results</div>${items}`;
+  container.innerHTML = `<div style="color:#888;font-size:10px;margin-bottom:6px">${esc(Number(total).toLocaleString())} results</div>${items}`;
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1234,7 +1239,7 @@ function renderBridges() {
 
   dashboard.innerHTML = `
     <h2 style="margin-bottom:12px;color:#f0ad4e">Sole Connectors — ${sc.count} cluster pairs depend on a single entity</h2>
-    <p style="margin-bottom:16px;color:#888">These entities are the ONLY bridge between two cluster worlds. Removing them disconnects those communities. ${undocCaveat()} ${undocNote()}</p>
+    <p style="margin-bottom:16px;color:#888">Each entity listed is the only one in its cluster with a recorded direct connection to the other cluster. The clusters remain connected through other paths; removing an entity here does not split the graph. ${undocCaveat()} ${undocNote()}</p>
     <table>
       <thead><tr><th>Entity</th><th>Cluster</th><th>Bridge Pairs</th><th>#</th></tr></thead>
       <tbody>
@@ -1261,7 +1266,7 @@ function renderCascade() {
 
   dashboard.innerHTML = `
     <h2 style="margin-bottom:12px;color:#f85149">Exposure Cascades — If someone cooperates, who's at risk?</h2>
-    <p style="margin-bottom:16px;color:#888">Wave 1 = directly named in testimony. Wave 2 = second-degree exposure through wave 1 connections. ${undocCaveat()} ${undocNote()}</p>
+    <p style="margin-bottom:16px;color:#888">Wave 1 = entities with a recorded connection to this one. Wave 2 = connections of wave 1. This is graph distance only: it is not testimony, and it is not evidence of wrongdoing by anyone listed. ${undocCaveat()} ${undocNote()}</p>
     ${Object.entries(ec).filter(([, c]) => shown(c.target)).map(([key, c]) => {
       const w1 = c.wave_1.filter(shown).sort(), w2 = c.wave_2.filter(shown).sort();
       const hidden = c.wave_1.length + c.wave_2.length - w1.length - w2.length;
@@ -1635,9 +1640,9 @@ function renderStructural() {
   const shownNodes = graphData.nodes.filter(n => shown(n.id));
 
   // Pre-sort data for each section
-  const byCC = [...shownNodes].filter(n => (n.connection_count + n.inbound_count) >= 2)
+  const byCC = [...shownNodes].filter(n => (n.inbound_count + n.unidirectional_out) >= 2)
     .sort((a, b) => a.clustering_coeff - b.clustering_coeff);
-  const byPA = [...shownNodes].filter(n => (n.connection_count + n.inbound_count) >= 2)
+  const byPA = [...shownNodes].filter(n => (n.inbound_count + n.unidirectional_out) >= 2)
     .sort((a, b) => b.power_asymmetry - a.power_asymmetry);
   const allOrphans = [...st.cascading_orphans].sort((a, b) => b.orphan_count - a.orphan_count);
   const orphans = allOrphans.filter(o => shown(o.entity));
@@ -1656,7 +1661,7 @@ function renderStructural() {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:16px">
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
         <div style="color:#888;font-size:10px">STRUCTURAL HOLES</div>
-        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${graphData.nodes.filter(n => n.clustering_coeff === 0 && (n.connection_count + n.inbound_count) >= 2).length}</div>
+        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${graphData.nodes.filter(n => n.clustering_coeff === 0 && (n.inbound_count + n.unidirectional_out) >= 2).length}</div>
         <div style="color:#666;font-size:10px">clustering coeff = 0%, degree 2+</div>
       </div>
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
@@ -1710,7 +1715,7 @@ function renderStructural() {
               <td><strong>${esc(n.name)}</strong></td>
               <td><span class="badge badge-cluster cluster-${esc(n.cluster)}">${esc(n.cluster)}</span></td>
               <td style="color:${n.clustering_coeff === 0 ? '#f0ad4e' : n.clustering_coeff < 30 ? '#c8c8d0' : '#4caf50'}">${Math.round(n.clustering_coeff)}%</td>
-              <td>${n.connection_count + n.inbound_count}</td>
+              <td>${n.inbound_count + n.unidirectional_out}</td>
               <td>${n.bridge_count}</td>
               <td>${n.gap_count}</td>
             </tr>
