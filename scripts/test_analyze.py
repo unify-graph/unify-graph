@@ -169,7 +169,9 @@ class Parity(unittest.TestCase):
         graph, analysis, nxj = self.data()
         graph["nodes"][3]["clustering_coeff"] = 50
         graph["nodes"][2]["inbound_count"] = 3
-        analysis["hop_distance"]["from_epstein"]["wave_1"].append("c")
+        waves = analysis["hop_distance"]["from_epstein"]
+        waves["wave_1"].append("c")
+        waves["wave_2"].remove("c")
         del nxj["nodes"]["c"]
         bad = " ".join(check_parity.compare(graph, analysis, nxj))
         for word in ("clustering c", "degree b", "hop distance c", "networkx.json nodes"):
