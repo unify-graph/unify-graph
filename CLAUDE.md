@@ -8,7 +8,7 @@ Never read these whole: `discovery.json`, `discovery2.json` (raw discovery data,
 
 ## Checks
 
-Run `just check` before every push (vet, `.kb` vet, build, published-figure check). The pre-commit hook runs `just check-fast`. After changing entities or connections, run `python3 -I scripts/check_counts.py --fix` so the site and README figures match the data.
+Run `just setup` once in every new worktree (names-file link, shared cache link, shared `.venv`); without it `privacy-check` fails. Run `just check` before every push (vet, `.kb` vet, build, published-figure check). The pre-commit hook runs `just check-fast`. After changing entities or connections, run `python3 -I scripts/check_counts.py --fix` so the site and README figures match the data.
 
 ## Remotes
 
@@ -26,11 +26,11 @@ External sources are registered in `.kb/sources.cue` (typed; `just kb-vet`) and 
 
 ### Local names file
 
-`.kb/candidates.local.cue` is a link to one canonical copy outside the repo: run `just names-link` once per worktree. See `docs/agents/local-names-file.md`.
+`.kb/candidates.local.cue` is a link to one canonical copy outside the repo, made by `just setup`. See `docs/agents/local-names-file.md`.
 
 ### Shared caches
 
-Sweep caches live in one shared root (`$UNIFY_CACHE_DIR`, default `~/.cache/unify-graph`); `.cache` is a link to it. Run `just cache-link` once per worktree, and `just cache-status` to see what is cached. See `docs/agents/shared-cache.md`.
+Sweep caches live in one shared root (`$UNIFY_CACHE_DIR`, default `~/.cache/unify-graph`); `.cache` is a link to it. `just cache-status` shows what is cached. See `docs/agents/shared-cache.md`.
 
 ### Triage labels
 

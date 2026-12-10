@@ -211,5 +211,49 @@ class Unlinked(unittest.TestCase):
             self.assertIn("only copy of: exposed", lines[1])
 
 
+class Venv(unittest.TestCase):
+    """just setup's shared venv (ticket 59): built once per requirements, linked as .venv."""
+
+    def test_build_link_and_idempotent(self):
+        calls = []
+
+        class R:
+            returncode = 0
+
+        def run(cmd):
+            calls.append(cmd)
+            if "venv" in cmd:
+                (pathlib.Path(cmd[-1]) / "bin").mkdir(parents=True, exist_ok=True)
+            return R()
+
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            repo, base = d / "repo", d / "root"
+            repo.mkdir()
+            (repo / "requirements.txt").write_text("networkx==3.7\n")
+            out = []
+            self.assertEqual(_cache.venv(repo, base, out.append, python="py", run=run), 0)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual((repo / ".venv").resolve(), (base / "venv").resolve())
+            self.assertEqual(_cache.venv(repo, base, out.append, python="py", run=run), 0)
+            self.assertEqual(len(calls), 2)                      # current: no rebuild
+            (repo / "requirements.txt").write_text("networkx==3.8\n")
+            _cache.venv(repo, base, out.append, python="py", run=run)
+            self.assertEqual(len(calls), 4)                      # requirements changed
+
+    def test_real_venv_dir_left_alone(self):
+        class R:
+            returncode = 0
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            repo = d / "repo"
+            (repo / ".venv").mkdir(parents=True)
+            (repo / "requirements.txt").write_text("")
+            out = []
+            _cache.venv(repo, d / "root", out.append, python="py", run=lambda c: R())
+            self.assertFalse((repo / ".venv").is_symlink())
+            self.assertIn("left alone", out[-1])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -35,7 +35,7 @@ if [ -d ".venv" ]; then
   .venv/bin/python3 scripts/ftm_export.py
 else
   echo "Warning: .venv not found, skipping NetworkX analysis, TOON, and FtM export"
-  echo "Run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
+  echo "Run: just setup (shared venv, ticket 59)"
 fi
 
 # Copy pre-computed enrichment data (not regenerated on every build)

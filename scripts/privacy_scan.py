@@ -16,7 +16,8 @@ Fails (exit 1) on:
     .kb/candidates.local.cue. Whole names as written (case-sensitive, at word
     boundaries, two tokens or more), plus the normalised key form. Hashes in
     .kb/privacy-allowlist.cue are approved for publication and skipped. Without
-    the local file (CI) this class is skipped with a note.
+    the local file this class is skipped with a note in CI only; anywhere else the
+    scan fails and points at `just setup` (ticket 59).
   - an @duck.com address;
   - a NAME_TOKEN= / NAME_KEY= / NAME_SECRET= assignment with a real value
     (placeholders such as <token>, ${VAR}, $(cmd) or a value ending in "..." pass);
@@ -51,6 +52,14 @@ MIN_SECRET = 8
 W_NAME, W_DUCK, W_ASSIGN, W_ENV, W_LOCAL = (
     "withheld name", "duck.com address", "token/key/secret assignment", "env value",
     "local names file")
+
+
+CI_VARS = ("CI", "GITHUB_ACTIONS", "FORGEJO_ACTIONS", "GITEA_ACTIONS")
+
+
+def in_ci():
+    """The Forgejo runner sets CI=true (and GITHUB_ACTIONS=true); CI has no names file by design."""
+    return any(os.environ.get(v, "").lower() not in ("", "0", "false") for v in CI_VARS)
 
 
 def note(msg):
@@ -143,7 +152,11 @@ class Scanner:
         kb = Path(os.environ.get("UNIFY_PRIVACY_KB") or REPO / ".kb")
         withheld = load_withheld(kb)
         if withheld is None:
-            note(f"local names file absent ({kb / LOCAL_NAME}); withheld-name check skipped")
+            if not in_ci():     # ticket 59: a worktree without the link must not pass silently
+                sys.exit(f"privacy-scan: local names file absent ({kb / LOCAL_NAME}), so withheld "
+                         "names can't be checked. Run `just setup` (or `just names-link`) in this "
+                         "worktree. Only CI skips this class.")
+            note(f"local names file absent ({kb / LOCAL_NAME}); withheld-name check skipped (CI)")
             self.names, self.name_re = {}, None
         else:
             self.names = withheld

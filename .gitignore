@@ -40,7 +40,8 @@ __pycache__/
 # Claude session data (worktrees, local settings). Shared project settings are tracked.
 .claude/*
 !.claude/settings.json
-.venv/
+# Shared venv link (ticket 59); no trailing slash so the symlink is ignored too
+.venv
 
 # Candidate names + salt (ADR-009): a symlink to the canonical copy outside the repo
 # (ticket 40, docs/agents/local-names-file.md)
