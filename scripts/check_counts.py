@@ -39,6 +39,12 @@ Metrics (all from CUE):
   duggan_docs           registered documents generated from DugganUSA
                         citations (documents_generated.cue, source
                         "DOJ EFTA via DugganUSA"); stubs, not reviewed
+  connection_pairs      report.summary.connection_pairs: unordered pairs
+                        {A, B} where A lists B or B lists A (ticket 76)
+  unevidenced_connections
+                        report.summary.unevidenced_connections: pairs whose
+                        connection_details cite no registered document in
+                        either direction
 
 NetworkX metrics (from site/data/networkx.json, written by
 scripts/analyze.py during `just build`; ticket 45). Checked only when .venv
@@ -85,6 +91,8 @@ CUE_EXPR = """{
   reach: analysis.hop_distance.from_epstein.reachability
   n_documented: len([for k, e in entities if e.documented {k}])
   n_documents: len(documents)
+  n_pairs: report.summary.connection_pairs
+  n_unevidenced: report.summary.unevidenced_connections
   n_duggan_docs: len([for k, d in documents if d.source == "DOJ EFTA via DugganUSA" {k}])
   node_clusters: {for n in graph.nodes {(n.id): n.cluster}}
   link_pairs: [for l in graph.links {[l.source, l.target]}]
@@ -123,6 +131,8 @@ def load_metrics():
         "documented": d["n_documented"],
         "documents": d["n_documents"],
         "duggan_docs": d["n_duggan_docs"],
+        "connection_pairs": d["n_pairs"],
+        "unevidenced_connections": d["n_unevidenced"],
     }
     nx_metrics = load_nx_metrics(d["node_clusters"], d["link_pairs"])
     if nx_metrics:
@@ -182,6 +192,7 @@ CHECK_RULES = [
     r"(?P<documented>\d+)/(?P<entities>\d+) entities (?:are )?documented",
     r"(?P<duggan_docs>\d+) of (?:the )?(?P<documents>\d+) registered documents",
     r"(?P<one_way>\d+) of the (?P<connections>\d+) connections are one-way",
+    r"(?P<unevidenced_connections>\d+) of the (?P<connection_pairs>\d+) connected pairs",
 ]
 
 # NetworkX figures: checked when the nx_* metrics loaded (.venv present),

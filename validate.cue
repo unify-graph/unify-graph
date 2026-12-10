@@ -103,6 +103,100 @@ _undocumentedEntities: [
 ]
 
 // ═══════════════════════════════════════════════════════════════
+// 2c. UNEVIDENCED CONNECTIONS (ticket 76)
+// A connection is an unordered pair {A, B} where A lists B or B lists A
+// in `connections` (both defined). It is evidenced when
+// A.connection_details.B or B.connection_details.A has an evidence key
+// that resolves to a registered document. A gap, not an error.
+// Candidate citations: connection_evidence_review.cue.
+// ═══════════════════════════════════════════════════════════════
+
+// {A: {B: {doc_id: true}}}: registered documents cited on A's detail for B.
+_connEvidenceDocs: {
+	for a, e in entities if e.connection_details != _|_
+	for b, d in e.connection_details if d.evidence != _|_
+	for k, _ in d.evidence if _documentIDs[k] != _|_ {
+		(a): (b): (k): true
+	}
+}
+
+// {lo: {hi: true}} with lo < hi: every connected pair once.
+_connectionPairs: {
+	for a, e in entities
+	for b, _ in e.connections if _entityNames[b] != _|_ {
+		if a < b {(a): (b): true}
+		if b < a {(b): (a): true}
+	}
+}
+
+_connectionPairCount: len([for a, m in _connectionPairs for b, _ in m {1}])
+
+_unevidencedConnections: [
+	for a, m in _connectionPairs
+	for b, _ in m
+	if _connEvidenceDocs[a][b] == _|_
+	if _connEvidenceDocs[b][a] == _|_ {
+		entity_a:      a
+		entity_b:      b
+		bidirectional: entities[a].connections[b] != _|_ && entities[b].connections[a] != _|_
+		message:       "'" + entities[a].name + "' - '" + entities[b].name + "' cites no registered document"
+	},
+]
+
+// ═══════════════════════════════════════════════════════════════
+// 2d. CONNECTION EVIDENCE REVIEW (ticket 76)
+// connection_evidence_review.cue holds, per unevidenced pair (lo < hi),
+// registered documents that mention both entities, each with a reviewer
+// decision. Only `connection_evidence_applied` changes the graph: it is
+// rebuilt from accepted candidates by
+// `scripts/connection_evidence.py --apply` and merged into
+// connection_details below. It adds evidence keys only: `confidence` is
+// never written, and a citation on a direction that is not in
+// `connections` fails vet, so no connection is created.
+// ═══════════════════════════════════════════════════════════════
+
+#CandidateCitation: {
+	doc_id:   string
+	doc_type: string
+	decision: *"pending" | "accept" | "reject"
+}
+
+connection_evidence_review: [string]: [string]: [...#CandidateCitation]
+connection_evidence_applied: [string]: [string]: [string]: #EvidenceStrength
+
+entities: {
+	for a, m in connection_evidence_applied
+	for b, ev in m {
+		(a): connection_details: (b): evidence: ev
+	}
+}
+
+// Every problem below is a field of a closed empty struct, so it fails
+// vet as "field not allowed" naming the problem.
+_connectionEvidenceProblems: close({})
+_connectionEvidenceProblems: {
+	for a, m in connection_evidence_review
+	for b, cands in m {
+		if _entityNames[a] == _|_ || _entityNames[b] == _|_ || a >= b {
+			"review \(a)/\(b): keys must be two defined entities, lo < hi": true
+		}
+		for c in cands {
+			if _documentIDs[c.doc_id] == _|_ {
+				"review \(a)/\(b): \(c.doc_id) is not a registered document": true
+			}
+			if _documentIDs[c.doc_id] != _|_ if documents[c.doc_id].doc_type != c.doc_type {
+				"review \(a)/\(b): \(c.doc_id) doc_type is \(documents[c.doc_id].doc_type), not \(c.doc_type)": true
+			}
+		}
+	}
+	for a, m in connection_evidence_applied
+	for b, _ in m
+	if _entityNames[a] == _|_ || entities[a].connections[b] == _|_ {
+		"applied \(a)/\(b): \(a) does not list \(b) in connections": true
+	}
+}
+
+// ═══════════════════════════════════════════════════════════════
 // 3. DANGLING EVIDENCE REFERENCES
 // Entity cites a document ID not in the document registry.
 // ═══════════════════════════════════════════════════════════════
@@ -307,6 +401,8 @@ report: {
 		total_entities:            _totalEntities
 		entities_with_evidence:    _entitiesWithEvidence
 		undocumented_entities:     len(_undocumentedEntities)
+		connection_pairs:          _connectionPairCount
+		unevidenced_connections:   len(_unevidencedConnections)
 		evidence_coverage_pct:     _entitiesWithEvidence * 100 / _totalEntities
 		total_documents:           _totalDocuments
 		total_flows:               _totalFlows
@@ -337,6 +433,13 @@ report: {
 		count:       len(_undocumentedEntities)
 		no_evidence: len(_missingEvidence)
 		details:     _undocumentedEntities
+	}
+
+	unevidenced_connections: {
+		description: "Connected pairs with no evidence key resolving to a registered document on either direction's connection_details — a gap, not an error"
+		count:       len(_unevidencedConnections)
+		pairs:       _connectionPairCount
+		details:     _unevidencedConnections
 	}
 
 	dangling_evidence: {
