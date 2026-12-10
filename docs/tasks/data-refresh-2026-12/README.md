@@ -75,4 +75,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 66 | [Preflight names SHAs by fingerprint, not list line](issues/66-preflight-fingerprints.md) | task | done | — |
 | 67 | [IRS Form 990 as a primary source; ProPublica as internal lead](issues/67-irs-990-primary-source.md) | task | ready-for-agent | — |
 | 68 | [Retro 2: just land, just worktrees, GEXF export, edit-by-content note](issues/68-land-worktrees-gexf.md) | task | done | — |
+| 69 | [Privacy-scan the built site data](issues/69-site-data-privacy-scan.md) | task | ready-for-agent | — |
 <!-- ticket-table:end -->
