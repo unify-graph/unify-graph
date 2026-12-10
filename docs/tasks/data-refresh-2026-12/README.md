@@ -50,7 +50,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 41 | [just stack](issues/41-just-stack.md) | task | ready-for-agent | — |
 | 42 | [Shared cache directory](issues/42-shared-cache-dir.md) | task | ready-for-agent | — |
 | 43 | [CI status from the CLI](issues/43-ci-status.md) | task | ready-for-agent | — |
-| 44 | [Generated ticket table](issues/44-generated-ticket-table.md) | task | claimed | — |
+| 44 | [Generated ticket table](issues/44-generated-ticket-table.md) | task | done | — |
 | 45 | [NetworkX figures in check](issues/45-networkx-figures-in-check.md) | task | ready-for-agent | — |
 | 46 | [Retro housekeeping](issues/46-retro-housekeeping.md) | task | ready-for-agent | — |
 | 47 | [Check dates as #Date; close #ConnectionDetail](issues/47-dates-and-connection-detail.md) | task | claimed | 37 |
