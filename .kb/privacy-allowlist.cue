@@ -52,6 +52,12 @@ privacyAllowlist: {
 	"sha256:e2754a4e18feb8b6a846a5cd50af0b9c193cad7b2c8bafde1cdc821e4790e1e5": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:ef496492da38c4964213a44bfb57defadfec2ea25532c0e0ee9a43c2d4ef16a3": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:f396aacba8df355faf4a6ad5b38c0e03aee96fc5a72f64ae6462725c8f628a3a": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
+	// 5 more public figures (EFTA citations in ticket 19; a ticket-36 test fixture), approved by the maintainer 2026-12-10.
+	"sha256:0b837ca66e7a5e0dff4d71c27553b9fae1b3be6ae1b5483ee53994a1e0746953": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
+	"sha256:39cd35c194cdda74b13880b7931c25b859daf84826c1d0daa570fba4359af7e8": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
+	"sha256:5f40d1de4a9847485e3927f60a7476f522976e6a880e150493a28d7334657531": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
+	"sha256:7f488697b848fa7ed524f31ec4344795650b04ab1941867e0b8c979c2d89547b": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
+	"sha256:8c00b8387d3a759e518ff67c8c6a9e83351f3fc28ef0fc59b9b3075138900838": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
 }
 
 // Every allowlisted hash names a committed hashed, unprotected record. Hard
@@ -65,10 +71,4 @@ _privacyAllowlistCheck: {
 				!list.Contains(#ProtectedClasses, candidates[h].excluded_class))
 		}
 	}
-	// 5 more public figures (EFTA citations in ticket 19; a ticket-36 test fixture), approved by the maintainer 2026-12-10.
-	"sha256:0b837ca66e7a5e0dff4d71c27553b9fae1b3be6ae1b5483ee53994a1e0746953": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
-	"sha256:39cd35c194cdda74b13880b7931c25b859daf84826c1d0daa570fba4359af7e8": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
-	"sha256:5f40d1de4a9847485e3927f60a7476f522976e6a880e150493a28d7334657531": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
-	"sha256:7f488697b848fa7ed524f31ec4344795650b04ab1941867e0b8c979c2d89547b": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
-	"sha256:8c00b8387d3a759e518ff67c8c6a9e83351f3fc28ef0fc59b9b3075138900838": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
 }
