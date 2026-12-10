@@ -43,15 +43,15 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 34 | [Other Oversight load files](issues/34-other-load-files.md) | task | needs-info | 27 |
 | 35 | [Validate entities against the schema](issues/35-validate-entities-against-schema.md) | task | done | — |
 | 36 | [Alias matched inside a longer organisation name](issues/36-alias-inside-longer-name.md) | task | claimed | — |
-| 37 | [Close #Document, #Flow and #Event](issues/37-close-document-flow-event.md) | task | claimed | 35 |
+| 37 | [Close #Document, #Flow and #Event](issues/37-close-document-flow-event.md) | task | done | 35 |
 | 38 | [Claim step](issues/38-claim-step.md) | task | done | — |
 | 39 | [Privacy and secrets scan](issues/39-privacy-secrets-scan.md) | task | claimed | — |
-| 40 | [One canonical local names file](issues/40-canonical-local-names-file.md) | task | ready-for-agent | — |
-| 41 | [just stack](issues/41-just-stack.md) | task | ready-for-agent | — |
+| 40 | [One canonical local names file](issues/40-canonical-local-names-file.md) | task | claimed | — |
+| 41 | [just stack](issues/41-just-stack.md) | task | claimed | — |
 | 42 | [Shared cache directory](issues/42-shared-cache-dir.md) | task | ready-for-agent | — |
-| 43 | [CI status from the CLI](issues/43-ci-status.md) | task | ready-for-agent | — |
+| 43 | [CI status from the CLI](issues/43-ci-status.md) | task | claimed | — |
 | 44 | [Generated ticket table](issues/44-generated-ticket-table.md) | task | done | — |
-| 45 | [NetworkX figures in check](issues/45-networkx-figures-in-check.md) | task | ready-for-agent | — |
+| 45 | [NetworkX figures in check](issues/45-networkx-figures-in-check.md) | task | claimed | — |
 | 46 | [Retro housekeeping](issues/46-retro-housekeeping.md) | task | ready-for-agent | — |
-| 47 | [Check dates as #Date; close #ConnectionDetail](issues/47-dates-and-connection-detail.md) | task | claimed | 37 |
+| 47 | [Check dates as #Date; close #ConnectionDetail](issues/47-dates-and-connection-detail.md) | task | done | 37 |
 <!-- ticket-table:end -->
