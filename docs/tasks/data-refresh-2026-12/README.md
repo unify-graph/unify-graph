@@ -45,7 +45,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 36 | [Alias matched inside a longer organisation name](issues/36-alias-inside-longer-name.md) | task | done | — |
 | 37 | [Close #Document, #Flow and #Event](issues/37-close-document-flow-event.md) | task | done | 35 |
 | 38 | [Claim step](issues/38-claim-step.md) | task | done | — |
-| 39 | [Privacy and secrets scan](issues/39-privacy-secrets-scan.md) | task | done | — |
+| 39 | [Privacy and secrets scan](issues/39-privacy-secrets-scan.md) | task | claimed | — |
 | 40 | [One canonical local names file](issues/40-canonical-local-names-file.md) | task | done | — |
 | 41 | [just stack](issues/41-just-stack.md) | task | done | — |
 | 42 | [Shared cache directory](issues/42-shared-cache-dir.md) | task | claimed | — |
