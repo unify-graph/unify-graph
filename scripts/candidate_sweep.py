@@ -17,6 +17,14 @@ Corroboration (ADR-011; each an extraction, value = document ID):
                        (--duggan-top N; 0 = every pending candidate)
                        by Exposed doc count; EFTA IDs only (ADR-010). Cache in
                        .cache/duggan-names/ (scripts/_duggan_client.py).
+  doc:doj_ocr          with --doj-ocr: kabasshouse DOJ OCR corpus (SRC-023,
+                       ADR-013), .cache/doj-ocr/ from scripts/doj_ocr_fetch.py,
+                       refused unless it matches the pinned sha256s. Every
+                       pending, unprotected candidate; value the smallest EFTA
+                       ID. Only kabasshouse's own OCR counts: photo rows are
+                       skipped and rhowardstone's Tesseract rows are a lead
+                       (counted in the log only). Without the flag, earlier
+                       doc:doj_ocr values are kept.
   A document counts only if it is a registered #Document and its own text
   contains the candidate's full name or a full-name alias, exactly, after
   normalisation (never a surname, never fuzzy). One value per source: the
@@ -45,6 +53,7 @@ Usage:
   python3 -I scripts/candidate_sweep.py --dry-run    # report only
   python3 -I scripts/candidate_sweep.py --date YYYY-MM-DD
   python3 -I scripts/candidate_sweep.py --duggan     # query DugganUSA for uncached names
+  python3 -I scripts/candidate_sweep.py --doj-ocr    # also search the DOJ OCR corpus
   python3 -I scripts/candidate_sweep.py --refresh-registry  # re-download SRC-004
 """
 from __future__ import annotations
@@ -59,10 +68,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import _doj_ocr  # noqa: E402
 import _duggan_client  # noqa: E402
 import _match  # noqa: E402
 import epstein_exposed_sweep as exposed  # noqa: E402
@@ -77,6 +88,7 @@ RHS_CACHE = CACHE / "rhowardstone"
 SRC_EXPOSED = "epstein_exposed"     # extraction (same key as external_ids)
 SRC_RHS = "rhowardstone_v6"         # lead only (ADR-009)
 SRC_DUGGAN = "duggan_usa"           # extraction, EFTA IDs only (ADR-010/011)
+SRC_DOJ_OCR = "doc:doj_ocr"         # extraction, EFTA IDs only (ADR-013, SRC-023)
 PROTECTED = ("victim_not_self_identified", "minor")
 DUGGAN_TOP = 100
 
@@ -210,31 +222,19 @@ def variants(names):
 
 # ── full-name search in held text ────────────────────────────────
 
-POSSESSIVE = re.compile(r"(?<=\w)['’]s\b")
-
-
 class TokenIndex:
-    """One document's text as a single normalised token stream (line breaks
-    joined, transcript line numbers and possessive 's removed), indexed by
-    token so an exact multi-token name lookup is cheap."""
+    """One document's text as a single normalised token stream
+    (_match.doc_tokens), indexed by token so an exact multi-token name lookup
+    is cheap."""
 
     def __init__(self, text: str):
-        text = "\n".join(re.sub(r"\s+\d{1,2}\s*$", "", ln) for ln in text.splitlines())
-        self.toks = _match.normalize(POSSESSIVE.sub("", text)).split()
+        self.toks = _match.doc_tokens(text)
         self.pos = {}
         for i, t in enumerate(self.toks):
             self.pos.setdefault(t, []).append(i)
 
     def has(self, name_toks) -> bool:
-        n = len(name_toks)
-        for i in self.pos.get(name_toks[0], ()):
-            if self.toks[i:i + n] == name_toks:
-                nxt = self.toks[i + n] if i + n < len(self.toks) else ""
-                # "John Smith Jr." is not "John Smith" (the _match Jr/Sr guard).
-                if nxt in _match.SUFFIXES and name_toks[-1] not in _match.SUFFIXES:
-                    continue
-                return True
-        return False
+        return any(_match.name_at(self.toks, i, name_toks) for i in self.pos.get(name_toks[0], ()))
 
 
 def full_names(names):
@@ -492,6 +492,47 @@ def corroborate_docs(groups, docs, stats):
             if hit:
                 g["extractions"][src] = hit[0]
                 stats.inc(f"extraction.{src}")
+
+
+def doj_ocr_targets(groups, existing, hash_of_key):
+    """{key: full-name token lists} for every pending, unprotected candidate
+    (ADR-013): one corpus pass checks all names, so the pool is not ranked."""
+    out = {}
+    for key, g in groups.items():
+        if g["protected"]:
+            continue
+        cur = existing.get(key) or existing.get(hash_of_key.get(key, ""))
+        if cur is not None and cur["status"] != "pending":
+            continue
+        toks = full_names(g["names"])
+        if toks:
+            out[key] = toks
+    return out
+
+
+def corroborate_doj_ocr(groups, result, stats):
+    """Add doc:doj_ocr extractions from a _doj_ocr.ScanResult. Tesseract-row
+    hits (rhowardstone's OCR) are only counted: a lead, not an extraction."""
+    for key, efta in sorted(result.hits.items()):
+        groups[key]["extractions"][SRC_DOJ_OCR] = efta
+        stats.inc(f"extraction.{SRC_DOJ_OCR}")
+    stats["doj_ocr_lead_only"] = len(set(result.lead_hits) - set(result.hits))
+
+
+def carry_doj_ocr(groups, existing, local, hash_of_key, stats):
+    """Without --doj-ocr, keep each pending candidate's earlier doc:doj_ocr
+    value (plain record, or the local file for hashed ones), so a default
+    sweep does not erase corroboration it did not re-check."""
+    for key in doj_ocr_targets(groups, existing, hash_of_key):
+        rec = existing.get(key)
+        if rec is not None and "key_hash" not in rec:
+            prev = (rec.get("extractions") or {}).get(SRC_DOJ_OCR)
+        else:
+            prev = ((local["hashed"].get(hash_of_key.get(key, "")) or {})
+                    .get("extractions") or {}).get(SRC_DOJ_OCR)
+        if prev:
+            groups[key]["extractions"][SRC_DOJ_OCR] = prev
+            stats.inc("doj_ocr_carried")
 
 
 def duggan_targets(groups, existing, hash_of_key, top=DUGGAN_TOP):
@@ -770,6 +811,9 @@ def main():
                     help="query DugganUSA for uncached names (needs a key; see _duggan_client.py)")
     ap.add_argument("--duggan-top", type=int, default=DUGGAN_TOP, metavar="N",
                     help=f"corroborate the top N pending candidates by doc count (default {DUGGAN_TOP}; 0 = all)")
+    ap.add_argument("--doj-ocr", action="store_true",
+                    help="search the DOJ OCR corpus (SRC-023) for every pending candidate; "
+                         "needs .cache/doj-ocr from scripts/doj_ocr_fetch.py")
     ap.add_argument("--refresh-registry", action="store_true",
                     help="re-download the rhowardstone registry into .cache/rhowardstone/")
     args = ap.parse_args()
@@ -799,6 +843,21 @@ def main():
     docs, dstats = load_doc_texts(registered)
     stats.update(dstats)
     corroborate_docs(groups, docs, stats)
+    if args.doj_ocr:
+        try:
+            paths = _doj_ocr.verify_cache()
+        except _doj_ocr.CacheError as e:
+            sys.exit(f"ERROR: --doj-ocr: {e}")
+        targets = doj_ocr_targets(groups, existing, hash_of_key)
+        t0 = time.monotonic()
+        res = _doj_ocr.scan(paths, targets)
+        stats["doj_ocr_scan_seconds"] = round(time.monotonic() - t0)
+        stats["doj_ocr_targets"] = len(targets)
+        for k, v in res.stats.items():
+            stats[f"doj_ocr_{k}"] = v
+        corroborate_doj_ocr(groups, res, stats)
+    else:
+        carry_doj_ocr(groups, existing, local, hash_of_key, stats)
     client = _duggan_client.Client(online=args.duggan)
     corroborate_duggan(groups, duggan_targets(groups, existing, hash_of_key, args.duggan_top), client, stats)
 

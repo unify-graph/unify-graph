@@ -12,6 +12,16 @@ from __future__ import annotations
 import hashlib
 import json
 import pathlib
+import re
+import sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass, field
+from typing import Dict, Iterable, List
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import _match  # noqa: E402
+import _parquet  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CACHE = REPO / ".cache" / "doj-ocr"
@@ -89,3 +99,98 @@ def verify_cache(cache=CACHE, pins=None):
         if sha256_file(p) != want:
             raise CacheError(f"{p} does not match its pinned sha256; {hint}")
     return sorted(cache / rel for rel in pins if rel.endswith(".parquet"))
+
+
+# ── full-name scan ───────────────────────────────────────────────
+
+EFTA_RE = re.compile(r"^EFTA\d{8}$")
+# Rows imported from rhowardstone (Tesseract): a lead, not kabasshouse's
+# extraction (ADR-009, ADR-013).
+LEAD_OCR = "tesseract-community"
+COLUMNS = ["file_key", "full_text", "ocr_source", "is_photo"]
+WORKERS = 6
+
+
+@dataclass
+class ScanResult:
+    hits: Dict[str, str] = field(default_factory=dict)       # key -> smallest EFTA (extraction)
+    lead_hits: Dict[str, str] = field(default_factory=dict)  # key -> smallest EFTA (Tesseract rows)
+    stats: Counter = field(default_factory=Counter)
+
+    def merge(self, other: "ScanResult") -> None:
+        for mine, theirs in ((self.hits, other.hits), (self.lead_hits, other.lead_hits)):
+            for k, v in theirs.items():
+                if k not in mine or v < mine[k]:
+                    mine[k] = v
+        self.stats.update(other.stats)
+
+
+def _bigram_index(names):
+    """{(first, second token): [(key, name tokens)]} for names of >= 2 tokens."""
+    idx = {}
+    for key, lists in names.items():
+        for t in lists:
+            if len(t) >= 2:
+                idx.setdefault((t[0], t[1]), []).append((key, list(t)))
+    return idx
+
+
+def scan_rows(rows: Iterable[tuple], names: Dict[str, List[List[str]]], _idx=None) -> ScanResult:
+    """Search rows (file_key, full_text, ocr_source, is_photo) for each key's
+    full names (normalised token lists). Exact token match after
+    _match.doc_tokens, with the Jr/Sr guard; one value per key, the smallest
+    EFTA ID. Photo rows and rows not keyed by an EFTA ID are skipped."""
+    idx = _idx if _idx is not None else _bigram_index(names)
+    bigrams = set(idx)
+    res = ScanResult()
+    st = res.stats
+    for fk, text, src, photo in rows:
+        st["rows"] += 1
+        if photo:
+            st["rows_photo"] += 1
+            continue
+        if not fk or not EFTA_RE.match(fk):
+            st["rows_not_efta"] += 1
+            continue
+        if not text:
+            st["rows_no_text"] += 1
+            continue
+        lead = src == LEAD_OCR
+        st["rows_lead" if lead else "rows_searched"] += 1
+        target = res.lead_hits if lead else res.hits
+        toks = _match.doc_tokens(text)
+        for bg in bigrams.intersection(zip(toks, toks[1:])):
+            cands = [(k, t) for k, t in idx[bg] if k not in target or fk < target[k]]
+            i = -1
+            while cands:
+                try:
+                    i = toks.index(bg[0], i + 1)
+                except ValueError:
+                    break
+                left = []
+                for k, t in cands:
+                    if _match.name_at(toks, i, t):
+                        target[k] = fk      # found in this row; stop looking for k
+                    else:
+                        left.append((k, t))
+                cands = left
+    return res
+
+
+def _scan_file(path, names):
+    return scan_rows(_parquet.iter_rows(path, COLUMNS), names)
+
+
+def scan(paths, names, workers=WORKERS) -> ScanResult:
+    """scan_rows over parquet files, one process per file (up to `workers`)."""
+    res = ScanResult()
+    if not names:
+        return res
+    if workers <= 1:
+        for p in paths:
+            res.merge(_scan_file(p, names))
+        return res
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for part in ex.map(_scan_file, paths, [names] * len(paths)):
+            res.merge(part)
+    return res
