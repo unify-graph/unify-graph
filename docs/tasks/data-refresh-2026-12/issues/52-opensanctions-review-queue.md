@@ -33,3 +33,12 @@ The repeated `qid-not-in-index` and "accepted … is not in the local index (kep
 - Each of the 10 has a `reconcile_review.opensanctions` entry
 - `opensanctions_reconcile.py` re-run; the queue comment in `opensanctions_ids.cue` reads 0 awaiting review
 - `just check` passes
+
+## Comments
+
+**2026-12-10 (agent, mth-peaceful-walrus):** all 10 written as `none` in `reconcile_review.opensanctions`, awaiting human approval before merge. Rerun: 59 accepted (+0 −0), 0 for review.
+
+- Michael Wolff the journalist is Q6835425, born 1953-08-27 (Wikidata). Q1630670 is a German philosopher (b. 1942) and Q6828101 an American politician (b. 1945): both rejected.
+- Absence was checked on the public opensanctions.org, not just the local index (control: Q22686 returns 200). Dimon (Q922169), Steven A. Cohen (Q590212) and Adam Back (Q348671) all return 404 there, so they are not in OpenSanctions at all, and the local index is not the gap.
+- John Duffy: the candidates are an HHS/SAM exclusion (born 1933) and two Wikidata namesakes. Nothing places any of them at JPMorgan.
+- Follow-up: the 9 accepted IDs flagged "not in the local index (kept)" also return 404 on opensanctions.org (e.g. epstein Q2904131, sergey_brin Q92764), filed separately.
