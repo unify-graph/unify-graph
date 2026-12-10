@@ -49,7 +49,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 40 | [One canonical local names file](issues/40-canonical-local-names-file.md) | task | claimed | — |
 | 41 | [just stack](issues/41-just-stack.md) | task | claimed | — |
 | 42 | [Shared cache directory](issues/42-shared-cache-dir.md) | task | ready-for-agent | — |
-| 43 | [CI status from the CLI](issues/43-ci-status.md) | task | claimed | — |
+| 43 | [CI status from the CLI](issues/43-ci-status.md) | task | done | — |
 | 44 | [Generated ticket table](issues/44-generated-ticket-table.md) | task | done | — |
 | 45 | [NetworkX figures in check](issues/45-networkx-figures-in-check.md) | task | claimed | — |
 | 46 | [Retro housekeeping](issues/46-retro-housekeeping.md) | task | ready-for-agent | — |
