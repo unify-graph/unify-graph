@@ -1,5 +1,6 @@
+// HAND-CURATED: first written by scripts/generate_cue.py from DugganUSA API discovery (2026-02);
+// edited by hand since, so don't re-run generate_cue.py over it.
 // Properties, locations, and aircraft.
-// Generated from DugganUSA API discovery (8 entities).
 package creeps
 
 entities: {

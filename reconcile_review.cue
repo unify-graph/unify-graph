@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Human review decisions for the reconcile scripts.
 //
 // scripts/wikidata_reconcile.py, opensanctions_reconcile.py, littlesis_enrich.py
