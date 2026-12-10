@@ -65,6 +65,11 @@ def cache_dir(name, repo=REPO, base=None) -> pathlib.Path:
             print(f"warning: using this worktree's {legacy / name}; run `just cache-link` "
                   f"to move it into the shared {display(base)}", file=sys.stderr)
         return legacy / name
+    if shared.exists() and not legacy.is_symlink() and (legacy / name).is_dir() \
+            and name not in _warned:
+        _warned.add(name)
+        print(f"warning: this worktree's {legacy / name} is NOT used (the shared "
+              f"{display(shared)} exists); run `just cache-link` to merge it", file=sys.stderr)
     try:
         ensure_root(base)
     except OSError:

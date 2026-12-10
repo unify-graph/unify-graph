@@ -68,6 +68,7 @@ class RootTest(Tmp):
 
     def test_unlinked_worktree_falls_back_with_warning(self):
         repo = self.wt("wt", {"courtlistener/a.json": b"{}"})
+        _cache._warned.discard("courtlistener")
         err = io.StringIO()
         with redirect_stderr(err):
             got = _cache.cache_dir("courtlistener", repo=repo, base=self.root)
@@ -79,7 +80,12 @@ class RootTest(Tmp):
     def test_shared_copy_wins_over_legacy(self):
         repo = self.wt("wt", {"exposed/a.csv": b"old"})
         (self.root / "exposed").mkdir(parents=True)
-        self.assertEqual(_cache.cache_dir("exposed", repo=repo, base=self.root), self.root / "exposed")
+        _cache._warned.discard("exposed")
+        err = io.StringIO()
+        with redirect_stderr(err):
+            got = _cache.cache_dir("exposed", repo=repo, base=self.root)
+        self.assertEqual(got, self.root / "exposed")
+        self.assertIn("is NOT used", err.getvalue())  # the unmerged copy is not silently ignored
 
     def test_display_hides_home(self):
         self.assertEqual(_cache.display(pathlib.Path.home() / "a"), "~/a")

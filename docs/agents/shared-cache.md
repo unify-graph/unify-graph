@@ -31,7 +31,9 @@ just cache-status
 - When `.cache` is a symlink to another worktree's `.cache`, it is left alone and the command exits 1. Run `cache-link` in that worktree first, then here again. The chained link then resolves to the root and is made direct.
 - When the root's mode cannot be set to 700 (for example on `/mnt/*`), it warns.
 
-Until a worktree is linked, a script whose cache exists only in that worktree's real `.cache/<name>` uses that directory and prints a warning. An unlinked worktree therefore never re-fetches silently.
+Until a worktree is linked, a script whose cache exists only in that worktree's real `.cache/<name>` uses that directory and prints a warning. An unlinked worktree therefore never re-fetches silently. When the root already has that cache, the root's copy is used and a warning says that the worktree's copy is not used until `cache-link` merges it.
+
+Two worktrees running the same sweep at the same time now share one directory. `faa_registry.py` recreates `faa/extract/`, and downloads write `.part` files, so run a given sweep in one worktree at a time.
 
 A venv moved into the root (`.cache/venv`) still runs as `.cache/venv/bin/python3`, but pip's entry-point scripts keep their old paths. Recreate the venv once with `python3 -m venv "$UNIFY_CACHE_DIR/venv"` if you need `pip`.
 
