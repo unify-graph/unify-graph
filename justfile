@@ -218,6 +218,10 @@ irs990-test:
 analyze-test:
     cd scripts && ../.venv/bin/python3 -m unittest test_analyze
 
+# Static entity pages on a made-up graph: noindex, escaping, no notes or birth dates
+entity-pages-test:
+    cd scripts && {{mx}} python3 -m unittest test_entity_pages
+
 # CUE and NetworkX agree on hop distance, clustering coefficient and degree; needs a build
 check-parity:
     .venv/bin/python3 -I scripts/check_parity.py
@@ -248,8 +252,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, irs990-test, analyze-test, check-parity, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test
-check: vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test irs990-test analyze-test check-parity privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, irs990-test, analyze-test, check-parity, entity-pages-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test
+check: vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content,
 # counts when a root .cue is staged)

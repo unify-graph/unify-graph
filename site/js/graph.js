@@ -344,7 +344,7 @@ function selectNode(d) {
 
   panel.innerHTML = `
     <div class="entity-name">${esc(d.name)}</div>
-    <div class="entity-id">${esc(d.id)}${extIds.wikidata ? ` · <a href="https://www.wikidata.org/wiki/${esc(extIds.wikidata)}" target="_blank" style="color:#6ea8fe;font-size:11px">${esc(extIds.wikidata)}</a>` : ''}</div>
+    <div class="entity-id">${esc(d.id)} · <a href="entity/${encodeURIComponent(d.id)}.html" style="font-size:11px" title="A plain page for this entity, with an address you can cite">page</a>${extIds.wikidata ? ` · <a href="https://www.wikidata.org/wiki/${esc(extIds.wikidata)}" target="_blank" style="color:#6ea8fe;font-size:11px">${esc(extIds.wikidata)}</a>` : ''}</div>
     ${isUndoc(d) ? `<div class="undoc-panel-note"><span class="undoc-swatch"></span>No registered document yet${!showUndocumented ? ' (hidden by "Show undocumented")' : ''}</div>` : ''}
 
     <div class="inspector-section">
