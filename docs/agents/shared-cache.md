@@ -39,7 +39,7 @@ A venv moved into the root (`.cache/venv`) still runs as `.cache/venv/bin/python
 
 ## Status
 
-`just cache-status` prints one row per cache: size, file count, newest file date (UTC) and a pin check. It exits 1 when a pin does not match.
+`just cache-status` prints one row per cache: size, file count, newest file date (UTC) and a pin check. It exits 1 when a pin does not match. It then lists other worktrees whose `.cache` is still a real directory, with what each holds and which caches exist only there (ticket 62). Run `just cache-link` in those worktrees to move their caches into the root.
 
 | Cache | Check |
 |-------|-------|

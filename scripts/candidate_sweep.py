@@ -51,6 +51,12 @@ ones never); pending sweep records are rewritten each run, kept when no
 longer seen, dropped when they now match an entity. Output is sorted; a
 second run on the same day is a no-op.
 
+A change to intake or dedup that hashes a name for the first time fails
+`just privacy-check` wherever that name already appears in tracked text (ticket
+notes, docs). Run `just privacy-check` after such a change, before the full
+`just check`. `just candidate <hash>` shows one record's sources without its
+name (ticket 62).
+
 Usage:
   python3 -I scripts/candidate_sweep.py              # write candidates.cue
   python3 -I scripts/candidate_sweep.py --dry-run    # report only

@@ -27,6 +27,7 @@ import os
 import pathlib
 import shutil
 import stat
+import subprocess
 import sys
 from datetime import datetime, timezone
 
@@ -277,6 +278,41 @@ def _human(n: int) -> str:
         n /= 1024
 
 
+def unlinked_worktrees(repo=REPO):
+    """Other worktrees of this repo whose .cache is still a real directory:
+    [(path, [cache names], total bytes)]. Their caches are invisible from here
+    until someone runs `just cache-link` there (ticket 62)."""
+    r = subprocess.run(["git", "-C", str(repo), "worktree", "list", "--porcelain"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return []
+    here = pathlib.Path(repo).resolve()
+    found = []
+    for line in r.stdout.splitlines():
+        if not line.startswith("worktree "):
+            continue
+        wt = pathlib.Path(line[len("worktree "):])
+        c = wt / ".cache"
+        if wt.resolve() == here or c.is_symlink() or not c.is_dir():
+            continue
+        names = sorted(d.name for d in c.iterdir() if d.is_dir() and not d.is_symlink())
+        if names:
+            found.append((wt, names, sum(_walk_stats(c / n)[0] for n in names)))
+    return found
+
+
+def _report_unlinked(base, out, repo=REPO):
+    rows = unlinked_worktrees(repo)
+    if not rows:
+        return
+    have = {d.name for d in base.iterdir()} if base.is_dir() else set()
+    out(f"unlinked worktree caches ({len(rows)}): `just cache-link` in each moves them into the root")
+    for wt, names, size in rows:
+        missing = [n for n in names if n not in have]
+        note = f"; only copy of: {', '.join(missing)}" if missing else ""
+        out(f"  {display(wt)}  {_human(size)}  {', '.join(names)}{note}")
+
+
 def status(repo=REPO, base=None, out=print, pins=None) -> int:
     """One line per cache under the root. Returns 1 when a pin check fails."""
     repo = pathlib.Path(repo)
@@ -314,12 +350,14 @@ def status(repo=REPO, base=None, out=print, pins=None) -> int:
         rows.append((d.name, _human(size), str(count), date, pin))
     if not rows:
         out("  (no caches yet)")
+        _report_unlinked(base, out, repo)
         return rc
     head = ("cache", "size", "files", "newest", "pin")
     w = [max(len(r[i]) for r in rows + [head]) for i in range(4)]
     for r in [head] + rows:
         out("  " + "  ".join(r[i].ljust(w[i]) if i == 0 else r[i].rjust(w[i]) for i in range(4))
             + "  " + r[4])
+    _report_unlinked(base, out, repo)
     return rc
 
 

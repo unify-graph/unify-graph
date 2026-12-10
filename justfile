@@ -130,6 +130,15 @@ privacy-check:
 privacy-staged:
     python3 -I scripts/privacy_scan.py staged
 
+# One candidate record by key or hash prefix, without withheld names (ticket 62); --history for every copy
+[positional-arguments]
+candidate *args:
+    {{mx}} python3 -I scripts/candidate_inspect.py "$@"
+
+# candidate_inspect: name-free source view and key lookup; synthetic names only
+candidate-test:
+    cd scripts && {{mx}} python3 -m unittest test_candidate_inspect
+
 # Shared cache root helper (ticket 42): path resolution, migration, status; temp dirs only
 cache-test:
     cd scripts && {{mx}} python3 -m unittest test_cache
@@ -152,8 +161,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, cache-test, sec-test, privacy-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test cache-test sec-test privacy-test upstream-check privacy-check check-sources check-sources-test check-mirror
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, cache-test, sec-test, privacy-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror
+check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test cache-test sec-test privacy-test upstream-check privacy-check check-sources check-sources-test check-mirror
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged

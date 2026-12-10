@@ -67,5 +67,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 58 | [OpenSanctions review queue for the ticket 51 entities](issues/58-opensanctions-queue-51.md) | task | done | — |
 | 59 | [Agent worktrees: names link, shared cache and venv on setup](issues/59-worktree-setup.md) | task | ready-for-agent | — |
 | 60 | [Claim tooling refuses to run from a stale checkout](issues/60-claim-script-freshness.md) | task | done | — |
-| 62 | [Retro tooling: candidate inspector, unlinked cache report, sweep privacy note](issues/62-retro-tooling-candidate-cache.md) | task | needs-triage | — |
+| 62 | [Retro tooling: candidate inspector, unlinked cache report, sweep privacy note](issues/62-retro-tooling-candidate-cache.md) | task | done | — |
 <!-- ticket-table:end -->
