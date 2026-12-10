@@ -303,6 +303,31 @@ class KbPrivacy(unittest.TestCase):
         out = self.vet(rec + f'privacyAllowlist: "{h}": reason: ""')
         self.assertNotEqual(out.returncode, 0)
 
+    # ticket 57: a fuzzy entity match is flagged; a hashed record carries only the hash
+    def test_hashed_record_with_hashed_duplicate_pointer_passes(self):
+        h = self.FAKE_HASH
+        out = self.vet(f'candidates: "{h}": {{key_hash: "{h}", possible_duplicate_of: "sha256:{"e" * 64}", '
+                       + self.REC + "}")
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_hashed_record_with_plain_duplicate_pointer_fails(self):
+        h = self.FAKE_HASH
+        out = self.vet(f'candidates: "{h}": {{key_hash: "{h}", possible_duplicate_of: "zz_entity", '
+                       + self.REC + "}")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("possible_duplicate_of", out.stderr)
+
+    def test_plain_record_with_entity_id_pointer_passes(self):
+        out = self.vet('candidates: zz_probe: {name: "Zz Probe", public_basis: "human_verified", '
+                       'possible_duplicate_of: "zz_entity", ' + self.REC + "}")
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_plain_record_with_bad_pointer_fails(self):
+        out = self.vet('candidates: zz_probe: {name: "Zz Probe", public_basis: "human_verified", '
+                       'possible_duplicate_of: "Zz Entity", ' + self.REC + "}")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("possible_duplicate_of", out.stderr)
+
     def test_allowlist_plain_record_fails(self):
         out = self.vet('candidates: zz_probe: {name: "Zz Probe", public_basis: "human_verified", '
                        + self.REC + '}\nprivacyAllowlist: zz_probe: reason: "x"')
