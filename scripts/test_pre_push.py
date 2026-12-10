@@ -26,7 +26,8 @@ FAKE_RULES = {
     # A comment naming an email must not make that email allowed.
     "mailmap": f"# old address: <{STRANGER}>\nProject <{PROJECT}> <{PRIVATE}>\n",
     "replace-text.txt": f"literal:{SECRET_TEXT}==>REDACTED\n" r"regex:fake-token-\d{3}==>X" "\n",
-    "replace-message.txt": "regex:fake-session-[0-9]+==>\n",
+    # An anchored rule: ^ is a line start, as in the old line-based check.
+    "replace-message.txt": "regex:fake-session-[0-9]+==>\nregex:^Ref: fake-[0-9]+==>\n",
 }
 
 
@@ -157,11 +158,16 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.commit(path="notes.txt", text=f"token {SECRET_TOKEN}\n")
         self.assertRefused(self.sb.push("main"), "replace-text.txt rule 2 matches 1 times")
 
+    def test_refuses_anchored_rule_match_in_older_message(self):
+        self.sb.commit(message="Older\n\nRef: fake-77")
+        self.sb.commit(path="b.txt")
+        self.assertRefused(self.sb.push("main"), "replace-message.txt rule 2 matches 1 times")
+
     def test_refuses_invalid_regex_rule(self):
         self.sb.commit()
         with open(self.sb.rules / "replace-message.txt", "a") as f:
             f.write("regex:([unclosed==>\n")
-        self.assertRefused(self.sb.push("main"), "replace-message.txt rule 2 is not a valid pattern")
+        self.assertRefused(self.sb.push("main"), "replace-message.txt rule 3 is not a valid pattern")
 
     def test_refuses_replace_message_match(self):
         self.sb.commit(message=f"Fix it\n\nSession: {SECRET_MSG}")

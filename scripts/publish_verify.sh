@@ -57,11 +57,11 @@ for name in ("replace-text.txt", "replace-message.txt"):
         lhs = line.split(b"==>", 1)[0]
         try:
             if lhs.startswith(b"regex:"):
-                pat = re.compile(lhs[6:])
+                pat = re.compile(lhs[6:], re.M)   # ^/$ at line ends, as grep did
             elif lhs.startswith(b"glob:"):
                 g = fnmatch.translate(lhs[5:].decode("utf-8", "surrogateescape"))
                 g = g.removeprefix("(?s:").removesuffix(r")\Z")
-                pat = re.compile(g.encode("utf-8", "surrogateescape"), re.S)
+                pat = re.compile(g.encode("utf-8", "surrogateescape"), re.S | re.M)
             else:
                 pat = re.compile(re.escape(lhs.removeprefix(b"literal:")))
         except re.error:
