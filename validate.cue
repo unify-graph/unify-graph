@@ -16,12 +16,13 @@ import "list"
 // ═══════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════════════════
-// 0. SCHEMA (ticket 35)
+// 0. SCHEMA (tickets 35, 37)
 // The real data unified with #Network, so cue vet ./... checks every entity
-// file and overlay against the closed #Entity: a wrong `id`, an unknown
-// @type, or an unknown or misspelt field fails. Hidden, so exports are
-// unchanged: #Network fills `id`/`doc_id` from the key, and most entries
-// leave them out. Negative tests: scripts/test_schema.py (just schema-test).
+// file and overlay against the closed #Entity, and every document, flow and
+// event against the closed #Document, #Flow and #Event (ticket 37): a wrong
+// `id`/`doc_id`, an unknown @type, or an unknown or misspelt field fails.
+// Hidden, so exports are unchanged: #Network fills `id`/`doc_id` from the
+// key, and most entries leave them out. Negative tests: scripts/test_schema.py (just schema-test).
 // ═══════════════════════════════════════════════════════════════
 
 _network: #Network & {

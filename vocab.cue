@@ -127,6 +127,9 @@ import "list"
 // ISO 8601 date at year, month or day precision: 1955, 1955-10, 1955-10-28
 #Date: =~"^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
 
+// A year or a span of years: 2020, 1995-1997
+#Period: =~"^[0-9]{4}(-[0-9]{4})?$"
+
 // ═══════════════════════════════════════════════════════════════
 // DOCUMENT — evidence items (EFTA releases, court filings, etc.)
 // ═══════════════════════════════════════════════════════════════
@@ -145,10 +148,17 @@ import "list"
 	// Source metadata
 	source?:      string // e.g., "DOJ EFTA Release Feb 2026"
 	bates_range?: string // Bates number range
-	date?:        string
+	date?:        #Date
 
-	// Content summary
+	// Where the document comes from: the court that holds it (grand-jury
+	// records), its year, and a direct link to the origin copy.
+	court?: string
+	year?:  int
+	url?:   string
+
+	// Content summary, and open questions about the document
 	summary?: string
+	notes?:   string
 
 	// Optional: archived copy of the document (e.g., when the origin
 	// URL has been taken down)
@@ -158,8 +168,6 @@ import "list"
 		sha256?:              string
 		removed_from_origin?: bool
 	}
-
-	...
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -178,10 +186,9 @@ import "list"
 	evidence?: {[string]: true | #EvidenceStrength}
 
 	// When was this connection active?
-	period?: string
+	period?: #Period
 
 	notes?: string
-	...
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -199,15 +206,14 @@ import "list"
 	evidence: {[string]: true | #EvidenceStrength}
 
 	// Temporal
-	date?:   string
-	period?: string // "2000-2015", etc.
+	date?:   #Date
+	period?: #Period
 
 	// Classification
 	flow_type: "investment" | "payment" | "donation" | "transfer" |
 		"legal_fee" | "settlement" | *"unknown"
 
 	notes?: string
-	...
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -216,7 +222,7 @@ import "list"
 
 #Event: {
 	id:          string
-	date:        string // ISO date, "YYYY", or "YYYY-MM"
+	date:        #Date
 	description: string
 
 	// Entities involved (struct-as-set) — MUST resolve
@@ -228,8 +234,6 @@ import "list"
 	event_type: "arrest" | "indictment" | "trial" | "plea_deal" |
 		"death" | "civil_suit" | "investigation" | "political" |
 		"financial" | "testimony" | *"other"
-
-	...
 }
 
 // ═══════════════════════════════════════════════════════════════
