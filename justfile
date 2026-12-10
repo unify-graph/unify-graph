@@ -49,6 +49,10 @@ claim ticket:
 release ticket:
     {{mx}} python3 -I scripts/claim_ticket.py release {{ticket}}
 
+# Forgejo Actions runs (latest first); `just ci-status main`, or `python3 -I scripts/ci_status.py --sha <sha>` to wait on one commit (ticket 43)
+ci-status branch="":
+    python3 -I scripts/ci_status.py {{branch}}
+
 # List claimed tickets on forgejo/main
 claims:
     {{mx}} python3 -I scripts/claim_ticket.py status
