@@ -28,6 +28,10 @@ External sources are registered in `.kb/sources.cue` (typed; `just kb-vet`) and 
 
 `.kb/candidates.local.cue` is a link to one canonical copy outside the repo: run `just names-link` once per worktree. See `docs/agents/local-names-file.md`.
 
+### Shared caches
+
+Sweep caches live in one shared root (`$UNIFY_CACHE_DIR`, default `~/.cache/unify-graph`); `.cache` is a link to it. Run `just cache-link` once per worktree, and `just cache-status` to see what is cached. See `docs/agents/shared-cache.md`.
+
 ### Triage labels
 
 Default five roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), recorded as a `Status:` line. See `docs/agents/triage-labels.md`.
