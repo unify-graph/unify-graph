@@ -16,10 +16,10 @@ It asks GitHub for every SHA in the private list `~/.config/unify-graph/publish/
 - **Public repository:** the requests are anonymous, the way a visitor would see it.
 - **Private repository:** the requests use the owner's gh token (`gh auth token --user OWNER`, or `GH_TOKEN`). Anonymous requests to a private repository return 404 for everything, which proves nothing.
 - **Any status other than 404** (served, rate-limited, or a network error) is NO-GO.
-- **Output:** counts and list line numbers only, never a SHA.
+- **Output:** counts and fingerprints (`fp:` plus 10 hex characters, a hash of the SHA, not a SHA prefix), with the current list line as a hint. Never a SHA.
 - **Visibility:** the tool never changes it. That stays a human decision.
 
-The list holds commits that must never be served: pre-scrub history, and commits that touched outreach drafts. A commit in the published, scrubbed history doesn't belong there. Deciding whether an entry is sensitive is a human call.
+The list holds commits that must never be served: pre-scrub history, and commits that touched outreach drafts. A commit in the published, scrubbed history doesn't belong there. Deciding whether an entry is sensitive is a human call. To change an entry, find it by fingerprint, not by line number: line numbers shift when someone else edits the list. `just publish-preflight-list` maps lines to fingerprints, and `git rev-parse REV | python3 -I scripts/publish_preflight.py --fp-of` gives the fingerprint of a commit you hold. Confirm the two match before editing (ticket 66).
 
 ## The two safe routes for a repository that ever held sensitive history
 
