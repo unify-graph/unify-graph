@@ -231,15 +231,14 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
 | `graph.toon` | TOON compact format — about 87% smaller than graph.json, for LLM context |
 | `entities.ftm.jsonl` | FollowTheMoney entities (people, companies, payments, documents) |
 | `graph.graphml` | GraphML for Gephi and similar tools |
-| `propublica_enriched` | ProPublica 990 filings for foundations (EIN, revenue, assets, tax filings) |
-| `wikidata_enriched` | Wikidata SPARQL data for matched entities (descriptions, properties) |
+| `wikidata_enriched` | Wikidata SPARQL data for matched entities (descriptions, properties; no family members or email addresses) |
 | `entities` / `flows` / `documents` | Raw data |
 
 ## Data sources and licences
 
 Sources are registered in [`.kb/sources.cue`](.kb/sources.cue) with a role, a status and a licence, and described in [`docs/sources/README.md`](docs/sources/README.md). The roles are: *ID overlay* (identifiers on existing entities), *evidence* (citations to registered documents), *candidate feed* (may propose new entities), *mirror* (alternate copies and hashes of documents) and *extraction* (corroborates candidates only).
 
-**Licences.** Code (scripts, site HTML/JavaScript, build and CI files) is MIT: see [`LICENSE`](LICENSE). The data (root `*.cue` files and `site/data/`) is CC BY 4.0: see [`LICENSE-DATA`](LICENSE-DATA), which also holds the per-source attribution list. The one exception is `propublica_enriched.json`, which stays under ProPublica's Data Terms of Use.
+**Licences.** Code (scripts, site HTML/JavaScript, build and CI files) is MIT: see [`LICENSE`](LICENSE). The data (root `*.cue` files and `site/data/`) is CC BY 4.0: see [`LICENSE-DATA`](LICENSE-DATA), which also holds the per-source attribution list. ProPublica Nonprofit Explorer data (`scripts/propublica_enriched.json`) is internal only: it is gitignored, never published, and stays under ProPublica's Data Terms of Use. The site links to each foundation's Nonprofit Explorer page by EIN instead.
 
 The published graph carries facts and identifiers, never a source's expression: no copied prose, descriptions, summaries or annotations (ADR-010). Facts are not copyrightable, and government and court records are public domain. Non-commercial sources are used internally for matching and review; only their bare IDs are published, with attribution (ADR-009).
 
@@ -254,13 +253,13 @@ The published graph carries facts and identifiers, never a source's expression: 
 | [DugganUSA](https://analytics.dugganusa.com/epstein/) | evidence | EFTA IDs, which DOJ document mentions which entity, a document-type label. Facts only, never DugganUSA text: "citations found via DugganUSA" |
 | [Epstein Exposed](https://epsteinexposed.com) | ID overlay, candidate feed | Person IDs. Attribution requested |
 | [Epstein-research-data](https://github.com/rhowardstone/Epstein-research-data) (rhowardstone) | ID overlay, candidate feed | Bare IDs matched against v3.0. Now CC BY-NC-SA 4.0: v6 is an internal lead only |
-| [Wikidata](https://www.wikidata.org/) | ID overlay | QIDs (115/164 QIDs) and SPARQL enrichment (no family relationships). CC0 |
+| [Wikidata](https://www.wikidata.org/) | ID overlay | QIDs (115/164 QIDs) and SPARQL enrichment (no family relationships or email addresses). CC0 |
 | [LittleSis](https://littlesis.org) | ID overlay | Bare IDs only (CC BY-SA 4.0) |
 | [OpenSanctions](https://www.opensanctions.org) | ID overlay | Bare IDs only (CC BY-NC 4.0) |
 | Epstein Document Archive (epsteininvestigation.org) | ID overlay (source defunct) | Frozen IDs from a 2026-02-15 capture; the site retired in May 2026 |
 | [doj-rescan](https://github.com/rhowardstone/doj-rescan) (rhowardstone) | mirror | SHA-256 hashes and scan dates of DOJ files |
 | [kabasshouse/epstein-data](https://huggingface.co/datasets/kabasshouse/epstein-data) | extraction | Nothing beyond EFTA IDs; used internally to corroborate candidates |
-| [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) | ID overlay (SRC-024) | EINs and IRS 990 figures for foundations (`propublica_enriched.json`). Not CC BY: ProPublica's Data Terms of Use apply (cite ProPublica; no sub-licensing or stand-alone redistribution) |
+| [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) | ID overlay (SRC-024), internal only | EINs and IRS 990 figures for foundations, kept in the gitignored `scripts/propublica_enriched.json` (regenerate with `scripts/propublica_enrich.py`) and never published: ProPublica's Data Terms of Use forbid stand-alone redistribution. The site only links to each foundation's Nonprofit Explorer page |
 
 Registered but not yet swept: Palm Beach County Clerk, DOJ OPR/OIG reports, USVI probate filings, MuckRock (no automated sweeps under its terms), and Internet Archive / DocumentCloud mirrors.
 

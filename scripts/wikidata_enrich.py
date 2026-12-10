@@ -41,7 +41,8 @@ PERSON_PROPS = {
     "P569": "date_of_birth",
     "P570": "date_of_death",
     "P742": "pseudonym",
-    "P968": "email",
+    # Email (P968) is not fetched or published: privacy, maintainer
+    # decision 2026-12-10. Do not add it back.
 }
 
 # Properties for organizations
