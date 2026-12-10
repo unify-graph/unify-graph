@@ -10,6 +10,21 @@
 
 const EVIDENCE_ROWS = 100;
 
+// Source strings name a route as well as an origin ("DOJ EFTA via ..."), so
+// they are folded into a few families for the coverage table.
+function sourceFamily(s) {
+  s = s || '';
+  if (/DugganUSA/i.test(s)) return 'DOJ EFTA via DugganUSA';
+  if (/^DOJ EFTA/i.test(s)) return 'DOJ EFTA, other routes';
+  if (/^FEC/i.test(s)) return 'FEC';
+  if (/House Oversight/i.test(s)) return 'House Oversight';
+  if (/Senate Finance/i.test(s)) return 'Senate Finance';
+  if (/CourtListener|^Court /i.test(s)) return 'Court records';
+  if (/^IRS/i.test(s)) return 'IRS 990';
+  if (/Deutsche Bank/i.test(s)) return 'Deutsche Bank production';
+  return s ? 'Other' : 'Not registered';
+}
+
 function renderEvidenceMap() {
   const dashboard = document.getElementById('dashboard');
 
@@ -40,6 +55,22 @@ function renderEvidenceMap() {
   });
   const sources = Object.entries(bySource).sort((a, b) => b[1].docs - a[1].docs);
 
+  // Entity by source family: how many documents of each family an entity cites
+  const coverage = {}, famTotals = {};
+  entityIds.forEach(eid => {
+    const row = coverage[eid] = {};
+    entityEvidence[eid].forEach(docId => {
+      const fam = sourceFamily(((docsData || {})[docId] || {}).source);
+      row[fam] = (row[fam] || 0) + 1;
+      famTotals[fam] = (famTotals[fam] || 0) + 1;
+    });
+  });
+  const families = Object.keys(famTotals).sort((a, b) => famTotals[b] - famTotals[a]);
+  const famCount = eid => Object.keys(coverage[eid]).length;
+  const oneFamily = entityIds.filter(e => famCount(e) === 1);
+  const coverageRows = [...entityIds].sort((a, b) => famCount(a) - famCount(b) ||
+    (entitiesData[a]?.name || a).localeCompare(entitiesData[b]?.name || b));
+
   dashboard.innerHTML = `
     <h2 style="margin-bottom:4px;color:#6ea8fe">Evidence Map</h2>
     <p style="margin-bottom:4px;color:#888">Which documents are cited for which entities. A citation records that a document mentions an entity; it says nothing about what the document shows.</p>
@@ -64,6 +95,11 @@ function renderEvidenceMap() {
     </div>
     <table style="margin-bottom:20px"><thead><tr><th>Document</th><th>Type</th><th>Description</th><th>Entities</th></tr></thead><tbody id="evidence-rows"></tbody></table>
 
+    <h3 style="color:#6ea8fe;margin-bottom:8px;font-size:13px">Coverage by source</h3>
+    <p style="color:#888;margin-bottom:8px;font-size:11px">Documents cited per entity, by where the document came from. <span style="color:#f0ad4e;font-weight:600">${oneFamily.length}</span> of ${entityIds.length} entities rest on a single source family. Fewest families first.</p>
+    <div class="dash-header"><button class="dash-filter" id="coverage-one">Only entities on one source family</button></div>
+    <table style="margin-bottom:20px"><thead><tr><th>Entity</th>${families.map(f => `<th style="white-space:normal;max-width:90px;font-weight:normal">${esc(f)}</th>`).join('')}</tr></thead><tbody id="coverage-rows"></tbody></table>
+
     <h3 style="color:#f0ad4e;margin-bottom:8px;font-size:13px">Entities resting on one document (${single.length})</h3>
     <table><thead><tr><th>Entity</th><th>Cluster</th><th>Document</th><th>Description</th></tr></thead><tbody>
       ${single.map(eid => {
@@ -75,6 +111,19 @@ function renderEvidenceMap() {
       }).join('')}
     </tbody></table>
   `;
+
+  let onlyOne = false;
+  const drawCoverage = () => {
+    document.getElementById('coverage-rows').innerHTML = coverageRows.filter(e => !onlyOne || famCount(e) === 1).map(eid => `
+      <tr class="${undocRow(eid)}"><td>${entityBadge(eid)}</td>${families.map(f => {
+        const c = coverage[eid][f] || 0;
+        const a = c ? (0.18 + 0.67 * Math.min(1, Math.log(1 + c) / Math.log(21))).toFixed(2) : 0;
+        return `<td style="text-align:center;background:rgba(110,168,254,${a});color:${c ? '#e8e8f0' : '#333'}">${c || '·'}</td>`;
+      }).join('')}</tr>`).join('');
+    document.getElementById('coverage-one').classList.toggle('active', onlyOne);
+  };
+  document.getElementById('coverage-one').addEventListener('click', () => { onlyOne = !onlyOne; drawCoverage(); });
+  drawCoverage();
 
   let source = null;
   const input = document.getElementById('evidence-filter');

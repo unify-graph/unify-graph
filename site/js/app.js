@@ -12,6 +12,10 @@ function switchView(view) {
   const inspector = document.getElementById('inspector');
   const dashboard = document.getElementById('dashboard');
   const legend = document.getElementById('legend');
+  if (view === 'bridges' || view === 'radial') {   // old links: now tabs of Structural
+    structuralTab = view === 'bridges' ? 'bridges' : 'reach';
+    view = 'structural';
+  }
   currentView = view;
 
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
@@ -29,11 +33,9 @@ function switchView(view) {
     dashboard.style.display = 'block';
     legend.style.display = 'none';
     if (view === 'dashboard') renderDashboard();
-    else if (view === 'bridges') renderBridges();
     else if (view === 'scatter') renderGapScatter();
     else if (view === 'chord') renderChordDiagram();
     else if (view === 'structural') renderStructural();
-    else if (view === 'radial') renderRadialBFS();
     else if (view === 'evidence') renderEvidenceMap();
     else if (view === 'map') renderMap();
     else if (view === 'timeline') renderTimeline();

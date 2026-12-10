@@ -10,8 +10,8 @@
 // connect through.
 // ═══════════════════════════════════════════════════════════════
 
-function renderRadialBFS() {
-  const dashboard = document.getElementById('dashboard');
+function renderRadialBFS(target) {
+  const dashboard = target || document.getElementById('dashboard');
   const hops = analysisData.hop_distance.from_epstein;
   const centreId = (hops.wave_0 || [])[0];
   const centre = entitiesData[centreId]?.name || centreId;

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods and limits — Epstein Network, CUE Investigation Model</title>
+<meta name="description" content="How entities enter the graph, what a link and a citation mean, how each measure is computed, and what the measures cannot tell you.">
+<link rel="canonical" href="https://unify-graph.github.io/unify-graph/methods.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; background: #0a0a0f; color: #c8c8d0; font-size: 13px; line-height: 1.7; }
+a { color: #6ea8fe; }
+header { padding: 8px 16px; background: #12121a; border-bottom: 1px solid #2a2a3a; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+header h1 { font-size: 14px; font-weight: 600; color: #e8e8f0; }
+header a { font-size: 11px; text-decoration: none; padding: 4px 12px; border: 1px solid #2a2a3a; border-radius: 3px; color: #888; }
+.page { max-width: 820px; margin: 0 auto; padding: 24px 20px 80px; }
+h2 { font-size: 17px; color: #e8e8f0; margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #2a2a3a; }
+h2:first-of-type { margin-top: 12px; }
+h3 { font-size: 13px; color: #6ea8fe; margin: 20px 0 6px; }
+p, li { color: #a8a8b4; margin-bottom: 10px; }
+ul { padding-left: 20px; }
+strong { color: #e8e8f0; }
+code { background: #1a1a2a; padding: 1px 5px; border-radius: 2px; font-size: 12px; }
+:focus-visible { outline: 2px solid #6ea8fe; outline-offset: 1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Methods and limits</h1>
+  <nav aria-label="Pages"><a href="./">Graph</a> <a href="compare.html">How This Compares</a></nav>
+</header>
+<main class="page">
+
+<h2>What this is, and what it is not</h2>
+<p>A hand-curated graph of people, organisations and places that appear in public records connected to the Epstein case, with the documents that mention them. Its main product is a list of gaps: entities and links that have no registered document behind them yet.</p>
+<p>It is not a list of people accused of anything. <strong>Appearing in the graph is not evidence of wrongdoing</strong>, and neither is any position, colour, rank or count on this site. Victims, witnesses, lawyers, prosecutors, journalists and banks are all in it, because all of them appear in the record.</p>
+
+<h2>How an entity gets in</h2>
+<ul>
+  <li>Names come from candidate feeds and stay outside the published graph until reviewed.</li>
+  <li>A candidate is promoted only with two independent extractions, at least one connection to an existing entity, and a person's approval.</li>
+  <li>Victims who have not publicly identified themselves, minors, redacted names and names known only from a contact book are never promoted.</li>
+</ul>
+<p>The graph was collected outward from one person. That choice shapes everything below: he is linked to almost every entity, and the rest of the structure is whatever was recorded around him.</p>
+
+<h2>What a link means</h2>
+<p>Two entities are recorded as connected in some source. Links are <strong>undirected</strong>. Each entity's file lists its own connections, so a link can be written on one side only; that is a data-entry gap, shown as "one-way", and it says nothing about the relationship. No measure on this site uses which side a link was written on.</p>
+<p>Many links cite no document on the connection itself. The Matrix view colours each link by whether it does, and lists the ones that do not.</p>
+
+<h2>Cited, documented, reviewed</h2>
+<ul>
+  <li><strong>Cited</strong>: the entity names a document ID.</li>
+  <li><strong>Documented</strong>: at least one of those IDs resolves to a document registered in this dataset.</li>
+  <li><strong>Reviewed</strong>: a person here has read the document. Many registered documents are stubs generated from a third party's citations and have not been read. Documented does not mean reviewed.</li>
+</ul>
+<p>A citation records that a document mentions an entity. It says nothing about what the document shows.</p>
+
+<h2>Clusters and communities</h2>
+<p><strong>Clusters</strong> are labels assigned by hand (banking, legal, staff and so on). <strong>Communities</strong> are found by an algorithm (greedy modularity, NetworkX) on the graph with the central entity removed; entities linked only to him belong to no community. Where the two disagree, the label may be worth checking. A disagreement is not a finding about the entity.</p>
+
+<h2>The measures, and what each cannot tell you</h2>
+<h3>Degree</h3>
+<p>The number of distinct entities an entity is linked to. It grows with how much attention an entity received during curation.</p>
+<h3>Hops from the centre</h3>
+<p>Shortest path length to the central entity. Almost everything is one hop away, by construction.</p>
+<h3>Sole connectors</h3>
+<p>For two clusters A and B, the entities of A with a direct link into B. Where there is exactly one, it is listed as a sole connector. This is <strong>not</strong> a cut of the graph: the clusters stay connected through other paths. It marks a place where a second direct link may be missing from the data.</p>
+<h3>Dependants</h3>
+<p>Entities whose only link is to a given entity. If that one link is wrong, they have no other connection in the graph.</p>
+<h3>Clustering coefficient and structural holes</h3>
+<p>The share of an entity's neighbour pairs that are themselves linked. With two neighbours the value can only be 0% or 100%, so small values on low-degree entities mean little.</p>
+<h3>Betweenness, with the hub removed</h3>
+<p>How often an entity lies on shortest paths between others. With the central entity in the graph he lies on nearly all of them, so it is computed with him removed. Each rank comes with a range: the links are resampled 200 times with 10% dropped at random, and the range is the 5th to 95th percentile of the rank. Many ranges are wide. A wide range means the rank depends on a handful of links.</p>
+<h3>PageRank, eigenvector, k-core</h3>
+<p>Standard NetworkX measures on the undirected graph. On this graph PageRank tracks degree almost exactly and adds little to it.</p>
+<h3>Corpus mentions</h3>
+<p>Hit counts from a third-party search index over the released documents. The index reports at most 1,000 hits per query, so 1,000 is shown as "1,000+". A mention is a text match on a name, with no check that it is the same person.</p>
+
+<h2>Money flows</h2>
+<p>Amounts are shown as written in the source ("$158M+" means at least). Ribbon width in the diagram grows with the square root of the amount. Where a flow was paid to a settlement class, a fund or a regulator, the diagram shows that recipient and not an entity standing in for it.</p>
+
+<h2>What was removed, and why</h2>
+<ul>
+  <li><strong>Exposure cascades</strong> listed everyone within two hops of a chosen entity as "exposed". Two hops from anyone covers nearly the whole graph, so the lists carried no information.</li>
+  <li><strong>Network-type scores</strong> compared the graph's shape to patterns from the criminology literature. Random graphs with the same number of links per entity scored the same on half of them.</li>
+  <li><strong>Power asymmetry</strong> and the <strong>bottleneck score</strong> depended on which side of a pair a link was written on.</li>
+</ul>
+
+<h2>Corrections</h2>
+<p>The data and its history are public in the <a href="https://github.com/unify-graph/unify-graph">source repository</a>. If something here is wrong about you or someone else, open an issue there.</p>
+
+</main>
+</body>
+</html>
