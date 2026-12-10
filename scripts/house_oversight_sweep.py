@@ -68,10 +68,11 @@ SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))  # -I drops the script dir; _match is ours
 from _match import (Matcher, _cue_cmd, ends_name, fuzzable, is_person, load_entities,  # noqa: E402
                     normalize, split_possessive)
+import _cache  # noqa: E402
 from _docs import load_registry, owned_by, owned_elsewhere  # noqa: E402
 
 REPO = SCRIPTS.parent
-CACHE = REPO / ".cache" / "oversight"
+CACHE = _cache.cache_dir("oversight")
 PDF_DIR = CACHE / "pdf"
 TEXT_DIR = CACHE / "text"
 DOCS_OUT = REPO / "house_oversight_documents.cue"
@@ -364,7 +365,7 @@ def read_load_file(path, sha256):
     path = Path(path)
     if not path.exists():
         sys.exit(f"load file {path} not found. Fetch {LOAD_FILE['raw_url']} into "
-                 f"{LOAD_FILE_CACHE.relative_to(REPO)} (sha256 {sha256}).")
+                 f"{_cache.display(LOAD_FILE_CACHE)} (sha256 {sha256}).")
     got = hashlib.sha256(path.read_bytes()).hexdigest()
     if got != sha256:
         sys.exit(f"load file {path}: sha256 {got} is not the pinned {sha256}")
@@ -490,7 +491,7 @@ def main():
     ap.add_argument("--offline", action="store_true", help="no discovery, no downloads")
     ap.add_argument("--dry-run", action="store_true", help="print, do not write CUE")
     ap.add_argument("--load-file", metavar="PATH", type=Path,
-                    help=f"estate load file to read (default {LOAD_FILE_CACHE.relative_to(REPO)}); "
+                    help=f"estate load file to read (default {_cache.display(LOAD_FILE_CACHE)}); "
                          "also prints every matched row for the KEEP review")
     args = ap.parse_args()
 

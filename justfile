@@ -91,12 +91,26 @@ match-test:
     {{mx}} python3 scripts/_match.py --selftest
     cd scripts && {{mx}} python3 -m unittest test_match
 
+# Shared cache root helper (ticket 42): path resolution, migration, status; temp dirs only
+cache-test:
+    cd scripts && {{mx}} python3 -m unittest test_cache
+
+# Move this worktree's .cache/ into the shared root $UNIFY_CACHE_DIR (default
+# ~/.cache/unify-graph, mode 700) and link .cache to it. Idempotent; byte-identical
+# duplicates are dropped, differing files kept under conflicts/. Prints paths only.
+cache-link:
+    python3 -I scripts/_cache.py link
+
+# List each shared cache: size, file count, newest file date (UTC), pin check
+cache-status:
+    python3 -I scripts/_cache.py status
+
 # Warn (never fail) when a local branch's upstream is origin (GitHub)
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, doj-ocr-test, match-test, upstream-check
-check: vet kb-vet ticket-table build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test doj-ocr-test match-test upstream-check
+# Everything CI runs: vet, kb-vet, ticket-table, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, doj-ocr-test, match-test, cache-test, upstream-check
+check: vet kb-vet ticket-table build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test doj-ocr-test match-test cache-test upstream-check
 
 # Fast checks for the pre-commit hook
 check-fast: vet kb-vet ticket-table

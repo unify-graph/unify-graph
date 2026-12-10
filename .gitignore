@@ -46,8 +46,9 @@ __pycache__/
 # (ticket 40, docs/agents/local-names-file.md)
 .kb/candidates.local.cue
 
-# FAA registry ZIP + extract (untrusted; scripts/faa_registry.py)
-.cache/
+# Sweep caches: a symlink to the shared root $UNIFY_CACHE_DIR (ticket 42,
+# docs/agents/shared-cache.md). No trailing slash, so the symlink is ignored too.
+.cache
 
 # Private correspondence drafts: keep outside the repo (a private directory outside the repo/)
 *outreach-draft*.md

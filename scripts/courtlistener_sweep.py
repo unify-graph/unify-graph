@@ -53,10 +53,11 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _cache  # noqa: E402
 from _match import Matcher, cue_export, entity_names  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-CACHE = REPO / ".cache" / "courtlistener"
+CACHE = _cache.cache_dir("courtlistener")
 API = "https://www.courtlistener.com/api/rest/v4/"
 UA = "unify-graph-research/1.0"
 PARTY_PAGES = 5  # 20 parties a page; big dockets list dozens of intervenors
