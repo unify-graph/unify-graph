@@ -138,6 +138,13 @@ class Rerun(unittest.TestCase):
         self.assertEqual(local2, local1)
         self.assertEqual(cs.render_block(out2), cs.render_block(out1))
 
+    def test_rerun_of_record_flagged_in_final_pass_is_a_no_op(self):
+        out0, local0, _ = run([rec("Zelda Quixwall", "zelda-quixwall")], entities={})
+        out1, local1, _ = run([], existing=out0, local=local0)
+        out2, local2, _ = run([], existing=out1, local=local1)
+        self.assertEqual(out2, out1)
+        self.assertEqual(local2, local1)
+
 
 class Output(unittest.TestCase):
     def test_rendered_hashed_record_carries_only_the_hash(self):
