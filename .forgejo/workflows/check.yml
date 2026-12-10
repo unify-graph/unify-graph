@@ -1,6 +1,6 @@
 name: Check
 
-# The steps of `just check`: vet, kb-vet, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror. (`check` also runs ticket-table and ticket-table-test, which CI does not run yet.)
+# The steps of `just check`: vet, kb-vet, build, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror. (`check` also runs ticket-table and ticket-table-test, which CI does not run yet.)
 # CI has no .kb/candidates.local.cue and no ~/.config/unify-graph, so privacy-check skips the
 # withheld-name and env-value classes with a note and runs the other secret checks; so does
 # privacy-site, the same scan over the built site/data (ticket 69).
@@ -75,6 +75,8 @@ jobs:
       - run: just build
       - run: just privacy-site
       - run: just check-counts
+      - run: just dataset-markup
+      - run: just dataset-markup-test
       - run: just docs-test
       - run: just schema-test
       - run: just hooks-test

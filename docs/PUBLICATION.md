@@ -130,38 +130,51 @@ Sizes are from a local build on 2026-12-10 and change with every refresh.
 | `analysis.json` | JSON | Hop distance, sole connectors, exposure cascades, evidence chains, structural measures | ~217 KB |
 | `insights.json` | JSON | Derived findings: top bridges, research priorities, cluster connectivity | ~79 KB |
 | `report.json` | JSON | Gap report: dangling references, missing evidence, undocumented entities, one-way connections | ~56 KB |
-| `networkx.json` | JSON | NetworkX measures (betweenness, PageRank, eigenvector, k-core, communities) | not built locally (needs `.venv`) |
-| `graph.toon` | TOON (text) | Compact tabular form of the graph for LLM use | not built locally (needs `.venv`) |
+| `networkx.json` | JSON | NetworkX measures (betweenness, PageRank, eigenvector, k-core, communities) | ~52 KB (needs `.venv`) |
+| `graph.toon` | TOON (text) | Compact tabular form of the graph for LLM use | ~35 KB (needs `.venv`) |
+| `graph.gexf` | GEXF (XML) | The graph for Gephi | ~224 KB (needs `.venv`) |
+| `graph.graphml` | GraphML (XML) | The graph in GraphML | ~175 KB (needs `.venv`) |
+| `entities.ftm.jsonl` | JSON Lines (FollowTheMoney) | Entities, documents and links as FtM entities | ~417 KB (needs `.venv`) |
 | `wikidata_enriched.json` | JSON | Wikidata QIDs and selected statements per entity | ~112 KB |
 | `context.jsonld` | JSON-LD context | Term mapping to Schema.org, Dublin Core and FOAF ([SCHEMA-ORG.md](SCHEMA-ORG.md)) | ~1 KB |
 
-Not deployed today:
+The deploy workflows also run `scripts/ftm_export.py` (since ticket 71), so
+every file above is deployed and listed in the Dataset markup.
 
-- `entities.ftm.jsonl` (FollowTheMoney format) is written by
-  `scripts/ftm_export.py` in a local `build.sh` run with `.venv`, but the deploy
-  workflow does not run it. It goes in the release bundle from a local build.
 - The `external_ids.json` and `analysis_export.json` named in the original ticket
   do not exist. External IDs are inside `entities.json`.
 
 ## Dataset markup check
 
 Google Dataset Search reads the `Dataset` JSON-LD in `site/index.html`.
-Checked 2026-12-10 (site/ not changed by this work):
+Completed 2026-12-10 (ticket 71):
 
 | Field | Present | Note |
 |---|---|---|
 | `name` | yes | |
 | `description` | yes | Within the 50-5,000 character range. It quotes entity, connection and cluster counts; `just check-counts` keeps them in step with the graph |
-| `license` | yes | CC BY 4.0 URL |
-| `creator` | yes | Organization `unify-graph` with url |
 | `url` | yes | |
-| `distribution` | partly | Two DataDownload entries (`graph.json`, `context.jsonld`), each with `contentUrl` and `encodingFormat`. The other files under [Resources](#resources) are missing |
+| `license` | yes | CC BY 4.0 URL |
+| `version` | yes | `version` in `CITATION.cff` (release label, `YYYY.MM.DD`) |
+| `dateModified` | yes | `date-released` in `CITATION.cff` |
+| `isAccessibleForFree` | yes | `true` |
+| `creator` | yes | Organization `unify-graph` with url; no personal names |
+| `distribution` | yes | One `DataDownload` (`name`, `description`, `encodingFormat`, `contentUrl`) per file in `site/data/`, plus the release zip on GitHub Releases |
 
-Gaps worth fixing in a later site change (recommended, not required):
+`scripts/dataset_markup.py` owns `distribution`, `version`, `dateModified`,
+`license`, `creator` and `isAccessibleForFree`; other fields are written by
+hand. `just dataset-markup` (part of `just check`, after the build) fails when
+a built `site/data/` file is missing from `distribution`, when `distribution`
+lists a file the build did not produce, when a file has an extension with no
+known media type, or when an owned field is stale. `just dataset-markup --fix`
+rewrites the owned fields from the build output and `CITATION.cff`. Version and
+date come from `CITATION.cff`, not the build clock, so a rebuild leaves
+`site/index.html` unchanged. The check assumes a full build with `.venv`
+(`just setup`); without it, the files only `.venv` produces are reported as
+listed but not built.
 
-- add the remaining files to `distribution`;
-- `version` and `dateModified` (the release label and build date);
-- `isAccessibleForFree: true`;
+Still open (recommended, not required):
+
 - `creditText` with the attribution list, or a link to it;
 - `variableMeasured` for the network measures ([SCHEMA-ORG.md](SCHEMA-ORG.md));
 - `identifier` and `sameAs` once a DOI exists.
@@ -169,8 +182,26 @@ Gaps worth fixing in a later site change (recommended, not required):
 `site/robots.txt` allows all crawlers and names the sitemap, and the page has
 no `noindex`, so crawling is not blocked.
 
-Validate with the Schema.org validator or Google's Rich Results Test after any
-change. Indexing takes days to weeks and needs no account.
+### Validating by hand
+
+`just dataset-markup` checks structure only. After a change to the markup, also
+run Google's validator by hand:
+
+1. `just build && just dataset-markup` must pass.
+2. Open the Rich Results Test, https://search.google.com/test/rich-results.
+   While the site is not served publicly (GitHub Pages is off, see
+   `.github/workflows/pages.yml`), use the **Code** tab: paste the whole of
+   `site/index.html` and run the test. Once the site is public again, the
+   **URL** tab with https://unify-graph.github.io/unify-graph/ tests what is
+   actually deployed.
+3. Expect one **Dataset** item, valid, with no errors. Warnings about optional
+   fields are fine; read them and decide.
+4. Optionally paste the same code into the Schema.org validator,
+   https://validator.schema.org/, which checks the vocabulary rather than
+   Google's feature rules.
+
+Neither tool needs an account. Indexing in Dataset Search takes days to weeks
+after the page is public and crawlable.
 
 ## Versioning
 
@@ -194,17 +225,21 @@ What a GitHub Release would hold (tag `data-YYYY.MM.DD`):
 How to build it:
 
 1. On the release commit of `forgejo/main`, create `.venv`
-   (`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`) so
-   `build.sh` also writes `networkx.json`, `graph.toon` and `entities.ftm.jsonl`.
-2. `just names-link && just check`: must exit 0 (includes the build and the
-   privacy scan).
-3. `just privacy-site`: scans the built `site/data/` itself (gitignored, so
+   (`just setup`, or `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`)
+   so `build.sh` also writes `networkx.json`, `graph.toon`, `graph.gexf`,
+   `graph.graphml` and `entities.ftm.jsonl`.
+2. Set `version` and `date-released` in `CITATION.cff` to the new label, then
+   `just build && just dataset-markup --fix`, and commit `site/index.html` with
+   it. The Dataset markup then names the new version, date and release zip.
+3. `just names-link && just check`: must exit 0 (includes the build, the
+   Dataset markup check and the privacy scan).
+4. `just privacy-site`: scans the built `site/data/` itself (gitignored, so
    `privacy-check` never sees it) for withheld names and secrets, with the same
    allowlist. Must report 0 findings with the local names file linked. Run it
    last, right before packaging, on the exact files you will zip.
-4. Zip `site/data/` into a directory outside the repository, write
+5. Zip `site/data/` into a directory outside the repository, write
    `SHA256SUMS`, and copy the other assets beside it.
-5. Review the zip (checklist below), then publish the GitHub repository through
+6. Review the zip (checklist below), then publish the GitHub repository through
    `just publish-github` as usual and create the release on the published tag.
    Never push the release commit to GitHub any other way.
 

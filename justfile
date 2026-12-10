@@ -29,6 +29,14 @@ check-counts:
     fi
     python3 -I scripts/check_counts.py
 
+# The Schema.org Dataset JSON-LD in site/index.html lists every site/data file and the release
+# from CITATION.cff; needs a full build first. `just dataset-markup --fix` regenerates it (ticket 71)
+dataset-markup *args:
+    {{mx}} python3 -I scripts/dataset_markup.py {{args}}
+
+dataset-markup-test:
+    cd scripts && {{mx}} python3 -m unittest test_dataset_markup
+
 # Document registry: no two files write conflicting #Document stubs (ticket 28);
 # Oversight load-file matching and registration (ticket 27)
 docs-test:
@@ -199,8 +207,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
+check: vet kb-vet ticket-table check-headers build check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged

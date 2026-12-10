@@ -77,7 +77,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 68 | [Retro 2: just land, just worktrees, GEXF export, edit-by-content note](issues/68-land-worktrees-gexf.md) | task | done | — |
 | 69 | [Privacy-scan the built site data](issues/69-site-data-privacy-scan.md) | task | done | — |
 | 70 | [Privacy scan covers the published site data](issues/70-privacy-scan-site-data.md) | task | wontfix | — |
-| 71 | [Complete the site Dataset markup](issues/71-dataset-markup.md) | task | ready-for-agent | — |
+| 71 | [Complete the site Dataset markup](issues/71-dataset-markup.md) | task | done | — |
 | 72 | [Enrichment scripts fetch only reviewed properties](issues/72-enrichment-allowlist.md) | task | done | — |
 | 73 | [Publish check for private wording in published docs](issues/73-public-wording-check.md) | task | done | — |
 <!-- ticket-table:end -->

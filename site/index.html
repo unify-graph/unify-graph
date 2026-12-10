@@ -168,6 +168,9 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
   "description": "CUE-typed investigation model of the Jeffrey Epstein network. 164 entities, 619 connections across 19 clusters. Emphasizes structural gaps and missing evidence rather than known connections.",
   "url": "https://unify-graph.github.io/unify-graph/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
+  "version": "2026.12.10",
+  "dateModified": "2026-12-10",
+  "isAccessibleForFree": true,
   "creator": {
     "@type": "Organization",
     "name": "unify-graph",
@@ -176,18 +179,120 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
   "distribution": [
     {
       "@type": "DataDownload",
+      "name": "analysis.json",
+      "description": "Hop distance, sole connectors, exposure cascades, evidence chains, structural measures",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/analysis.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "context.jsonld",
+      "description": "JSON-LD context mapping terms to Schema.org, Dublin Core and FOAF",
+      "encodingFormat": "application/ld+json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/context.jsonld"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "documents.json",
+      "description": "Registered documents: ID, type, date, source, entities mentioned, mirror hashes",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/documents.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "entities.ftm.jsonl",
+      "description": "Entities, documents and links as FollowTheMoney entities, one JSON object per line",
+      "encodingFormat": "application/x-ndjson",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/entities.ftm.jsonl"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "entities.json",
+      "description": "Full entity records: types, cluster, connections, evidence, external IDs, dates, role",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/entities.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "flows.json",
+      "description": "Financial flows between entities: amount, currency, type, evidence",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/flows.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "graph.gexf",
+      "description": "The graph in GEXF, for Gephi",
+      "encodingFormat": "application/gexf+xml",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/graph.gexf"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "graph.graphml",
+      "description": "The graph in GraphML",
+      "encodingFormat": "application/graphml+xml",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/graph.graphml"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "graph.json",
+      "description": "Entities as nodes with cluster, types and gap/structural metrics; connections as links (node-link JSON)",
       "encodingFormat": "application/json",
       "contentUrl": "https://unify-graph.github.io/unify-graph/data/graph.json"
     },
     {
       "@type": "DataDownload",
-      "encodingFormat": "application/ld+json",
-      "contentUrl": "https://unify-graph.github.io/unify-graph/data/context.jsonld"
+      "name": "graph.toon",
+      "description": "Compact tabular (TOON) form of the graph",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/graph.toon"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "insights.json",
+      "description": "Derived findings: top bridges, research priorities, cluster connectivity",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/insights.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "networkx.json",
+      "description": "NetworkX measures: betweenness, PageRank, eigenvector, k-core, communities",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/networkx.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "report.json",
+      "description": "Gap report: dangling references, missing evidence, undocumented entities, one-way connections",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/report.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "wikidata_enriched.json",
+      "description": "Wikidata QIDs and selected statements per entity",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/wikidata_enriched.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "unify-graph-data-2026.12.10.zip",
+      "description": "Zip of the published data files from GitHub Release data-2026.12.10 (https://github.com/unify-graph/unify-graph/releases/tag/data-2026.12.10), which also carries SHA256SUMS, CITATION.cff, ATTRIBUTION.md and LICENSE",
+      "encodingFormat": "application/zip",
+      "contentUrl": "https://github.com/unify-graph/unify-graph/releases/download/data-2026.12.10/unify-graph-data-2026.12.10.zip"
     }
   ],
   "temporalCoverage": "1993/2026",
   "spatialCoverage": "Global",
-  "keywords": ["Epstein", "network analysis", "investigation", "gap analysis", "CUE", "knowledge graph"]
+  "keywords": [
+    "Epstein",
+    "network analysis",
+    "investigation",
+    "gap analysis",
+    "CUE",
+    "knowledge graph"
+  ]
 }
 </script>
 

@@ -31,9 +31,11 @@ build:
     - cue export -e documents ./... > site/data/documents.json
     - .venv/bin/python3 scripts/analyze.py
     - .venv/bin/python3 scripts/toon_export.py
+    - .venv/bin/python3 scripts/ftm_export.py
     # propublica_enriched.json is internal only, never published (SRC-024)
     - for f in scripts/wikidata_enriched.json; do [ -f "$f" ] && cp "$f" "site/data/$(basename "$f")"; done
     - python3 scripts/check_site_data.py
+    - python3 -I scripts/dataset_markup.py
   artifacts:
     paths:
       - site/
