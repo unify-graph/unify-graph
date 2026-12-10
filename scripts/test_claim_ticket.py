@@ -241,6 +241,13 @@ class ClaimTest(unittest.TestCase):
                         .startswith("# 11 — other-thing\n"))
         self.assertMainUnchanged()
 
+    def test_new_no_stub_reserves_only(self):
+        r = self.run_claim("new", "add-thing", "--no-stub")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"{ISSUES}/10-add-thing.md: reserved; no stub written", r.stdout)
+        self.assertIn("Slug: add-thing", self.reserved("10"))
+        self.assertFalse((self.clone / ISSUES / "10-add-thing.md").exists())
+
     def test_new_reads_remote_not_stale_clone(self):
         # Another session filed 10 after this clone was made: we must get 11.
         self.assertEqual(self.run_claim("new", "first", cwd=self.tmp / "seed").returncode, 0)

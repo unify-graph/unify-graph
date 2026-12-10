@@ -2,11 +2,16 @@
 """Start work on a ticket in its own locked worktree (ticket 83).
 
     just start NN [slug]
+    just start-new SLUG "Title"     reserve the next number, then start it
 
 1. Refuses when .claude/worktrees/tNN exists, or when any worktree's lock
    reason names "ticket NN": another session is working there.
-2. Claims the ticket (scripts/claim_ticket.py claim NN; refused if someone,
-   or another session under your CLAIM_AS, holds it).
+2. A ticket on the remote's main is claimed (scripts/claim_ticket.py claim NN;
+   refused if someone, or another session under your CLAIM_AS, holds it).
+   A ticket not on main yet must be reserved under your CLAIM_AS (`just
+   new-ticket` / `start-new`; ticket 87): the reservation is the claim, since
+   nobody else can claim a ticket that is not on main. Its stub is written
+   into the new worktree, and the slug defaults to the reservation's.
 3. Creates .claude/worktrees/tNN on branch ticket/NN-<slug> from forgejo/main
    and locks it with the reason "ticket NN (<CLAIM_AS>)", so `just worktrees`
    shows it as in use and `git worktree remove` refuses it.
@@ -56,10 +61,40 @@ def lock_holders(num, cwd=None):
     return out
 
 
+def on_main(num, remote, cwd=None):
+    names = git("ls-tree", "-r", "--name-only", f"{remote}/main", "--", "docs/tasks", cwd=cwd).splitlines()
+    return any(re.search(rf"/issues/{num}-[^/]+\.md$", n) for n in names)
+
+
+def reservation(num, remote, cwd=None):
+    """(feature dir under docs/tasks, {Slug, Title, Reserved-by}) or None."""
+    git("fetch", "-q", remote, "claims", cwd=cwd, check=False)
+    ref = f"{remote}/claims"
+    for path in git("ls-tree", "-r", "--name-only", ref, cwd=cwd, check=False).splitlines():
+        m = re.match(rf"^([^/]+)/reserved/{num}$", path)
+        if m:
+            text = git("show", f"{ref}:{path}", cwd=cwd)
+            rec = dict(ln.split(": ", 1) for ln in text.splitlines() if ": " in ln)
+            return f"docs/tasks/{m.group(1)}", rec
+    return None
+
+
+def write_reserved_stub(wt, feat, num, rec):
+    sys.path.insert(0, str(HERE))
+    import claim_ticket
+    path = f"{feat}/issues/{num}-{rec['Slug']}.md"
+    old = os.getcwd()
+    os.chdir(wt)
+    try:
+        return path, claim_ticket.write_stub(path, claim_ticket.stub(num, rec.get("Title") or rec["Slug"]))
+    finally:
+        os.chdir(old)
+
+
 def main(argv=None, run=subprocess.run, cwd=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("ticket", help="ticket number, e.g. 83")
-    ap.add_argument("slug", nargs="?", default="work")
+    ap.add_argument("slug", nargs="?")
     ap.add_argument("--remote", default="forgejo")
     ap.add_argument("--no-setup", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
@@ -75,15 +110,29 @@ def main(argv=None, run=subprocess.run, cwd=None):
     held = lock_holders(num, cwd)
     if held:
         sys.exit(f"start: ticket {num} is locked in {held[0]}; another session is working there.")
-    r = run([sys.executable, "-I", str(HERE / "claim_ticket.py"), "claim", num, "--remote", a.remote],
-            cwd=root)
-    if r.returncode:
-        sys.exit(r.returncode)
-    branch = f"ticket/{num}-{a.slug}"
     git("fetch", "-q", a.remote, "main", cwd=root)
+    reserved = None
+    if on_main(num, a.remote, cwd=root):
+        r = run([sys.executable, "-I", str(HERE / "claim_ticket.py"), "claim", num, "--remote", a.remote],
+                cwd=root)
+        if r.returncode:
+            sys.exit(r.returncode)
+    else:
+        reserved = reservation(num, a.remote, cwd=root)
+        if reserved is None:
+            sys.exit(f"start: ticket {num} is not on {a.remote}/main and not reserved; "
+                     "file it with `just start-new SLUG \"Title\"`")
+        holder = reserved[1].get("Reserved-by", "").split(" (")[0]
+        if holder != by:
+            sys.exit(f"start: ticket {num} is reserved by {holder}, not {by}")
+    slug = a.slug or (reserved[1]["Slug"] if reserved else "work")
+    branch = f"ticket/{num}-{slug}"
     git("worktree", "add", "-q", "-b", branch, str(wt), f"{a.remote}/main", cwd=root)
     git("worktree", "lock", "--reason", f"ticket {int(num)} ({by})", str(wt), cwd=root)
     print(f"start: {wt} on {branch}, locked as ticket {int(num)} ({by})")
+    if reserved:
+        path, note = write_reserved_stub(wt, reserved[0], num, reserved[1])
+        print(f"start: {path}: {note}")
     if not a.no_setup:
         r = run(["just", "setup"], cwd=wt)
         if r.returncode:

@@ -22,7 +22,7 @@ External sources are registered in `.kb/sources.cue` (typed; `just kb-vet`) and 
 
 ### Issue tracker
 
-**Before proposing or starting work**, check `docs/tasks/*/issues/` for an existing ticket and its `Status:` line on `forgejo/main` (run `git fetch forgejo` first; `just claims` lists tickets in progress, from the `forgejo/claims` branch). Then run `just start NN [slug]` before any work: it claims the ticket and makes a locked worktree; if it refuses, someone else has it. Tickets are local markdown, one directory per feature and one file per ticket. See `docs/agents/issue-tracker.md`.
+**Before proposing or starting work**, check `docs/tasks/*/issues/` for an existing ticket and its `Status:` line on `forgejo/main` (run `git fetch forgejo` first; `just claims` lists tickets in progress, from the `forgejo/claims` branch). Then run `just start NN [slug]` before any work (`just start-new SLUG "Title"` for a new ticket): it claims the ticket and makes a locked worktree; if it refuses, someone else has it. Tickets are local markdown, one directory per feature and one file per ticket. See `docs/agents/issue-tracker.md`.
 
 ### Local names file
 

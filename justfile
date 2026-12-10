@@ -98,12 +98,24 @@ ticket-table *args:
 ticket-table-test:
     cd scripts && {{mx}} python3 -m unittest test_ticket_table
 
-# Claim a ticket before starting it; release it if you stop. Claims live on forgejo/claims, not main (tickets 38, 53)
 # Start a ticket: refuse if its worktree exists or is locked by another session, claim it,
 # create .claude/worktrees/tNN on ticket/NN-<slug>, lock it, run setup (ticket 83)
-start ticket slug="work":
+start ticket *slug:
     {{mx}} python3 -I scripts/start_ticket.py {{ticket}} {{slug}}
 
+# File and start a new ticket: reserve the next number (no stub in this checkout), then
+# `just start` it, which writes the stub into the new worktree (ticket 87)
+[positional-arguments]
+start-new slug title="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    out=$({{mx}} python3 -I scripts/claim_ticket.py new "$1" ${2:+--title "$2"} --no-stub)
+    echo "$out"
+    num=$(printf '%s\n' "$out" | sed -n 's|.*/issues/\([0-9][0-9]*\)-.*|\1|p' | head -1)
+    [ -n "$num" ] || { echo "start-new: could not read the reserved number" >&2; exit 1; }
+    {{mx}} python3 -I scripts/start_ticket.py "$num"
+
+# Claim a ticket before starting it; release it if you stop. Claims live on forgejo/claims, not main (tickets 38, 53)
 claim ticket *args:
     {{mx}} python3 -I scripts/claim_ticket.py claim {{ticket}} {{args}}
 

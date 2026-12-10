@@ -93,4 +93,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 84 | [Fix document types and gaps found in the connection evidence review](issues/84-connection-evidence-fixes.md) | task | ready-for-agent | — |
 | 85 | [Site smoke test in just check and CI](issues/85-site-smoke-in-check.md) | task | done | — |
 | 86 | [Publishing refuses to rewrite published history without explicit approval](issues/86-publish-rewrite-guard.md) | task | ready-for-agent | — |
+| 87 | [just start for tickets reserved with new-ticket](issues/87-start-reserved-tickets.md) | task | done | — |
 <!-- ticket-table:end -->
