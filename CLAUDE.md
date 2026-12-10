@@ -8,7 +8,7 @@ Never read these whole: `discovery.json`, `discovery2.json` (raw discovery data,
 
 ## Checks
 
-Run `just setup` once in every new worktree (names-file link, shared cache link, shared `.venv`); without it `privacy-check` fails. Run `just check` before every push (vet, `.kb` vet, build, published-figure check). The pre-commit hook runs `just check-fast`. After changing entities or connections, run `python3 -I scripts/check_counts.py --fix` so the site and README figures match the data.
+Run `just setup` once in every new worktree (names-file link, shared cache link, shared `.venv`); without it `privacy-check` fails. Land work on main with `just land`, which runs `just check` on the merged tree; run `just check` before every other push (vet, `.kb` vet, build, published-figure check). The pre-commit hook runs `just check-fast`. After changing entities or connections, run `python3 -I scripts/check_counts.py --fix` so the site and README figures match the data.
 
 ## Remotes
 

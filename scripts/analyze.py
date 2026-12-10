@@ -620,31 +620,41 @@ def compute_structural_signatures(
     return result
 
 
+def _uniform_numbers(items):
+    """GEXF/GraphML declare one type per attribute, taken from the first value
+    seen; promote an attribute's ints to float when any of its values is a float
+    (reciprocity_pct is 0 on some nodes and 33.3 on others; ticket 68)."""
+    floaty = {k for _, d in items for k, v in d.items() if isinstance(v, float)}
+    for _, d in items:
+        for k in floaty:
+            if isinstance(d.get(k), int) and not isinstance(d.get(k), bool):
+                d[k] = float(d[k])
+
+
 def export_graph_formats(undirected: nx.Graph) -> None:
-    """Export GEXF and GraphML for interoperability with Gephi, Cytoscape, etc."""
+    """Export GEXF and GraphML for interoperability with Gephi, Cytoscape, etc.
+    A failed export raises (the build fails) instead of printing a warning."""
     # Create a clean copy with only scalar node attributes
     # (GEXF/GraphML don't support dicts or lists)
     clean = nx.Graph()
     scalar_types = (str, int, float, bool)
-    for node, data in undirected.nodes(data=True):
-        attrs = {k: v for k, v in data.items() if isinstance(v, scalar_types)}
+    nodes = [(n, {k: v for k, v in d.items() if isinstance(v, scalar_types)})
+             for n, d in undirected.nodes(data=True)]
+    edges = [((u, v), {k: x for k, x in d.items() if isinstance(x, scalar_types)})
+             for u, v, d in undirected.edges(data=True)]
+    _uniform_numbers(nodes)
+    _uniform_numbers(edges)
+    for node, attrs in nodes:
         clean.add_node(node, **attrs)
-    for u, v, data in undirected.edges(data=True):
-        attrs = {k: v for k, v in data.items() if isinstance(v, scalar_types)}
+    for (u, v), attrs in edges:
         clean.add_edge(u, v, **attrs)
 
     gexf_path = _SITE_DATA / "graph.gexf"
     graphml_path = _SITE_DATA / "graph.graphml"
-    try:
-        nx.write_gexf(clean, str(gexf_path))
-        print(f"GEXF export: {gexf_path}", file=sys.stderr)
-    except Exception as e:
-        print(f"Warning: GEXF export failed: {e}", file=sys.stderr)
-    try:
-        nx.write_graphml(clean, str(graphml_path))
-        print(f"GraphML export: {graphml_path}", file=sys.stderr)
-    except Exception as e:
-        print(f"Warning: GraphML export failed: {e}", file=sys.stderr)
+    nx.write_gexf(clean, str(gexf_path))
+    print(f"GEXF export: {gexf_path}", file=sys.stderr)
+    nx.write_graphml(clean, str(graphml_path))
+    print(f"GraphML export: {graphml_path}", file=sys.stderr)
 
 
 def main():

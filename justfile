@@ -148,6 +148,19 @@ candidate *args:
 candidate-test:
     cd scripts && {{mx}} python3 -m unittest test_candidate_inspect
 
+# Land this worktree's HEAD on forgejo/main: merge main in (ticket-table conflicts resolved, any
+# other conflict aborts), just check on the merged tree, push; retries if main moves. Never cleans up (ticket 68)
+land *args:
+    python3 -I scripts/land.py {{args}}
+
+# Worktrees grouped done/locked/dirty/unpushed/open; --prune removes only "done" ones after a prompt (ticket 68)
+worktrees *args:
+    python3 -I scripts/worktrees.py {{args}}
+
+# land.py and worktrees.py on throwaway repos
+land-test:
+    cd scripts && {{mx}} python3 -m unittest test_land test_worktrees
+
 # Shared cache root helper (ticket 42): path resolution, migration, status; temp dirs only
 cache-test:
     cd scripts && {{mx}} python3 -m unittest test_cache
@@ -177,8 +190,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check check-sources check-sources-test check-mirror check-site-data check-site-data-test
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
+check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check check-sources check-sources-test check-mirror check-site-data check-site-data-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged
