@@ -23,6 +23,7 @@ Reading the candidates in `connection_evidence_review.cue` (ticket 76) turned up
    - `dershowitz`–`epstein`: `rel_type` social or attorney
    - `harvard_university`–`wexner`
    - `bill_clinton`–`little_st_james`
+   - `bill_clinton`–`lolita_express` (added from ticket 76's tier-2 review)
    - `bill_gates`–`zorro_ranch`
    - `epstein`–`melania_trump`
    - `bill_barr`–`dalton_school`: the tie in the sources is through `donald_barr`

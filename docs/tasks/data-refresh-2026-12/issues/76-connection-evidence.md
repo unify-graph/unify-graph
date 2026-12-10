@@ -99,3 +99,32 @@ Every entity cites at least one registered document, but most connections do not
 - **Rejected by decision** (all candidates, 30 in all): epstein–marie_villafana, epstein–nadia_marcinkova, epstein–reid_hoffman, harvard_university–wexner, lawrence_krauss–martin_nowak, lesley_groff–reid_hoffman, little_st_james–maxwell, maxwell–nadia_marcinkova, nadia_marcinkova–sarah_kellen.
 - **Left pending:** pairs whose candidates have no cached text (epstein–juan_alessi, epstein–peter_thiel, epstein–philippe_laffont, epstein–rothschild_geneva, epstein–sigrid_mccawley, epstein–steve_cohen, epstein–valar_ventures, honeycomb–steve_cohen, maxwell–sigrid_mccawley, peter_thiel–valar_ventures, sigrid_mccawley–virginia_giuffre), and epstein–lesley_groff (held until EFTA02731039's doc_type is fixed, ticket 84).
 - Review file after this batch: 21 accepted, 245 rejected, 855 pending candidates; 273 unevidenced pairs.
+
+**2026-12-10 (review tier 2, batch 1):** The review file was current (`--check` passed), so no refresh. Maintainer decisions on the first 25 tier-2 pairs whose passages name a relationship or leave it unclear:
+
+- **Accepted** one document each on 15 pairs; `--apply` added 15 citations, evidence keys only (no `confidence` or connection change):
+
+  | Connection | Document | Strength |
+  |---|---|---|
+  | acosta → trump | HOC-hillary-clinton-2026-02-26 | testimonial |
+  | alberto_gonzales → epstein | HOC-hillary-clinton-2026-02-26 | testimonial |
+  | andrew_farkas → epstein | HOC-staley-2026-07-24 | testimonial |
+  | bank_of_america → epstein | SFC-wyden-report-2026-08-04 | documentary |
+  | barclays → jes_staley | HOC-majority-report-2026-11-10 | documentary |
+  | bear_stearns → epstein | HOC-kahn-2026-03-11 | testimonial |
+  | bill_barr → trump | HOC-barr-2025-08-18 | testimonial |
+  | bill_clinton → epstein | HOC-bill-clinton-2026-02-27 | testimonial |
+  | kevin_spacey → bill_clinton | HOC-bill-clinton-2026-02-27 | testimonial |
+  | bill_clinton → maxwell | HOC-bill-clinton-2026-02-27 | testimonial |
+  | bill_gates → boris_nikolic | HOC-gates-2026-06-10 | testimonial |
+  | bill_gates → epstein | HOC-gates-2026-06-10 | testimonial |
+  | bill_gates → larry_summers | HOC-gates-2026-06-10 | testimonial |
+  | bill_richardson → epstein | HOC-black-2026-06-26 | testimonial |
+  | boris_nikolic → epstein | HOC-gates-2026-06-10 | testimonial |
+
+  The other candidates of these pairs stay pending.
+- **Rejected, names only** (all candidates): barclays–epstein, bill_clinton–obama, bill_clinton–trump, bill_clinton–wexner, brett_ratner–epstein.
+- **Rejected, passages contradict the edge** (all candidates): bill_barr–dalton_school, bill_clinton–little_st_james, bill_clinton–lolita_express, bill_gates–zorro_ranch. The connections themselves are for ticket 84's connection review; this ticket does not change them.
+- Rejected by decision in this batch: 9 pairs, 50 candidates.
+- **Left pending:** acosta–alberto_gonzales.
+- Review file after this batch: 36 accepted, 295 rejected, 790 pending candidates; 258 unevidenced pairs.
