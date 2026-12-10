@@ -116,7 +116,9 @@ reconcile_review: opensanctions: {
 		none: "No OpenSanctions record for the Florida attorney (2026-12-10): candidates are Brady namesakes (HHS/SAM, Wikidata Q1253873)."
 	}
 	brunel: notes: ["Earlier run: cz-person \"Jean-Luc Tuzes\" (score 0.71), not Jean-Luc Brunel."]
-	epstein: rejected: "us-finra-jeffrey-r-epstein":                              "FINRA action against \"JEFFREY R. EPSTEIN\"; Jeffrey E. Epstein is Q2904131."
+	epstein: rejected: "us-finra-jeffrey-r-epstein": "FINRA action against \"JEFFREY R. EPSTEIN\"; Jeffrey E. Epstein is Q2904131."
+	epstein: rejected: Q2904131:                     _osDeadWD
+	epstein: none: _osNonePerson
 	gordon_brown: rejected: Q3110844:                                             "Gord Brown, Canadian MP; Gordon Brown is Q10648."
 	honeycomb: rejected: "NK-Poq3A5s28W42jiYD6bPeQv":                             "Honeycomb Portal LLC (FINRA/SEC); not Steve Cohen's Honeycomb fund."
 	janusz_banasiak: rejected: Q97665614:                                         "Janusz Basiak, Polish politician born 1938."
@@ -136,6 +138,8 @@ reconcile_review: opensanctions: {
 	sarah_ferguson: rejected: Q16728956:                                      "Sarah Ferguson, Jersey politician; the Duchess of York is Q55720."
 	sarah_kellen: rejected: "us-fed-excl-sarah-da-salvia-keller-33186-miami": "HHS/SAM exclusion for \"SARAH DA SALVIA KELLER\"; different person."
 	sergey_brin: rejected: Q120855335:                                        "\"Birin Sergej Yurevich\", Wagner PMC member born 1991; Sergey Brin is Q92764."
+	sergey_brin: rejected: Q92764:                                            _osDeadWD
+	sergey_brin: none: _osNonePerson
 	stephen_hawking: rejected: Q7326327:                                      "Richard Hawkins, Bishop of Crediton."
 	steve_cohen: {
 		rejected: Q512330: "Steve Cohen, US congressman; Steven A. Cohen is Q590212."
@@ -156,6 +160,41 @@ reconcile_review: opensanctions: {
 	}
 	paul_morris: none:              "No OpenSanctions record (2026-12-10): \"Raymond Paul MORRIS\" (SAM), \"THOMAS PAUL MORRIS\" (FINRA) and \"Paul Morris Watson\" are namesakes."
 	sultan_ahmed_bin_sulayem: none: "No OpenSanctions record (2026-12-10): Q840815 is Muhammad ibn Sulayem (born 1961), and the Al Qasimi candidates are different people."
+}
+
+// Ticket 56 (2026-12-10): nine kept IDs that had vanished from OpenSanctions.
+// None was merged: the full default export (20261210065435-gnr) carries none
+// of them as an id or referent, and none appears in any of the 100 default
+// deltas since 20261116. A rejection here means "dead", not "wrong entity".
+_osDead:       "Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns."
+_osNonePerson: "No OpenSanctions record for this person as of 2026-12-10 (ticket 56); name search finds no candidate. Lift together with the QID rejection if the QID returns."
+_osDeadWD:     "\(_osDead) Also absent from OpenSanctions' own wikidata dataset export (20261209134022-eya)."
+
+reconcile_review: opensanctions: {
+	barclays: {
+		confirmed: "NK-htJBAz4wCHTG2979QPsELY"
+		rejected: "NK-GdUbJjFjtSU2oouiUYGVsk": _osDead
+		notes: ["Barclays PLC, chosen by identifiers, not name: its referent us-sec-cik-0000312069 is the graph's sec_cik, and its LEI 213800LBQA1Y9L22JB70 is on Wikidata Q245343 (P1278). Q245343 also lists G5GSEF7VJP5I7OUK5573, the LEI of Barclays Bank PLC (NK-5gNbpjFVDL7QAeVGFynbbo), the subsidiary; the group is kept. https://www.opensanctions.org/entities/NK-htJBAz4wCHTG2979QPsELY/"]
+	}
+	morgan_stanley: {
+		confirmed: "NK-erui2AtZpSUo3YB6FYDiiS"
+		rejected: "bic-MSSPBRS1": "\(_osDead) Its BIC country code (BR) also marks a Brazilian unit, not the parent."
+		notes: ["Morgan Stanley, chosen by identifier, not name: its LEI IGJSJL3JD5P30I6NJZ34 (GLEIF referent lei-IGJSJL3JD5P30I6NJZ34) is on Wikidata Q334204 (P1278). The record carries CIK 0000751478 (EDGAR: MORGAN STANLEY INC/NY), not the graph's 0000895421; no default entity carries 0000895421. https://www.opensanctions.org/entities/NK-erui2AtZpSUo3YB6FYDiiS/"]
+	}
+	financial_trust: {
+		rejected: "NK-8FKqCmJHS2gW8FgLPbrwKi": _osDead
+		none: "No default entity (2026-12-10) carries its CIK 0001525605, LEI CKK88E24733DTGIKLS94 or QID Q65356059; the only name candidate, Village Bank and Trust Financial Corp (NK-V6d54bGjFnNEssFC3R2qCs), is a different bank. Lift if Epstein's Financial Trust Company appears."
+	}
+	highbridge_capital: rejected: "bic-HIGCUS31": _osDead
+	l_brands: {
+		rejected: "usgsa-s4mr3mf51": _osDead
+		none: "No default entity (2026-12-10) carries its CIK 0000701985, LEI GR3KVMWVCR54YWQNXU90 or QID Q931354 (now Bath & Body Works); the only name candidate, L. Richardson Brands Company (NK-7PuTSAvptsqXgYKj5LxhPB, SAM exclusions), is a different company."
+	}
+	liquid_funding: rejected: "icijol-82004676": "\(_osDead) An ICIJ Offshore Leaks enrichment entity (Paradise Papers/Appleby), last archived 2026-06-12: http://web.archive.org/web/20260612210625/https://www.opensanctions.org/entities/icijol-82004676/"
+	naomi_campbell: {
+		rejected: Q199369: "\(_osDeadWD) She was in only as a Wikidata relative/associate of a Russian PEP (archived 2024-04-26: http://web.archive.org/web/20240426130845/https://www.opensanctions.org/entities/Q199369/)."
+		none: _osNonePerson
+	}
 }
 
 // LittleSis: reviewed 2026-12-09 against every same-name LittleSis entry
