@@ -2,15 +2,6 @@
   "bill_clinton": {
     "qid": "Q1124",
     "properties": {
-      "father": [
-        "William Jefferson Blythe Jr."
-      ],
-      "mother": [
-        "Virginia Clinton Kelley"
-      ],
-      "spouse": [
-        "Hillary Clinton"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -19,9 +10,6 @@
         "President-elect of the United States",
         "Governor of Arkansas",
         "Attorney General of Arkansas"
-      ],
-      "child": [
-        "Chelsea Clinton"
       ],
       "educated_at": [
         "University College, Oxford",
@@ -78,35 +66,17 @@
       ],
       "freebase": [
         "/m/0157m"
-      ],
-      "sibling": [
-        "Roger Clinton Jr.",
-        "Leon Ritzenthaler"
       ]
     }
   },
   "bill_gates": {
     "qid": "Q5284",
     "properties": {
-      "father": [
-        "Bill Gates Sr."
-      ],
-      "mother": [
-        "Mary Maxwell Gates"
-      ],
-      "spouse": [
-        "Melinda Gates"
-      ],
       "citizenship": [
         "United States"
       ],
       "position_held": [
         "chief executive officer"
-      ],
-      "child": [
-        "Jennifer Katherine Gates",
-        "Phoebe Adele Gates",
-        "Rory John Gates"
       ],
       "educated_at": [
         "Harvard College",
@@ -149,10 +119,6 @@
       ],
       "freebase": [
         "/m/017nt"
-      ],
-      "sibling": [
-        "Kristianne Gates",
-        "Libby Gates MacPhee"
       ]
     }
   },
@@ -250,15 +216,6 @@
   "bill_richardson": {
     "qid": "Q311782",
     "properties": {
-      "father": [
-        "William Blaney Richardson"
-      ],
-      "mother": [
-        "Maria Luisa López-Collada Márquez"
-      ],
-      "spouse": [
-        "Barbara Richardson"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -349,9 +306,6 @@
       ],
       "imdb": [
         "nm0711840"
-      ],
-      "partner": [
-        "Alina Pușcău"
       ],
       "date_of_birth": [
         "1969-03-28T00:00:00Z"
@@ -489,9 +443,6 @@
   "bill_barr": {
     "qid": "Q723917",
     "properties": {
-      "father": [
-        "Donald Barr"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -576,9 +527,6 @@
   "brock_pierce": {
     "qid": "Q2925904",
     "properties": {
-      "spouse": [
-        "Crystal Rose Pierce"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -904,10 +852,6 @@
   "ehud_barak": {
     "qid": "Q125731",
     "properties": {
-      "spouse": [
-        "Nava Barak",
-        "Nili Priel"
-      ],
       "citizenship": [
         "Israel"
       ],
@@ -991,9 +935,6 @@
       "imdb": [
         "nm0004518"
       ],
-      "partner": [
-        "Claudia Schiffer"
-      ],
       "residence": [
         "Las Vegas"
       ],
@@ -1013,9 +954,6 @@
     "properties": {
       "citizenship": [
         "United States"
-      ],
-      "child": [
-        "Ella Dershowitz"
       ],
       "educated_at": [
         "Brooklyn College",
@@ -1117,22 +1055,8 @@
   "chelsea_clinton": {
     "qid": "Q229671",
     "properties": {
-      "father": [
-        "Bill Clinton"
-      ],
-      "mother": [
-        "Hillary Clinton"
-      ],
-      "spouse": [
-        "Marc Mezvinsky"
-      ],
       "citizenship": [
         "United States"
-      ],
-      "child": [
-        "Charlotte Mezvinsky",
-        "Aidan Mezvinsky",
-        "Jasper Mezvinsky"
       ],
       "educated_at": [
         "Stanford University",
@@ -1191,16 +1115,6 @@
   "elon_musk": {
     "qid": "Q317521",
     "properties": {
-      "father": [
-        "Errol Musk"
-      ],
-      "mother": [
-        "Maye Musk"
-      ],
-      "spouse": [
-        "Talulah Riley",
-        "Justine Musk"
-      ],
       "citizenship": [
         "Canada",
         "United States",
@@ -1211,21 +1125,6 @@
         "chief executive officer",
         "Senior Advisor to the President of the United States",
         "co-president"
-      ],
-      "child": [
-        "X Æ A-Ⅻ Musk",
-        "Griffin Musk",
-        "Kai Musk",
-        "Vivian Wilson",
-        "Saxon Musk",
-        "Damian Musk",
-        "Nevada Musk",
-        "Exa Musk",
-        "Tau Musk",
-        "Strider Musk",
-        "Azure Musk",
-        "Seldon Musk",
-        "Arcadia Musk"
       ],
       "educated_at": [
         "Stanford University",
@@ -1274,12 +1173,6 @@
       "imdb": [
         "nm1907769"
       ],
-      "partner": [
-        "Grimes",
-        "Amber Heard",
-        "Natasha Bassett",
-        "Shivon Zilis"
-      ],
       "member_of": [
         "Royal Society",
         "The Planetary Society",
@@ -1300,13 +1193,6 @@
       ],
       "email": [
         "mailto:[email removed]"
-      ],
-      "sibling": [
-        "Kimbal Musk",
-        "Tosca Musk",
-        "Elliot Rush Musk",
-        "Alexandra Musk",
-        "Asha Rose Musk"
       ]
     }
   },
@@ -1474,9 +1360,6 @@
   "george_stephanopoulos": {
     "qid": "Q1655924",
     "properties": {
-      "spouse": [
-        "Ali Wentworth"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -1559,12 +1442,6 @@
   "epstein": {
     "qid": "Q2904131",
     "properties": {
-      "father": [
-        "Seymour G. Epstein"
-      ],
-      "mother": [
-        "Pauline Epstein"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -1609,12 +1486,6 @@
       "imdb": [
         "nm10830113"
       ],
-      "partner": [
-        "Ghislaine Maxwell",
-        "Stacey Williams",
-        "Eva Andersson-Dubin",
-        "[withheld candidate]"
-      ],
       "member_of": [
         "Trilateral Commission",
         "Council on Foreign Relations",
@@ -1650,9 +1521,6 @@
       ],
       "convicted_of": [
         "sex trafficking"
-      ],
-      "sibling": [
-        "Mark Epstein"
       ]
     }
   },
@@ -1690,10 +1558,6 @@
     "properties": {
       "citizenship": [
         "United States"
-      ],
-      "child": [
-        "William Barr",
-        "Stephen Barr"
       ],
       "educated_at": [
         "Columbia University"
@@ -1742,9 +1606,6 @@
   "glenn_dubin": {
     "qid": "Q16189009",
     "properties": {
-      "spouse": [
-        "Eva Andersson-Dubin"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -1810,9 +1671,6 @@
   "eva_dubin": {
     "qid": "Q67024532",
     "properties": {
-      "spouse": [
-        "Glenn Dubin"
-      ],
       "citizenship": [
         "Sweden"
       ],
@@ -1836,9 +1694,6 @@
       "imdb": [
         "nm1491467"
       ],
-      "partner": [
-        "Jeffrey Epstein"
-      ],
       "date_of_birth": [
         "1961-01-01T00:00:00Z"
       ]
@@ -1847,15 +1702,6 @@
   "gordon_brown": {
     "qid": "Q10648",
     "properties": {
-      "father": [
-        "Rev. John Ebenezer Brown"
-      ],
-      "mother": [
-        "Bunty Souter"
-      ],
-      "spouse": [
-        "Sarah Brown"
-      ],
       "citizenship": [
         "United Kingdom"
       ],
@@ -1876,11 +1722,6 @@
         "member of the 49th Parliament of the United Kingdom",
         "member of the 50th Parliament of the United Kingdom",
         "member of the 51st Parliament of the United Kingdom"
-      ],
-      "child": [
-        "John Macaulay Brown",
-        "James Fraser Brown",
-        "Jennifer Jane Brown"
       ],
       "educated_at": [
         "University of Edinburgh",
@@ -1923,9 +1764,6 @@
       ],
       "freebase": [
         "/m/03f77"
-      ],
-      "sibling": [
-        "Andrew Brown"
       ]
     }
   },
@@ -2095,9 +1933,6 @@
         "United States Deputy Attorney General",
         "United States Attorney for the Southern District of New York"
       ],
-      "child": [
-        "Maurene Comey"
-      ],
       "educated_at": [
         "College of William & Mary",
         "University of Chicago Law School",
@@ -2266,9 +2101,6 @@
       "citizenship": [
         "United States"
       ],
-      "child": [
-        "Ellie Monahan"
-      ],
       "educated_at": [
         "University of Virginia",
         "Yorktown High School"
@@ -2310,37 +2142,18 @@
       ],
       "freebase": [
         "/m/01w_10"
-      ],
-      "sibling": [
-        "Jeff Wadlow",
-        "Emily Couric"
       ]
     }
   },
   "jeff_bezos": {
     "qid": "Q312556",
     "properties": {
-      "father": [
-        "Ted Jorgensen"
-      ],
-      "mother": [
-        "Jackie Bezos"
-      ],
-      "spouse": [
-        "Lauren Sánchez",
-        "MacKenzie Scott"
-      ],
       "citizenship": [
         "United States"
       ],
       "position_held": [
         "chief executive officer",
         "chairman of the executive board"
-      ],
-      "child": [
-        "Preston Bezos",
-        "second son of Jeff Bezos",
-        "third son of Jeff Bezos"
       ],
       "educated_at": [
         "Princeton University",
@@ -2387,24 +2200,12 @@
       ],
       "freebase": [
         "/m/011z69"
-      ],
-      "sibling": [
-        "Mark Bezos"
       ]
     }
   },
   "larry_summers": {
     "qid": "Q317953",
     "properties": {
-      "father": [
-        "Robert Summers"
-      ],
-      "mother": [
-        "Anita Summers"
-      ],
-      "spouse": [
-        "Elisa New"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -2508,9 +2309,6 @@
   "harvey_weinstein": {
     "qid": "Q531599",
     "properties": {
-      "spouse": [
-        "Georgina Chapman"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -2553,18 +2351,12 @@
       "convicted_of": [
         "rape",
         "sexual assault"
-      ],
-      "sibling": [
-        "Bob Weinstein"
       ]
     }
   },
   "ken_starr": {
     "qid": "Q708241",
     "properties": {
-      "father": [
-        "Willie Douglas Bill Starr"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -2703,9 +2495,6 @@
       ],
       "freebase": [
         "/m/02x2x0"
-      ],
-      "sibling": [
-        "Mizuko Ito"
       ]
     }
   },
@@ -2724,12 +2513,6 @@
       ],
       "freebase": [
         "/m/0w64tvz"
-      ],
-      "sibling": [
-        "Gary Frederick Lutnick"
-      ],
-      "father": [
-        "Solomon Lutnick"
       ],
       "citizenship": [
         "United States"
@@ -2812,18 +2595,12 @@
       ],
       "freebase": [
         "/m/0c3vz13"
-      ],
-      "sibling": [
-        "Peter Staley"
       ]
     }
   },
   "josh_harris": {
     "qid": "Q6289885",
     "properties": {
-      "spouse": [
-        "Marjorie Harris"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -2904,23 +2681,12 @@
   "kushner": {
     "qid": "Q13628723",
     "properties": {
-      "father": [
-        "Charles Kushner"
-      ],
-      "spouse": [
-        "Ivanka Trump"
-      ],
       "citizenship": [
         "United States"
       ],
       "position_held": [
         "Senior Advisor to the President of the United States",
         "Office of American Innovation"
-      ],
-      "child": [
-        "Arabella Rose Kushner",
-        "Joseph Frederick Kushner",
-        "Theodore James Kushner"
       ],
       "educated_at": [
         "Harvard University",
@@ -2955,24 +2721,12 @@
       ],
       "freebase": [
         "/m/0fv_sp"
-      ],
-      "sibling": [
-        "Joshua Kushner"
       ]
     }
   },
   "obama": {
     "qid": "Q76",
     "properties": {
-      "father": [
-        "Barack Obama Sr."
-      ],
-      "mother": [
-        "Stanley Ann Dunham"
-      ],
-      "spouse": [
-        "Michelle Obama"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -2981,10 +2735,6 @@
         "President-elect of the United States",
         "United States senator",
         "member of the State Senate of Illinois"
-      ],
-      "child": [
-        "Malia Obama",
-        "Sasha Obama"
       ],
       "educated_at": [
         "Harvard University",
@@ -3046,16 +2796,6 @@
       ],
       "freebase": [
         "/m/02mjmr"
-      ],
-      "sibling": [
-        "Auma Obama",
-        "Maya Soetoro-Ng",
-        "Malik Obama",
-        "Mark Okoth Obama Ndesandjo",
-        "David Ndesandjo",
-        "Abo Obama",
-        "Bernard Obama",
-        "George Hussein Onyango Obama"
       ]
     }
   },
@@ -3102,9 +2842,6 @@
   "naomi_campbell": {
     "qid": "Q199369",
     "properties": {
-      "mother": [
-        "Valerie Morris Campbell"
-      ],
       "citizenship": [
         "United Kingdom"
       ],
@@ -3136,9 +2873,6 @@
       "imdb": [
         "nm0001984"
       ],
-      "partner": [
-        "Flavio Briatore"
-      ],
       "date_of_birth": [
         "1970-05-22T00:00:00Z"
       ],
@@ -3150,9 +2884,6 @@
   "marvin_minsky": {
     "qid": "Q204815",
     "properties": {
-      "spouse": [
-        "Gloria Minsky"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -3279,15 +3010,6 @@
   "melania_trump": {
     "qid": "Q432473",
     "properties": {
-      "father": [
-        "Viktor Knavs"
-      ],
-      "mother": [
-        "Amalija Knavs"
-      ],
-      "spouse": [
-        "Donald Trump"
-      ],
       "citizenship": [
         "United States",
         "Slovenia",
@@ -3295,9 +3017,6 @@
       ],
       "position_held": [
         "First Lady of the United States"
-      ],
-      "child": [
-        "Barron Trump"
       ],
       "educated_at": [
         "Secondary School for Design and Photography, Ljubljana"
@@ -3333,10 +3052,6 @@
       ],
       "freebase": [
         "/m/04hfnv"
-      ],
-      "sibling": [
-        "Ines Knauss",
-        "Denis Cigelnjak"
       ]
     }
   },
@@ -3381,9 +3096,6 @@
       ],
       "convicted_of": [
         "securities fraud"
-      ],
-      "sibling": [
-        "Lowell Milken"
       ]
     }
   },
@@ -3484,9 +3196,6 @@
         "United States",
         "Switzerland"
       ],
-      "child": [
-        "Sarah Botstein"
-      ],
       "educated_at": [
         "Harvard University",
         "University of Chicago",
@@ -3521,21 +3230,12 @@
       ],
       "freebase": [
         "/m/02b88j"
-      ],
-      "sibling": [
-        "David Botstein"
       ]
     }
   },
   "maxwell": {
     "qid": "Q5556756",
     "properties": {
-      "father": [
-        "Robert Maxwell"
-      ],
-      "mother": [
-        "Elisabeth Maxwell"
-      ],
       "citizenship": [
         "United States",
         "France",
@@ -3568,9 +3268,6 @@
       "imdb": [
         "nm10830056"
       ],
-      "partner": [
-        "Jeffrey Epstein"
-      ],
       "residence": [
         "Federal Prison Camp, Bryan"
       ],
@@ -3583,24 +3280,12 @@
       "convicted_of": [
         "trafficking of children",
         "conspiracy to commit a crime"
-      ],
-      "sibling": [
-        "Ian Maxwell",
-        "Kevin Maxwell",
-        "Isabel Maxwell",
-        "Christine Maxwell"
       ]
     }
   },
   "leon_black": {
     "qid": "Q5578461",
     "properties": {
-      "father": [
-        "Eli M. Black"
-      ],
-      "spouse": [
-        "Debra Black"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -3608,9 +3293,6 @@
         "chairperson",
         "chief executive officer",
         "trustee"
-      ],
-      "child": [
-        "Benjamin Black"
       ],
       "educated_at": [
         "Harvard University",
@@ -3706,9 +3388,6 @@
   "nadia_marcinkova": {
     "qid": "Q16731972",
     "properties": {
-      "father": [
-        "Peter Marcinko"
-      ],
       "citizenship": [
         "Slovakia",
         "Czechoslovakia"
@@ -3726,9 +3405,6 @@
         "Jeffrey Epstein",
         "Karin Models",
         "MC2 Model Management"
-      ],
-      "partner": [
-        "Jeffrey Epstein"
       ],
       "residence": [
         "United States",
@@ -3756,12 +3432,6 @@
   "mark_epstein": {
     "qid": "Q108187195",
     "properties": {
-      "father": [
-        "Seymour G. Epstein"
-      ],
-      "mother": [
-        "Pauline Epstein"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -3771,9 +3441,6 @@
       ],
       "date_of_birth": [
         "1955-01-01T00:00:00Z"
-      ],
-      "sibling": [
-        "Jeffrey Epstein"
       ]
     }
   },
@@ -3811,26 +3478,11 @@
   "stephen_hawking": {
     "qid": "Q17714",
     "properties": {
-      "father": [
-        "Frank Hawking"
-      ],
-      "mother": [
-        "Isobel Eileen Hawking"
-      ],
-      "spouse": [
-        "Jane Hawking",
-        "Elaine Mason"
-      ],
       "citizenship": [
         "United Kingdom"
       ],
       "position_held": [
         "Lucasian Professor of Mathematics"
-      ],
-      "child": [
-        "Lucy Hawking",
-        "Robert Hawking",
-        "Timothy Hawking"
       ],
       "educated_at": [
         "University of Cambridge",
@@ -3902,25 +3554,12 @@
   "sarah_ferguson": {
     "qid": "Q55720",
     "properties": {
-      "father": [
-        "Ronald Ferguson"
-      ],
-      "mother": [
-        "Susan Barrantes"
-      ],
-      "spouse": [
-        "Andrew Mountbatten-Windsor"
-      ],
       "citizenship": [
         "United Kingdom"
       ],
       "position_held": [
         "chancellor",
         "Duchess of York"
-      ],
-      "child": [
-        "Princess Beatrice of York",
-        "Princess Eugenie of York"
       ],
       "educated_at": [
         "Daneshill School",
@@ -3952,37 +3591,17 @@
       ],
       "freebase": [
         "/m/0xnjb"
-      ],
-      "sibling": [
-        "Jane Ferguson",
-        "Andrew Ferguson",
-        "Alice Ferguson",
-        "Eliza Ferguson"
       ]
     }
   },
   "sergey_brin": {
     "qid": "Q92764",
     "properties": {
-      "father": [
-        "Michael Brin"
-      ],
-      "mother": [
-        "Eugenia Brin"
-      ],
-      "spouse": [
-        "Anne Wojcicki",
-        "Nicole Shanahan"
-      ],
       "citizenship": [
         "United States"
       ],
       "position_held": [
         "board of directors member"
-      ],
-      "child": [
-        "Benji Wojin",
-        "Chloe Wojin"
       ],
       "educated_at": [
         "Stanford University",
@@ -4027,9 +3646,6 @@
       ],
       "freebase": [
         "/m/0gjq6"
-      ],
-      "sibling": [
-        "Sam Brin"
       ]
     }
   },
@@ -4079,15 +3695,6 @@
   "prince_andrew": {
     "qid": "Q153330",
     "properties": {
-      "father": [
-        "Prince Philip, Duke of Edinburgh"
-      ],
-      "mother": [
-        "Elizabeth II"
-      ],
-      "spouse": [
-        "Sarah Ferguson"
-      ],
       "citizenship": [
         "United Kingdom"
       ],
@@ -4097,10 +3704,6 @@
         "Counsellor of State",
         "Special Representative for International Trade and Investment",
         "member of the House of Lords"
-      ],
-      "child": [
-        "Princess Beatrice of York",
-        "Princess Eugenie of York"
       ],
       "educated_at": [
         "Gordonstoun",
@@ -4129,10 +3732,6 @@
       "imdb": [
         "nm0697605"
       ],
-      "partner": [
-        "Koo Stark",
-        "Victoria Hervey"
-      ],
       "member_of": [
         "Royal Society",
         "The Scout Association",
@@ -4146,33 +3745,14 @@
       ],
       "freebase": [
         "/m/0xnh2"
-      ],
-      "sibling": [
-        "Charles III",
-        "Anne, Princess Royal",
-        "Prince Edward, Duke of Edinburgh"
       ]
     }
   },
   "richard_branson": {
     "qid": "Q194419",
     "properties": {
-      "father": [
-        "Edward James Branson"
-      ],
-      "mother": [
-        "Eve Branson"
-      ],
-      "spouse": [
-        "Joan Branson"
-      ],
       "citizenship": [
         "United Kingdom"
-      ],
-      "child": [
-        "Clare Sarah Branson",
-        "Holly Branson",
-        "Sam Branson"
       ],
       "educated_at": [
         "Scaitcliffe",
@@ -4205,9 +3785,6 @@
       ],
       "freebase": [
         "/m/0n839"
-      ],
-      "sibling": [
-        "Vanessa Branson"
       ]
     }
   },
@@ -4260,11 +3837,6 @@
   "steven_pinker": {
     "qid": "Q212730",
     "properties": {
-      "spouse": [
-        "Rebecca Goldstein",
-        "Nancy Etcoff",
-        "Ilavenil Subbiah"
-      ],
       "citizenship": [
         "Canada",
         "United States"
@@ -4321,24 +3893,12 @@
       ],
       "freebase": [
         "/m/0c2ng"
-      ],
-      "sibling": [
-        "Susan Pinker"
       ]
     }
   },
   "peter_mandelson": {
     "qid": "Q310046",
     "properties": {
-      "father": [
-        "George Norman Mandelson"
-      ],
-      "mother": [
-        "Mary Joyce Morrison"
-      ],
-      "spouse": [
-        "Reinaldo Avila da Silva"
-      ],
       "citizenship": [
         "United Kingdom"
       ],
@@ -4390,9 +3950,6 @@
   "robert_maxwell": {
     "qid": "Q333468",
     "properties": {
-      "spouse": [
-        "Elisabeth Maxwell"
-      ],
       "citizenship": [
         "United Kingdom",
         "Czechoslovakia"
@@ -4401,17 +3958,6 @@
         "member of the 43rd Parliament of the United Kingdom",
         "member of the 44th Parliament of the United Kingdom",
         "substitute member of the Parliamentary Assembly of the Council of Europe"
-      ],
-      "child": [
-        "Ghislaine Maxwell",
-        "Ian Maxwell",
-        "Kevin Maxwell",
-        "Isabel Maxwell",
-        "Christine Maxwell",
-        "Karine Maxwell",
-        "Anne Maxwell",
-        "Michael Maxwell",
-        "Philip Maxwell"
       ],
       "occupation": [
         "screenwriter",
@@ -4460,9 +4006,6 @@
   "steve_cohen": {
     "qid": "Q590212",
     "properties": {
-      "spouse": [
-        "Alexandra M. Cohen"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -4496,12 +4039,6 @@
   "peter_thiel": {
     "qid": "Q705525",
     "properties": {
-      "father": [
-        "Klaus Friedrich Thiel"
-      ],
-      "spouse": [
-        "Matt Danzeisen"
-      ],
       "citizenship": [
         "United States",
         "Germany",
@@ -4564,12 +4101,6 @@
   "robert_mueller": {
     "qid": "Q715156",
     "properties": {
-      "father": [
-        "Robert Swan Mueller Jr."
-      ],
-      "mother": [
-        "Alice C. Truesdale"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -4669,11 +4200,6 @@
   "steve_bannon": {
     "qid": "Q16146870",
     "properties": {
-      "spouse": [
-        "Cathleen Houff",
-        "Mary Piccard",
-        "Diane Clohesy"
-      ],
       "citizenship": [
         "United States"
       ],
@@ -4811,15 +4337,6 @@
   "tony_blair": {
     "qid": "Q9545",
     "properties": {
-      "father": [
-        "Leo Blair"
-      ],
-      "mother": [
-        "Hazel Elizabeth Rosaleen Corscaden"
-      ],
-      "spouse": [
-        "Cherie Blair"
-      ],
       "citizenship": [
         "United Kingdom"
       ],
@@ -4838,12 +4355,6 @@
         "member of the 49th Parliament of the United Kingdom",
         "member of the 50th Parliament of the United Kingdom",
         "member of the 51st Parliament of the United Kingdom"
-      ],
-      "child": [
-        "Euan Blair",
-        "Nicholas Blair",
-        "Kathryn Blair",
-        "Leo George Blair"
       ],
       "educated_at": [
         "St John's College",
@@ -4885,36 +4396,17 @@
       ],
       "freebase": [
         "/m/0948xk"
-      ],
-      "sibling": [
-        "William Blair"
       ]
     }
   },
   "trump": {
     "qid": "Q22686",
     "properties": {
-      "father": [
-        "Fred Trump"
-      ],
-      "mother": [
-        "Mary Anne MacLeod Trump"
-      ],
-      "spouse": [
-        "Melania Trump"
-      ],
       "citizenship": [
         "United States"
       ],
       "position_held": [
         "President of the United States"
-      ],
-      "child": [
-        "Ivanka Trump",
-        "Donald Trump Jr.",
-        "Eric Trump",
-        "Tiffany Trump",
-        "Barron Trump"
       ],
       "educated_at": [
         "University of Pennsylvania",
@@ -4956,9 +4448,6 @@
       "imdb": [
         "nm0874339"
       ],
-      "partner": [
-        "Kara Young"
-      ],
       "member_of": [
         "The World's Billionaires",
         "SAG-AFTRA"
@@ -4980,36 +4469,14 @@
       ],
       "convicted_of": [
         "falsifying business records"
-      ],
-      "sibling": [
-        "Maryanne Trump Barry",
-        "Robert Trump",
-        "Fred Trump Jr.",
-        "Elizabeth Trump Grau"
       ]
     }
   },
   "woody_allen": {
     "qid": "Q25089",
     "properties": {
-      "father": [
-        "Martin"
-      ],
-      "mother": [
-        "Nettie Königsberg"
-      ],
-      "spouse": [
-        "Soon-Yi Previn"
-      ],
       "citizenship": [
         "United States"
-      ],
-      "child": [
-        "Ronan Farrow",
-        "Moses Farrow",
-        "Bechet Dumaine Allen",
-        "Manzie Tio Allen",
-        "Dylan Farrow"
       ],
       "educated_at": [
         "New York University",
@@ -5053,10 +4520,6 @@
       "imdb": [
         "nm0000095"
       ],
-      "partner": [
-        "Diane Keaton",
-        "Mia Farrow"
-      ],
       "member_of": [
         "Académie des beaux-arts",
         "American Academy of Arts and Sciences",
@@ -5067,9 +4530,6 @@
       ],
       "freebase": [
         "/m/081lh"
-      ],
-      "sibling": [
-        "Letty Aronson"
       ]
     }
   },
@@ -5255,12 +4715,6 @@
   "tom_pritzker": {
     "qid": "Q7793302",
     "properties": {
-      "father": [
-        "Jay Pritzker"
-      ],
-      "spouse": [
-        "Margot Pritzker"
-      ],
       "educated_at": [
         "University of Chicago",
         "University of Chicago Law School",
@@ -5289,11 +4743,6 @@
       ],
       "freebase": [
         "/m/04shwf"
-      ],
-      "sibling": [
-        "Daniel Pritzker",
-        "John Pritzker",
-        "Gigi Pritzker"
       ]
     }
   },

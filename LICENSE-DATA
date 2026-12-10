@@ -1,0 +1,101 @@
+unify-graph data licence
+
+Copyright (c) 2026 unify-graph contributors
+
+The unify-graph data is licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0), except where noted below.
+
+  Legal code: https://creativecommons.org/licenses/by/4.0/legalcode.en
+  Summary:    https://creativecommons.org/licenses/by/4.0/
+
+What this covers
+----------------
+
+- The root *.cue files (package creeps: entities, connections, documents,
+  evidence and ID overlays).
+- The generated files in site/data/ built from them by build.sh.
+- Excluded: scripts/propublica_enriched.json and its copy
+  site/data/propublica_enriched.json (see "ProPublica" below).
+
+The code (scripts, site HTML/JavaScript, build and CI files) is under the MIT
+licence in LICENSE. Vendored CUE modules under cue.mod/ and .kb/cue.mod/ keep
+their own licences.
+
+In short (not a substitute for the legal code)
+----------------------------------------------
+
+You may copy, redistribute, adapt and build on the data for any purpose,
+including commercially, as long as you:
+
+- give appropriate credit to "unify-graph contributors" and link to this
+  licence;
+- say whether you changed the data;
+- do not suggest that unify-graph endorses you or your use.
+
+No warranties are given. Inclusion in the graph, or a connection between two
+entities, is not an allegation of wrongdoing.
+
+What the data takes from its sources
+------------------------------------
+
+The project publishes facts and identifiers, never a source's own expression:
+no copied prose, descriptions, summaries, curated selections or annotations
+(ADR-010 in .kb/decisions.cue). Facts are not copyrightable.
+
+- Government and court records (US Department of Justice, Congress, the
+  courts, the FAA, the SEC) are US government works in the public domain.
+- Non-commercial and share-alike sources contribute bare identifiers only,
+  with attribution. They are used internally for matching and review; no
+  property derived from them is published (ADR-009). This applies to
+  OpenSanctions (CC BY-NC 4.0), Epstein-research-data (now CC BY-NC-SA 4.0)
+  and LittleSis (CC BY-SA 4.0).
+- DugganUSA has no open licence. Only facts that can be checked in the DOJ
+  record itself are published: EFTA IDs, which DOJ document mentions which
+  entity, and a document-type label. Never DugganUSA text (ADR-010).
+
+Attribution
+-----------
+
+Credits owed by the published data, from .kb/sources.cue (licences checked
+2026-12-09 and 2026-12-10). Re-check this list against .kb/sources.cue before
+each release.
+
+- SRC-001, 005, 016, 018, 019: US Department of Justice (Epstein Files
+  Transparency Act data sets), US House Committee on Oversight, US Senate
+  Committee on Finance, FAA aircraft registry, SEC EDGAR. Public domain.
+- SRC-002: Epstein Document Archive (epsteininvestigation.org). Frozen IDs
+  from a 2026-02-15 capture; its terms asked for attribution.
+- SRC-003: Epstein Exposed (https://epsteinexposed.com). Person IDs;
+  "Public Interest, Attribution Requested".
+- SRC-004: Person slugs from Epstein-research-data by Rye Howard-Stone
+  (https://github.com/rhowardstone/Epstein-research-data), now CC BY-NC-SA
+  4.0. unify-graph reuses identifiers only, matched against v3.0.
+- SRC-006, 011, 013, 014: court records; CourtListener (Free Law Project,
+  https://www.courtlistener.com). Docket and filing IDs and filing metadata;
+  CourtListener bulk data is under the Public Domain Mark 1.0.
+- SRC-007: citations found via DugganUSA (https://analytics.dugganusa.com).
+  Facts only (see above).
+- SRC-008: OpenSanctions (https://www.opensanctions.org). IDs only.
+- SRC-009: LittleSis (https://littlesis.org). IDs only.
+- SRC-010: Wikidata (https://www.wikidata.org). QIDs and selected
+  statements, CC0 1.0. Wikidata family properties (spouse, partner,
+  parent, child, sibling) are not published.
+- SRC-022: doj-rescan by Rye Howard-Stone
+  (https://github.com/rhowardstone/doj-rescan). SHA-256 hashes and scan dates
+  of DOJ files; no licence declared, reproducible facts, attributed.
+- SRC-023: DOJ OCR text from epstein-data by kabasshouse
+  (https://huggingface.co/datasets/kabasshouse/epstein-data), CC BY 4.0.
+  unify-graph records only EFTA IDs found through it.
+
+ProPublica
+----------
+
+SRC-024: Data from ProPublica Nonprofit Explorer
+(https://projects.propublica.org/nonprofits/), whose figures come from IRS
+Form 990 filings and the IRS Exempt Organizations Business Master File.
+propublica_enriched.json (EINs, revenue, assets and filing history for a few
+foundations) is NOT licensed under CC BY 4.0. It is ProPublica data under
+ProPublica's Data Terms of Use
+(https://projects.propublica.org/datastore/terms/), which require citing
+ProPublica and do not allow sub-licensing or stand-alone redistribution. Do
+not reuse that file except as those terms allow.

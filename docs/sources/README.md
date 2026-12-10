@@ -1,6 +1,6 @@
 # Source catalog
 
-**Updated:** 2026-12-09
+**Updated:** 2026-12-10
 
 Every external source unify-graph uses or is considering. The typed registry is
 [`.kb/sources.cue`](../../.kb/sources.cue): each row's `SRC-` id points to its entry there.
@@ -19,7 +19,7 @@ Oversight) under SRC-011 (ADR-008).
 Each registry entry also records its `role` (`id_overlay`, `evidence`, `candidate_feed`,
 `mirror`, `extraction`), `status` (`active` or `defunct`), `licence`, and an `attribution` line where
 one is owed (ADR-005, ADR-006, ADR-009). The licences of SRC-002, 007, 008, 009, 011, 020
-and 022 were checked on 2026-12-09; the citations are in
+and 022 were checked on 2026-12-09, and SRC-024's on 2026-12-10; the citations are in
 [`docs/source-licences-2026-12-research.md`](../source-licences-2026-12-research.md).
 
 ## Already integrated
@@ -38,6 +38,7 @@ and 022 were checked on 2026-12-09; the citations are in
 | 010 | Wikidata | SPARQL endpoint | JSON | API | `scripts/wikidata_*.py`, `wikidata_bio.cue` |
 | 011 | CourtListener | https://www.courtlistener.com/api/rest/v4/ | JSON | REST API (token). Court records are public domain; bulk data is under the **Public Domain Mark 1.0**. The ToS bar FCRA-type uses | `courtlistener_ids.cue` |
 | 023 | kabasshouse/epstein-data DOJ OCR (Hugging Face) | https://huggingface.co/datasets/kabasshouse/epstein-data (pinned commit `bd952b38`) | Parquet (zstd) | Bulk download of the 15 `data/documents` files, about 0.63 GB. **CC BY 4.0**; DataSet 9 rows are rhowardstone Tesseract text (may be NC). **Internal only; publish EFTA IDs only** (ADR-013). Role `extraction`: corroborates candidates (`doc:doj_ocr`), Gemini non-photo rows only. `recovered_redactions` is never fetched | `scripts/doj_ocr_fetch.py`, `scripts/candidate_sweep.py --doj-ocr` |
+| 024 | ProPublica Nonprofit Explorer | https://projects.propublica.org/nonprofits/api | JSON | API v2, anonymous. **ProPublica Data Terms of Use** (https://projects.propublica.org/datastore/terms/), not an open licence: cite ProPublica; no stand-alone redistribution, sub-licensing or resale. Figures come from IRS Form 990 filings. Role `id_overlay`: EINs plus 990 summary figures for 4 foundations, published as `site/data/propublica_enriched.json` and excluded from CC BY 4.0 (LICENSE-DATA). Whether to keep publishing the file awaits a maintainer decision | `scripts/propublica_enrich.py`, `scripts/propublica_enriched.json` |
 
 The [research note](../epstein-primary-sources-2026-research.md) covers SRC-001, 002 and
 004 to 006, CourtListener dockets (011), and the FBI vault (vault.fbi.gov) and US Virgin
