@@ -82,7 +82,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 73 | [Publish check for private wording in published docs](issues/73-public-wording-check.md) | task | done | — |
 | 74 | [Claim refuses a same-name claim from another worktree](issues/74-claim-same-name-guard.md) | task | done | — |
 | 75 | [JSON-LD context: apply verified schema.org mappings](issues/75-jsonld-context-verify.md) | task | ready-for-agent | — |
-| 76 | [Cite a registered document on each connection](issues/76-connection-evidence.md) | task | ready-for-agent | — |
+| 76 | [Cite a registered document on each connection](issues/76-connection-evidence.md) | task | ready-for-human | — |
 | 77 | [FEC campaign contributions as a source](issues/77-fec-contributions.md) | task | ready-for-agent | — |
 | 78 | [Publish an IRS Form 990 summary file](issues/78-irs-990.md) | task | ready-for-agent | 67 |
 | 79 | [_match.normalize glues words joined by an em/en dash](issues/79-match-normalize-unicode-dashes.md) | task | done | — |

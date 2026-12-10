@@ -328,6 +328,7 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
     <em>Cited</em> is weaker: an entity can cite a document ID that isn't registered, and that doesn't count.
     Documented isn't <em>reviewed</em> either: <span data-count="duggan_docs">282</span> of the <span data-count="documents">493</span> registered documents
     are stubs generated from DugganUSA citations, which nobody here has read yet.
+    Connections are thinner: <span data-count="unevidenced_connections">297</span> of the <span data-count="connection_pairs">364</span> connected pairs cite no registered document on the connection itself.
     Undocumented entities stay in the graph, drawn dashed and faded; the <strong style="color:#e8e8f0">Show undocumented</strong> switch in the header hides them in every view.
     It is inactive while every entity is documented. Counts and analysis always use the full graph.
     The structural analysis is more revealing: most cross-cluster relationships depend on a single bridge entity.
@@ -594,6 +595,8 @@ function renderDataCounts() {
     documented: graphData.nodes.filter(n => n.documented).length,
     documents: Object.keys(docsData || {}).length,
     duggan_docs: Object.values(docsData || {}).filter(d => d.source === 'DOJ EFTA via DugganUSA').length,
+    connection_pairs: reportData.summary?.connection_pairs,
+    unevidenced_connections: reportData.summary?.unevidenced_connections,
   };
   document.querySelectorAll('[data-count]').forEach(el => {
     const v = counts[el.dataset.count];

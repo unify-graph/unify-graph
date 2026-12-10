@@ -20,6 +20,7 @@ Site: <https://unify-graph.github.io/unify-graph/>
 - **Documents.** Evidence points at registered documents (`documents.cue` and the generated `documents_*.cue` files): DOJ EFTA files by EFTA ID, House Oversight items by Bates number, court filings by CourtListener docket, grand jury transcripts and exhibits, Senate Finance and other reports, an FAA registry record. The registry stores IDs, URLs and short citations, never full text. 282 of the 493 registered documents are stubs generated from DugganUSA citations: the DOJ file exists and mentions the entity, but nobody here has read it.
 - **Evidence.** An entity's `evidence` maps document IDs to a strength tag (`documentary`, `testimonial`, `court_filing`, `financial_record`, `flight_log`, `email`, `photograph`, …). A citation counts only if its document is registered (ADR-005).
 - **Documented.** An entity is *documented* when at least one evidence citation resolves to a registered document. CUE derives the flag; nobody sets it by hand (ADR-007). 164/164 entities are documented. Documented is not reviewed: see the DugganUSA stubs above.
+- **Connection evidence.** A connected pair (either entity lists the other) is evidenced when the `connection_details` of either direction cite a registered document. 297 of the 364 connected pairs cite none (`report.unevidenced_connections`). `scripts/connection_evidence.py` lists candidate documents for them in `connection_evidence_review.cue` for human review (ticket 76).
 
 ### How entities enter
 

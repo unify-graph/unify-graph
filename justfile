@@ -82,6 +82,15 @@ check-sources:
 check-sources-test:
     cd scripts && {{mx}} python3 -m unittest test_check_sources
 
+# Candidate citations for unevidenced connections -> connection_evidence_review.cue (ticket 76);
+# `--apply` merges the accepted ones, `--check` fails if the file is stale
+connection-evidence *args:
+    {{mx}} python3 -I scripts/connection_evidence.py {{args}}
+
+# connection_evidence: propose/apply on synthetic data, plus an accept-and-apply in a temp copy
+connection-evidence-test:
+    cd scripts && {{mx}} python3 -m unittest test_connection_evidence
+
 # Ticket tables in docs/tasks/*/README.md match the ticket files; pass --fix to regenerate (ticket 44)
 ticket-table *args:
     {{mx}} python3 -I scripts/ticket_table.py {{args}}
@@ -221,8 +230,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, irs990-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test
-check: vet kb-vet ticket-table check-headers build check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test irs990-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, irs990-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test
+check: vet kb-vet ticket-table check-headers build check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test irs990-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged
