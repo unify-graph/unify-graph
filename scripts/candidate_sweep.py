@@ -48,8 +48,10 @@ Merge rules: promoted records and human nominations keep their status (the
 sweep fills extractions, leads and counts on human nominations only);
 rejected/excluded are re-opened only on a new extraction source (protected
 ones never); pending sweep records are rewritten each run, kept when no
-longer seen, dropped when they now match an entity. Output is sorted; a
-second run on the same day is a no-op.
+longer seen, dropped when their name or alias now matches an entity's name
+or alias exactly. A fuzzy match with an entity (e.g. one letter apart) is
+kept pending with possible_duplicate_of for a human to resolve (ticket 57).
+Output is sorted; a second run on the same day is a no-op.
 
 A change to intake or dedup that hashes a name for the first time fails
 `just privacy-check` wherever that name already appears in tracked text (ticket
@@ -103,6 +105,10 @@ SRC_RHS = "rhowardstone_v6"         # lead only (ADR-009)
 SRC_DUGGAN = "duggan_usa"           # extraction, EFTA IDs only (ADR-010/011)
 SRC_DOJ_OCR = "doc:doj_ocr"         # extraction, EFTA IDs only (ADR-013, SRC-023)
 PROTECTED = ("victim_not_self_identified", "minor")
+# Entity a pending candidate may duplicate (fuzzy name match), for review (ticket 57).
+DUP = "possible_duplicate_of"
+# Entities a reviewer decided the candidate is not (keep apart); never flagged again.
+APART = "kept_apart_from"
 DUGGAN_TOP = 100
 
 # Held document text -> (extraction source key, registered document ID).
@@ -215,6 +221,24 @@ def nickname_of_entity(name: str, by_surname) -> bool:
         if first != toks[0] and (first.startswith(toks[0]) or toks[0].startswith(first)):
             return True
     return False
+
+
+def entity_dedup(matcher, names):
+    """Dedup verdict for a candidate's names against the entities (ADR-004
+    rule 1, ticket 57): ("drop", None) for an exact or alias match, or a tie
+    in the exact tier; ("review", entity id) for a fuzzy match, which a human
+    resolves (merge as an alias, or keep apart); ("tie", entity id) for a
+    fuzzy tie, flagged with the smallest competing id; (None, None) for no
+    match."""
+    m, competing = matcher.match_one(names)
+    if m:
+        return ("drop", None) if m.method in ("exact", "alias") else ("review", m.record["id"])
+    if not competing:
+        return None, None
+    if any(_match.normalize(n) in matcher.index for n in names):
+        return "drop", None
+    ids = sorted(rid for n in competing for rid in matcher.index.get(_match.normalize(n), {}))
+    return "tie", ids[0]
 
 
 def variants(names):
@@ -414,11 +438,14 @@ def sweep(entities, recs, local_keys, stats):
             stats.inc(f"drop_{bad}.{s}")
             continue
         names = variants([r["name"]] + [a for a in r["aliases"] if not unusable(a)])
-        m, competing = matcher.match_one(names)
-        if m or competing:
+        verdict, eid = entity_dedup(matcher, names)
+        if verdict == "drop":
             stats.inc(f"drop_entity_name.{s}")
             continue
-        if any(nickname_of_entity(n, by_surname) for n in names):
+        if eid:     # a fuzzy match is kept for review, never dropped (ticket 57)
+            r = {**r, "dup": eid}
+            stats.inc(f"flag_possible_duplicate{'_tie' if verdict == 'tie' else ''}.{s}")
+        elif any(nickname_of_entity(n, by_surname) for n in names):
             stats.inc(f"drop_entity_nickname.{s}")
             continue
         kept.append(r)
@@ -468,6 +495,9 @@ def sweep(entities, recs, local_keys, stats):
              "extractions": {s: r["slug"] for s, r in by_src.items() if s != SRC_RHS},
              "leads": {SRC_RHS: by_src[SRC_RHS]["slug"]} if SRC_RHS in by_src else {},
              "public": public_category(members, prot)}
+        dups = sorted(r["dup"] for r in members if r.get("dup"))
+        if dups:
+            g[DUP] = dups[0]
         ex = by_src.get(SRC_EXPOSED)
         if ex:
             g["doc_count"] = ex["docs"]
@@ -612,7 +642,7 @@ def plain_record(g, today, basis):
          "public_basis": basis, "extractions": dict(g["extractions"]), "last_seen": today}
     if g["leads"]:
         r["leads"] = dict(g["leads"])
-    for f in ("doc_count", "flight_count"):
+    for f in ("doc_count", "flight_count", DUP, APART):
         if f in g:
             r[f] = g[f]
     return r
@@ -620,16 +650,21 @@ def plain_record(g, today, basis):
 
 def hashed_record(g, salt, today):
     h = sha(salt, g["key"])
-    return h, {"key": h, "key_hash": h, "status": "pending", "nominated_by": "sweep",
-               "extractions": {s: sha(salt, s, v) for s, v in g["extractions"].items()},
-               "last_seen": today}
+    rec = {"key": h, "key_hash": h, "status": "pending", "nominated_by": "sweep",
+           "extractions": {s: sha(salt, s, v) for s, v in g["extractions"].items()},
+           "last_seen": today}
+    if DUP in g:    # an entity id narrows the name: hashed like an extraction value
+        rec[DUP] = sha(salt, DUP, g[DUP])
+    if APART in g:
+        rec[APART] = [sha(salt, APART, e) for e in g[APART]]
+    return h, rec
 
 
 def local_entry(g):
     e = {"name": g["name"], "key": g["key"], "extractions": dict(g["extractions"])}
     if g["leads"]:
         e["leads"] = dict(g["leads"])
-    for f in ("doc_count", "flight_count"):
+    for f in ("doc_count", "flight_count", DUP, APART):
         if f in g:
             e[f] = g[f]
     return e
@@ -644,6 +679,13 @@ def merge(existing, groups, entities_matcher, local, today, stats):
     new_hashed = {}
     out = dict(existing)
 
+    def kept_apart(key):
+        """Keep-apart decisions on this key's record: plain ids, sorted."""
+        cur = out.get(key)
+        ids = (cur.get(APART) if cur is not None and "key_hash" not in cur
+               else (old_hashed.get(sha(salt, key)) or {}).get(APART))
+        return sorted(ids or [])
+
     def drop_plain_sweep(key):
         cur = out.get(key)
         if cur and cur["status"] == "pending" and cur["nominated_by"] == "sweep":
@@ -651,6 +693,10 @@ def merge(existing, groups, entities_matcher, local, today, stats):
             stats.inc("plain_pending_now_hashed")
 
     for key, g in sorted(groups.items()):
+        apart = kept_apart(key)
+        if apart:   # a reviewer's keep-apart decision survives the rewrite
+            g = {f: v for f, v in g.items() if not (f == DUP and v in apart)}
+            g[APART] = apart
         if g["protected"]:
             h, rec = protected_record(g, salt, today)
             local["protected"][h] = {"name": g["name"], "key": key}
@@ -712,6 +758,12 @@ def merge(existing, groups, entities_matcher, local, today, stats):
                 _, out[h] = hashed_record(g, salt, today)
                 stats.inc("hashed_seen" if hcur is not None else "hashed_new")
             new_hashed[h] = local_entry(g)
+            if out[h]["status"] != "pending":
+                # A decided record keeps its committed extraction hashes, so its
+                # local plain values stay too (doc:* is searched for pending
+                # candidates only and comes back empty here).
+                old = (old_hashed.get(h) or {}).get("extractions") or {}
+                new_hashed[h]["extractions"] = {**old, **new_hashed[h]["extractions"]}
             drop_plain_sweep(key)
             continue
 
@@ -750,7 +802,8 @@ def merge(existing, groups, entities_matcher, local, today, stats):
                 and rec.get("excluded_class") not in PROTECTED:
             new_hashed[h] = old_hashed[h]
 
-    # Pending sweep records that now match an entity are dropped.
+    # Pending sweep records not seen this run: an exact or alias match with an
+    # entity drops them; a fuzzy match flags them for review (ticket 57).
     for k in sorted(out):
         r = out[k]
         if r["status"] != "pending" or r["nominated_by"] != "sweep":
@@ -759,21 +812,43 @@ def merge(existing, groups, entities_matcher, local, today, stats):
         key = r["key"] if "name" in r else (new_hashed.get(k) or {}).get("key")
         if name is None or key in groups:
             continue
-        m, comp = entities_matcher.match_one(variants([name]))
-        if m or comp:
+        verdict, eid = entity_dedup(entities_matcher, variants([name]))
+        if eid in kept_apart(key):
+            eid = None
+        if verdict == "drop":
             del out[k]
             new_hashed.pop(k, None)
             stats.inc("pending_dropped_now_entity")
+            continue
+        flag_record(out, new_hashed, k, eid, salt)
+        if eid:
+            stats.inc("pending_flagged_now_entity")
 
     local["hashed"] = new_hashed
     return out
+
+
+def flag_record(out, new_hashed, k, eid, salt):
+    """Set (eid an entity id) or clear (eid None) possible_duplicate_of on
+    record k: the plain id on a plain record; on a hashed one, its hash in the
+    committed record and the plain id in the local entry. Records are
+    replaced, not mutated, so `existing` and the old local file are untouched."""
+    r = {f: v for f, v in out[k].items() if f != DUP}
+    if "key_hash" in r:
+        e = {f: v for f, v in new_hashed[k].items() if f != DUP}
+        if eid:
+            r[DUP], e[DUP] = sha(salt, DUP, eid), eid
+        new_hashed[k] = e
+    elif eid:
+        r[DUP] = eid
+    out[k] = r
 
 
 # ── output ───────────────────────────────────────────────────────
 
 FIELD_ORDER = ("name", "status", "reason", "excluded_class", "nominated_by", "public_basis",
                "extractions", "leads", "key_hash", "doc_count", "flight_count",
-               "proposed_connection", "promoted_as", "last_seen")
+               "proposed_connection", "promoted_as", DUP, APART, "last_seen")
 
 
 def cue_val(v):

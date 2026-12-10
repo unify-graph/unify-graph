@@ -1,6 +1,6 @@
 # Local names file
 
-`.kb/candidates.local.cue` holds the candidate names, plain extraction values, counts and the salt behind every hashed record in `.kb/candidates.cue` (ADR-009, ADR-011). It is never committed. Losing the salt would duplicate every hashed record on the next sweep, so there is exactly one copy, outside the repo, and every worktree links to it (ticket 40).
+`.kb/candidates.local.cue` holds the candidate names, plain extraction values, counts, plain `possible_duplicate_of` entity ids (ticket 57) and the salt behind every hashed record in `.kb/candidates.cue` (ADR-009, ADR-011). It is never committed. Losing the salt would duplicate every hashed record on the next sweep, so there is exactly one copy, outside the repo, and every worktree links to it (ticket 40).
 
 ## Where it lives
 
