@@ -1,7 +1,7 @@
 #!/bin/sh
 # Pre-push: refuse to push private correspondence drafts to the public GitHub mirror.
 #
-# Outreach drafts (docs/*outreach-draft*.md) were committed in the past and
+
 # still sit in Forgejo history. Any push to a GitHub remote that would add
 # one of them is refused. Publish with `just publish-github`, which builds a
 # copy of history with the drafts removed.
@@ -19,14 +19,14 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   [ "$local_sha" = "$zero" ] && continue   # branch deletion
   # Commits being pushed that the remote doesn't already have.
   if ! hits=$(git log --format='%h %s' --diff-filter=AM "$local_sha" --not --remotes="$remote" \
-           -- 'docs/*outreach-draft*.md' 2>&1); then
+           -- 'docs/*outreach*' 2>&1); then
     echo "pre-push: could not inspect $local_ref for private drafts; refusing ($hits)" >&2
     status=1
     continue
   fi
   if [ -n "$hits" ]; then
     echo "pre-push: refusing to push $local_ref to $remote ($url)." >&2
-    echo "These commits add a private outreach draft:" >&2
+    echo "These commits add a private outreach draft or note:" >&2
     echo "$hits" | sed 's/^/  /' >&2
     echo "Publish with 'just publish-github' (history with the drafts removed)." >&2
     status=1
