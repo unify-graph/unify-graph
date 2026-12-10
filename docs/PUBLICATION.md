@@ -112,6 +112,7 @@ comes from [`.kb/sources.cue`](../.kb/sources.cue) (checked 2026-12-09).
 | 019 | SEC EDGAR | CIKs | US government work (public domain) |
 | 022 | doj-rescan by Rye Howard-Stone (https://github.com/rhowardstone/doj-rescan) | SHA-256 hashes and scan dates of DOJ files | No licence declared; reproducible facts, attributed (ADR-010) |
 | 023 | epstein-data by kabasshouse (https://huggingface.co/datasets/kabasshouse/epstein-data) | EFTA IDs only | CC BY 4.0; IDs only (ADR-013) |
+| 025 | IRS Form 990 Series Downloads, Internal Revenue Service (https://www.irs.gov/charities-non-profits/form-990-series-downloads) | EINs, filed totals per tax year, grants to graph entities, document IDs (`irs990_summary.json`); no person named | Public-disclosure records (IRC 6104); facts only (ADR-010) |
 
 <!-- attribution:end -->
 

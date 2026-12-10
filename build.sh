@@ -44,8 +44,10 @@ fi
 # propublica_enriched.json (shared cache) is internal only and never published:
 # ProPublica's Data Terms forbid stand-alone redistribution (SRC-024).
 # Remove any copy an older build left in site/data.
+# irs990_summary.json (scripts/irs990_sweep.py) is built from the IRS's own
+# e-file XML (SRC-025) and published; check_site_data.py enforces its allowlist.
 rm -f site/data/propublica_enriched.json
-for f in scripts/wikidata_enriched.json; do
+for f in scripts/wikidata_enriched.json scripts/irs990_summary.json; do
   if [ -f "$f" ]; then
     cp "$f" "site/data/$(basename "$f")"
     echo "Copied $f → site/data/"
