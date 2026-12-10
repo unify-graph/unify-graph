@@ -11,7 +11,7 @@ Spec: [spec.md](../spec.md)
 Reading the candidates in `connection_evidence_review.cue` (ticket 76) turned up data problems that affect which citations can be accepted and how strong they are. Fix them, or record why a fix is not possible.
 
 1. **Wrong `doc_type`.** The evidence strength of an accepted citation comes from the document's `doc_type`, so these overstate it:
-   - Typed `court_filing` but not court filings: `PBSO-2005-INVESTIGATION` (a sheriff's investigation report), `NM-AG-2019-ZORRO` (a state attorney general's report), `MCC-DOJ-2019-DEATH` (an agency report), `EFTA02731039`, `EFTA02731082`.
+   - Typed `court_filing` but not court filings: `PBSO-2005-INVESTIGATION` (a sheriff's investigation report), `NM-AG-2019-ZORRO` (a state attorney general's investigation), `MCC-DOJ-2019-DEATH` (an inspector general report), `EFTA02731039`, `EFTA02731082`.
    - Typed `financial_record`: `EFTA02730996`.
    - Typed `photograph`: `EFTA00010710`.
 
@@ -28,6 +28,8 @@ Reading the candidates in `connection_evidence_review.cue` (ticket 76) turned up
    - `bill_barr`–`dalton_school`: the tie in the sources is through `donald_barr`
 5. **Stale review file.** Add `just connection-evidence --check` to `just check`, with a message naming the fix (`just connection-evidence`), so a data change cannot leave the review file stale.
 6. **Documents with no cached text.** Candidates on these cannot be verified: `PBSO-2005-INVESTIGATION`, the `DB-SDNY-*` records, `NM-AG-2019-ZORRO`, `MCC-DOJ-2019-DEATH`, `USVI-2020-COMPLAINT`, `WEXNER-MANSION-DEED`, `FLIGHT-LOGS-N908JE`, and the older CourtListener clusters (metadata only). Fetch the text into the shared cache, or record per document why it cannot be fetched.
+
+Also noted, no change asked: when a pair had no `connection_details` entry, `--apply` creates one that holds only `evidence`, with no `confidence`. vet and the site build accept this. Decide whether such entries should get a `confidence`, and from whom.
 
 ## Done when
 
