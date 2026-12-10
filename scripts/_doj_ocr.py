@@ -144,9 +144,10 @@ def _bigram_index(names):
 def scan_rows(rows: Iterable[tuple], names: Dict[str, List[List[str]]]) -> ScanResult:
     """Search rows (file_key, full_text, ocr_source, is_photo) for each key's
     full names (normalised token lists). Exact token match after
-    _match.doc_tokens, with the Jr/Sr guard; one value per key, the smallest
-    EFTA ID. Photo rows, rows not keyed by an EFTA ID and rows from an OCR
-    source ADR-013 does not name are skipped; Tesseract rows go to lead_hits."""
+    _match.doc_tokens, with the _match.name_at guards (Jr/Sr, organisation
+    head word); one value per key, the smallest EFTA ID. Photo rows, rows
+    not keyed by an EFTA ID and rows from an OCR source ADR-013 does not
+    name are skipped; Tesseract rows go to lead_hits."""
     idx = _bigram_index(names)
     bigrams = set(idx)
     res = ScanResult()

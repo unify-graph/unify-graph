@@ -66,7 +66,8 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))  # -I drops the script dir; _match is ours
-from _match import Matcher, _cue_cmd, fuzzable, load_entities, normalize  # noqa: E402
+from _match import (Matcher, _cue_cmd, ends_name, fuzzable, is_person, load_entities,  # noqa: E402
+                    normalize, split_possessive)
 from _docs import load_registry, owned_by, owned_elsewhere  # noqa: E402
 
 REPO = SCRIPTS.parent
@@ -248,33 +249,24 @@ def extract_text(slug, d):
 
 # ── matching ─────────────────────────────────────────────────────
 
-POSSESSIVE = re.compile(r"(?<=\w)['’]s\b")
-SUFFIX_TOKENS = {"jr", "sr", "ii", "iii", "iv"}
-
-
 def clean(text):
     """Drop transcript line numbers (trailing)."""
     return "\n".join(re.sub(r"\s+\d{1,2}\s*$", "", ln) for ln in text.splitlines())
 
 
-def depossess(text):
-    """Strip possessive 's: "Elon Musk's" -> "Elon Musk" (normalize() would
-    give "musks"). Used alongside the plain text, never instead of it, so a
-    name that has an apostrophe ("Victoria's Secret") still matches."""
-    return POSSESSIVE.sub("", text)
-
-
-def ngrams(tokens, lo=1, hi=4):
-    """n-grams, except one followed by a generational suffix: "Donald Trump
-    Jr." yields "donald trump jr" but never "donald trump" (the _match
-    Jr/Sr guard only sees whole names, so the n-gram split must keep it)."""
+def ngrams(tokens, lo=1, hi=4, *, person):
+    """n-grams that may end where they do (_match.ends_name): none followed
+    by a generational suffix ("Donald Trump Jr." yields "donald trump jr",
+    never "donald trump") and, with person=True, none followed by an
+    organisation head word ("Melinda Gates Foundation" never yields
+    "melinda gates"). The _match guards only see whole names, so the n-gram
+    split must apply them."""
     out = set()
     for n in range(lo, hi + 1):
         for i in range(len(tokens) - n + 1):
-            nxt = tokens[i + n] if i + n < len(tokens) else ""
-            if nxt in SUFFIX_TOKENS:
-                continue
-            out.add(" ".join(tokens[i:i + n]))
+            gram = tokens[i:i + n]
+            if ends_name(gram, tokens[i + n] if i + n < len(tokens) else "", person=person):
+                out.add(" ".join(gram))
     return out
 
 
@@ -287,21 +279,29 @@ def entity_tokens(entities):
 
 
 def match_text(text, entities, name_toks, fuzzy=True):
-    """Return (exact matches {eid: Match}, fuzzy matches {eid: Match})."""
+    """Return (exact matches {eid: Match}, fuzzy matches {eid: Match}).
+
+    People are matched against n-grams cut with the organisation-head-word
+    guard, everything else against n-grams without it ("Barclays Bank" still
+    names Barclays). n-grams that normalise to one key ("mr jamie dimon",
+    "jamie dimon") share one identity: the same name, not a tie.
+    The text is searched as is and with possessives split off
+    (split_possessive), so "Elon Musk's" and "Victoria's Secret" both match."""
     text = clean(text)
-    grams = ngrams(normalize(text).split()) | ngrams(normalize(depossess(text)).split())
-    m = Matcher(sorted(grams), lambda g: [g], ident=lambda g: g)
-    cap = set()
-    if fuzzy:
-        for run in CAP_RUN.findall(text):
-            toks = normalize(run).split()
-            for g in ngrams(toks, 2, 4):
-                if fuzzable(g) and set(g.split()) & name_toks:
-                    cap.add(g)
-    m.fuzzy_keys = sorted(cap & set(m.index))
-    res = m.match_entities(entities)
-    exact = {k: v for k, v in res.matches.items() if v.method in ("exact", "alias")}
-    fz = {k: v for k, v in res.matches.items() if v.method == "fuzzy"}
+    streams = [normalize(text).split(), normalize(split_possessive(text)).split()]
+    runs = [normalize(run).split() for run in CAP_RUN.findall(text)] if fuzzy else []
+    exact, fz = {}, {}
+    for person in (True, False):
+        ents = {k: v for k, v in entities.items() if is_person(v) == person}
+        if not ents:
+            continue
+        grams = set().union(*(ngrams(t, person=person) for t in streams))
+        m = Matcher(sorted(grams), lambda g: [g], ident=normalize)
+        cap = {g for toks in runs for g in ngrams(toks, 2, 4, person=person)
+               if fuzzable(g) and set(g.split()) & name_toks}
+        m.fuzzy_keys = sorted(cap & set(m.index))
+        for k, v in m.match_entities(ents).matches.items():
+            (exact if v.method in ("exact", "alias") else fz)[k] = v
     return exact, fz
 
 

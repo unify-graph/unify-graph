@@ -20,8 +20,12 @@ One place for:
 * tokens() / names_agree(): the conservative agreement check used by the
   reconcile guards (reconcile_common.py). Kept byte-for-byte equivalent to
   the original: it only gates the exact-QID auto-accept path.
+* doc_tokens() / name_at() / ends_name(): full names in document text. A
+  name does not count when a generational suffix or, for a person, an
+  organisation head word (ORG_HEADS: "Gates Foundation") follows it.
 
-Self-test: python3 scripts/_match.py --selftest
+Self-test: python3 scripts/_match.py --selftest (the document guards are
+tested in scripts/test_match.py; both run under `just match-test`)
 """
 from __future__ import annotations
 
@@ -125,22 +129,58 @@ def _strip_line_no(ln: str) -> str:
     return ln
 
 
+def split_possessive(text: str) -> str:
+    """Possessive 's as its own word: "Elon Musk's" -> "Elon Musk s"
+    (normalize() alone gives "musks"). The "s" keeps "Epstein's bank" from
+    reading as "Epstein Bank" (ends_name)."""
+    return _POSSESSIVE.sub(" s", text)
+
+
 def doc_tokens(text: str) -> List[str]:
     """A document's text as one normalised token stream: line breaks joined,
-    transcript line numbers at line ends and possessive 's removed. Every
-    document source of candidate_sweep.py searches this form."""
+    transcript line numbers at line ends removed, possessive 's split off
+    (split_possessive). Every document source of candidate_sweep.py searches
+    this form."""
     text = "\n".join(_strip_line_no(ln) for ln in text.splitlines())
-    return normalize(_POSSESSIVE.sub("", text)).split()
+    return normalize(split_possessive(text)).split()
+
+
+# Organisation head words (ticket 36). A person's name directly before one is
+# part of an organisation's name: "Bill and Melinda Gates Foundation" does not
+# name Melinda Gates. Small and explicit on purpose; "co" is left out because
+# normalize() turns "co-chair" into "co chair".
+ORG_HEADS = frozenset({"foundation", "trust", "fund", "institute", "group", "inc",
+                       "llc", "ltd", "corp", "corporation", "bank", "plc", "lp"})
+
+
+def is_person(entity: dict) -> bool:
+    """The entity's @type includes Person (the head-word guard is for people)."""
+    return "Person" in (entity.get("@type") or {})
+
+
+def ends_name(name: List[str], nxt: str, *, person: bool) -> bool:
+    """`name` (normalised tokens) may end before the token `nxt` ("" at the
+    end of the text). False when `nxt` makes the name part of a longer one:
+    a generational suffix ("John Smith Jr." is not "John Smith") or, for a
+    person's name, an organisation head word ("Gates Foundation"). A name
+    that itself ends in such a word is not cut short by the next one.
+
+    Tokens carry no case or punctuation, so a head word starting the next
+    sentence ("... Maxwell. Trust was ...") also cuts the name: a miss, never
+    a false match."""
+    if nxt in SUFFIXES and name[-1] not in SUFFIXES:
+        return False
+    return not (person and nxt in ORG_HEADS and name[-1] not in ORG_HEADS)
 
 
 def name_at(doc: List[str], i: int, name: List[str]) -> bool:
-    """`name` (normalised tokens) occurs in `doc` at position i. "John Smith
-    Jr." is not "John Smith": a following generational suffix is a miss."""
+    """A person's `name` (normalised tokens) occurs in `doc` at position i,
+    not cut short by a following suffix or organisation head word
+    (ends_name). Every caller searches for candidates, who are people."""
     n = len(name)
     if doc[i:i + n] != name:
         return False
-    nxt = doc[i + n] if i + n < len(doc) else ""
-    return not (nxt in SUFFIXES and name[-1] not in SUFFIXES)
+    return ends_name(name, doc[i + n] if i + n < len(doc) else "", person=True)
 
 
 # ── reconcile agreement check (moved from reconcile_common) ──────
