@@ -1404,4 +1404,262 @@ entities: {
 	darren_indyke: connections: {harry_beller: true}
 	jes_staley: connections: {mary_erdoes: true, jamie_dimon: true, john_duffy: true}
 	leon_black: connections: {mary_erdoes: true, eileen_alexanderson: true}
+
+	// ── Ticket 51: promotion review, batch 2 (2026-12-10) ──────────────
+	// Same rules as ticket 18: human review under ADR-004 as amended by
+	// ADR-007/011/013, public_basis "human_verified". A link is "medium"
+	// where a registered document states the relationship and "low"
+	// otherwise. A link that no registered document backs yet is staged
+	// (ADR-005): "low", no rel_type, no evidence. Entity `evidence` lists
+	// registered EFTA documents that name the person; House Oversight and
+	// Senate Finance evidence comes from their overlays.
+
+	paul_barrett: {
+		name:        "Paul Barrett"
+		"@type":     {Person: true}
+		cluster:     "banking"
+		role:        "Former J.P. Morgan banker who met Epstein about business with Leon Black"
+		connections: {epstein: true, jp_morgan: true, leon_black: true}
+		connection_details: {
+			epstein:    {confidence: "medium", rel_type: "professional", evidence: {"SFC-wyden-report-2026-08-04": "documentary", "EFTA02387413": "email"}, notes: "SFC p.42-43: met Epstein numerous times from 2014 in pursuit of business with Black; EFTA02387413: his email exchange with Epstein"}
+			jp_morgan:  {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary", "EFTA02387413": "email"}, notes: "SFC p.42: former JPMC banker; EFTA02387413: signed as a J.P. Morgan Securities managing director"}
+			leon_black: {confidence: "low", rel_type: "professional", evidence: {"SFC-wyden-report-2026-08-04": "documentary", "EFTA01922351": "email"}, notes: "SFC p.42-43: sought Black's business through Epstein; EFTA01922351 sets up a meeting with Black"}
+		}
+		evidence: {}
+	}
+
+	debra_black: {
+		name:        "Debra Black"
+		"@type":     {Person: true}
+		cluster:     "family"
+		role:        "Wife of Leon Black; a named payer on the Blacks' payments to Southern Trust"
+		connections: {leon_black: true, southern_trust: true, bank_of_america: true}
+		connection_details: {
+			leon_black:      {confidence: "medium", rel_type: "familial", evidence: {"HOC-black-2026-06-26": "testimonial"}, notes: "HOC-black p.19: Black names her as his wife"}
+			southern_trust:  {confidence: "medium", rel_type: "financial", evidence: {"EFTA00027019": "financial_record"}, notes: "EFTA00027019: transaction exhibit listing payments from Leon and Debra Black to Southern Trust Company, 2013-2015"}
+			bank_of_america: {confidence: "low", rel_type: "client", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.10 fn.14: among the holders of the Black accounts at Bank of America"}
+		}
+		evidence: {"EFTA00027019": "financial_record"}
+	}
+
+	vahe_stepanian: {
+		name:        "Vahe Stepanian"
+		"@type":     {Person: true}
+		cluster:     "banking"
+		role:        "Deutsche Bank Securities associate on the team covering Epstein's accounts"
+		connections: {deutsche_bank: true, epstein: true, paul_morris: true}
+		connection_details: {
+			deutsche_bank: {confidence: "medium", rel_type: "employer", evidence: {"EFTA01344990": "documentary"}, notes: "EFTA01344990: named on the coverage team in a Deutsche Bank client deck"}
+			epstein:       {confidence: "low", rel_type: "professional", evidence: {"EFTA01344990": "documentary"}, notes: "EFTA01344990: on the bank's coverage team for the client; the deck does not name the client, SFC p.49 fn.174 identifies it as Epstein"}
+			paul_morris:   {confidence: "low", notes: "Staged (ADR-005): no registered document states this link yet"}
+		}
+		evidence: {"EFTA01344990": "documentary"}
+	}
+
+	brice_gordon: {
+		name:        "Brice Gordon"
+		"@type":     {Person: true}
+		cluster:     "staff"
+		role:        "Member of Epstein's staff; took instructions from Richard Kahn"
+		connections: {richard_kahn: true, epstein: true}
+		connection_details: {
+			richard_kahn: {confidence: "low", rel_type: "professional", evidence: {"EFTA02234771": "email"}, notes: "EFTA02234771: 2018 email in which Kahn asks him and a colleague to show visitors around the islands"}
+			epstein:      {confidence: "low", notes: "Staged (ADR-005): no registered document states this link yet"}
+		}
+		evidence: {"EFTA02234771": "email"}
+	}
+
+	merwin_de_la_cruz: {
+		name:        "Merwin de la Cruz"
+		"@type":     {Person: true}
+		cluster:     "staff"
+		role:        "House manager at 9 East 71st Street"
+		connections: {east_71st: true, epstein: true}
+		connection_details: {
+			east_71st: {confidence: "low", rel_type: "professional", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.148: Kahn calls 'Merwin' (first name only) the property manager for 9 East 71st Street"}
+			epstein:   {confidence: "low", notes: "Staged (ADR-005): no registered document states this link yet"}
+		}
+		evidence: {"EFTA02223183": "email"}
+	}
+
+	tazia_smith: {
+		name:        "Tazia Smith"
+		"@type":     {Person: true}
+		cluster:     "banking"
+		role:        "Deutsche Bank banker on the team covering Epstein's accounts"
+		connections: {deutsche_bank: true, epstein: true, paul_morris: true}
+		connection_details: {
+			deutsche_bank: {confidence: "medium", rel_type: "employer", evidence: {"EFTA01344990": "documentary"}, notes: "EFTA01344990: named on the coverage team in a Deutsche Bank client deck"}
+			epstein:       {confidence: "low", rel_type: "professional", evidence: {"EFTA01344990": "documentary"}, notes: "EFTA01344990: on the bank's coverage team for the client; the deck does not name the client, SFC p.49 fn.174 identifies it as Epstein"}
+			paul_morris:   {confidence: "low", notes: "Staged (ADR-005): no registered document states this link yet"}
+		}
+		evidence: {"EFTA01344990": "documentary"}
+	}
+
+	david_mitchell: {
+		name:        "David Mitchell"
+		"@type":     {Person: true}
+		cluster:     "financial"
+		role:        "Businessman (Mitchell Holdings) through whom Epstein invested in AdFin"
+		connections: {epstein: true, howard_lutnick: true}
+		connection_details: {
+			epstein:        {confidence: "medium", rel_type: "financial", evidence: {"HOC-kahn-2026-03-11": "testimonial", "EFTA01453014": "email"}, notes: "HOC-kahn p.150: Epstein invested in AdFin through his friend David Mitchell; EFTA01453014: 2014 emails from Mitchell Holdings with Epstein and Paul Morris, AdFin in the thread"}
+			howard_lutnick: {confidence: "low", rel_type: "social", evidence: {"HOC-lutnick-2026-05-06": "testimonial"}, notes: "HOC-lutnick p.28: Lutnick describes him as the husband of a friend of his wife"}
+		}
+		evidence: {"EFTA01453014": "email"}
+	}
+
+	steve_hanson: {
+		name:        "Steve Hanson"
+		"@type":     {Person: true}
+		cluster:     "unclassified"
+		role:        "Restaurateur (B.R. Guest); named a successor executor in Epstein's will"
+		connections: {epstein: true}
+		connection_details: {
+			epstein: {confidence: "medium", rel_type: "legal", evidence: {"EFTA01266268": "documentary", "EFTA01811747": "email"}, notes: "EFTA01266268: Epstein's will names Stephen Hanson a successor executor; EFTA01811747: 2010 email from the office of B.R. Guest's president to Lesley Groff asking after Epstein and arranging a visit"}
+		}
+		evidence: {"EFTA01266268": "documentary", "EFTA01811747": "email"}
+	}
+
+	richard_barnett: {
+		name:        "Richard Barnett"
+		"@type":     {Person: true}
+		cluster:     "staff"
+		role:        "Butler at Epstein's New York residence"
+		connections: {epstein: true, maxwell: true, east_71st: true}
+		connection_details: {
+			epstein:   {confidence: "medium", rel_type: "employer", evidence: {"EFTA02731082": "court_filing", "EFTA01326054": "documentary"}, notes: "EFTA01326054: listed as Epstein's butler in New York; EFTA02731082 also states the employment"}
+			maxwell:   {confidence: "medium", rel_type: "professional", evidence: {"EFTA02731082": "court_filing"}, notes: "EFTA02731082 states a working relationship with Maxwell"}
+			east_71st: {confidence: "low", rel_type: "professional", evidence: {"EFTA01326054": "documentary"}, notes: "Inferred: EFTA01326054 lists him as butler in New York and gives the New York residence as 9 East 71st Street"}
+		}
+		evidence: {"EFTA01326054": "documentary"}
+	}
+
+	emad_hanna: {
+		name:        "Emad Hanna"
+		"@type":     {Person: true}
+		cluster:     "staff"
+		role:        "Project controller in Epstein's office"
+		connections: {epstein: true, richard_kahn: true, darren_indyke: true, little_st_james: true}
+		connection_details: {
+			epstein:         {confidence: "medium", rel_type: "employer", evidence: {"HOC-majority-report-2026-11-10": "documentary"}, notes: "Majority report p.42: among Epstein's formal employees"}
+			richard_kahn:    {confidence: "medium", rel_type: "professional", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.30, p.32: project controller who worked alongside Kahn in the accounting room"}
+			darren_indyke:   {confidence: "medium", rel_type: "professional", evidence: {"HOC-indyke-2026-03-19": "testimonial"}, notes: "HOC-indyke p.93: worked in the same New York office as Indyke"}
+			little_st_james: {confidence: "low", rel_type: "professional", evidence: {"HOC-indyke-2026-03-19": "testimonial"}, notes: "HOC-indyke p.94: purchasing for the island during construction"}
+		}
+		evidence: {}
+	}
+
+	bebe_avdiu: {
+		name:        "Bebe Avdiu"
+		"@type":     {Person: true}
+		cluster:     "staff"
+		role:        "Assistant to Darren Indyke; filled in for Epstein's assistants"
+		connections: {darren_indyke: true, epstein: true, lesley_groff: true}
+		connection_details: {
+			darren_indyke: {confidence: "medium", rel_type: "employer", evidence: {"HOC-indyke-2026-03-19": "testimonial"}, notes: "HOC-indyke p.154: Indyke's assistant"}
+			epstein:       {confidence: "low", rel_type: "professional", evidence: {"HOC-indyke-2026-03-19": "testimonial"}, notes: "HOC-indyke p.154: filled in when Epstein's assistants were unavailable"}
+			lesley_groff:  {confidence: "low", rel_type: "professional", evidence: {"HOC-indyke-2026-03-19": "testimonial"}, notes: "HOC-indyke p.154: filled in for Groff"}
+		}
+		evidence: {}
+	}
+
+	ariane_de_rothschild: {
+		name:        "Ariane de Rothschild"
+		"@type":     {Person: true}
+		cluster:     "financial"
+		role:        "CEO of Edmond de Rothschild bank; a client of Epstein's"
+		connections: {epstein: true, kathryn_ruemmler: true, rothschild_geneva: true}
+		connection_details: {
+			epstein:           {confidence: "medium", rel_type: "client", evidence: {"HOC-majority-report-2026-11-10": "documentary", "HOC-kahn-2026-03-11": "testimonial"}, notes: "Majority report p.78: a client of Epstein's for money-managing services; HOC-kahn p.46: Epstein did estate planning for her family"}
+			kathryn_ruemmler:  {confidence: "medium", rel_type: "social", evidence: {"HOC-ruemmler-2026-07-15": "testimonial", "HOC-majority-report-2026-11-10": "documentary"}, notes: "HOC-ruemmler p.30: Ruemmler describes a personal relationship with her; majority report p.78 calls her their shared client"}
+			rothschild_geneva: {confidence: "low", rel_type: "professional", evidence: {"HOC-majority-report-2026-11-10": "documentary"}, notes: "Majority report p.78: CEO of Edmond de Rothschild Bank; that this bank is the graph's Rothschild Geneva entity is inferred"}
+		}
+		evidence: {}
+	}
+
+	noam_chomsky: {
+		name:        "Noam Chomsky"
+		"@type":     {Person: true}
+		cluster:     "academia"
+		role:        "Linguist; described by Lesley Groff as a friend of Epstein's"
+		connections: {epstein: true}
+		connection_details: {
+			epstein: {confidence: "medium", rel_type: "social", evidence: {"HOC-groff-2026-06-09": "testimonial", "EFTA02225716": "email"}, notes: "HOC-groff p.205: Groff calls him a friend of Epstein's; EFTA02225716: 2017 email arranging a meeting with Epstein"}
+		}
+		evidence: {"EFTA02225716": "email"}
+	}
+
+	jack_goldberger: {
+		name:        "Jack Goldberger"
+		"@type":     {Person: true}
+		cluster:     "legal"
+		role:        "Epstein's defence attorney in the Florida state case"
+		connections: {epstein: true, alfredo_rodriguez: true}
+		connection_details: {
+			epstein:           {confidence: "medium", rel_type: "legal", evidence: {"HOC-majority-report-2026-11-10": "documentary", "EFTA00007097": "court_filing"}, notes: "Majority report p.51: Epstein's attorney; EFTA00007097: attorney for the defendant in State of Florida v. Epstein"}
+			alfredo_rodriguez: {confidence: "low", rel_type: "legal", evidence: {"EFTA01326054": "documentary"}, notes: "EFTA01326054: contacted Rodriguez about legal representation, which Rodriguez declined"}
+		}
+		evidence: {"EFTA00007097": "court_filing", "EFTA01326054": "documentary"}
+	}
+
+	martin_weinberg: {
+		name:        "Martin Weinberg"
+		"@type":     {Person: true}
+		cluster:     "legal"
+		role:        "Defence attorney for Epstein in the 2019 federal case"
+		connections: {epstein: true}
+		connection_details: {
+			epstein: {confidence: "medium", rel_type: "legal", evidence: {"HOC-ruemmler-2026-07-15": "testimonial", "EFTA00018441": "documentary"}, notes: "HOC-ruemmler p.72: one of Epstein's defence attorneys; EFTA00018441: defence lawyer in the 2019 case"}
+		}
+		evidence: {"EFTA00018441": "documentary"}
+	}
+
+	deepak_chopra: {
+		name:        "Deepak Chopra"
+		"@type":     {Person: true}
+		cluster:     "unclassified"
+		role:        "Author; named by Leon Black among Epstein's contacts"
+		connections: {epstein: true}
+		connection_details: {
+			epstein: {confidence: "medium", rel_type: "social", evidence: {"HOC-black-2026-06-26": "testimonial"}, notes: "HOC-black p.11: Black names him among Epstein's network of relationships; one witness only"}
+		}
+		evidence: {}
+	}
+
+	// Reverse links for ticket 51 (validate.cue _orphanEntities). Details
+	// stay on the promoted side.
+	epstein: connections: {
+		paul_barrett:         true
+		vahe_stepanian:       true
+		brice_gordon:         true
+		merwin_de_la_cruz:    true
+		tazia_smith:          true
+		david_mitchell:       true
+		steve_hanson:         true
+		richard_barnett:      true
+		emad_hanna:           true
+		bebe_avdiu:           true
+		ariane_de_rothschild: true
+		noam_chomsky:         true
+		jack_goldberger:      true
+		martin_weinberg:      true
+		deepak_chopra:        true
+	}
+	jp_morgan: connections:         {paul_barrett: true}
+	leon_black: connections:        {paul_barrett: true, debra_black: true}
+	southern_trust: connections:    {debra_black: true}
+	bank_of_america: connections:   {debra_black: true}
+	deutsche_bank: connections:     {vahe_stepanian: true, tazia_smith: true}
+	paul_morris: connections:       {vahe_stepanian: true, tazia_smith: true}
+	richard_kahn: connections:      {brice_gordon: true, emad_hanna: true}
+	east_71st: connections:         {merwin_de_la_cruz: true, richard_barnett: true}
+	howard_lutnick: connections:    {david_mitchell: true}
+	maxwell: connections:           {richard_barnett: true}
+	darren_indyke: connections:     {emad_hanna: true, bebe_avdiu: true}
+	little_st_james: connections:   {emad_hanna: true}
+	lesley_groff: connections:      {bebe_avdiu: true}
+	kathryn_ruemmler: connections:  {ariane_de_rothschild: true}
+	rothschild_geneva: connections: {ariane_de_rothschild: true}
+	alfredo_rodriguez: connections: {jack_goldberger: true}
 }

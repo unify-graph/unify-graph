@@ -188,6 +188,17 @@ entities: {
 	john_duffy: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
 	// p.13: head of Black's family office, correspondence with Epstein
 	eileen_alexanderson: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+
+	// Ticket 51: entities promoted 2026-12-10 from the review queue.
+	// p.5, p.42-43: JPMC banker who met Epstein about Black's business
+	paul_barrett: evidence: {
+		"SFC-wyden-report-2026-08-04": "documentary"
+		"EFTA00633809":                "documentary" // p.43 fn.146
+		"EFTA02387413":                "documentary" // p.43 fn.146
+		"EFTA01922351":                "documentary" // p.43 fn.147
+	}
+	// p.10 fn.14: a holder of the Black accounts at Bank of America
+	debra_black: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
 }
 
 flows: {
