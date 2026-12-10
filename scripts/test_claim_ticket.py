@@ -49,8 +49,11 @@ class ClaimTest(unittest.TestCase):
         git(self.tmp, "clone", "-q", "-o", "forgejo", str(self.remote), str(self.clone))
 
     def run_claim(self, *args, cwd=None):
+        # CI runners have no git identity; claim commits need one (commit-tree).
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
+                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
         return subprocess.run([sys.executable, "-I", str(SCRIPT), *args], cwd=cwd or self.clone,
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, env=env)
 
     def remote_file(self, name):
         return git(self.remote, "show", f"main:{ISSUES}/{name}")
