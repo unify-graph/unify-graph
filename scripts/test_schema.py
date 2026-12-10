@@ -167,7 +167,9 @@ class Schema(unittest.TestCase):
 class KbSource(unittest.TestCase):
     """.kb #Source: an unknown field must fail kb-vet (-c=false) even when the
     source leaves out `status` (the gap the CUE v0.18 review found)."""
-    BASE = 'id: "SRC-999", file: "x", format: "json", origin: "x", role: ["evidence"], licence: "x"'
+    BASE = ('id: "SRC-999", file: "x", format: "json", origin: "x", role: ["evidence"], licence: "x", '
+            'exempt: "deferred", exempt_reason: "probe"')
+    BARE = 'id: "SRC-999", file: "x", format: "json", origin: "x", role: ["evidence"], licence: "x"'
 
     @classmethod
     def setUpClass(cls):
@@ -198,6 +200,40 @@ class KbSource(unittest.TestCase):
         out = self.vet(self.BASE + ', status: "active", licnce: "y"')
         self.assertNotEqual(out.returncode, 0)
         self.assertIn("_sources.zzprobe.licnce: field not allowed", out.stderr)
+
+    # ticket 49: an active source names script and overlays unless exempt says why
+    def test_script_and_overlays_pass(self):
+        out = self.vet(self.BARE + ', status: "active", script: "scripts/x.py", overlays: ["x.cue"]')
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_active_without_script_fails(self):
+        out = self.vet(self.BARE + ', status: "active"')
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_source_gaps.zzprobe.script: field not allowed", out.stderr)
+        self.assertIn("_source_gaps.zzprobe.overlays: field not allowed", out.stderr)
+
+    def test_default_status_without_script_fails(self):
+        out = self.vet(self.BARE + ', overlays: ["x.cue"]')
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_source_gaps.zzprobe.script: field not allowed", out.stderr)
+
+    def test_defunct_without_script_passes(self):
+        out = self.vet(self.BARE + ', status: "defunct", snapshots: ["s"], last_verified: "2026-01-01"')
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_exempt_without_reason_fails(self):
+        out = self.vet(self.BARE + ', exempt: "deferred"')
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_source_gaps.zzprobe.exempt_reason: field not allowed", out.stderr)
+
+    def test_hand_curated_without_curated_fails(self):
+        out = self.vet(self.BARE + ', exempt: "hand-curated", exempt_reason: "r"')
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_source_gaps.zzprobe.curated: field not allowed", out.stderr)
+
+    def test_unknown_exemption_fails(self):
+        out = self.vet(self.BARE + ', exempt: "lazy", exempt_reason: "r"')
+        self.assertNotEqual(out.returncode, 0)
 
 
 class KbPrivacy(unittest.TestCase):
