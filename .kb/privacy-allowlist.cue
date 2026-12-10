@@ -71,4 +71,8 @@ _privacyAllowlistCheck: {
 				!list.Contains(#ProtectedClasses, candidates[h].excluded_class))
 		}
 	}
+
+	// Public figure approved 2026-12-10 (maintainer): a Russian PEP named in ticket 56's
+	// naomi_campbell note (OpenSanctions archive).
+	"sha256:f89498e6bbaa9d74185f339571d9ce0cfece6e833b6a02b4fe0f886fbc2b07c2": {reason: "politically exposed person (OpenSanctions PEP), public figure; approved 2026-12-10"}
 }
