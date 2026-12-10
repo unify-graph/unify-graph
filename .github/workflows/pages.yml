@@ -66,12 +66,14 @@ jobs:
 
       - name: Copy enrichment data
         run: |
-          for f in scripts/wikidata_enriched.json scripts/propublica_enriched.json; do
+          # propublica_enriched.json is internal only, never published (SRC-024)
+          for f in scripts/wikidata_enriched.json; do
             if [ -f "$f" ]; then
               cp "$f" "site/data/$(basename "$f")"
               echo "Copied $f → site/data/"
             fi
           done
+          python3 scripts/check_site_data.py
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

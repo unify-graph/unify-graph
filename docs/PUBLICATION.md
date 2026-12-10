@@ -133,7 +133,6 @@ Sizes are from a local build on 2026-12-10 and change with every refresh.
 | `networkx.json` | JSON | NetworkX measures (betweenness, PageRank, eigenvector, k-core, communities) | not built locally (needs `.venv`) |
 | `graph.toon` | TOON (text) | Compact tabular form of the graph for LLM use | not built locally (needs `.venv`) |
 | `wikidata_enriched.json` | JSON | Wikidata QIDs and selected statements per entity | ~112 KB |
-| `propublica_enriched.json` | JSON | IRS Form 990 figures for four foundations, via ProPublica Nonprofit Explorer | ~6 KB |
 | `context.jsonld` | JSON-LD context | Term mapping to Schema.org, Dublin Core and FOAF ([SCHEMA-ORG.md](SCHEMA-ORG.md)) | ~1 KB |
 
 Not deployed today:
@@ -255,10 +254,11 @@ Applies to every GitHub Release and, later, to the Zenodo deposit.
    `entities.json` and `documents.json`: OpenSanctions, LittleSis and
    rhowardstone appear only as bare IDs; no DugganUSA-authored text; document
    descriptions are generic or short DOJ text.
-7. **Resolve `propublica_enriched.json`.** ProPublica Nonprofit Explorer has no
-   entry in `.kb/sources.cue`. Register it with its licence (the underlying
-   Form 990 data is IRS-published; ProPublica's own terms are unchecked), or
-   leave the file out of the deposit.
+7. **Keep ProPublica data out.** Resolved 2026-12-10: `propublica_enriched.json`
+   is internal only (SRC-024; ProPublica's Data Terms forbid stand-alone
+   redistribution). It is gitignored and build.sh no longer copies it, so it
+   must not appear in the snapshot; `just check` (check-site-data) fails if it
+   does.
 8. **Review `wikidata_enriched.json`** for relational statements about family
    members before archiving it permanently.
 9. **Decide the repository licence.** There is no `LICENSE` file. The data
