@@ -297,7 +297,7 @@ candidates: {
 
 	cameron_diaz: {name: "Cameron Diaz", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {"doc:doj_ocr": "EFTA00205246", epstein_exposed: "cameron-diaz"}, leads: {rhowardstone_v6: "cameron-diaz"}, doc_count: 193, flight_count: 0, last_seen: "2026-12-09"}
 
-	carla_bruni: {name: "Carla Bruni", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {"doc:doj_ocr": "EFTA01776919", epstein_exposed: "carla-bruni"}, leads: {rhowardstone_v6: "carla-bruni"}, doc_count: 30, flight_count: 0, last_seen: "2026-12-09"}
+	carla_bruni: {name: "Carla Bruni", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {"doc:doj_ocr": "EFTA01797939", epstein_exposed: "carla-bruni"}, leads: {rhowardstone_v6: "carla-bruni"}, doc_count: 30, flight_count: 0, last_seen: "2026-12-09"}
 
 	carly_simon: {name: "Carly Simon", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "carly-simon"}, leads: {rhowardstone_v6: "carly-simon"}, doc_count: 12, flight_count: 0, last_seen: "2026-12-09"}
 
@@ -2999,7 +2999,7 @@ candidates: {
 
 	"sha256:b3ae5d09f31b6204ab5b413ec46724bc0316b7bd41e488f4f393360633d65224": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:272c91ba80e3ee72f544a2c7175df3305390ea082da743c771120193e35faf81", epstein_exposed: "sha256:eeb065bd2426bd797dfaa35e6c3291cd015d18d0a1fcb4922f9bd07063db59b2"}, key_hash: "sha256:b3ae5d09f31b6204ab5b413ec46724bc0316b7bd41e488f4f393360633d65224", last_seen: "2026-12-09"}
 
-	"sha256:b3e63d89e2bef67a99f236ee67754cee2f66c6ca0e418248b83f4712edbad975": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:34e571301367cf4dd09e341dcec0532a13187ca70920c4c11938e85b96f720c5", epstein_exposed: "sha256:90a4bd9a75bfd8e1ce2a957a379cae69a04de92513964f805d62de6fcb1e97dd"}, key_hash: "sha256:b3e63d89e2bef67a99f236ee67754cee2f66c6ca0e418248b83f4712edbad975", last_seen: "2026-12-09"}
+	"sha256:b3e63d89e2bef67a99f236ee67754cee2f66c6ca0e418248b83f4712edbad975": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:90a4bd9a75bfd8e1ce2a957a379cae69a04de92513964f805d62de6fcb1e97dd"}, key_hash: "sha256:b3e63d89e2bef67a99f236ee67754cee2f66c6ca0e418248b83f4712edbad975", last_seen: "2026-12-09"}
 
 	"sha256:b3f4636e4454970ebf4f7bdf8c5e6f2a83fca8b59b8f82feca99377f1ffb48b2": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:cd3adb97a50878ca9bf6c3fdbf6cf7f5c70d248b939bff235b27edb9a8fdcb78"}, key_hash: "sha256:b3f4636e4454970ebf4f7bdf8c5e6f2a83fca8b59b8f82feca99377f1ffb48b2", last_seen: "2026-12-09"}
 
@@ -3373,7 +3373,7 @@ candidates: {
 
 	"sha256:cefdb13c8717f22fcacc305431de1beade42fae017b4848e58ac1d67e3f7c835": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:2b146b9214e3b59263cbe56b0a193b65818153c2dc78403fafda914450a80b95", epstein_exposed: "sha256:6d75cb12d7599fd8d9f30ae02b0656c1d235ae6f817ec77059f19f8072b80b6b"}, key_hash: "sha256:cefdb13c8717f22fcacc305431de1beade42fae017b4848e58ac1d67e3f7c835", last_seen: "2026-12-09"}
 
-	"sha256:cf167d2f1b1e4dde59916f2a4626c9ad41cb0c3a94229e495d6f64bcdfa559fb": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:76e10934047e6ed78daf9070f9c3d2b50056dbc38153cde152644daefacf2411", epstein_exposed: "sha256:3d8d54aa7a3dee544db720755602a1fec6137dee448b55439c9d17123dbd919d"}, key_hash: "sha256:cf167d2f1b1e4dde59916f2a4626c9ad41cb0c3a94229e495d6f64bcdfa559fb", last_seen: "2026-12-09"}
+	"sha256:cf167d2f1b1e4dde59916f2a4626c9ad41cb0c3a94229e495d6f64bcdfa559fb": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:1d9c0dcd75aa8fd5ac2ba88d514b193b47555e29ef2c42023e5ffad18cf064bc", epstein_exposed: "sha256:3d8d54aa7a3dee544db720755602a1fec6137dee448b55439c9d17123dbd919d"}, key_hash: "sha256:cf167d2f1b1e4dde59916f2a4626c9ad41cb0c3a94229e495d6f64bcdfa559fb", last_seen: "2026-12-09"}
 
 	"sha256:cf79cea51bc4e240d152ea719e898a87440963a555bdbd2d3f958fd90f9f76d3": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:2bb52d41a4c0bb4080f12e4b2215fcd181c1339ead05f9389a1aeceec0c8bf8b", epstein_exposed: "sha256:860c30df104e2f5cc3cf8065916c93557e302e65cc052b30ff9e97bb8dca73ad"}, key_hash: "sha256:cf79cea51bc4e240d152ea719e898a87440963a555bdbd2d3f958fd90f9f76d3", last_seen: "2026-12-09"}
 
