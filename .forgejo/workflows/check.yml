@@ -6,6 +6,8 @@ name: Check
 # CI has no cached doj-rescan manifest either, so check-mirror skips with a note (ticket 55).
 on:
   push:
+    # Ticket claims and number reservations (ticket 53): an orphan branch with no code to check.
+    branches-ignore: [claims]
   pull_request:
   workflow_dispatch:
 
