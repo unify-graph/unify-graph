@@ -178,7 +178,7 @@ function recolorNodes(mode) {
     .attr('fill', d => {
       if (mode === 'communities') {
         const comm = networkxData?.nodes?.[d.id]?.community;
-        return comm !== undefined ? COMMUNITY_COLORS[comm % COMMUNITY_COLORS.length] : '#333';
+        return comm !== undefined && comm >= 0 ? COMMUNITY_COLORS[comm % COMMUNITY_COLORS.length] : '#333';
       }
       if (mode === 'bottleneck') {
         const score = bottleneckScores[d.id] || 0;
@@ -210,7 +210,7 @@ function updateLegend(mode) {
     });
     const disagreements = Object.entries(networkxData?.nodes || {}).filter(([id, n]) => {
       const node = graphData._nodeMap[id];
-      if (!node) return false;
+      if (!node || n.community < 0) return false;   // -1: in no community
       // Find most common cluster in this community
       const commMembers = Object.entries(networkxData.nodes).filter(([, m]) => m.community === n.community);
       const clusterVotes = {};
@@ -220,7 +220,9 @@ function updateLegend(mode) {
     }).length;
     legend.innerHTML = Object.entries(commCounts)
       .sort((a, b) => b[1] - a[1])
-      .map(([c, n]) => `<div class="legend-item"><div class="legend-dot" style="background:${COMMUNITY_COLORS[c % COMMUNITY_COLORS.length]}"></div>C${c} (${n})</div>`)
+      .map(([c, n]) => c < 0
+        ? `<div class="legend-item" title="Linked only to the hub, or the hub itself"><div class="legend-dot" style="background:#333"></div>none (${n})</div>`
+        : `<div class="legend-item"><div class="legend-dot" style="background:${COMMUNITY_COLORS[c % COMMUNITY_COLORS.length]}"></div>C${c} (${n})</div>`)
       .join('') +
       `<div class="legend-item" style="margin-left:8px;color:#f0ad4e">${disagreements} cluster/community mismatches</div>` + undocLegendItem();
   } else if (mode === 'bottleneck') {
@@ -410,7 +412,7 @@ function selectNode(d) {
         <div class="field"><span class="field-label">PageRank</span><span class="field-value">${(networkxNode.pagerank * 100).toFixed(1)}%</span></div>
         <div class="field"><span class="field-label">Eigenvector</span><span class="field-value">${(networkxNode.eigenvector * 100).toFixed(1)}%</span></div>
         <div class="field"><span class="field-label">K-core</span><span class="field-value">${networkxNode.coreness}</span></div>
-        <div class="field"><span class="field-label">Community</span><span class="field-value">Community ${networkxNode.community}</span></div>
+        <div class="field"><span class="field-label">Community</span><span class="field-value">${networkxNode.community >= 0 ? 'Community ' + networkxNode.community : 'none (the hub, or linked only to it)'}</span></div>
       ` : '<div class="field"><span class="field-value" style="color:#666">No network data</span></div>'}
     </div>
 

@@ -4,7 +4,8 @@
 Serves site/ on a free local port, opens index.html and compare.html in
 headless Chromium (Playwright, in the shared venv), selects one entity of each
 @type in the inspector, opens every view and checks that it drew something,
-checks that a view and an entity can be linked through the URL hash, and fails
+checks keyboard access to the table rows, checks that a view and an entity can
+be linked through the URL hash, and fails
 on any page error, console error, or request to another host. Needs
 `just build` first (site/data).
 
@@ -112,6 +113,20 @@ def _run(sync_playwright, srv) -> int:
                 errors.append(f"view {v}: nothing drawn")
             if v != "graph" and f"view={v}" not in page.evaluate("location.hash"):
                 errors.append(f"view {v}: not in the URL hash")
+        # Keyboard: every click target in a table view can take focus, and
+        # Enter on a focused row opens that entity.
+        page.evaluate("document.querySelector('nav button[data-view=dashboard]').click()")
+        page.wait_for_timeout(700)
+        unreachable = page.evaluate("""() => [...document.querySelectorAll(
+            '#dashboard [onclick], #dashboard tr.clickable, #dashboard .lead-card, #dashboard th[data-sort]')]
+            .filter(e => !e.matches('button, a[href], input') && e.tabIndex < 0).length""")
+        if unreachable:
+            errors.append(f"keyboard: {unreachable} click targets cannot take focus")
+        page.evaluate("document.querySelector('#dashboard tbody tr.clickable').focus()")
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(500)
+        if page.evaluate("currentView") != "graph" or not page.evaluate("!!selectedNode"):
+            errors.append("keyboard: Enter on a table row did not open the entity")
         # A linked view and a linked entity open as linked.
         eid = picked[0].split(":", 1)[1] if picked and not picked[0].startswith("ERROR") else ""
         page.goto(f"{base}/index.html#view=timeline")

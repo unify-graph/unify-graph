@@ -137,6 +137,17 @@ class Signatures(unittest.TestCase):
                     "broker_detection", "core_periphery"):
             self.assertIn(key, self.sig)
 
+    def test_modularity_on_a_given_graph_ignores_groups_of_one(self):
+        nodes, links = star(6, extra=[("s1", "s2"), ("s2", "s3"), ("s1", "s3"), ("s4", "s5")])
+        _, u = analyze.build_graphs(nodes, links)
+        g = u.copy()
+        g.remove_node("h")
+        partition = analyze.detect_communities(g)
+        sig = analyze.compute_structural_signatures(
+            u, partition, analyze.compute_betweenness_centrality(u), analyze.compute_kcore(u), modularity_graph=g)
+        self.assertEqual(sig["modularity"]["num_communities"], 2)     # the triangle and the pair; s6 is alone
+        self.assertEqual(sig["modularity"]["sizes"], [3, 2])
+
     def test_no_direction_based_measures(self):
         self.assertNotIn("reciprocity", self.sig)
         self.assertNotIn("triad_census", self.sig)
