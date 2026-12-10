@@ -1,7 +1,8 @@
 # 49 — .kb rule: each source names its script and overlay
 
 Type: task
-Status: ready-for-agent
+Status: claimed
+Claimed-by: skills-setup-todo (2026-12-10; was ready-for-agent)
 Blocked by: 48
 
 Spec: [spec.md](../spec.md)
