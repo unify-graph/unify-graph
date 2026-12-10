@@ -280,7 +280,9 @@ install-hooks: upstream-check
 #   ${UNIFY_PUBLISH_RULES:-~/.config/unify-graph/publish}/{mailmap,replace-text.txt,replace-message.txt}
 # plus the optional private-terms.txt wordlist checked against the published tree (ticket 73).
 # Needs git-filter-repo (`pipx install git-filter-repo`). Pushing is left to a
-# human: the rewritten history needs --force on origin.
+# human, with the printed lease-based push line. A copy that does not fast-forward
+# the published main is refused: rewriting published history needs the
+# maintainer's explicit OK (ticket 86; docs/agents/github-publish.md).
 publish-github ref="refs/remotes/forgejo/main":
     #!/usr/bin/env bash
     set -euo pipefail
@@ -308,9 +310,12 @@ publish-github ref="refs/remotes/forgejo/main":
     # The push below then goes through the same guard.
     git config core.hooksPath "$src/scripts/hooks"
     git remote add origin "$(git -C "$src" remote get-url origin)"
-    echo "Cleaned copy: $out (main = $(git rev-parse --short main), $(git rev-list --count main) commits)"
-    echo "Review it, then publish with:"
-    echo "  git -C $out push --force origin main"
+    echo "Cleaned copy: $out (main = $(git rev-parse --short main), $(git rev-list --count main) commits). Review it before pushing."
+    # Compare with the published main (ticket 86): a lease-based push line when the
+    # copy fast-forwards it; otherwise a warning and a non-zero exit, because the
+    # push would rewrite published history and needs the maintainer's explicit OK.
+    bash "$src/scripts/publish_ff_check.sh" \
+        || { echo "publish-github: not pushed; the copy stays at $out" >&2; exit 1; }
 
 # Go/no-go before a GitHub repo is (or stays) public: asks GitHub for each known-sensitive SHA
 # (private list next to the publish rules). Reports only; never changes visibility (ticket 61)
