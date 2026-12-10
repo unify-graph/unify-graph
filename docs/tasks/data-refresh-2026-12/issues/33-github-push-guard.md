@@ -1,7 +1,7 @@
 # 33 — GitHub push guard
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
