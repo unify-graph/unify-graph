@@ -9,6 +9,9 @@ on its next fetch, whatever branch or worktree it works in.
   claim_ticket.py claim NN [--by NAME]     ready-for-agent/-human -> claimed
   claim_ticket.py release NN [--by NAME]   claimed -> the status it had before
   claim_ticket.py status                   list claimed tickets on the remote
+  claim_ticket.py new SLUG [--title T] [--feature F]
+                                           reserve the next number: commit a
+                                           needs-triage stub NN-SLUG.md (ticket 46)
 
 NN is the ticket number (`07`) or a path. The remote is read, never the local
 checkout, and the working tree and index are not touched: the commit is built
@@ -105,7 +108,8 @@ def with_table(tip, path, text):
     for p in git("ls-tree", "--name-only", tip, "--", f"{feature}/issues/").splitlines():
         name = p.rsplit("/", 1)[1]
         if ticket_table.NAME_RE.match(name):
-            tickets[name] = text if p == path else git("show", f"{tip}:{p}")
+            tickets[name] = git("show", f"{tip}:{p}")
+    tickets[path.rsplit("/", 1)[1]] = text  # the changed ticket, or a new one
     readme = git("show", f"{tip}:{readme_path}")
     new = ticket_table.update_readme(readme, tickets)
     if new is not None and new != readme:
@@ -118,9 +122,10 @@ def commit_files(tip, files, message):
         env = {"GIT_INDEX_FILE": os.path.join(d, "index")}
         git("read-tree", tip, env=env)
         for path, text in files.items():
-            mode = git("ls-tree", tip, "--", path).split()[0]
+            entry = git("ls-tree", tip, "--", path).split()
+            mode = entry[0] if entry else "100644"
             blob = git("hash-object", "-w", "--stdin", inp=text).strip()
-            git("update-index", "--cacheinfo", f"{mode},{blob},{path}", env=env)
+            git("update-index", "--add", "--cacheinfo", f"{mode},{blob},{path}", env=env)
         tree = git("write-tree", env=env).strip()
     return git("commit-tree", tree, "-p", tip, "-m", message).strip()
 
@@ -162,6 +167,50 @@ def act(args):
     raise Refused(f"could not push after {RETRIES} attempts; the remote kept moving")
 
 
+SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+
+def stub(num, title):
+    return (f"# {num} — {title}\n\nType: task\nStatus: needs-triage\nBlocked by: —\n\n"
+            "Spec: [spec.md](../spec.md)\n\n## What\n\nTODO\n\n## Done when\n\n- TODO\n")
+
+
+def feature_dir(tip, wanted):
+    feats = sorted({p.split("/issues/")[0] for p in
+                    git("ls-tree", "-r", "--name-only", tip, "--", "docs/tasks").splitlines()
+                    if "/issues/" in p})
+    if wanted:
+        path = wanted if wanted.startswith("docs/tasks/") else f"docs/tasks/{wanted}"
+        if path not in feats:
+            raise Refused(f"no feature {wanted}; have: {', '.join(feats)}")
+        return path
+    if len(feats) != 1:
+        raise Refused(f"pass --feature, one of: {', '.join(feats)}")
+    return feats[0]
+
+
+def new(args):
+    """Reserve the next ticket number by committing a stub straight to the remote."""
+    slug = args.ticket
+    if not SLUG_RE.match(slug):
+        raise Refused(f"slug must be lowercase words joined by hyphens: {slug!r}")
+    for _ in range(RETRIES):
+        tip = fetch(args.remote, args.branch)
+        feat = feature_dir(tip, args.feature)
+        nums = [int(m.group(1)) for p in
+                git("ls-tree", "--name-only", tip, "--", f"{feat}/issues/").splitlines()
+                if (m := re.search(r"/(\d+)-[^/]+\.md$", p))]
+        num = f"{max(nums, default=0) + 1:02d}"
+        path = f"{feat}/issues/{num}-{slug}.md"
+        msg = f"tasks: file {num} ({slug})"
+        sha = commit_files(tip, with_table(tip, path, stub(num, args.title or slug)), msg)
+        if push(args.remote, args.branch, sha):
+            print(f"{msg} -> {args.remote}/{args.branch} {sha[:7]}")
+            print(f"{path}: pull {args.remote}/{args.branch}, then fill it in and triage it")
+            return 0
+    raise Refused(f"could not push after {RETRIES} attempts; the remote kept moving")
+
+
 def status(args):
     tip = fetch(args.remote, args.branch)
     for path in git("ls-tree", "-r", "--name-only", tip, "--", "docs/tasks").splitlines():
@@ -180,8 +229,10 @@ def status(args):
 def main():
     default_by = os.environ.get("CLAIM_AS") or f"{getpass.getuser()}@{socket.gethostname()}"
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["claim", "release", "status"])
-    ap.add_argument("ticket", nargs="?")
+    ap.add_argument("cmd", choices=["claim", "release", "status", "new"])
+    ap.add_argument("ticket", nargs="?", help="ticket number or path; for new, the slug")
+    ap.add_argument("--title", help="new: the ticket title (default: the slug)")
+    ap.add_argument("--feature", help="new: feature directory under docs/tasks/ (default: the only one)")
     ap.add_argument("--by", default=default_by, help="claimant label (default $CLAIM_AS or user@host)")
     ap.add_argument("--remote", default="forgejo")
     ap.add_argument("--branch", default="main")
@@ -190,7 +241,9 @@ def main():
         if args.cmd == "status":
             return status(args)
         if not args.ticket:
-            ap.error("claim/release need a ticket number or path")
+            ap.error("claim/release need a ticket number or path; new needs a slug")
+        if args.cmd == "new":
+            return new(args)
         return act(args)
     except Refused as e:
         print(f"claim_ticket: {e}", file=sys.stderr)

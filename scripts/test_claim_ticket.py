@@ -169,6 +169,37 @@ class ClaimTest(unittest.TestCase):
         self.assertEqual(git(self.remote, "show", "--name-only", "--format=", "main"),
                          f"{ISSUES}/07-open.md")
 
+    # Ticket 46: `new` reserves the next number on the remote.
+    def test_new_reserves_next_number(self):
+        r = self.run_claim("new", "add-thing", "--title", "Add the thing")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        t = self.remote_file("10-add-thing.md")
+        self.assertTrue(t.startswith("# 10 — Add the thing\n"))
+        self.assertIn("Status: needs-triage", t)
+        r = self.run_claim("new", "other-thing")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(self.remote_file("11-other-thing.md").startswith("# 11 — other-thing\n"))
+
+    def test_new_reads_remote_not_stale_clone(self):
+        # Another session filed 10 after this clone was made: we must get 11.
+        self.assertEqual(self.run_claim("new", "first", cwd=self.tmp / "seed").returncode, 0)
+        r = self.run_claim("new", "second")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.remote_file("11-second.md")
+
+    def test_new_adds_row_to_ticket_table(self):
+        sys.path.insert(0, str(SCRIPT.parent))
+        import ticket_table as tt
+        self.add_readme(f"# Feat\n\n{tt.BEGIN}\n{tt.END}\n")
+        self.assertEqual(self.run_claim("new", "add-thing").returncode, 0)
+        readme = git(self.remote, "show", "main:docs/tasks/feat/README.md")
+        self.assertIn("| 10 | [add-thing](issues/10-add-thing.md) | task | needs-triage | — |", readme)
+
+    def test_new_rejects_bad_slug(self):
+        r = self.run_claim("new", "Bad Slug")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("slug", r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

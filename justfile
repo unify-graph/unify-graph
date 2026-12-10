@@ -53,6 +53,10 @@ ticket-table-test:
 claim ticket:
     {{mx}} python3 -I scripts/claim_ticket.py claim {{ticket}}
 
+# File a new ticket: reserves the next number on forgejo/main with a needs-triage stub (ticket 46)
+new-ticket slug *args:
+    {{mx}} python3 -I scripts/claim_ticket.py new {{slug}} {{args}}
+
 release ticket:
     {{mx}} python3 -I scripts/claim_ticket.py release {{ticket}}
 
