@@ -58,6 +58,10 @@ privacyAllowlist: {
 	"sha256:5f40d1de4a9847485e3927f60a7476f522976e6a880e150493a28d7334657531": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
 	"sha256:7f488697b848fa7ed524f31ec4344795650b04ab1941867e0b8c979c2d89547b": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
 	"sha256:8c00b8387d3a759e518ff67c8c6a9e83351f3fc28ef0fc59b9b3075138900838": {reason: "public figure or public role; named in a public record; approved 2026-12-10"}
+	// 3 spelling variants of public entities' names, rejected as duplicates in ticket 57; approved by the maintainer 2026-12-10.
+	"sha256:ae783002a4d4ed0577c574d70f5f61a7296858fe2a94d21d64f6b22c5d508ccd": {reason: "spelling variant of a public entity's name; approved 2026-12-10"}
+	"sha256:e387bbe451637c1c87b39cb1fdeb746640cd6b41a4fea475f7d52e8232aa6db0": {reason: "spelling variant of a public entity's name; approved 2026-12-10"}
+	"sha256:e6bbd9d8a36fb82a4a9ff53f5de8b2326ca9777fbd39bdf1814c6fa6afe66b3e": {reason: "spelling variant of a public entity's name; approved 2026-12-10"}
 }
 
 // Every allowlisted hash names a committed hashed, unprotected record. Hard

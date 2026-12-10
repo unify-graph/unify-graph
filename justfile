@@ -111,10 +111,11 @@ schema-test:
 doj-ocr-test:
     cd scripts && {{mx}} python3 -m unittest test_doj_ocr
 
-# Shared name matcher: self-test plus the organisation-head-word and honorific guards (ticket 36)
+# Shared name matcher: self-test plus the organisation-head-word and honorific guards (ticket 36),
+# and candidate dedup against entities: exact drops, fuzzy is flagged (ticket 57)
 match-test:
     {{mx}} python3 scripts/_match.py --selftest
-    cd scripts && {{mx}} python3 -m unittest test_match
+    cd scripts && {{mx}} python3 -m unittest test_match test_candidate_dedup
 
 # Privacy and secrets scan on throwaway repos, synthetic names and secrets only (ticket 39)
 privacy-test:
