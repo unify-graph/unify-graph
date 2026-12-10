@@ -60,14 +60,9 @@ NEW_QUERIES = [
     '"Boris Nikolic"',
     '"Peggy Siegal"',
     '"Adriana Ross"',
-    '"[withheld candidate]"',
-    '"[withheld candidate]"',
     '"Janusz Banasiak"',
     '"Alfredo Rodriguez"',
     '"Emmy Taylor"',
-    # Victims / Accusers (by reporting name only)
-    '"[withheld candidate]"',
-    '"[withheld candidate]"',
     # Family / Associates
     '"Sarah Ferguson"',
     '"Melinda Gates"',
@@ -76,7 +71,6 @@ NEW_QUERIES = [
     '"Melania Trump"',
     '"Mark Epstein"',
     '"Robert Maxwell"',  # re-check
-    '"[withheld candidate]"',
     # Financial / Corporate
     '"Goldman Sachs"',
     '"Bear Stearns"',
