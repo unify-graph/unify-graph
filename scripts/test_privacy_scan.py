@@ -276,7 +276,6 @@ class PrivacyScan(unittest.TestCase):
         git(s.repo, "commit", "-q", "-m", "oops")
         self.assert_fails(s.scan("rev", "HEAD"), "candidates.local.cue")
 
-
     # ── dir (built site data, ticket 69) ──
     def built(self, s, files):
         """Synthetic build output outside the repo's tracked files: a gitignored site/data."""
@@ -305,6 +304,11 @@ class PrivacyScan(unittest.TestCase):
         d = self.built(s, {"a/meta.json": f'{{"x": "{ENV_SECRET}"}}\n', "b.txt": f"mail {DUCK}\n"})
         self.assert_fails(s.scan("dir", d), "site/data/a/meta.json:1: env value",
                           "site/data/b.txt:1: duck.com")
+
+    def test_dir_flags_local_names_file_in_build_output(self):
+        s = self.sandbox()
+        d = self.built(s, {"candidates.local.cue": "package kb\n"})
+        self.assert_fails(s.scan("dir", d), "site/data/candidates.local.cue: local names file")
 
     def test_dir_without_local_names_file_skips_with_note_in_ci(self):
         s = self.sandbox(local=False)

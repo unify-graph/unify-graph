@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Privacy and secrets scan (ticket 39). Stdlib only; run with python3 -I.
 
-Usage (inside the git repo to scan):
+Usage (staged/tree/rev inside the git repo to scan; dir anywhere):
   privacy_scan.py staged         staged content (pre-commit hook, via check-fast)
   privacy_scan.py tree           tracked and untracked (not ignored) files in the
                                  working tree (just check)
@@ -178,6 +178,15 @@ class Scanner:
         if Path(where).name == LOCAL_NAME:
             self.findings.append((where, 0, W_LOCAL, ""))
 
+    def file(self, where, f):
+        """Scan one file on disk at path `f`, reported as `where`; symlinks are not followed.
+        True when its content was read."""
+        self.path(where)
+        if f.is_file() and not f.is_symlink():
+            self.text(where, f.read_bytes())
+            return True
+        return False
+
     def text(self, where, data):
         if b"\0" in data[:8000]:
             return
@@ -268,10 +277,7 @@ def raw_blobs(*diff_args):
 def scan_tree(sc):
     files = [p for p in git("ls-files", "-z", "--cached", "--others", "--exclude-standard").decode().split("\0") if p]
     for p in files:
-        sc.path(p)
-        f = Path(p)
-        if f.is_file() and not f.is_symlink():
-            sc.text(p, f.read_bytes())
+        sc.file(p, Path(p))
     return f"tree ({len(files)} files)"
 
 
@@ -315,11 +321,7 @@ def scan_dir(sc, root):
         dirnames.sort()
         for name in sorted(filenames):
             f = Path(dirpath) / name
-            where = f.as_posix()
-            sc.path(where)
-            if f.is_file() and not f.is_symlink():
-                n += 1
-                sc.text(where, f.read_bytes())
+            n += sc.file(f.as_posix(), f)
     return f"dir {root} ({n} files)"
 
 
