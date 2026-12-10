@@ -13,8 +13,11 @@
 // extractions vs leads (ADR-009, ADR-011): `extractions` holds sources that
 // count toward ADR-004 rule 2: the candidate feed epstein_exposed (slug),
 // doc:house_oversight / doc:senate_finance (ID of a registered #Document whose
-// own text names the candidate) and duggan_usa (an EFTA ID whose DugganUSA
-// hit names the candidate). `leads` holds non-commercial sources
+// own text names the candidate), duggan_usa (an EFTA ID whose DugganUSA
+// hit names the candidate), and doc:irs_990 (a registered IRS990-* return
+// naming the person as officer, director, trustee or key employee; SRC-025
+// raises them as candidates too, never with a public basis, ticket 67).
+// `leads` holds non-commercial sources
 // (rhowardstone v6, OpenSanctions), used internally only, never counted.
 //
 // ── Key normalisation (`key`) ─────────────────────────────────────────
@@ -467,7 +470,7 @@ candidates: {
 
 	henry_kissinger: {name: "Henry Kissinger", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:doj_ocr": "EFTA00067074", epstein_exposed: "henry-kissinger"}, leads: {rhowardstone_v6: "henry-kissinger"}, doc_count: 329, flight_count: 0, last_seen: "2026-12-09"}
 
-	hillary_clinton: {name: "Hillary Clinton", status: "pending", nominated_by: "human", extractions: {"doc:doj_ocr": "EFTA00010819", "doc:house_oversight": "HOC-band-2026-06-30", epstein_exposed: "hillary-clinton"}, doc_count: 1553, flight_count: 0, last_seen: "2026-12-09"}
+	hillary_clinton: {name: "Hillary Clinton", status: "pending", nominated_by: "human", extractions: {"doc:doj_ocr": "EFTA00010819", "doc:house_oversight": "HOC-band-2026-06-30", "doc:irs_990": "IRS990-311580204-202412", epstein_exposed: "hillary-clinton"}, doc_count: 1553, flight_count: 0, last_seen: "2026-12-09"}
 
 	ira_magaziner: {name: "Ira Magaziner", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:doj_ocr": "EFTA00207251", "doc:house_oversight": "HOC-band-2026-06-30", epstein_exposed: "ira-magaziner"}, leads: {rhowardstone_v6: "ira-magaziner"}, doc_count: 26, flight_count: 6, last_seen: "2026-12-09"}
 
@@ -709,7 +712,7 @@ candidates: {
 
 	robin_leach: {name: "Robin Leach", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {"doc:doj_ocr": "EFTA00173093", epstein_exposed: "robin-leach"}, leads: {rhowardstone_v6: "robin-leach"}, doc_count: 35, flight_count: 0, last_seen: "2026-12-09"}
 
-	rodney_slater: {name: "Rodney Slater", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:doj_ocr": "EFTA00095919", epstein_exposed: "rodney-slater"}, doc_count: 30, flight_count: 11, last_seen: "2026-12-09"}
+	rodney_slater: {name: "Rodney Slater", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:doj_ocr": "EFTA00095919", "doc:irs_990": "IRS990-311580204-202412", epstein_exposed: "rodney-slater"}, doc_count: 30, flight_count: 11, last_seen: "2026-12-09"}
 
 	ron_desantis: {name: "Ron DeSantis", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:doj_ocr": "EFTA00011475", "doc:house_oversight": "HOC-majority-report-2026-11-10", epstein_exposed: "ron-desantis"}, leads: {rhowardstone_v6: "ron-desantis"}, doc_count: 68, flight_count: 0, last_seen: "2026-12-09"}
 
@@ -730,6 +733,8 @@ candidates: {
 	sebastian_kurz: {name: "Sebastian Kurz", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:doj_ocr": "EFTA02683646", epstein_exposed: "sebastian-kurz"}, doc_count: 17, flight_count: 0, last_seen: "2026-12-09"}
 
 	sergio_gor: {name: "Sergio Gor", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:doj_ocr": "EFTA00173837", epstein_exposed: "sergio-gor"}, doc_count: 2, flight_count: 0, last_seen: "2026-12-09"}
+
+	"sha256:0025005b6af714882c7307189ef8abcf9119b479d9633e8b419e36afbe3be217": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:0025005b6af714882c7307189ef8abcf9119b479d9633e8b419e36afbe3be217", last_seen: "2026-12-10"}
 
 	"sha256:004589febeccd9aa643139c9315ad4ca3f455cf77550ea0726fe5b0ae5dff5f1": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:61e810c0f01f22c2596550e5d411f8f58ca01cf36ef8aca6a13f217728e40d88", epstein_exposed: "sha256:df37222fe1a0e2429e85f38314fe836fa23ef2554ca83de95489a8d18f0f2711"}, key_hash: "sha256:004589febeccd9aa643139c9315ad4ca3f455cf77550ea0726fe5b0ae5dff5f1", last_seen: "2026-12-09"}
 
@@ -756,6 +761,8 @@ candidates: {
 	"sha256:0192770c2fea3f0e0e9acbe6a85e6d96757a2c70d7a42d5ba8bcee1b350224a2": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:01ea4c48bc14c31479f3ae5a2a8608a756cb9eaedfa96448e7f4f96dd2dccfc1"}, key_hash: "sha256:0192770c2fea3f0e0e9acbe6a85e6d96757a2c70d7a42d5ba8bcee1b350224a2", last_seen: "2026-12-09"}
 
 	"sha256:01b131a1c4665c8d88777eff98837994872a14be40389d8b545797f3c17c59e2": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:34b8e73ff96c9674f972b4097006feb72780f4cf7de34bec7ca6e9d3659c88f4", epstein_exposed: "sha256:8c4c3f813019cfbbaff891ee8880a8c6093968875c976a4e5c62729205d05521"}, key_hash: "sha256:01b131a1c4665c8d88777eff98837994872a14be40389d8b545797f3c17c59e2", last_seen: "2026-12-09"}
+
+	"sha256:01e7302fd85b31bacfa5cff975e7dad6d4877930ccd48b2f8495d59bc3d3ddab": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:01e7302fd85b31bacfa5cff975e7dad6d4877930ccd48b2f8495d59bc3d3ddab", last_seen: "2026-12-10"}
 
 	"sha256:0210e4f1eee29fe52c62604be5142d3079419cc04c4a8134b11b1543a01e74b7": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:09fe1aaf712f3e0a62513b7db745b32f1d353a979f0604165b6f2eb0a718562a", epstein_exposed: "sha256:0da817a2b7e75af131f5a596dcd07f38a3f8241183bede08ffa18a392559ea8f"}, key_hash: "sha256:0210e4f1eee29fe52c62604be5142d3079419cc04c4a8134b11b1543a01e74b7", last_seen: "2026-12-09"}
 
@@ -983,6 +990,8 @@ candidates: {
 
 	"sha256:11389730e664fd37029672b8be66622f983c0830594c2e3f7da8582bce5e8a3e": {status: "pending", nominated_by: "sweep", extractions: {}, key_hash: "sha256:11389730e664fd37029672b8be66622f983c0830594c2e3f7da8582bce5e8a3e", last_seen: "2026-12-09"}
 
+	"sha256:114f03a69b0cb45840d6340ad989fdf8b6615ec2d4e8e8b4221274eebe9437d1": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:114f03a69b0cb45840d6340ad989fdf8b6615ec2d4e8e8b4221274eebe9437d1", last_seen: "2026-12-10"}
+
 	"sha256:11985db3cd7cfd11799364728f2946599825175597e4e4a1aef797cab2aaf54c": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:b55b221b7903b922ba0b249becdf59e795c051d8066fd262e86439124370c7f6"}, key_hash: "sha256:11985db3cd7cfd11799364728f2946599825175597e4e4a1aef797cab2aaf54c", last_seen: "2026-12-09"}
 
 	"sha256:11c5fce960d53e1e36bab956d3ccb2a58240be679847dac8e129bdda992c10e6": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:2b111a9d374f02c108f276072cbee5309c08ba69bf2e0d26518df94a718edc4b", epstein_exposed: "sha256:f11ca03c7f3f2e5a372434c0ae6243db627b921d4f10e16d57a057e0ab510090"}, key_hash: "sha256:11c5fce960d53e1e36bab956d3ccb2a58240be679847dac8e129bdda992c10e6", last_seen: "2026-12-09"}
@@ -1107,6 +1116,8 @@ candidates: {
 
 	"sha256:1c79aa076dd2df3993dd8dddec7a31f7b2c4ef73a5a4105006b54075791d8617": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:4a59528d5fb962b7f9cc54038a3f9c9f7e3513c4871e019a5427308e821dc9c7", epstein_exposed: "sha256:e7cbb4db2f143c2f0da80886c21a3507ce7aeb2b90c372a10946d1ee4c760d8a"}, key_hash: "sha256:1c79aa076dd2df3993dd8dddec7a31f7b2c4ef73a5a4105006b54075791d8617", last_seen: "2026-12-09"}
 
+	"sha256:1c7cfc700e25df7c03721c76a0b2923c2a8d453f7f8ec6fd475c88c6d22d9148": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:45dcd967dcd2dfd599b9db9e3498f056b8f904538ce613153b09d1c08df6e84b"}, key_hash: "sha256:1c7cfc700e25df7c03721c76a0b2923c2a8d453f7f8ec6fd475c88c6d22d9148", last_seen: "2026-12-10"}
+
 	"sha256:1ca53e61504c891838efbeb55518f82fd8af289e4fd2c689bdb1c85449b2539f": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:eb1336a1107fa41c21927bc91eb4ea59771e5c2f8dbfeb602e8d761bd64b029d", epstein_exposed: "sha256:8954ac3b344bb245c63edd0300b0c40298ed9c220719e26f7aeee3f98c727a72"}, key_hash: "sha256:1ca53e61504c891838efbeb55518f82fd8af289e4fd2c689bdb1c85449b2539f", last_seen: "2026-12-09"}
 
 	"sha256:1cc112618ae3e92d5bed46668db91f4b2bff902c7a46f59a87f2cece216c5b35": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:59f801f669c371eff0298e79e1735af4323dc369c9f4a643e7e4852ba8d139c5", epstein_exposed: "sha256:cbda4ec45ef9b5a853d789505e678fcc8f62fb5b4fdc54fdb465f67ae9dff4b2"}, key_hash: "sha256:1cc112618ae3e92d5bed46668db91f4b2bff902c7a46f59a87f2cece216c5b35", last_seen: "2026-12-09"}
@@ -1130,6 +1141,8 @@ candidates: {
 	"sha256:1e2a8f70cc71aaa062c9b3aa57fcd48e75db7bbf3381562abda3ac14298d0764": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:bf45904a74b662dd6e6badb7da023834b262636667dfd773f5d0944510cf8cb3", epstein_exposed: "sha256:9730e43820bb0a374080cea1d2904c1d00e86358c64e16cd9d91246c9bf7c8cc"}, key_hash: "sha256:1e2a8f70cc71aaa062c9b3aa57fcd48e75db7bbf3381562abda3ac14298d0764", last_seen: "2026-12-09"}
 
 	"sha256:1e450a94e964fe8b74def3c2747b1a7fa026a0dad17bfd18576029a7e8c042df": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:2807d9c727e8dff0f98c57155f89d7cc2012250c5736e316fb099dc8dd61c610"}, key_hash: "sha256:1e450a94e964fe8b74def3c2747b1a7fa026a0dad17bfd18576029a7e8c042df", last_seen: "2026-12-09"}
+
+	"sha256:1e8d37956a00f2e4161274dcfbb6da56baa12327c661af5440ad4438023d776c": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:71526bd1200fd22ea480f8f47768ff4badcb348bb85e27aa6974fd6c28f5c556"}, key_hash: "sha256:1e8d37956a00f2e4161274dcfbb6da56baa12327c661af5440ad4438023d776c", last_seen: "2026-12-10"}
 
 	"sha256:1eb4638a58dbd955af88ae128ff204deab3eef56325614700db90d9c6db08129": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:09cc310300733a11d008d3fbf30eef7d914790d2668a66f3a7758f18e2333400", epstein_exposed: "sha256:21d2b300ebce060a37917dd9a25c4f017f4a74c01c516afc8454e286d2b4464e"}, key_hash: "sha256:1eb4638a58dbd955af88ae128ff204deab3eef56325614700db90d9c6db08129", last_seen: "2026-12-09"}
 
@@ -1192,6 +1205,8 @@ candidates: {
 	"sha256:24c460046b4898ca561555eefaa01bef33ad2f48f40776a78180edfa64f5eb43": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:b35d115aae1e1d12689eafc3911a38bf29d2e95db41e71d5e5193734dcb7a64f", epstein_exposed: "sha256:f61c7aad76b70db59de0015172ae580ccf4e9083065c377894342c7155667f0f"}, key_hash: "sha256:24c460046b4898ca561555eefaa01bef33ad2f48f40776a78180edfa64f5eb43", last_seen: "2026-12-09"}
 
 	"sha256:24e17a4aa07425cd8b9acc760733e61a7e439fd57264d29295ec82f3f7852b1a": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:49844fc57c6f6478a6d62c24b2509780b21a04e0a8935cf750fcb0f5dd0f5a0b", epstein_exposed: "sha256:9b66cae85f4bff06edbeb828e8f610970bc1c5051f98615d34556efbfd19dff1"}, key_hash: "sha256:24e17a4aa07425cd8b9acc760733e61a7e439fd57264d29295ec82f3f7852b1a", last_seen: "2026-12-09"}
+
+	"sha256:252eb58d2e2fd67f17f42eb7973ad3352382f54a3c5dbb36f7469fdcb44dcd52": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:252eb58d2e2fd67f17f42eb7973ad3352382f54a3c5dbb36f7469fdcb44dcd52", last_seen: "2026-12-10"}
 
 	"sha256:254412bf48dcb4aa4f1d80d31035c932291b25ae1cfbd3764e5a3bdd81dadf24": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:7a1d45370049e95e73c4fa6d28c9e13baa3e9a037f517a481893952682b71506", epstein_exposed: "sha256:2823d115425fc705ff26d81719a87917323489d61b534016bf4a84a4822a96a5"}, key_hash: "sha256:254412bf48dcb4aa4f1d80d31035c932291b25ae1cfbd3764e5a3bdd81dadf24", last_seen: "2026-12-09"}
 
@@ -1259,6 +1274,8 @@ candidates: {
 
 	"sha256:29c16d3d442494790d3b5fd9ae1fd622f8f476d0ad5086697381dac9129ce40f": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:b83dc0f7970f66d578bf52a45c46fc40322063319659dba3f438c86aa98a5e32"}, key_hash: "sha256:29c16d3d442494790d3b5fd9ae1fd622f8f476d0ad5086697381dac9129ce40f", last_seen: "2026-12-09"}
 
+	"sha256:2a3fad3686abf8f7fdfa799bdcedfe4d1a2fbb5ea4779bb1f2bc36adbdcf01d0": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:2a3fad3686abf8f7fdfa799bdcedfe4d1a2fbb5ea4779bb1f2bc36adbdcf01d0", last_seen: "2026-12-10"}
+
 	"sha256:2a92836834683699f9a8a53ef9033fe15433ace1cf4fdcdf75aa3d2728f43764": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:34e571301367cf4dd09e341dcec0532a13187ca70920c4c11938e85b96f720c5", epstein_exposed: "sha256:d0f1e5566e661a64287bb2b0b51a4e39e4c358b70fb764ba6731339a6752e0ef"}, key_hash: "sha256:2a92836834683699f9a8a53ef9033fe15433ace1cf4fdcdf75aa3d2728f43764", last_seen: "2026-12-09"}
 
 	"sha256:2a982dcd9d4ffff7b81cfaee4489bda73c8f7a7848562c887b9e0a355363c079": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:6c2a31c6d54ca24cc5bba4d1dea8c814ea9de6933079bcad954505fa0e7a454a", epstein_exposed: "sha256:73707ba57feec850a7f08306f12f8d4f23a64a9cebd38328a3f02c63cddf1a41"}, key_hash: "sha256:2a982dcd9d4ffff7b81cfaee4489bda73c8f7a7848562c887b9e0a355363c079", last_seen: "2026-12-09"}
@@ -1270,6 +1287,8 @@ candidates: {
 	"sha256:2b1b0125261189435d3b0977eca11255e89f7d48b2da67e11515883204f9b03f": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:0640e537b49ccc150660374a8f00f24000b2e0958e27e6c09d6f00b5b6841077"}, key_hash: "sha256:2b1b0125261189435d3b0977eca11255e89f7d48b2da67e11515883204f9b03f", last_seen: "2026-12-09"}
 
 	"sha256:2b26c75b56f8fb0de47006a25d557ab42f79ee3432de162f23bdf01fe7aca409": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:24fbdb7bb37be624a268dc88d20cf778932cd9fc06ba36005f2d690f86aa0991"}, key_hash: "sha256:2b26c75b56f8fb0de47006a25d557ab42f79ee3432de162f23bdf01fe7aca409", last_seen: "2026-12-09"}
+
+	"sha256:2ba7bdde350e02ee6ef5458d6a6563892f2d3462bacc5d50c6a6467aa70f3ca9": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:7b5a27b6fcc264a73b4f98cae83d9225c14cbe320e6f30303a1f11219baaf701", "doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:2ba7bdde350e02ee6ef5458d6a6563892f2d3462bacc5d50c6a6467aa70f3ca9", last_seen: "2026-12-10"}
 
 	"sha256:2bb010145d859bf54e06354965ccd68a8264e96b274ed7729f22143d18b615ae": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:ca7436c7fce9532ebec461239d428997de464c02b47cd60755020f05d18ed305"}, key_hash: "sha256:2bb010145d859bf54e06354965ccd68a8264e96b274ed7729f22143d18b615ae", last_seen: "2026-12-09"}
 
@@ -1292,6 +1311,8 @@ candidates: {
 	"sha256:2cf251a6a6115f4fdf49288fa4967e5314687f0278e7d74bf8552ab569ce7082": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:c9ae333608c89b317f4c4331a5d0717091f5a50938b8182ad3e99aa9812f8cb4"}, key_hash: "sha256:2cf251a6a6115f4fdf49288fa4967e5314687f0278e7d74bf8552ab569ce7082", last_seen: "2026-12-09"}
 
 	"sha256:2d20597273b185802a91baf698a8b626ab767258010737c5afdb94cdb44e2a4c": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:a1d40b6d4705000bf3bfd84d55c0969f129b568229925dc9b5f3d45d2e96da63", epstein_exposed: "sha256:69a2b99ed4481e850a34c639321c1f23d3254d0275839cb75e365a6877114bcb"}, key_hash: "sha256:2d20597273b185802a91baf698a8b626ab767258010737c5afdb94cdb44e2a4c", last_seen: "2026-12-09"}
+
+	"sha256:2d2a2b3b564f295cc97fe167b3cc632e30d65e239534215032ded9ced76d4822": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:45dcd967dcd2dfd599b9db9e3498f056b8f904538ce613153b09d1c08df6e84b"}, key_hash: "sha256:2d2a2b3b564f295cc97fe167b3cc632e30d65e239534215032ded9ced76d4822", last_seen: "2026-12-10"}
 
 	"sha256:2d325767580d51c02891b49bf63f8a2a07cce96e88d6ed90afb2d729109d205e": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:ccbb8325e4aeddbdcbd796ef31a06cccda5dc8c8c57780e11d4396f856dbe2bd", "doc:house_oversight": "sha256:7875839638b6bfa2a291a510aa58a1a57c363e042e6d1fd193ddbb23bbfc30f8", epstein_exposed: "sha256:eb596b845bf17faee3c754670d336d77a97bf384d6c5b24f7e42bfff83d75d6c"}, key_hash: "sha256:2d325767580d51c02891b49bf63f8a2a07cce96e88d6ed90afb2d729109d205e", last_seen: "2026-12-09"}
 
@@ -1525,6 +1546,8 @@ candidates: {
 
 	"sha256:40f674b968ea322e757284964b7770f160a35c06149d04383d253f7524f9ea7f": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:8cfcdc09c29e9f53c1a198db2df6492e0cf5561a1db4a9157ad2073cd669e6ee"}, key_hash: "sha256:40f674b968ea322e757284964b7770f160a35c06149d04383d253f7524f9ea7f", last_seen: "2026-12-09"}
 
+	"sha256:4163f727fd8992af19e5a2ee6efe7c6520573d4c08c70c0771053fef8906beea": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:24470c95b0f425ba986f5695d84d1739603dea028af9c7560fce58e252fac153"}, key_hash: "sha256:4163f727fd8992af19e5a2ee6efe7c6520573d4c08c70c0771053fef8906beea", last_seen: "2026-12-10"}
+
 	"sha256:4177d2126546fa298eb86152222b5b8adc3e1c7e84321ebb314c1c5b7e06da51": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:27adb26a98a4a88d8f2de0fdfef0e66a682b0a8a80b36a8e8c61997edc7bbf5e"}, key_hash: "sha256:4177d2126546fa298eb86152222b5b8adc3e1c7e84321ebb314c1c5b7e06da51", last_seen: "2026-12-09"}
 
 	"sha256:41936f2feeefc84c59c66c8069c661ad2fee516ef80b242c5bd05e443d5b2e26": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:fd9a1808c64169965120d549a4d231470ee40ad26a29eda787e22c85b76611a3", epstein_exposed: "sha256:bb52b5de1df95d4a176457b5749df8486dc551645f09bed05ca8a211447525fe"}, key_hash: "sha256:41936f2feeefc84c59c66c8069c661ad2fee516ef80b242c5bd05e443d5b2e26", last_seen: "2026-12-09"}
@@ -1548,6 +1571,8 @@ candidates: {
 	"sha256:43312dc1bd557f201a320fcc8b56dbace023372867de3275ad03b0dfa07ea36a": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:5353cebc4295d6d9b89e9a8dd29b15059f7927a1fff1c9727b401554edb3e60c"}, key_hash: "sha256:43312dc1bd557f201a320fcc8b56dbace023372867de3275ad03b0dfa07ea36a", last_seen: "2026-12-09"}
 
 	"sha256:4345e4466d0bb19ad5d7dbe85ef50789a9690d7902bb384166a31ac3fc598a29": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:d5181b59ec7f28db5733688c053de1d8f1eecb80097241fbd1eb8cccdb685020", epstein_exposed: "sha256:86298f4e7dac90af3bc9caae724a328470bf02150436b882b1ef4c1dea20a025"}, key_hash: "sha256:4345e4466d0bb19ad5d7dbe85ef50789a9690d7902bb384166a31ac3fc598a29", last_seen: "2026-12-09"}
+
+	"sha256:4398257ccfc9dcc6ed753fd66878570f65feb3829eaa85590e2b1d0b2a17e3ad": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:4398257ccfc9dcc6ed753fd66878570f65feb3829eaa85590e2b1d0b2a17e3ad", last_seen: "2026-12-10"}
 
 	"sha256:43d6bf5ea5dea7c7c3d2c44c7123be8904706da5e9c86c2b8da27e2e5a56143b": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:e70356d0d26cf0de303373127d222ac4a917739418a24d0fef344374190d44d4", epstein_exposed: "sha256:df11f5af5cd2377109a9432682d6b152b63a9fd4c7e8d3084d46695bed42dace"}, key_hash: "sha256:43d6bf5ea5dea7c7c3d2c44c7123be8904706da5e9c86c2b8da27e2e5a56143b", last_seen: "2026-12-09"}
 
@@ -1628,6 +1653,8 @@ candidates: {
 	"sha256:49143ac1ee30b4baa42c9b189ab542fe229899b4392bf92fbc1f349168725d25": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:fafe520ccc7ab663ca7417b78f4f86b0d7bc1104a60d76d49db7842a41dd73d9"}, key_hash: "sha256:49143ac1ee30b4baa42c9b189ab542fe229899b4392bf92fbc1f349168725d25", last_seen: "2026-12-09"}
 
 	"sha256:4932c3085b901e44fd51d969d0eb24f8eb361924c2cc56c21994fcceef99c4ca": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:e60e875025b8bd3817dd4b6e7e1b5b4717386118795d351e394472a2482353de", epstein_exposed: "sha256:793db9b8957ed19876623f7dc04a350905a68ab1e3f3c15d6b7f8bbc3be9ab54"}, key_hash: "sha256:4932c3085b901e44fd51d969d0eb24f8eb361924c2cc56c21994fcceef99c4ca", last_seen: "2026-12-09"}
+
+	"sha256:49403043f882f311bac9a4ac53bbbed229bac0aa32c4ad87e0ebd40aff6ff59e": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:49403043f882f311bac9a4ac53bbbed229bac0aa32c4ad87e0ebd40aff6ff59e", last_seen: "2026-12-10"}
 
 	"sha256:49a9eb226b4bc9f04e61f884748ec4e76ae91e53489f34bfa2cb8f051beec495": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:c7a68dfce58f974b4abfd551ac1d416704d48c3e8c7754670bc0f78310b68f59"}, key_hash: "sha256:49a9eb226b4bc9f04e61f884748ec4e76ae91e53489f34bfa2cb8f051beec495", last_seen: "2026-12-09"}
 
@@ -1785,6 +1812,8 @@ candidates: {
 
 	"sha256:55552511d8b91f61a98cfdc73533067ab2e80f5ff073f8b5b188f998a4bc81f1": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:549259df7aad536681ba8dd291b82be2ad877479eef1f0ae0715877af80cfa72", epstein_exposed: "sha256:46818c2728b8b4a252a7ac03fc0962f568fab9d31527c9d051b193db22eebd28"}, key_hash: "sha256:55552511d8b91f61a98cfdc73533067ab2e80f5ff073f8b5b188f998a4bc81f1", last_seen: "2026-12-09"}
 
+	"sha256:55c2ea82ea51306d741eeb6d51c6ee3bf8d78e952984c21d5dab86b1254c2dc7": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:fafe520ccc7ab663ca7417b78f4f86b0d7bc1104a60d76d49db7842a41dd73d9", "doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:55c2ea82ea51306d741eeb6d51c6ee3bf8d78e952984c21d5dab86b1254c2dc7", last_seen: "2026-12-10"}
+
 	"sha256:55cabd02fea416f0d39fa2ec1c27e0b7ce7a1e4ee4361e1f0f9dc896bcd4ec45": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:363128731715dd28fc468ec91ea1cc65f2ae80d46c17bdfcab4be51aa30a0f4b", epstein_exposed: "sha256:e348e7b1386afa38d1d9cc48f7c74321d8ff50de638193ad1812c2730c421ec8"}, key_hash: "sha256:55cabd02fea416f0d39fa2ec1c27e0b7ce7a1e4ee4361e1f0f9dc896bcd4ec45", last_seen: "2026-12-09"}
 
 	"sha256:55db7ac9b173a4faafabb71b98c34fdf462231aba0fba635d55bedc3e969c4f1": {status: "excluded", reason: "victim_not_self_identified", excluded_class: "victim_not_self_identified", nominated_by: "sweep", extractions: {}, key_hash: "sha256:55db7ac9b173a4faafabb71b98c34fdf462231aba0fba635d55bedc3e969c4f1", last_seen: "2026-12-09"}
@@ -1818,6 +1847,8 @@ candidates: {
 	"sha256:574ffe3a6eb88887ccbae1cf0bdfd99437bbbf0574d4671a743059e0e2a561ac": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:16eb01d24b5dbc9896b707646c0d1e91273b7ac407575ed8c3eeeed30f08e7ea"}, key_hash: "sha256:574ffe3a6eb88887ccbae1cf0bdfd99437bbbf0574d4671a743059e0e2a561ac", last_seen: "2026-12-09"}
 
 	"sha256:5752886ae0226c4499195bf614f886c7c294fce77549437b56e4b350eeb01f56": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:d205ad37c902f627e9b90d643c7694f15c7d5a2a4b6b454537f9c58b9d675d3e", epstein_exposed: "sha256:77d3145b1406067ca89fea801c91f37c302482e45b249fa3cdd08b3592a027cb"}, key_hash: "sha256:5752886ae0226c4499195bf614f886c7c294fce77549437b56e4b350eeb01f56", last_seen: "2026-12-09"}
+
+	"sha256:5781f53c23e7a9cdd645093825ddf9c75ea5234f2a288d1de954ccd87d26a5c7": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:45dcd967dcd2dfd599b9db9e3498f056b8f904538ce613153b09d1c08df6e84b"}, key_hash: "sha256:5781f53c23e7a9cdd645093825ddf9c75ea5234f2a288d1de954ccd87d26a5c7", last_seen: "2026-12-10"}
 
 	"sha256:5784c91ef846b6f6cc10d56bc606337cc5d3fab82818291d602cc69e2ecfa65d": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:333435a255f08f87fc59e8c4622acd9067aae81ddf2f09c05ac6e42dee331af5"}, key_hash: "sha256:5784c91ef846b6f6cc10d56bc606337cc5d3fab82818291d602cc69e2ecfa65d", last_seen: "2026-12-09"}
 
@@ -1935,6 +1966,8 @@ candidates: {
 
 	"sha256:5ffefa96029b3972a953f300b06032ff4689c057b3ccc2258d244d99be5f8abf": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:1ff8d7eba59528e90493e1fbf6f032f86bc41726fe8463b904ff6e781da09f4e", epstein_exposed: "sha256:b7c02db017bbff9429c0a41b80d99cc18525fe5b9ac555e10a317da51d4de3d7"}, key_hash: "sha256:5ffefa96029b3972a953f300b06032ff4689c057b3ccc2258d244d99be5f8abf", last_seen: "2026-12-09"}
 
+	"sha256:6011764716d5cc9552de3f25d1367abdebe979504d9a2ff798f7bdf899341980": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:24470c95b0f425ba986f5695d84d1739603dea028af9c7560fce58e252fac153"}, key_hash: "sha256:6011764716d5cc9552de3f25d1367abdebe979504d9a2ff798f7bdf899341980", last_seen: "2026-12-10"}
+
 	"sha256:6046a031ec97b9d5c76d4f62088e2678d5f126ba413fb8727f8604524580eb4b": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:4460158597cb07ff28fbfe1d369c42f949d6d8c6296852be0757f83dae4745d7"}, key_hash: "sha256:6046a031ec97b9d5c76d4f62088e2678d5f126ba413fb8727f8604524580eb4b", last_seen: "2026-12-09"}
 
 	"sha256:608d4c1500b24cb2c677139b2c257dede273b251b4c21f0c33c3dde1f3841b78": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:e35a0ee1b94b23cd7d1313c574db8f49a6fc2b4dfe6781412dcde66b28178d62", epstein_exposed: "sha256:4cdbc98698b67c1f9340a877845ac3db42d56bc6a12bda73dab851da9740d359"}, key_hash: "sha256:608d4c1500b24cb2c677139b2c257dede273b251b4c21f0c33c3dde1f3841b78", last_seen: "2026-12-09"}
@@ -1987,6 +2020,8 @@ candidates: {
 
 	"sha256:6342ffabfe704cd8a7e23025ee332512a5646c4a972d085d6ea7a2b2504cd252": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:f8e07353e85c3496e3424e628189d5ba3f4392b050e20afec6f438d83cab561b", epstein_exposed: "sha256:11e0ea5a95a9dfe5624d3a74da9bcff00b4032ef18d7562fdeadef09c36c38aa"}, key_hash: "sha256:6342ffabfe704cd8a7e23025ee332512a5646c4a972d085d6ea7a2b2504cd252", last_seen: "2026-12-09"}
 
+	"sha256:637d4d534ead18583d992d081b65a17e47498b0148f9e7405985084e1769344e": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:24470c95b0f425ba986f5695d84d1739603dea028af9c7560fce58e252fac153"}, key_hash: "sha256:637d4d534ead18583d992d081b65a17e47498b0148f9e7405985084e1769344e", last_seen: "2026-12-10"}
+
 	"sha256:63c16384a6793323e6b737a057165242b536d868ab5b43490181ef319c702706": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:c747638f49fa117dc6d2ce1aaecd567c2ad5dcfa4a317435b2fc1105f948bb3b"}, key_hash: "sha256:63c16384a6793323e6b737a057165242b536d868ab5b43490181ef319c702706", last_seen: "2026-12-09"}
 
 	"sha256:63c8d8126311467e4ba451c189a0dd32f553a59a78184f4d48f83384ca375189": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:95ec1316cc274add65987bc893042eeb2ef95b23ff8626e2413d6b99618acbaa", "doc:house_oversight": "sha256:e4e9bb29e2a434d5665fa0ab18d10ea6fb8cbd433cbd3dbdac2212e7e8b1b387", epstein_exposed: "sha256:6583cd33a84a663feb3880eecddabf0c9edf46aba61904558514621f125383b3"}, key_hash: "sha256:63c8d8126311467e4ba451c189a0dd32f553a59a78184f4d48f83384ca375189", last_seen: "2026-12-09"}
@@ -2004,6 +2039,8 @@ candidates: {
 	"sha256:64ad2ab7ebace277fe755a990b743634a1fc9fa87ddbe1bf08b61f093e1f643f": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:9ad1dd8baa6c5ef18644aa288022b8a05da1e6e0ff9a569064c0d49a363aa846"}, key_hash: "sha256:64ad2ab7ebace277fe755a990b743634a1fc9fa87ddbe1bf08b61f093e1f643f", last_seen: "2026-12-09"}
 
 	"sha256:64f000f7550792c96adad839119abc3bbeef1b938bc2d128e93948928591dabc": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:471387cb466c273f2a1837cf92082d1d2c4dc13967a4d4647bf7ddb56ab68340", epstein_exposed: "sha256:de4a763154748aef41908606a66d1ddbcd5d5e3423d9112f2364f1c53403694e"}, key_hash: "sha256:64f000f7550792c96adad839119abc3bbeef1b938bc2d128e93948928591dabc", last_seen: "2026-12-09"}
+
+	"sha256:64f2875f56d6c4953396f7bb51268130d42ea5eb8a5ca27b9ba0ab862900d763": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:45dcd967dcd2dfd599b9db9e3498f056b8f904538ce613153b09d1c08df6e84b"}, key_hash: "sha256:64f2875f56d6c4953396f7bb51268130d42ea5eb8a5ca27b9ba0ab862900d763", last_seen: "2026-12-10"}
 
 	"sha256:650ce7994ff0fa96063b42005a084855625ed2aa5169518da0e539fcfd70d336": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:2f7572d6dd86318593978be575568a02605431bd79b42befc5f1aea13e392bed", epstein_exposed: "sha256:53cfb70e740d610b7c7be00489d5adf5b6b720714ab434555099b25a72db5e5f"}, key_hash: "sha256:650ce7994ff0fa96063b42005a084855625ed2aa5169518da0e539fcfd70d336", last_seen: "2026-12-09"}
 
@@ -2049,7 +2086,11 @@ candidates: {
 
 	"sha256:67a2c3c84a4877b2329e67f0436d6c6db43cdde57fd9a2abc79f7d3bd49cc01a": {status: "pending", nominated_by: "sweep", extractions: {}, key_hash: "sha256:67a2c3c84a4877b2329e67f0436d6c6db43cdde57fd9a2abc79f7d3bd49cc01a", last_seen: "2026-12-09"}
 
+	"sha256:67c5ef64a1068f15e9ed8ffb9d8d3bb2335980eaa64dd8fcd5ec545350fe3103": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:67c5ef64a1068f15e9ed8ffb9d8d3bb2335980eaa64dd8fcd5ec545350fe3103", last_seen: "2026-12-10"}
+
 	"sha256:67d3f9d025574ec52b85fa7a9cd5a8a433481d140fc0b350f7ab8889c5657687": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:09728fc51b66e94a4fdb705741ddc95cd7e36beefa55fdccb048a8c9d646a82b", epstein_exposed: "sha256:1a6e1f9dfd0045f571dc72b173ddb373c0a526f35408c065bcafd0282a148cc1"}, key_hash: "sha256:67d3f9d025574ec52b85fa7a9cd5a8a433481d140fc0b350f7ab8889c5657687", last_seen: "2026-12-09"}
+
+	"sha256:6807426249986a7cf92b4abcf6f01ba7396b680a99ed394d0b7f28bfc19fea3a": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:bdd85091ad14aed021e90593954e0e422537edf1fcbfb1ad0d0364e90b817b5e"}, key_hash: "sha256:6807426249986a7cf92b4abcf6f01ba7396b680a99ed394d0b7f28bfc19fea3a", last_seen: "2026-12-10"}
 
 	"sha256:680c8f64d10b67c6f66a72bb96ac76c597febd1dfad98dfdb1d76bb8f45e0a39": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:53cfca387a45234ad757767cabe8fd134dadfcc4ad7d7ceaabb75a636d917be7", epstein_exposed: "sha256:dc7cf8ba7e588db6b9e872de1a1a96c44d997bdb400c5299f12c208e8dd9e895"}, key_hash: "sha256:680c8f64d10b67c6f66a72bb96ac76c597febd1dfad98dfdb1d76bb8f45e0a39", last_seen: "2026-12-09"}
 
@@ -2195,6 +2236,8 @@ candidates: {
 
 	"sha256:7273db36fdc1085d98d39fcf679ae5f0be0cdd7f2235b8b94faf88462647110b": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:29f526255ce182e1416e0a932d0bbfcb82872924f5c15050740a87faf45249c3", epstein_exposed: "sha256:bc96dc06ef39fc3f3d952ec26f9deac20cedc8199d5fa1583f161da010be49fb"}, key_hash: "sha256:7273db36fdc1085d98d39fcf679ae5f0be0cdd7f2235b8b94faf88462647110b", last_seen: "2026-12-09"}
 
+	"sha256:7278fc7a0a966e15842097327916d48fde1c8af22caba859775c18d6e15a792f": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:71526bd1200fd22ea480f8f47768ff4badcb348bb85e27aa6974fd6c28f5c556"}, key_hash: "sha256:7278fc7a0a966e15842097327916d48fde1c8af22caba859775c18d6e15a792f", last_seen: "2026-12-10"}
+
 	"sha256:728fd9e0f875eadf544b3332ebf3e69525ed6c189b3dfed9b175cfb212e47ab1": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:f4107fb4d6c4cf1dfb0687eabdf3f5c480c0df4b162010d79dd40c1d90015ceb", epstein_exposed: "sha256:b7f117c81ab1608ba6410117f9390149aff944bda1ee4b1cc4486eafa2a4992f"}, key_hash: "sha256:728fd9e0f875eadf544b3332ebf3e69525ed6c189b3dfed9b175cfb212e47ab1", last_seen: "2026-12-09"}
 
 	"sha256:72933bd63ba7460e5150cd6ca4c41489ee142be7d56f5396211c0417259bd6fd": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:34e571301367cf4dd09e341dcec0532a13187ca70920c4c11938e85b96f720c5", epstein_exposed: "sha256:d319ec44741891261bf1d00d6a92ac2566462a7f6982b53fb6b0edf210d488fb"}, key_hash: "sha256:72933bd63ba7460e5150cd6ca4c41489ee142be7d56f5396211c0417259bd6fd", last_seen: "2026-12-09"}
@@ -2202,6 +2245,8 @@ candidates: {
 	"sha256:72b69e45eb33b2c0d6fee0f74c11a3284bf7584a1a39d2820d2433b7fcaddea4": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:c701931b9ba429fdc4813d2938fe128a3a9adac105f3106b8ea424547fa98829", epstein_exposed: "sha256:668f86ef7b84cdb31bbf9cfc5a208ac8e3bf88690f3f797e66ec8012f46dbb94"}, key_hash: "sha256:72b69e45eb33b2c0d6fee0f74c11a3284bf7584a1a39d2820d2433b7fcaddea4", last_seen: "2026-12-09"}
 
 	"sha256:72d54672c63c7becca519709df2a582d09b98537d95bde7f3cb77a1c1222ca7b": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:2144ed7fbdda0fa7fc82219a449788ee1eb22d9d6781e3c7922dc40f507638af"}, key_hash: "sha256:72d54672c63c7becca519709df2a582d09b98537d95bde7f3cb77a1c1222ca7b", last_seen: "2026-12-09"}
+
+	"sha256:733915f542a97b2688226dedb760605613c0062ea311d53e7eaa515f26a0c6b7": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:733915f542a97b2688226dedb760605613c0062ea311d53e7eaa515f26a0c6b7", last_seen: "2026-12-10"}
 
 	"sha256:738c7e600b8b075f194676856e19aecee8ad949ac3faa069a0eb536aa3dd439d": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:d3f120fe9dfdece1d554647bfdc16395d3131e44b51f418bf20e7a18cbc37891", epstein_exposed: "sha256:8b6a74e60239f039cc7b357dcde863bd31e46db5b7ce15e8e36826c761814c10"}, key_hash: "sha256:738c7e600b8b075f194676856e19aecee8ad949ac3faa069a0eb536aa3dd439d", last_seen: "2026-12-09"}
 
@@ -2216,6 +2261,8 @@ candidates: {
 	"sha256:74806412e776a6b8abb1cce2fe1c055ae7f8a4b022710bb31aef7ac40e3d2c36": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:de7164f7d1ff659429c3deff8e2bee731c3f4fdb37e7489162ddbd34252f7679", epstein_exposed: "sha256:2a63a40bb3b5ce3760eb2a4aa65eff605a37592474ffdb400ce1c4b8250ad3fa"}, key_hash: "sha256:74806412e776a6b8abb1cce2fe1c055ae7f8a4b022710bb31aef7ac40e3d2c36", last_seen: "2026-12-09"}
 
 	"sha256:75358a9e13768443ad536c9deb601615658d039139f61fe41664410a31574766": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:090115b1646a043a0dbc50fc9eeb973fb5749994ec7b88d27ad99cab71d59947"}, key_hash: "sha256:75358a9e13768443ad536c9deb601615658d039139f61fe41664410a31574766", last_seen: "2026-12-09"}
+
+	"sha256:75512d9de4f289aec3cb7dfe47e34e6286f2ccb47f8ff0ec78dd791c8752626a": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:a1684d85323dfaecae2e25c803bfcface53a792771f5ca46575fa496703622ff"}, key_hash: "sha256:75512d9de4f289aec3cb7dfe47e34e6286f2ccb47f8ff0ec78dd791c8752626a", last_seen: "2026-12-10"}
 
 	"sha256:75740730e7961e000262f1b30b2998dd180855bc93026712d092cd5fc161e584": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:632a76bb1d72f76ce96f6103be45fa723c3df17b22a6088f03e78f50695d6e24", epstein_exposed: "sha256:7bbcc44af9ae0fa252ca6a3ef5450292a821f5b89466ba1407884d4393976ed8"}, key_hash: "sha256:75740730e7961e000262f1b30b2998dd180855bc93026712d092cd5fc161e584", last_seen: "2026-12-09"}
 
@@ -2361,6 +2408,8 @@ candidates: {
 
 	"sha256:7f4b1577d324a4984a0dcfb775337d8632f3dff6ef7687524165f631dac35fa0": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:42e908b4d61572edfd46167b8f6f1903b08b82fd3f08cf1a58bc4467e0bced22", epstein_exposed: "sha256:be66e14670491885102eec65fb2c8819f1ed3553b7f77340c1d49bf372749735"}, key_hash: "sha256:7f4b1577d324a4984a0dcfb775337d8632f3dff6ef7687524165f631dac35fa0", last_seen: "2026-12-09"}
 
+	"sha256:7f7c7678bf7ba93a9853075c251b65894bfe2e41bc5dc271dc5e80334732a1d7": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:7f7c7678bf7ba93a9853075c251b65894bfe2e41bc5dc271dc5e80334732a1d7", last_seen: "2026-12-10"}
+
 	"sha256:7f8111c501a68f80484eec95c410459766f4aaf91ac05b8d51d7c94ef993dc57": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:75288cb456f4717b436bf1b21e2b9f3ba35f738b45c9efb7c606abc85356608a", epstein_exposed: "sha256:faa1c7df304c467ce4b6de86625b9f635782ee24b45dc690411a4db425971550"}, key_hash: "sha256:7f8111c501a68f80484eec95c410459766f4aaf91ac05b8d51d7c94ef993dc57", last_seen: "2026-12-09"}
 
 	"sha256:7f8f187e77f03f592a7a9fff29874f569ef0d1f8557938f54f9cce1b0c4cf1d2": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:7f0fc6c2c8196c9f252f87c6611140013a1dea2ef6cacf2f99854311c3f100db"}, key_hash: "sha256:7f8f187e77f03f592a7a9fff29874f569ef0d1f8557938f54f9cce1b0c4cf1d2", last_seen: "2026-12-09"}
@@ -2452,6 +2501,8 @@ candidates: {
 	"sha256:87677ad47bbc2a60745bb7179997d3016fa37e177d0c5d59a762b03612b3bf25": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:34e571301367cf4dd09e341dcec0532a13187ca70920c4c11938e85b96f720c5", epstein_exposed: "sha256:842afb3744461810f0ca106cb5f14d4e752fb2eb0c756322d82e11348b93fa0f"}, key_hash: "sha256:87677ad47bbc2a60745bb7179997d3016fa37e177d0c5d59a762b03612b3bf25", last_seen: "2026-12-09"}
 
 	"sha256:878ac2f134547b651b4d5138e5cf5df1b32c9f39e5a8616e9ae63d8ddd092fdb": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:b8b62e2d34293d14feaee6dac456aa012ebb1c5400f205df06e8ed57595b4129"}, key_hash: "sha256:878ac2f134547b651b4d5138e5cf5df1b32c9f39e5a8616e9ae63d8ddd092fdb", last_seen: "2026-12-09"}
+
+	"sha256:8796deb9468f18e0ba76ec8a2e0b31d3bd18b15ca4295c3726f222af8ada4286": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:8796deb9468f18e0ba76ec8a2e0b31d3bd18b15ca4295c3726f222af8ada4286", last_seen: "2026-12-10"}
 
 	"sha256:87d76060f9b1b8dd8d906508d0bf5b420f24a15d3d4f24e6e430ab13bf415f20": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:edc8048435290283354f4be0f44e529c7f98c172c64f4a65dc4379131171a6af"}, key_hash: "sha256:87d76060f9b1b8dd8d906508d0bf5b420f24a15d3d4f24e6e430ab13bf415f20", last_seen: "2026-12-09"}
 
@@ -2559,6 +2610,8 @@ candidates: {
 
 	"sha256:8dd1e2dbacb81ebdfa2cb875f5c89dfbddf3ebdf88c569f3b12f0e0d70e40432": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:a1e1179b3130fbcf136756cfb6da1d6f9b959d092207f471dcc97c7016214b98", epstein_exposed: "sha256:3cdfa75ace6b464ae1f928a55d47f35f7c1f3bf40db99ffaa8106dccad5a7d07"}, key_hash: "sha256:8dd1e2dbacb81ebdfa2cb875f5c89dfbddf3ebdf88c569f3b12f0e0d70e40432", last_seen: "2026-12-09"}
 
+	"sha256:8def5176a6ab61f5667f4f51099e7bfa3ba636e959b579cf727c43a0130a1863": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:8def5176a6ab61f5667f4f51099e7bfa3ba636e959b579cf727c43a0130a1863", last_seen: "2026-12-10"}
+
 	"sha256:8e35f2ec148ff0119c9a5e5f9efb80fd52ff814cebba8691651e4a84c3301a4b": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:2bb52d41a4c0bb4080f12e4b2215fcd181c1339ead05f9389a1aeceec0c8bf8b", epstein_exposed: "sha256:47f85823e9224ab05f9c4da4e8294102be0ab58cbffbbfe196214a7317ffbbc2"}, key_hash: "sha256:8e35f2ec148ff0119c9a5e5f9efb80fd52ff814cebba8691651e4a84c3301a4b", last_seen: "2026-12-09"}
 
 	"sha256:8e362789e2d784955697d5c6c776f38cf4f7037ac4285c36c1ab604ce97fb1cc": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:0440a64e1cd838e8aeeae6c2f7b57779621bd8fae9cc9ba20a09a0f9f572b5d5", epstein_exposed: "sha256:3c0ad768f0a4e44c2b1517d235fad06bf5bfccf023f274f80080af6217047ef4"}, key_hash: "sha256:8e362789e2d784955697d5c6c776f38cf4f7037ac4285c36c1ab604ce97fb1cc", last_seen: "2026-12-09"}
@@ -2608,6 +2661,8 @@ candidates: {
 	"sha256:918212fc19025faf04ae43168335f41d43dcbd7273f43912677882815d7b1455": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:f985dfd7480073769eb13a34a9b2475f870fd48825953ca3fe39d5c14a46afde", epstein_exposed: "sha256:b02112cf973fb2020bab8147b79e13775e1e4e0ae93a42b4c0fb864c2d2bb517"}, key_hash: "sha256:918212fc19025faf04ae43168335f41d43dcbd7273f43912677882815d7b1455", last_seen: "2026-12-09"}
 
 	"sha256:91b53ae33758fc58083b672d1b4f0d6f0ea5bcc897452176059fc0ef9006e60c": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:5a36fee8a0b39ad2c1b301c152c4a22de152b1cab6468a12608251e7738597a8", epstein_exposed: "sha256:953babe95624af57873b1d2d8c86c91b442ff7f7817ab99ad39a1c7084a72bd5"}, key_hash: "sha256:91b53ae33758fc58083b672d1b4f0d6f0ea5bcc897452176059fc0ef9006e60c", last_seen: "2026-12-09"}
+
+	"sha256:91fbc8276dba8c38f2ea1294d48b0b932dc2ebd52f6a3916e9fa2f35670ee459": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:91fbc8276dba8c38f2ea1294d48b0b932dc2ebd52f6a3916e9fa2f35670ee459", last_seen: "2026-12-10"}
 
 	"sha256:922432aa2ab60d2e788533ae173898296dcd43b6b16ec77fb51b457e82837bb6": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:3de6d4e48737976877445f61437ecdbc4cad0cb8dc1a03b4df4cf9302290ef24"}, key_hash: "sha256:922432aa2ab60d2e788533ae173898296dcd43b6b16ec77fb51b457e82837bb6", last_seen: "2026-12-09"}
 
@@ -2821,6 +2876,8 @@ candidates: {
 
 	"sha256:a037713db24cea40366e6282f869aeb2fd49d97d9ab8781c75109db87dad156b": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:6bf51a0c98bda5bf6fdc2327fb28d27a22a04ac5607c1f1a88c68593fee372b5", epstein_exposed: "sha256:fad20ccea6a364f76624f5ddb792891157719d48f3dd34223f0fc7d9929456e3"}, key_hash: "sha256:a037713db24cea40366e6282f869aeb2fd49d97d9ab8781c75109db87dad156b", last_seen: "2026-12-09"}
 
+	"sha256:a0610b62231cc602c38a085604f4c7fd57c0e2c697a1f1fb19b8951da1429418": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:71526bd1200fd22ea480f8f47768ff4badcb348bb85e27aa6974fd6c28f5c556"}, key_hash: "sha256:a0610b62231cc602c38a085604f4c7fd57c0e2c697a1f1fb19b8951da1429418", last_seen: "2026-12-10"}
+
 	"sha256:a09d08409255db00e4f30144fe080005d49f97f832cbf3ae76fa74ac21c92486": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:34e571301367cf4dd09e341dcec0532a13187ca70920c4c11938e85b96f720c5", epstein_exposed: "sha256:eb1079444aed4c4fc8d7460f44a1a5d3e51b0855e4213ebfe26f47d430f5f8f4"}, key_hash: "sha256:a09d08409255db00e4f30144fe080005d49f97f832cbf3ae76fa74ac21c92486", last_seen: "2026-12-09"}
 
 	"sha256:a09ec9f1bdf9ab7e63fb794809467d437aa6f9baa93340b18fb5dd5bd938948c": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:92e3a379ca6c81ee292e3511678a057d598145190a0bf50c4c8b5098269a994f", epstein_exposed: "sha256:a2b457bef8f163070711efb160e7cd0c70c37d093dff806ff8b7e8d77e6e8dcd"}, key_hash: "sha256:a09ec9f1bdf9ab7e63fb794809467d437aa6f9baa93340b18fb5dd5bd938948c", last_seen: "2026-12-09"}
@@ -2943,6 +3000,8 @@ candidates: {
 
 	"sha256:a8d4aa92522debf441e3b6c53b0292a2d0702baa782d789b196a61397441ce7b": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:9c7dc47b0d462d0a27fb3570d354945a972ace1d430e30fa627f614eb3806a7e", epstein_exposed: "sha256:8ed797043980a0bebfc0b91936c60ae1c415bc20cbaef9f4f0395405d9e71f15"}, key_hash: "sha256:a8d4aa92522debf441e3b6c53b0292a2d0702baa782d789b196a61397441ce7b", last_seen: "2026-12-09"}
 
+	"sha256:a8f94cc0b0e8041d096e60998f35353b1f9838b15f15ecbaf4907b7b9cace53d": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:eea2c4ad2eb79d9528cdda2e22b7f2e8cf1ecb89484a1fdc2e3be4b139f9f11f"}, key_hash: "sha256:a8f94cc0b0e8041d096e60998f35353b1f9838b15f15ecbaf4907b7b9cace53d", last_seen: "2026-12-10"}
+
 	"sha256:a8fc0384e67727643368b7bd737bf4fa9830617b4fdd76615f76eb81a34b4a61": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:7b43647b95de0a3c2e041d20a575ab8ec0953a2533ee372445c2088cd09b62d6", "doc:house_oversight": "sha256:e4e9bb29e2a434d5665fa0ab18d10ea6fb8cbd433cbd3dbdac2212e7e8b1b387", epstein_exposed: "sha256:01474b1733fb7dfb6602649b9fd6961d440d067ec2076c7fffe74ad1f28f3ced"}, key_hash: "sha256:a8fc0384e67727643368b7bd737bf4fa9830617b4fdd76615f76eb81a34b4a61", last_seen: "2026-12-09"}
 
 	"sha256:a90426cff701e1ce9156f00ee5e45022b89a612f792c0eef8d36c1be34e36a3e": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:1c865c691378e299d53a5fcf0d3941b6371ecfb9ae4eb6195917939b500f3e07"}, key_hash: "sha256:a90426cff701e1ce9156f00ee5e45022b89a612f792c0eef8d36c1be34e36a3e", last_seen: "2026-12-09"}
@@ -2984,6 +3043,8 @@ candidates: {
 	"sha256:ac996970721bd501f5a541b8bd7731c6e28d7a7dd21dd7a3dd9839be3b140ff7": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:b2c085aa7db597cffaa10124f9f515ba7b9dc2ba0d57adbdcc02c0ca0ceedce8", "doc:house_oversight": "sha256:14dbf162be46c8644538c5daa455c0268fc0651b96ada0dcf262477571d9b00f", epstein_exposed: "sha256:1955670a1de3028bbdedcf6dc09bc3a97333e9fa13079f5a1d686ef64a6d38a1"}, key_hash: "sha256:ac996970721bd501f5a541b8bd7731c6e28d7a7dd21dd7a3dd9839be3b140ff7", last_seen: "2026-12-09"}
 
 	"sha256:acc1f86219de09dbfcf7a6be81847fc9007768fad824e7f45747ba47edbec2fa": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:b7f7872ab8ec9c2f5caf8e86626dc1cb6f5e74e0de82351d30a59ef76537f9da", epstein_exposed: "sha256:abcd8646fee1ac4da2371cee01a235dc2ff7b78ef18a789c891702613861c9fa"}, key_hash: "sha256:acc1f86219de09dbfcf7a6be81847fc9007768fad824e7f45747ba47edbec2fa", last_seen: "2026-12-09"}
+
+	"sha256:ad46bdfd3ad7ff53fa0cb376a4d73a23288992fcf6dd3145a38096685b759b1d": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:ad46bdfd3ad7ff53fa0cb376a4d73a23288992fcf6dd3145a38096685b759b1d", last_seen: "2026-12-10"}
 
 	"sha256:ad54486eab71645f3084e0c6d691e320d82f1cf7303824278994b7b7ca6d8ab4": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:b9bb17f602c398221ed80f4c758eb37da0916dd3252cf118a9e8722c485e8bc9"}, key_hash: "sha256:ad54486eab71645f3084e0c6d691e320d82f1cf7303824278994b7b7ca6d8ab4", last_seen: "2026-12-09"}
 
@@ -3197,6 +3258,8 @@ candidates: {
 
 	"sha256:bd0b593ebe28689f7ca31e08b25e07173b4892627eab57b4b782b55a15e8b4c5": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:d4c1c8038573a30d63d58a9f725855e16ce0a77a343ce7fb0e4d62baa863e6c5", epstein_exposed: "sha256:eea6f6a079a0d48c5a41380f7753485dd35e69479930e38e83daa59ef1f6f877"}, key_hash: "sha256:bd0b593ebe28689f7ca31e08b25e07173b4892627eab57b4b782b55a15e8b4c5", last_seen: "2026-12-09"}
 
+	"sha256:bd46d940df7386bef70505f0a7a98657dab9f7a681aa41625b1f2b8f2cc0ccee": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:24470c95b0f425ba986f5695d84d1739603dea028af9c7560fce58e252fac153"}, key_hash: "sha256:bd46d940df7386bef70505f0a7a98657dab9f7a681aa41625b1f2b8f2cc0ccee", last_seen: "2026-12-10"}
+
 	"sha256:bd49b57fb4faa9aac4137b6c8cf3f2c04d14bc17bc1537cac9d3216c9b40de77": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:133e41a1672ed294062237f0f2ffc0340abd7e68e6df6bed5d3391b66221b97e", epstein_exposed: "sha256:3631fb596c0e983e6699e085abf7484c929eeda942cb8b8c8e6ac410c53ae5ef"}, key_hash: "sha256:bd49b57fb4faa9aac4137b6c8cf3f2c04d14bc17bc1537cac9d3216c9b40de77", last_seen: "2026-12-09"}
 
 	"sha256:bd8d8bc5b70110105eb5a88063a08cece40c99d655559ae43f35ba0e68769b19": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:8f4b562b63b01d2534e351db119db103777b6bc83301b71b4019804e47a409ba"}, key_hash: "sha256:bd8d8bc5b70110105eb5a88063a08cece40c99d655559ae43f35ba0e68769b19", last_seen: "2026-12-09"}
@@ -3285,6 +3348,8 @@ candidates: {
 
 	"sha256:c3252211fb57248a725cbfee41921480bbda985f9e4b24ba97a439da6124d281": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:34e571301367cf4dd09e341dcec0532a13187ca70920c4c11938e85b96f720c5", epstein_exposed: "sha256:0683ab9d68e8f7babedae6804e6cf5ccd92821f1acf2f448cf5c3fae3f11a12c"}, key_hash: "sha256:c3252211fb57248a725cbfee41921480bbda985f9e4b24ba97a439da6124d281", last_seen: "2026-12-09"}
 
+	"sha256:c34afee605e4af3ba44d22813f6c7f7fd8317b19913ff8201686b78a4386183e": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:c34afee605e4af3ba44d22813f6c7f7fd8317b19913ff8201686b78a4386183e", last_seen: "2026-12-10"}
+
 	"sha256:c36bd7b76a384cd108d415ed485f37933ddb1ed46b1badb172a79c4590e25d4c": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:8f8bcbe49e8c5e69293800ba02dca45e1438989ba256a4d060410f5c0136c82c", epstein_exposed: "sha256:2dca67bf296ee33b50f402c7a1a164087e3ea7e9b41414b7571a0635826cc493"}, key_hash: "sha256:c36bd7b76a384cd108d415ed485f37933ddb1ed46b1badb172a79c4590e25d4c", last_seen: "2026-12-09"}
 
 	"sha256:c3a29984370739459929fc84f279978308191ed15d0b6e3fa842a68c7c318bad": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:fbaba6de6b9e70dc433152a32450c4836487c1e2a6643b1bc8ffbebdb91c986e"}, key_hash: "sha256:c3a29984370739459929fc84f279978308191ed15d0b6e3fa842a68c7c318bad", last_seen: "2026-12-09"}
@@ -3302,6 +3367,8 @@ candidates: {
 	"sha256:c44f4bdc7abeb7494434a0ecadb8df031d56447441e67ac8411b5da8bccd5514": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:ef6a11d24e05cf29a67c7a48b2767d9be4a4baca2ac3ca379c502a1b7a129eea", "doc:house_oversight": "sha256:a0d1ab345049dadd166e6756890cfeb0b7bff47bc38d88e30abd2cd94cecba31", epstein_exposed: "sha256:99eab7c06cc04fd5fb4e90b7743825044805825ac09435201d061d4d8a5fdc06"}, key_hash: "sha256:c44f4bdc7abeb7494434a0ecadb8df031d56447441e67ac8411b5da8bccd5514", last_seen: "2026-12-09"}
 
 	"sha256:c4a38b8c2080e6c3dfaceecfc4e4ad7436333e9ca72c55c7080597eb4e6e1f57": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:5d473c8cbb25823b5fe9d94c4e94ecf254f2f33770b88bee3e7cb16e40cf97a8", epstein_exposed: "sha256:cb6e11bcaaa6ff3522130216d6c29d7889255cb926c2d05af2441a23db374e04"}, key_hash: "sha256:c4a38b8c2080e6c3dfaceecfc4e4ad7436333e9ca72c55c7080597eb4e6e1f57", last_seen: "2026-12-09"}
+
+	"sha256:c4ae5f4048b96facf42f2fe05c73469dc04b0f78f11244e0dc312698b84c5884": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:c4ae5f4048b96facf42f2fe05c73469dc04b0f78f11244e0dc312698b84c5884", last_seen: "2026-12-10"}
 
 	"sha256:c4bbdc154203b4a44ea41d130f3c12f2df43d5b7180cd6e33a0ff2fd8f43e7d6": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:dfbc54cf45b73d5cc6235a648ce9f79d454cbabf7ce1ec8ec29a694596410d0d", epstein_exposed: "sha256:7df8cd36e030fedb8c33f923392f9dee152d505b5021dc6b6279f0c225abd86b"}, key_hash: "sha256:c4bbdc154203b4a44ea41d130f3c12f2df43d5b7180cd6e33a0ff2fd8f43e7d6", last_seen: "2026-12-09"}
 
@@ -3343,13 +3410,19 @@ candidates: {
 
 	"sha256:c8b15d5be99cc5c4554981b04ffaafc031d7fb6c32910c8112dcc2cd0bafdf84": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:6d028c530a350596778307821b1488ad77e95be76cdfc2f08b646e4ca82b08ec"}, key_hash: "sha256:c8b15d5be99cc5c4554981b04ffaafc031d7fb6c32910c8112dcc2cd0bafdf84", last_seen: "2026-12-09"}
 
+	"sha256:c8be5f08811ea3c78b868ca2609b69bdadd7607926d8412396551c83fd69cb28": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:bdd85091ad14aed021e90593954e0e422537edf1fcbfb1ad0d0364e90b817b5e"}, key_hash: "sha256:c8be5f08811ea3c78b868ca2609b69bdadd7607926d8412396551c83fd69cb28", last_seen: "2026-12-10"}
+
 	"sha256:c8d55f7794660af366da2b12ec6348713e3e563190db66842f9097e4e3ec8c6b": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:c9d45f84130804dc531f397396f98308e36e03533c23d6cf41a0f3025a38b7bf", epstein_exposed: "sha256:f47dbe016643dd0b3b2cae2e89040fb401da05b2c4543b0eb100131690421749"}, key_hash: "sha256:c8d55f7794660af366da2b12ec6348713e3e563190db66842f9097e4e3ec8c6b", last_seen: "2026-12-09"}
 
 	"sha256:c8dd7782d683a78f7d624f1b309da6acd91ab26aee6dc541a065094e11be310e": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:61b38c6901883725c06c202679c27a86e3f63b5440ad4b09cd22ef80c50826dd", epstein_exposed: "sha256:30f821703128e9bb2b435410e8f25d904039e83c4fbe64377350be5f6d6da6fb"}, key_hash: "sha256:c8dd7782d683a78f7d624f1b309da6acd91ab26aee6dc541a065094e11be310e", last_seen: "2026-12-09"}
 
+	"sha256:c8e2d2a59b3d7e996b33551c35cd3d68ebd5c8522aeb0e8cd0b535111b61d4cb": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:c8e2d2a59b3d7e996b33551c35cd3d68ebd5c8522aeb0e8cd0b535111b61d4cb", last_seen: "2026-12-10"}
+
 	"sha256:c8fdcf96522cb0719d83f28f3369f34075050f1dcafe0cbbc933f37f1d6b8f41": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:b69f6afde4685a4efc8c86e9027849d00d1d1a6a9f10e547a4e748d7f4d03424", epstein_exposed: "sha256:c44ad94e3f1145d8587e8e61a9fef72b02e1abb90fc1f6119b9a2721fa6a2f2f"}, key_hash: "sha256:c8fdcf96522cb0719d83f28f3369f34075050f1dcafe0cbbc933f37f1d6b8f41", last_seen: "2026-12-09"}
 
 	"sha256:c918959728a96ca15608599f6997d19aed8d70e683978a6ba1c648afce4a5d96": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:0ed0d5eba69a4ace859caba69f606381efd5084bee2b4669672aa4f371995014", epstein_exposed: "sha256:416d087c86a2c6a14674241306dfe8c939c5a60a45938202bd9f069ddad93775"}, key_hash: "sha256:c918959728a96ca15608599f6997d19aed8d70e683978a6ba1c648afce4a5d96", last_seen: "2026-12-09"}
+
+	"sha256:c91c3dd5044a339ba9ac32f3d3bc93ac05c9224318da74f9a9489ac9f5c83a26": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:c91c3dd5044a339ba9ac32f3d3bc93ac05c9224318da74f9a9489ac9f5c83a26", last_seen: "2026-12-10"}
 
 	"sha256:c979072097f18acb97bd20c9fe28fd5f9121c6717ec8824e9dd65b712deef0d2": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:33f258a8dbec3eaed46c7fa4d9d83d9418dcfa2f6397e40be2d910a7225ab257", epstein_exposed: "sha256:b5ba2d64acb2c38699713cfda2c3a586239ccb0f89bfcf8f93b9becf70c465f8"}, key_hash: "sha256:c979072097f18acb97bd20c9fe28fd5f9121c6717ec8824e9dd65b712deef0d2", last_seen: "2026-12-09"}
 
@@ -3411,6 +3484,8 @@ candidates: {
 
 	"sha256:ccc0c88d6569a364a6d2e1ac5a7008eee00b6df53b436c8ce11d1793155b4f17": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:9525930a5b8ff6a159d566f89697e050be65cba2635ee2df8e08acd8df279856", epstein_exposed: "sha256:de44b35d7417b49e9b3d330558d863bded278518bb952b4f329fa63d19c17360"}, key_hash: "sha256:ccc0c88d6569a364a6d2e1ac5a7008eee00b6df53b436c8ce11d1793155b4f17", last_seen: "2026-12-09"}
 
+	"sha256:ccd8d9b1a2d80f521c05804c6dc31d723136e4907e94d066ceef33503f89232e": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:ccd8d9b1a2d80f521c05804c6dc31d723136e4907e94d066ceef33503f89232e", last_seen: "2026-12-10"}
+
 	"sha256:ccda684afeb5cd4f6af04bcb52f6dabddfceab60386118a7a7a7cc477f465742": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:88d4d344411d824735630e094cd3373ae7f23126e73b8f013ad09d5db7728167", epstein_exposed: "sha256:59395c378a38e88a76023e91bdb15ff8e4aa0ed98706efa0cb3dd2a5b478aa10"}, key_hash: "sha256:ccda684afeb5cd4f6af04bcb52f6dabddfceab60386118a7a7a7cc477f465742", last_seen: "2026-12-09"}
 
 	"sha256:cd2128f46b6cb3b0d251e0a5f9fc2a285febdf5741c85ec4817971f187e3b367": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:c76deb12513360228abd579eabe34d221b580b9d3266552f11edeceb6aa4a992"}, key_hash: "sha256:cd2128f46b6cb3b0d251e0a5f9fc2a285febdf5741c85ec4817971f187e3b367", last_seen: "2026-12-09"}
@@ -3430,6 +3505,8 @@ candidates: {
 	"sha256:ced2547965d8dff2fb3b0d862f453ff4231a51c42b322a6bc690cd885359475e": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:27df4dea83ddb18117a2ebb87bd9083ed256defe5a033c5d70070c88386bf3ca", epstein_exposed: "sha256:26ed36eceaa3e4874605789d29d4991c4e13c33abe2231dcdfbbef7b2d6793bc"}, key_hash: "sha256:ced2547965d8dff2fb3b0d862f453ff4231a51c42b322a6bc690cd885359475e", last_seen: "2026-12-09"}
 
 	"sha256:cefdb13c8717f22fcacc305431de1beade42fae017b4848e58ac1d67e3f7c835": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:2b146b9214e3b59263cbe56b0a193b65818153c2dc78403fafda914450a80b95", epstein_exposed: "sha256:6d75cb12d7599fd8d9f30ae02b0656c1d235ae6f817ec77059f19f8072b80b6b"}, key_hash: "sha256:cefdb13c8717f22fcacc305431de1beade42fae017b4848e58ac1d67e3f7c835", last_seen: "2026-12-09"}
+
+	"sha256:cf031078b800bdc507f4d6e70d210f77b3f4d9e58ea74c9d3d37a752a253e4e8": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:24470c95b0f425ba986f5695d84d1739603dea028af9c7560fce58e252fac153"}, key_hash: "sha256:cf031078b800bdc507f4d6e70d210f77b3f4d9e58ea74c9d3d37a752a253e4e8", last_seen: "2026-12-10"}
 
 	"sha256:cf167d2f1b1e4dde59916f2a4626c9ad41cb0c3a94229e495d6f64bcdfa559fb": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:1d9c0dcd75aa8fd5ac2ba88d514b193b47555e29ef2c42023e5ffad18cf064bc", epstein_exposed: "sha256:3d8d54aa7a3dee544db720755602a1fec6137dee448b55439c9d17123dbd919d"}, key_hash: "sha256:cf167d2f1b1e4dde59916f2a4626c9ad41cb0c3a94229e495d6f64bcdfa559fb", last_seen: "2026-12-09"}
 
@@ -3683,6 +3760,8 @@ candidates: {
 
 	"sha256:e12f441351a309197cae1619b0b5c750756f816083599db5715467c5f342d066": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:86a308c130c79a7a3ce8a0de38cb03d8d8fcc7579e466a6d338885f0c86cc723", epstein_exposed: "sha256:5c240a7d4fafa0dc7fe13f8c4b3943a9db57c11e32039b23707b7559b4c81bac"}, key_hash: "sha256:e12f441351a309197cae1619b0b5c750756f816083599db5715467c5f342d066", last_seen: "2026-12-09"}
 
+	"sha256:e157a4c2dd6badf819cfd7d0b99b5ee1214c6dd2ef671fd218b780c8591c2c05": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:71526bd1200fd22ea480f8f47768ff4badcb348bb85e27aa6974fd6c28f5c556"}, key_hash: "sha256:e157a4c2dd6badf819cfd7d0b99b5ee1214c6dd2ef671fd218b780c8591c2c05", last_seen: "2026-12-10"}
+
 	"sha256:e1d82ed8ed64d1a68e962a5aa2386a80b8e66c3708372599f6d9bcbf7ea7e47f": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:34b8e73ff96c9674f972b4097006feb72780f4cf7de34bec7ca6e9d3659c88f4", "doc:house_oversight": "sha256:e4e9bb29e2a434d5665fa0ab18d10ea6fb8cbd433cbd3dbdac2212e7e8b1b387", epstein_exposed: "sha256:68a69b6772dab0ae3a5de20387ad50f6b641ae379d161204e845f2a44ce295a5"}, key_hash: "sha256:e1d82ed8ed64d1a68e962a5aa2386a80b8e66c3708372599f6d9bcbf7ea7e47f", last_seen: "2026-12-09"}
 
 	"sha256:e1e5ed3d476c2d03c02c46cc675e5e32cc4fdc9768759800ec08acc1428b8ee9": {status: "pending", nominated_by: "sweep", extractions: {}, key_hash: "sha256:e1e5ed3d476c2d03c02c46cc675e5e32cc4fdc9768759800ec08acc1428b8ee9", last_seen: "2026-12-09"}
@@ -3891,6 +3970,8 @@ candidates: {
 
 	"sha256:f05ba5344017bfce0e99daca310273474f7585ab2d56541b75db3d3ea7047616": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:27e6dda94b627e4d08e1d1445f1a2467045a00e0f30256c34e1ffbd5f29a6b5f", epstein_exposed: "sha256:12d983315103b2b5ceaa0e08fab9cbfade267de777ceb1b74298896f7f366ff8"}, key_hash: "sha256:f05ba5344017bfce0e99daca310273474f7585ab2d56541b75db3d3ea7047616", last_seen: "2026-12-09"}
 
+	"sha256:f065b445ec019727f0aa2aebcc8b40eb7f2cc42e6ebaf94eae3dadb54242ad1c": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:a1684d85323dfaecae2e25c803bfcface53a792771f5ca46575fa496703622ff"}, key_hash: "sha256:f065b445ec019727f0aa2aebcc8b40eb7f2cc42e6ebaf94eae3dadb54242ad1c", last_seen: "2026-12-10"}
+
 	"sha256:f09e37594205e4373f9c5d73f60d87421cc9a365075138f782fb575531526324": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:d79b399c60662f29322fc205440ad14fff2fc32fad4e55227fff58d1bd1157c3"}, key_hash: "sha256:f09e37594205e4373f9c5d73f60d87421cc9a365075138f782fb575531526324", last_seen: "2026-12-09"}
 
 	"sha256:f116cf11484741d8b026c58cb978aafb036315444bcc2e836f641762d1c7351b": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:b619aca45a6e50032d8406bc4d20643cb7b64fe864644f1171d5afc0350f87fc", epstein_exposed: "sha256:ec739097c4b8af387d63f3a77d59bccb6fff8f3ad3b9aff57348adc8be05d56d"}, key_hash: "sha256:f116cf11484741d8b026c58cb978aafb036315444bcc2e836f641762d1c7351b", last_seen: "2026-12-09"}
@@ -3910,6 +3991,8 @@ candidates: {
 	"sha256:f2a6b18f4ec57fa3d1c74a1738e2905233aa3a61b86ea2f94fab780da017a3f9": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:826cb1372d665c0696b42c74eb871976b9ac68d4b399d81af23a60c94f9f2771", epstein_exposed: "sha256:cc77249934eadb7ea846d145759d2caa09f9980822166517780878299aa6d71c"}, key_hash: "sha256:f2a6b18f4ec57fa3d1c74a1738e2905233aa3a61b86ea2f94fab780da017a3f9", last_seen: "2026-12-09"}
 
 	"sha256:f2c2f003117a7145911dd56c0e6d3997b00f4d2723a9249f3332c1ba227d1947": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:ba8087c75a2db9ad2c34937f4e690b3db9d41f98a2fe43823c4297edfaa937a0", epstein_exposed: "sha256:66ee59c47e43c3c9ad779ddbc365656aa3f723a39cf9c5a3fb953d38f04da6b0"}, key_hash: "sha256:f2c2f003117a7145911dd56c0e6d3997b00f4d2723a9249f3332c1ba227d1947", last_seen: "2026-12-09"}
+
+	"sha256:f2c5c215d875f2eaba051a81cfe54d16d6e8852d5cbfc08d394dcd96ed99f4b6": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:4944b127a32a512fa4b56c641209e741829c11f981d0f198e0b3765a4db590ed"}, key_hash: "sha256:f2c5c215d875f2eaba051a81cfe54d16d6e8852d5cbfc08d394dcd96ed99f4b6", last_seen: "2026-12-10"}
 
 	"sha256:f2e6932a5805e7379f70c6c3ad4ef43da20762754a3f30ea5ac0f4bf61ba9766": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:b696c6d56c8f7985ba14fe75fb022be0583dc8dc50a699a4ed67a39a6e99fb86", epstein_exposed: "sha256:484eaeced900e49748bcb71f88852e4c8860f3eab566eaf2e7e0868499ed07a1"}, key_hash: "sha256:f2e6932a5805e7379f70c6c3ad4ef43da20762754a3f30ea5ac0f4bf61ba9766", last_seen: "2026-12-09"}
 
@@ -3960,6 +4043,8 @@ candidates: {
 	"sha256:f6c00f46930f07a092f385c768f9ef05737e6d36e2346fadbc4d5412ec588f1b": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:5f1429bf165e1b2b5dcd40ee05eab8ae01f7a65067072da503804e6a4928de3f"}, key_hash: "sha256:f6c00f46930f07a092f385c768f9ef05737e6d36e2346fadbc4d5412ec588f1b", last_seen: "2026-12-09"}
 
 	"sha256:f6c456a300d90faf88664bb95ac356dfaf90dd8d14bd2404771b31f1237f9fe3": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:deb238c2022ec8f1d91f5fc944be5143a6f9ac63db26aad8e695668303d8cad2"}, key_hash: "sha256:f6c456a300d90faf88664bb95ac356dfaf90dd8d14bd2404771b31f1237f9fe3", last_seen: "2026-12-09"}
+
+	"sha256:f6f0b7792f2890666b8f5f1013d062966c3c95602d13dbd433b95ea4f36b7a68": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:71526bd1200fd22ea480f8f47768ff4badcb348bb85e27aa6974fd6c28f5c556"}, key_hash: "sha256:f6f0b7792f2890666b8f5f1013d062966c3c95602d13dbd433b95ea4f36b7a68", last_seen: "2026-12-10"}
 
 	"sha256:f700f629ce1b32c2a1691afd2b268e4e3e240b3f5bbef03077d8f92b440dc092": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:7d7837b091f8ed227a5f4b3431f2b4c37281b02d5328e616aa2c41edc588aa01", epstein_exposed: "sha256:a7fcf6976d260cd812ff5146730bb60467984954e5cd65535a894c03c6585bd3"}, key_hash: "sha256:f700f629ce1b32c2a1691afd2b268e4e3e240b3f5bbef03077d8f92b440dc092", last_seen: "2026-12-09"}
 
@@ -4076,6 +4161,8 @@ candidates: {
 	"sha256:ff2d308fcebd36b751fad0fafa65568c40e128691a2b4aded8b808227b56e44d": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:fafe520ccc7ab663ca7417b78f4f86b0d7bc1104a60d76d49db7842a41dd73d9", epstein_exposed: "sha256:7b2c396aa1cb055819e43764512b6f39334499156717766b0aa2c8e5a1d7dae8"}, key_hash: "sha256:ff2d308fcebd36b751fad0fafa65568c40e128691a2b4aded8b808227b56e44d", last_seen: "2026-12-09"}
 
 	"sha256:ff3e37c3b62734b0dab8906b23e0e1eae09c1755c758a5e7ba5b6d6f047cb15b": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:5cc6df4fef8fa1eb8b19421ae0d53a8c785d82b54a0ce1372635dfe81ec9ffc6"}, key_hash: "sha256:ff3e37c3b62734b0dab8906b23e0e1eae09c1755c758a5e7ba5b6d6f047cb15b", last_seen: "2026-12-09"}
+
+	"sha256:ff5972b65d81d2e7ccddc051d2f475c3c8e3589fdde19d0c10bbe53029aaa8b5": {status: "pending", nominated_by: "sweep", extractions: {"doc:irs_990": "sha256:45dcd967dcd2dfd599b9db9e3498f056b8f904538ce613153b09d1c08df6e84b"}, key_hash: "sha256:ff5972b65d81d2e7ccddc051d2f475c3c8e3589fdde19d0c10bbe53029aaa8b5", last_seen: "2026-12-10"}
 
 	"sha256:ff69832c4d7052aceff21ba5089ef403109d3e6bcf30e3dcb9471adf64d20b31": {status: "pending", nominated_by: "sweep", extractions: {"doc:doj_ocr": "sha256:c05b276843b1d542654a45086905c68757ffa6f92e383f58fbd9aea9d6d439e0", epstein_exposed: "sha256:96f8bd9d1de089316e3ed2f2627fc8804fad2d0299c2ce1318ff0997630b7551"}, key_hash: "sha256:ff69832c4d7052aceff21ba5089ef403109d3e6bcf30e3dcb9471adf64d20b31", last_seen: "2026-12-09"}
 
