@@ -21,3 +21,34 @@ Wanted:
 - The two records are back and flagged for review; a re-run leaves `candidates.cue` unchanged
 - The slug mix-up is explained and fixed
 - The privacy scan passes; `just check` passes
+
+## Comments
+
+**2026-12-10, branch `ticket/57-dedup-review`.** Done-when holds except the privacy scan, which waits on a maintainer decision (below).
+
+**Cause.** The sweep dropped a candidate on any entity match, fuzzy included, at two places: intake (`sweep()`, `drop_entity_name`) and the final pass of `merge()` (`pending_dropped_now_entity`). Both records fuzzy-matched an entity promoted in ticket 51 (one at 0.93, one at 0.92), so intake dropped them and the final pass removed the committed records.
+
+**Fix.** `entity_dedup()` in `scripts/candidate_sweep.py` returns a verdict. An exact or alias match, or a tie in the exact tier, still drops. A fuzzy match (a fuzzy tie flags the smallest entity id) keeps the record pending with `possible_duplicate_of`:
+- on a plain record, the entity id;
+- on a hashed one, `sha256(salt:possible_duplicate_of:<entity id>)`, with the plain id in the local names file.
+
+`kb-vet` recomputes the hash. The sweep never sets the field on human, promoted, rejected or excluded records, and clears it when the match goes away. `nickname_of_entity` still drops (1 rhowardstone record this run); it is a separate heuristic and out of scope here.
+
+**Review.** `cue export . -e candidateDuplicates` in `.kb` lists the flagged pending records, uncapped, because they rarely rank in `candidateQueue`'s top 20. Same person: add the name as an alias of the entity, and the next sweep drops the record. Different person: promote or reject as usual.
+
+**Tests.** `scripts/test_candidate_dedup.py` (in `just match-test`, synthetic names) covers:
+- a one-letter variant is flagged at intake and in the final pass;
+- exact and alias matches still drop;
+- the flag is cleared when the match goes away;
+- decided records are never flagged;
+- a hashed record renders only the hash;
+- a fuzzy tie flags the smallest id;
+- a second run is a no-op.
+
+`test_schema.KbPrivacy` has four new cases: a hashed pointer passes on a hashed record, a plain id on a hashed record fails, an entity id passes on a plain record, and a malformed id fails.
+
+**Records.** `candidate_sweep.py --date 2026-12-09 --doj-ocr` (offline, canonical names file) recreated `sha256:6694dc39…` and `sha256:7c613764…` through the sweep's own write path. Both are pending with `possible_duplicate_of`, and their key and extraction hashes are the ones committed before ticket 51. Their local entries match the last backup (name, key, extractions, leads, counts). The run surfaced 8 more fuzzy-matched records that intake had dropped before, none previously committed: 6 hashed and 2 plain (Exposed public category). That is 10 flagged in all, with 0 fuzzy ties, and records went from 1928 to 1938. A second run, and two more after the rebase on `forgejo/main` 15324dc, printed `unchanged` for both files.
+
+**Slug mix-up: false alarm.** The report came from a lookup window that ran past the record into the next one. `sha256:6694dc39…` has never had an `epstein_exposed` extraction in any backup. `sha256:7c613764…`'s slug is the Exposed row filed under its own name: Exposed has two rows here, one per spelling. No data or merge bug, so no code change.
+
+**Waiting on a maintainer.** `privacy_scan.py tree` reports 4 withheld-name findings for 3 of the newly surfaced hashed records: `sha256:ae783002…` (2), `sha256:e387bbe4…` and `sha256:e6bbd9d8…`. Their names already appear in plain text in older tracked files, as misspellings or variant spellings of public entities. Clearing them takes a human decision (allowlist entries, or another resolution), so this branch does not touch them. Every other `just check` step passes. CI skips this check because it has no local names file.
