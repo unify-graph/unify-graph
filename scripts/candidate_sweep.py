@@ -86,7 +86,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 KB = REPO / ".kb"
 OUT = KB / "candidates.cue"
 # One canonical names file for every worktree (ticket 40); .kb links to it.
-STATE = pathlib.Path(os.environ.get("UNIFY_STATE_DIR") or "/mnt/s/repos/state/unify-graph")
+STATE = pathlib.Path(os.environ.get("UNIFY_STATE_DIR") or pathlib.Path.home() / ".local/state/unify-graph")
 LOCAL = STATE / "candidates.local.cue"
 KB_LOCAL = KB / "candidates.local.cue"
 CACHE = REPO / ".cache"

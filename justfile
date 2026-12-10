@@ -141,25 +141,25 @@ exposed *ARGS:
     python3 -I scripts/epstein_exposed_sweep.py {{ARGS}}
 
 # Local names file (ticket 40, docs/agents/local-names-file.md): one canonical copy
-# at $UNIFY_STATE_DIR/candidates.local.cue (default /mnt/s/repos/state/unify-graph),
+# at $UNIFY_STATE_DIR/candidates.local.cue (default a private directory outside the repo/),
 # linked into each worktree's .kb. Prints paths only, never contents.
 # Link .kb/candidates.local.cue to the canonical file (run once per worktree)
 names-link:
     #!/usr/bin/env bash
     set -euo pipefail
-    state="${UNIFY_STATE_DIR:-/mnt/s/repos/state/unify-graph}"
+    state="${UNIFY_STATE_DIR:-$HOME/.local/state/unify-graph}"
     canon="$state/candidates.local.cue"
     link="{{justfile_directory()}}/.kb/candidates.local.cue"
     ts=$(date -u +%Y%m%dT%H%M%SZ)
     if [ -f "$link" ] && [ ! -L "$link" ]; then
         if [ ! -e "$canon" ]; then
-            mkdir -p "$state"
+            mkdir -p "$state" && chmod 700 "$state"
             mv "$link" "$canon"
             echo "names-link: no canonical file yet; adopted this worktree's copy as $canon"
         elif cmp -s "$link" "$canon"; then
             rm "$link"
         else
-            mkdir -p "$state/names-backups"
+            mkdir -p "$state/names-backups" && chmod 700 "$state" "$state/names-backups"
             bak="$state/names-backups/candidates.local.$ts-worktree.cue"
             mv "$link" "$bak"
             echo "names-link: this worktree's copy differed from $canon; moved it to $bak"
@@ -177,10 +177,10 @@ names-link:
 names-backup:
     #!/usr/bin/env bash
     set -euo pipefail
-    state="${UNIFY_STATE_DIR:-/mnt/s/repos/state/unify-graph}"
+    state="${UNIFY_STATE_DIR:-$HOME/.local/state/unify-graph}"
     canon="$state/candidates.local.cue"
     [ -f "$canon" ] || { echo "names-backup: $canon not found" >&2; exit 1; }
-    mkdir -p "$state/names-backups"
+    mkdir -p "$state/names-backups" && chmod 700 "$state" "$state/names-backups"
     bak="$state/names-backups/candidates.local.$(date -u +%Y%m%dT%H%M%SZ).cue"
     cp -p "$canon" "$bak"
     echo "names-backup: $bak"
