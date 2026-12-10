@@ -1,7 +1,7 @@
 # 71 — Complete the site Dataset markup
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -19,3 +19,7 @@ The site's Schema.org `Dataset` JSON-LD (site/index.html) is what Google Dataset
 - The markup lists every published file and carries version, dateModified, license and the release link
 - A test fails if a published file is missing from the markup
 - `just check` passes
+
+## Comments
+
+**2026-12-10:** Done. `scripts/dataset_markup.py` owns the `distribution`, `version`, `dateModified`, `license`, `creator` (project identity only) and `isAccessibleForFree` fields of the Dataset JSON-LD in `site/index.html`. `distribution` has one `DataDownload` per file in the built `site/data/` (14 files; media type from the extension, an unknown extension is an error) plus the release zip as a `DataDownload` on GitHub Releases. Version and date come from new `version` / `date-released` lines in `CITATION.cff`, not the build clock, so rebuilding leaves `site/index.html` unchanged. `just dataset-markup` (in `just check` and Forgejo CI, after the build) fails when a built file is missing from the markup, a listed file was not built, or an owned field is stale; `--fix` regenerates them. `just dataset-markup-test` covers these cases on synthetic input, plus JSON parsing and required fields. The deploy workflows now also run `ftm_export.py`, so every listed file is deployed. docs/PUBLICATION.md describes the check, the release step and how to run Google's Rich Results Test by hand. Tested: `just build`, then `just check`.

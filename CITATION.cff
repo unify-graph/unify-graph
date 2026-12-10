@@ -6,6 +6,10 @@ authors:
   - name: "unify-graph"
     website: "https://github.com/unify-graph/unify-graph"
 license: CC-BY-4.0
+# Release label and date of the latest data release (tag data-<version>).
+# scripts/dataset_markup.py copies both into the site's Dataset markup.
+version: "2026.12.10"
+date-released: 2026-12-10
 url: "https://unify-graph.github.io/unify-graph/"
 repository-code: "https://github.com/unify-graph/unify-graph"
 keywords:
