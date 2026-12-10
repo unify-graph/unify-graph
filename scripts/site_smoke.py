@@ -21,9 +21,13 @@ import threading
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 
 
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
 def serve(root):
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root))
-    handler.log_message = lambda *a, **k: None
+    handler = functools.partial(Quiet, directory=str(root))
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv
@@ -78,6 +82,17 @@ def _run(sync_playwright, srv) -> int:
         }""")
         bad = [x for x in picked if x.startswith("ERROR")]
         errors += bad
+        # A foundation with an IRS EIN shows its 990 panel (tickets 67, 85).
+        ein = page.evaluate("""() => {
+            const f = graphData.nodes.find(n => (n.types || []).includes('Foundation')
+                && ((entitiesData[n.id] || {}).external_ids || {}).ein);
+            if (!f) return 'no foundation with an EIN';
+            selectNode(f);
+            return [...document.querySelectorAll('.inspector-section h3')]
+                .some(h => h.textContent.includes('Form 990')) ? '' : f.id + ': no Form 990 panel';
+        }""")
+        if ein:
+            errors.append(ein)
         page.goto(f"{base}/compare.html")
         page.wait_for_timeout(2000)
         browser.close()
