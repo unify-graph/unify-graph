@@ -17,6 +17,7 @@ entities: {
 
 	jp_morgan: {
 		name: "JP Morgan Chase"
+		aliases: ["JPMorgan Chase", "J.P. Morgan Chase"]
 		"@type": {Organization: true, FinancialInstitution: true}
 		cluster: "banking"
 		mention_count: 1000
