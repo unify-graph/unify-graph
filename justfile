@@ -133,6 +133,10 @@ privacy-staged:
 cache-test:
     cd scripts && {{mx}} python3 -m unittest test_cache
 
+# SEC sweep --offline with a cache that misses names (ticket 54); synthetic data, no network
+sec-test:
+    cd scripts && {{mx}} python3 -m unittest test_sec_edgar
+
 # Move this worktree's .cache/ into the shared root $UNIFY_CACHE_DIR (default
 # ~/.cache/unify-graph, mode 700) and link .cache to it. Idempotent; byte-identical
 # duplicates are dropped, differing files kept under conflicts/. Prints paths only.
@@ -147,8 +151,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, cache-test, privacy-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test cache-test privacy-test upstream-check privacy-check check-sources check-sources-test check-mirror
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, cache-test, sec-test, privacy-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror
+check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test cache-test sec-test privacy-test upstream-check privacy-check check-sources check-sources-test check-mirror
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged
