@@ -52,7 +52,9 @@
 //
 // The salt (64 lowercase hex chars, from 32 random bytes, e.g.
 // `python3 -c 'import secrets; print(secrets.token_hex(32))'`), the names,
-// plain values and counts live in the gitignored .kb/candidates.local.cue:
+// plain values and counts live in the gitignored .kb/candidates.local.cue, a
+// link to the one canonical copy outside the repo (`just names-link`; see
+// docs/agents/local-names-file.md):
 //
 //   package kb
 //   _candidatesLocal: {

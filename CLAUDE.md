@@ -24,6 +24,10 @@ External sources are registered in `.kb/sources.cue` (typed; `just kb-vet`) and 
 
 **Before proposing or starting work**, check `docs/tasks/*/issues/` for an existing ticket and its `Status:` line on `forgejo/main` (run `git fetch forgejo` first; `just claims` lists tickets in progress). Then run `just claim NN` before any work; if it refuses, someone else has it. Tickets are local markdown, one directory per feature and one file per ticket. See `docs/agents/issue-tracker.md`.
 
+### Local names file
+
+`.kb/candidates.local.cue` is a link to one canonical copy outside the repo: run `just names-link` once per worktree. See `docs/agents/local-names-file.md`.
+
 ### Triage labels
 
 Default five roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), recorded as a `Status:` line. See `docs/agents/triage-labels.md`.
