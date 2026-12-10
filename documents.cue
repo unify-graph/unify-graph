@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Document registry — evidence items cited in the visualization.
 //
 // Every entity's `evidence` field references document IDs.

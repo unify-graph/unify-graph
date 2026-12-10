@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Cluster taxonomy — structured metadata for manual cluster assignments.
 // Follows SKOS (Simple Knowledge Organization System) concepts:
 //   skos:ConceptScheme, skos:prefLabel, skos:definition, skos:broader

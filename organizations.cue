@@ -1,5 +1,6 @@
+// HAND-CURATED: first written by scripts/generate_cue.py from DugganUSA API discovery (2026-02);
+// edited by hand since, so don't re-run generate_cue.py over it.
 // Organizations — companies, shell companies, foundations, law firms.
-// Generated from DugganUSA API discovery (24 entities).
 package creeps
 
 entities: {
