@@ -38,8 +38,11 @@ when Epstein Exposed puts the person in a public-figure category
 rhowardstone has no victim/minor tag; or when a reviewer set
 `public_basis: "human_verified"` on the record. Everyone else is committed
 only by key_hash: no name, leads or counts, and every extraction value
-hashed. Names, plain values and counts live in the gitignored
-.kb/candidates.local.cue. Logs print counts only.
+hashed. Names, plain values and counts live in the canonical local names
+file outside the repo, $UNIFY_STATE_DIR/candidates.local.cue (ticket 40,
+docs/agents/local-names-file.md); .kb/candidates.local.cue is a gitignored
+symlink to it (`just names-link`). Each write backs up the previous copy.
+Logs print counts only.
 
 Merge rules: promoted records and human nominations keep their status (the
 sweep fills extractions, leads and counts on human nominations only);
@@ -61,6 +64,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import re
 import secrets
@@ -81,7 +85,10 @@ import epstein_exposed_sweep as exposed  # noqa: E402
 REPO = pathlib.Path(__file__).resolve().parent.parent
 KB = REPO / ".kb"
 OUT = KB / "candidates.cue"
-LOCAL = KB / "candidates.local.cue"
+# One canonical names file for every worktree (ticket 40); .kb links to it.
+STATE = pathlib.Path(os.environ.get("UNIFY_STATE_DIR") or pathlib.Path.home() / ".local/state/unify-graph")
+LOCAL = STATE / "candidates.local.cue"
+KB_LOCAL = KB / "candidates.local.cue"
 CACHE = REPO / ".cache"
 RHS_CACHE = CACHE / "rhowardstone"
 
@@ -308,6 +315,9 @@ LOCAL_RE = re.compile(r"^_candidatesLocal: (\{.*\})\s*$", re.S | re.M)
 
 
 def load_local():
+    if (KB_LOCAL.exists() or KB_LOCAL.is_symlink()) and KB_LOCAL.resolve() != LOCAL.resolve():
+        sys.exit(f"ERROR: {KB_LOCAL} is not a link to the canonical {LOCAL}; "
+                 "run `just names-link` (docs/agents/local-names-file.md)")
     if not LOCAL.exists():
         return {"salt": "", "protected": {}, "hashed": {}}
     m = LOCAL_RE.search(LOCAL.read_text())
@@ -326,6 +336,12 @@ def write_local(local):
             "package kb\n\n_candidatesLocal: "
             + json.dumps(local, indent="\t", sort_keys=True, ensure_ascii=False) + "\n")
     if not LOCAL.exists() or LOCAL.read_text() != text:
+        if LOCAL.exists():
+            bak = STATE / "names-backups" / datetime.now(timezone.utc).strftime(
+                "candidates.local.%Y%m%dT%H%M%S.%fZ.cue")
+            bak.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(LOCAL, bak)
+        LOCAL.parent.mkdir(parents=True, exist_ok=True)
         LOCAL.write_text(text)
         return True
     return False
@@ -828,7 +844,7 @@ def main():
     existing = load_existing()
     local = load_local()
     if any(r.get("key_hash") for r in existing.values()) and not local["salt"]:
-        sys.exit(f"ERROR: candidates.cue has hashed records but {LOCAL.relative_to(REPO)} "
+        sys.exit(f"ERROR: candidates.cue has hashed records but {LOCAL} "
                  "(salt) is missing. Restore it; a new salt would duplicate every hashed record.")
     if not local["salt"]:
         local["salt"] = secrets.token_hex(32)
@@ -886,7 +902,7 @@ def main():
         return
     wrote_local = write_local(local)
     changed = write(records)
-    print(f"{LOCAL.relative_to(REPO)}: {'written' if wrote_local else 'unchanged'}", file=sys.stderr)
+    print(f"{LOCAL}: {'written' if wrote_local else 'unchanged'}", file=sys.stderr)
     print(f"{OUT.relative_to(REPO)}: {'written' if changed else 'unchanged'}", file=sys.stderr)
 
 
