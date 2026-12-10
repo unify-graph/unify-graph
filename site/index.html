@@ -580,6 +580,11 @@ async function loadData() {
   }
 }
 
+// Corpus mention counts come from a search index that reports at most 1,000
+// hits per query, so exactly 1000 means "1,000 or more".
+const MENTION_CAP = 1000;
+function fmtMentions(n) { n = n || 0; return n === MENTION_CAP ? '1,000+' : n.toLocaleString(); }
+
 // Minimal HTML escaping for dynamic text
 function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
@@ -739,7 +744,7 @@ function renderGraph() {
       .style('left', (e.pageX + 12) + 'px').style('top', (e.pageY - 12) + 'px')
       .html(`<strong>${esc(d.name)}</strong> [${esc(d.cluster)}]<br>
         ${d.connection_count} out / ${d.inbound_count} in / ${d.gap_count} gaps
-        ${d.mention_count > 0 ? '<br>' + d.mention_count + ' corpus mentions' : ''}
+        ${d.mention_count > 0 ? '<br>' + fmtMentions(d.mention_count) + ' corpus mentions' : ''}
         ${isUndoc(d) ? '<br><em>No registered document yet</em>' : ''}`);
   }
   function hideTooltip() { tooltip.style('display', 'none'); }
@@ -928,7 +933,7 @@ function selectNode(d) {
       <div class="field"><span class="field-label">Types</span><span class="field-value">${d.types.map(t => `<span class="badge badge-type">${esc(t)}</span>`).join('')}</span></div>
       ${d.role ? `<div class="field"><span class="field-label">Role</span><span class="field-value">${esc(d.role)}</span></div>` : ''}
       ${d.notes ? `<div class="field"><span class="field-label">Notes</span><span class="field-value">${esc(d.notes)}</span></div>` : ''}
-      <div class="field"><span class="field-label">Corpus mentions</span><span class="field-value">${d.mention_count || 0}</span></div>
+      <div class="field"><span class="field-label">Corpus mentions</span><span class="field-value">${fmtMentions(d.mention_count)}</span></div>
       <div class="field"><span class="field-label">Hops from Epstein</span><span class="field-value">${hopDist}</span></div>
       <div class="field"><span class="field-label">Reciprocity</span><span class="field-value">${Math.round(d.reciprocity_pct)}%</span></div>
       <div class="field"><span class="field-label">Bridges</span><span class="field-value">${d.bridge_count > 0 ? d.bridge_clusters.map(c => `<span class="badge badge-bridge">${c}</span>`).join('') : 'none'}</span></div>
@@ -1152,7 +1157,7 @@ function renderDashboard() {
       <h3>Top Investigative Leads — high mentions, zero evidence</h3>
       ${leads.map(l => `<span class="lead-card" onclick="switchToGraphAndSelect('${esc(l.id)}')">
         <span class="lead-name">${esc(l.name)}</span>
-        <span class="lead-stat">${l.mention_count.toLocaleString()} mentions</span>
+        <span class="lead-stat">${fmtMentions(l.mention_count)} mentions</span>
         <span class="lead-ratio">0 evidence</span>
       </span>`).join('')}
     </div>` : ''}
@@ -1196,7 +1201,7 @@ function renderDashboard() {
       <tr class="clickable ${undocRow(r.id)}" onclick="switchToGraphAndSelect('${esc(r.id)}')">
         <td><strong>${esc(r.name)}</strong>${isUndoc(r) ? ' <span class="undoc-swatch" title="No registered document yet"></span>' : ''}</td>
         <td><span class="badge badge-cluster cluster-${esc(r.cluster)}">${esc(r.cluster)}</span></td>
-        <td>${r.mention_count}</td>
+        <td>${fmtMentions(r.mention_count)}</td>
         <td>${r.total_degree}</td>
         <td>${r.gap_count}</td>
         <td>${r.bridge_count}</td>
@@ -1413,7 +1418,7 @@ function _renderScatter(container) {
       tip.style('display', 'block')
         .style('left', (e.offsetX + 14) + 'px').style('top', (e.offsetY - 14) + 'px')
         .html(`<strong>${esc(d.name)}</strong> [${d.cluster}]<br>
-          ${d.mention_count} corpus mentions<br>
+          ${fmtMentions(d.mention_count)} corpus mentions<br>
           ${d.evidence_count} evidence citations<br>
           ${d.total_degree} connections / ${d.gap_count} gaps
           ${isUndoc(d) ? '<br><em>No registered document yet</em>' : ''}`);
@@ -2065,7 +2070,7 @@ function _renderRadial(container) {
         .html(`<strong>${esc(d.name)}</strong> [${esc(d.cluster)}]<br>
           Hop ${d.wave} from Epstein<br>
           ${d.connection_count} out / ${d.inbound_count} in / ${d.gap_count} gaps
-          ${d.mention_count > 0 ? '<br>' + d.mention_count + ' corpus mentions' : ''}
+          ${d.mention_count > 0 ? '<br>' + fmtMentions(d.mention_count) + ' corpus mentions' : ''}
           ${isUndoc(d) ? '<br><em>No registered document yet</em>' : ''}`);
     })
     .on('mouseout', () => {

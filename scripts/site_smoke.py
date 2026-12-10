@@ -73,7 +73,7 @@ def _run(sync_playwright, srv) -> int:
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: m.type == "error" and errors.append(f"console: {m.text}"))
         page.goto(f"{base}/index.html")
-        page.wait_for_function("typeof graphData !== 'undefined' && graphData && graphData.nodes", timeout=30000)
+        page.wait_for_function("typeof graphData !== 'undefined' && graphData && graphData.nodes && window._graphNode", timeout=30000)
         picked = page.evaluate("""() => {
             const seen = {}, out = [];
             for (const n of graphData.nodes) {
@@ -115,14 +115,14 @@ def _run(sync_playwright, srv) -> int:
         # A linked view and a linked entity open as linked.
         eid = picked[0].split(":", 1)[1] if picked and not picked[0].startswith("ERROR") else ""
         page.goto(f"{base}/index.html#view=timeline")
-        page.wait_for_function("typeof graphData !== 'undefined' && graphData && graphData.nodes", timeout=30000)
+        page.wait_for_function("typeof graphData !== 'undefined' && graphData && graphData.nodes && window._graphNode", timeout=30000)
         page.wait_for_timeout(700)
         if page.evaluate("currentView") != "timeline":
             errors.append("link to #view=timeline did not open the timeline")
         if eid:
             page.goto(f"{base}/compare.html")
             page.goto(f"{base}/index.html#entity={eid}")
-            page.wait_for_function("typeof graphData !== 'undefined' && graphData && graphData.nodes", timeout=30000)
+            page.wait_for_function("typeof graphData !== 'undefined' && graphData && graphData.nodes && window._graphNode", timeout=30000)
             page.wait_for_timeout(700)
             if page.evaluate("selectedNode && selectedNode.id") != eid:
                 errors.append(f"link to #entity={eid} did not select it")
