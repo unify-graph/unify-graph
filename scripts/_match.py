@@ -86,7 +86,7 @@ def normalize(name: str) -> str:
     "Dr. José  O'Neil-Smith" -> "jose oneil smith". Honorifics are dropped
     only if at least two tokens remain.
     """
-    s = _ascii(name).lower()
+    s = (name if name.isascii() else _ascii(name)).lower()
     s = s.replace("'", "").replace("’", "")
     s = re.sub(r"[^a-z0-9]+", " ", s)
     toks = s.split()
@@ -105,6 +105,42 @@ def _suffixes(key: str) -> set:
 def fuzzable(key: str) -> bool:
     """At least two tokens: one-token names never match fuzzily."""
     return len(key.split()) >= 2
+
+
+# ── full names in document text (ADR-011) ────────────────────────
+
+_POSSESSIVE = re.compile(r"(?<=\w)['’]s\b")
+
+
+def _strip_line_no(ln: str) -> str:
+    """Same result as re.sub(r"\\s+\\d{1,2}\\s*$", "", ln), in linear time
+    (that regex is quadratic on long whitespace runs, common in OCR text)."""
+    s = ln.rstrip()
+    k = len(s)
+    d = 0
+    while d < 3 and d < k and s[k - 1 - d].isdecimal():
+        d += 1
+    if d in (1, 2) and k - d - 1 >= 0 and s[k - d - 1].isspace():
+        return s[:k - d].rstrip()
+    return ln
+
+
+def doc_tokens(text: str) -> List[str]:
+    """A document's text as one normalised token stream: line breaks joined,
+    transcript line numbers at line ends and possessive 's removed. Every
+    document source of candidate_sweep.py searches this form."""
+    text = "\n".join(_strip_line_no(ln) for ln in text.splitlines())
+    return normalize(_POSSESSIVE.sub("", text)).split()
+
+
+def name_at(doc: List[str], i: int, name: List[str]) -> bool:
+    """`name` (normalised tokens) occurs in `doc` at position i. "John Smith
+    Jr." is not "John Smith": a following generational suffix is a miss."""
+    n = len(name)
+    if doc[i:i + n] != name:
+        return False
+    nxt = doc[i + n] if i + n < len(doc) else ""
+    return not (nxt in SUFFIXES and name[-1] not in SUFFIXES)
 
 
 # ── reconcile agreement check (moved from reconcile_common) ──────
