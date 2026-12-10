@@ -162,7 +162,7 @@ td:last-child { font-weight: 600; }
   <span class="highlight-text">"Here's what we DON'T know"</span>
 </div>
 
-<p>164 hand-curated entities modeled in <a href="https://cuelang.org">CUE</a> — a configuration language designed for infrastructure-as-code. The CUE compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something <em>doesn't</em> satisfy the schema, that's not a bug — it's a lead.</p>
+<p>164 curated entities modeled in <a href="https://cuelang.org">CUE</a> — a configuration language designed for infrastructure-as-code. The CUE compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something <em>doesn't</em> satisfy the schema, that's not a bug — it's a lead.</p>
 
 <div class="lead-grid">
   <div class="lead-card">
@@ -173,7 +173,7 @@ td:last-child { font-weight: 600; }
   <div class="lead-card">
     <div class="lead-title">Empty Evidence Map</div>
     <div class="lead-desc">Entity exists in the graph but has zero document citations.</div>
-    <div class="lead-example">→ Most entities were added from structural relationships before evidence was linked. The gap is the work queue.</div>
+    <div class="lead-example">→ Every entity now has at least one citation, so this gap is empty. A citation still has to resolve to a registered document to count.</div>
   </div>
   <div class="lead-card">
     <div class="lead-title">Type Inconsistency</div>
@@ -256,7 +256,7 @@ td:last-child { font-weight: 600; }
       <td>14,674</td>
       <td>51k+</td>
       <td>~20k pg + DOJ + FBI</td>
-      <td class="col-ug">Consumes DugganUSA API</td>
+      <td class="col-ug">Registers documents by ID (DOJ EFTA, House Oversight, court dockets); no full text</td>
     </tr>
     <tr>
       <td>Entities</td>
@@ -278,7 +278,7 @@ td:last-child { font-weight: 600; }
       <td>OWL autonomous</td>
       <td>NLP pipeline</td>
       <td>OCR text</td>
-      <td class="col-ug">Human-authored CUE</td>
+      <td class="col-ug">Candidate feeds + two-source corroboration + human review, into CUE</td>
     </tr>
     <tr>
       <td>Analysis</td>
@@ -342,7 +342,7 @@ td:last-child { font-weight: 600; }
 <h2>Complementary, Not Competing</h2>
 
 <div class="complement">
-  <p style="margin-bottom:16px">This project already consumes DugganUSA's API to get corpus mention counts. Layer 4 sits on top of layers 1-3:</p>
+  <p style="margin-bottom:16px">This project consumes DugganUSA's API for corpus mention counts and for document citations (EFTA IDs). Layer 4 sits on top of layers 1-3:</p>
   <div class="complement-flow">
     <div class="complement-box">
       <div class="box-name">FULL_EPSTEIN_INDEX</div>
@@ -384,7 +384,7 @@ td:last-child { font-weight: 600; }
   <tbody>
     <tr><td>Documentation</td><td><strong>164/164 entities are documented</strong>: at least one evidence citation resolves to a registered document. That is not review: 282 of the 484 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The rest is the work queue, not a discovery about the network.</td></tr>
     <tr><td>Fragility</td><td>Most cross-cluster relationships depend on a single bridge entity. Discredit that person and the connection between those worlds disappears from the public record. <em>This is a genuine structural finding</em> — the graph looks dense but is actually hub-and-spoke.</td></tr>
-    <tr><td>Directionality bias</td><td>Almost all connections are one-way — the model reflects who investigators connected to whom, not mutual relationships. The graph shows the investigation's perspective, not the network's actual topology.</td></tr>
+    <tr><td>Directionality bias</td><td>109 of the 619 connections are one-way: one entity's record names the other, but not the reverse. That reflects how the records were written, not a one-way relationship. The graph shows the investigation's perspective, not the network's actual topology.</td></tr>
     <tr><td>Reachability</td><td>Everyone is within 2 hops of Epstein. This is a mathematical consequence of hub-and-spoke structure, not an investigative finding — it would be true of any network built around a central figure.</td></tr>
     <tr><td>Cluster validation</td><td>NetworkX greedy-modularity detection found 14 communities vs. 19 manual clusters. 98/164 entities mismatch. Community 0 alone spans 53 entities across 14 clusters, and no one cluster holds more than 10 of them. <em>This validates the model's usefulness</em> — the disagreements identify cross-domain operators and potential misclassifications.</td></tr>
   </tbody>
@@ -392,7 +392,7 @@ td:last-child { font-weight: 600; }
 
 <p style="margin-top:32px;color:#888;font-size:11px">
   Built with <a href="https://cuelang.org">CUE</a>, <a href="https://networkx.org">NetworkX</a>, and <a href="https://d3js.org">D3.js</a>.
-  Data from <a href="https://analytics.dugganusa.com/epstein/">DugganUSA</a>, <a href="https://www.wikidata.org">Wikidata</a>, DOJ EFTA Release, and public reporting.
+  Documents from the DOJ EFTA release, House Oversight, Senate Finance, court records and FAA/SEC records. Citations found via <a href="https://analytics.dugganusa.com/epstein/">DugganUSA</a>. IDs from <a href="https://epsteinexposed.com">Epstein Exposed</a>, <a href="https://www.wikidata.org">Wikidata</a>, <a href="https://littlesis.org">LittleSis</a>, <a href="https://www.opensanctions.org">OpenSanctions</a> and <a href="https://github.com/rhowardstone/Epstein-research-data">Epstein-research-data</a>. Graph data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
   <a href="https://github.com/unify-graph/unify-graph">Source on GitHub</a>.
 </p>
 

@@ -218,24 +218,39 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
     Type inconsistencies = logical gaps. All analysis is pre-computed at export time — the browser renders static JSON.
     <br><br>
     <strong style="color:#e8e8f0">Current state:</strong> <span data-count="entities">164</span> entities, <span data-count="connections">619</span> connections.
+    A connection is listed by one entity; <span data-count="one_way">109</span> of the <span data-count="connections">619</span> connections are one-way (the other entity lists none back).
     <span data-count="documented">164</span>/<span data-count="entities">164</span> entities are <em>documented</em>: at least one of their evidence citations resolves to a registered document.
     <em>Cited</em> is weaker: an entity can cite a document ID that isn't registered, and that doesn't count.
     Documented isn't <em>reviewed</em> either: <span data-count="duggan_docs">282</span> of the <span data-count="documents">484</span> registered documents
     are stubs generated from DugganUSA citations, which nobody here has read yet.
     Undocumented entities stay in the graph, drawn dashed and faded; the <strong style="color:#e8e8f0">Show undocumented</strong> switch in the header hides them in every view.
+    It is inactive while every entity is documented. Counts and analysis always use the full graph.
     The structural analysis is more revealing: most cross-cluster relationships depend on a single bridge entity.
     Discredit that person and the connection between those worlds disappears from the public record.
     <br><br>
+    <strong style="color:#e8e8f0">How entities enter:</strong> names come from candidate feeds and are kept outside the published graph until reviewed.
+    A candidate is promoted only with two independent extractions (another feed, a DugganUSA search, the text of a registered document, or an OCR of the DOJ release),
+    at least one connection to an existing entity, and a person's approval. Victims who have not publicly identified themselves, minors,
+    redacted names and contact-book-only names are never promoted. Candidate names are committed only as hashes unless the person is a public figure.
+    <br><br>
     <strong style="color:#e8e8f0">Reading the graph:</strong> Node size = degree. Dashed, faded node = undocumented (no registered document yet).
-    Red/orange rings = gap severity. Solid lines = bidirectional. Dashed = one-way claims.
+    Red/orange rings = gap severity. Solid lines = both entities list the connection. Dashed = one-way.
     Toggle buttons switch between manual <strong style="color:#e8e8f0">Clusters</strong> (<span data-count="clusters">19</span> curated),
     algorithmic <strong style="color:#e8e8f0">Communities</strong> (<span data-count="communities">14</span> from NetworkX — stroke shows cluster for comparison),
     and <strong style="color:#e8e8f0">Bottleneck</strong> heatmap (composite risk score).
     <br><br>
-    <strong style="color:#e8e8f0">Sources:</strong> Person slugs from <a href="https://github.com/rhowardstone/Epstein-research-data">Epstein-research-data</a>
+    <strong style="color:#e8e8f0">Sources and licence:</strong> the graph is published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    It carries facts and identifiers, never a source's own text. Documents are DOJ EFTA files, House Oversight and Senate Finance releases,
+    court records via <a href="https://www.courtlistener.com/">CourtListener</a>, and FAA and SEC records.
+    Citations found via <a href="https://analytics.dugganusa.com/epstein/">DugganUSA</a> (EFTA IDs only).
+    IDs from <a href="https://epsteinexposed.com">Epstein Exposed</a>, <a href="https://www.wikidata.org/">Wikidata</a>,
+    <a href="https://littlesis.org">LittleSis</a>, <a href="https://www.opensanctions.org">OpenSanctions</a> and the Epstein Document Archive (epsteininvestigation.org).
+    Person slugs from <a href="https://github.com/rhowardstone/Epstein-research-data">Epstein-research-data</a>
     by Rye Howard-Stone, now CC BY-NC-SA 4.0. unify-graph reuses identifiers only, matched against v3.0.
+    Document hashes from <a href="https://github.com/rhowardstone/doj-rescan">doj-rescan</a> by Rye Howard-Stone.
+    Candidate corroboration uses DOJ OCR text from <a href="https://huggingface.co/datasets/kabasshouse/epstein-data">epstein-data</a> by kabasshouse (CC BY 4.0); only EFTA IDs are kept.
     <br><br>
-    <span style="color:#888">CUE files are the source of truth. <a href="https://cuelang.org">cuelang.org</a></span>
+    <span style="color:#888">CUE files are the source of truth. <a href="https://github.com/unify-graph/unify-graph">Source on GitHub</a> · <a href="https://cuelang.org">cuelang.org</a></span>
   </div>
   <nav>
     <button class="active" data-view="graph">Graph</button>
@@ -461,6 +476,7 @@ function renderDataCounts() {
   const counts = {
     entities: graphData.nodes.length,
     connections: graphData.links.length,
+    one_way: reportData.summary?.unidirectional_connections,
     clusters: Object.keys(reportData.coverage?.clusters || {}).length,
     communities: networkxData?.communities?.length,
     documented: graphData.nodes.filter(n => n.documented).length,
@@ -1151,7 +1167,7 @@ function renderGapScatter() {
 
   dashboard.innerHTML = `
     <h2 style="margin-bottom:4px;color:#f85149">Evidence Gaps — Corpus Presence vs. Citations</h2>
-    <p style="margin-bottom:4px;color:#888">X = mentions in 71k-doc DugganUSA corpus. Y = evidence citations (registered or not). Dot size = connection degree. ${undocNote()}</p>
+    <p style="margin-bottom:4px;color:#888">X = mentions in the DugganUSA search corpus. Y = evidence citations (registered or not). Dot size = connection degree. ${undocNote()}</p>
     <p style="margin-bottom:12px;color:#666;font-size:11px">
       <span style="color:#f85149;font-weight:600">${noEvidence}</span> below the line (no citations) vs.
       <span style="color:#4caf50;font-weight:600">${withEvidence}</span> above (cited).
@@ -2170,7 +2186,7 @@ function _renderEvidenceMap(container, activeDocs, activeEntities, docEntities, 
 
 function renderMap() {
   const dash = document.getElementById('dashboard');
-  dash.innerHTML = '<h2 style="margin-bottom:4px">Geographic Map</h2><p style="margin-bottom:12px">' + undocNote() + '</p><div id="map-container" style="width:100%;height:calc(100vh - 140px)"></div>';
+  dash.innerHTML = '<h2 style="margin-bottom:4px">Geographic Map</h2><p style="margin-bottom:12px">Entities with a recorded location (mostly properties), with their connections. ' + undocNote() + '</p><div id="map-container" style="width:100%;height:calc(100vh - 140px)"></div>';
 
   const container = document.getElementById('map-container');
   const width = container.clientWidth || 900;
@@ -2348,7 +2364,7 @@ function renderMap() {
 
 function renderTimeline() {
   const dash = document.getElementById('dashboard');
-  dash.innerHTML = '<h2 style="margin-bottom:4px">Network Timeline</h2><p style="margin-bottom:12px">' + undocNote() + '</p><div id="timeline-container" style="width:100%;height:calc(100vh - 140px);overflow-y:auto"></div>';
+  dash.innerHTML = '<h2 style="margin-bottom:4px">Network Timeline</h2><p style="margin-bottom:12px">Entities with first and last appearance dates, against key events in the case. ' + undocNote() + '</p><div id="timeline-container" style="width:100%;height:calc(100vh - 140px);overflow-y:auto"></div>';
 
   const container = document.getElementById('timeline-container');
   const width = container.clientWidth || 900;
