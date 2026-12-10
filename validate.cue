@@ -337,19 +337,9 @@ _clusterMembers: {
 }
 
 // Build per-entity cluster connection count
-_clusterConnCounts: {
-	for ename, e in entities {
-		(ename): len([
-			for conn, _ in e.connections
-			if _entityNames[conn] != _|_
-			if entities[conn].cluster == e.cluster {conn},
-		])
-	}
-}
-
 _clusterIsolated: [
 	for ename, e in entities
-	if _clusterConnCounts[ename] == 0
+	if _clusterNeighborCounts[ename] == 0
 	if len([for m, _ in _clusterMembers[e.cluster] {m}]) > 1 {
 		entity:      ename
 		entity_name: e.name

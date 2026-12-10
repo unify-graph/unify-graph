@@ -51,17 +51,17 @@ Most network analyses start with raw data and compute metrics at query time or i
 *.cue files  →  cue vet  →  cue export  →  JSON  →  static D3 site
 ```
 
-**164 curated entities vs. graphs of extracted names many times larger** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a registered document, every gap is classified and ranked. Both are useful. This is the depth side.
+**164 curated entities vs. graphs of extracted names many times larger** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every evidence citation resolves to a registered document, every gap is classified and ranked. Both are useful. This is the depth side.
 
 ## What the model shows
 
-- **Fragility** — 51 cluster pairs depend on a single bridge entity. The graph looks dense but is actually hub-and-spoke. Example: Virginia Giuffre is the only link between the victim cluster and three others (core, allegations, legal). If her testimony is discredited, those connections disappear from the public record. See the [sole connectors view](https://unify-graph.github.io/unify-graph/) and [structural analysis](https://unify-graph.github.io/unify-graph/) for the full SPOF breakdown.
+- **Sole connectors** — 50 cluster pairs depend on a single entity for their direct link. The graph is hub-and-spoke: the central entity is linked to almost every other entity, so nearly every pair of clusters is also connected through it. A sole connector marks where a second direct link may be missing from the data, not a point whose removal splits the graph. See the [sole connectors view](https://unify-graph.github.io/unify-graph/#view=bridges) and the [structural analysis](https://unify-graph.github.io/unify-graph/#view=structural).
 - **Work queue** — 164/164 entities are documented: at least one evidence citation resolves to a registered document (ADR-007). Cited is weaker: a citation to a document ID that isn't registered doesn't count. Documented isn't reviewed either: 282 of the 577 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows entities with many corpus mentions and few citations, the best candidates for document linking.
 - **Perspective bias** — 111 of the 621 connections are one-way. A one-way connection records that one entity's file names the other, not that the relationship runs in one direction. The graph is the investigation's view, not the network's actual topology.
 
 ## Graph analysis: infrastructure patterns adapted
 
-The analysis layer adapts patterns from infrastructure dependency analysis (fan-in, cascade failure, SPOF detection) to investigative network modeling:
+The analysis layer adapts patterns from infrastructure dependency analysis (fan-in, cascade failure, single points of failure) to investigative network modeling:
 
 | Infrastructure Pattern | Investigation Adaptation |
 |----------------------|--------------------------|
@@ -75,12 +75,12 @@ Key difference: infrastructure graphs are directed acyclic (`depends_on`). Socia
 
 Ten views, all rendering pre-computed JSON:
 
-1. **Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, external IDs, investigative leads and a live DugganUSA search. Three color modes: manual clusters, algorithmic communities (greedy modularity), bottleneck heatmap. Domain filters (legal, financial, political, core).
+1. **Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, external IDs, investigative leads and a live DugganUSA search. Three color modes: manual clusters, algorithmic communities (greedy modularity), betweenness with the hub removed. Domain filters (legal, financial, political, core).
 2. **Gap Dashboard** — sortable table of all entities with gap category filters
 3. **Sole Connectors** — entities that are the only one in their cluster with a recorded direct link to another cluster
 4. **Evidence Gaps** — corpus mentions vs. evidence citations; high-mention entities with few citations are work prioritization targets
-5. **Cluster Map** — chord diagram of cross-cluster connection volume with SPOF highlighting
-6. **Structural** — clustering coefficient, power asymmetry, cluster density, bridge redundancy, cascading orphans, cluster affinity, bottleneck ranking, NetworkX structural signatures
+5. **Cluster Map** — chord diagram of cross-cluster connection volume with sole connectors highlighted
+6. **Structural** — clustering coefficient, cluster density, bridge redundancy, dependants, cluster affinity, betweenness ranking with the hub removed and rank ranges, NetworkX structural metrics
 7. **BFS Reach** — radial layout showing hop distance from Epstein. 95% of entities are 1 hop away; edges reveal which intermediaries connect the remaining 8
 8. **Evidence Map** — documents linked to the entities they support; click a document to see which entities lose evidence if it's discredited
 9. **Geo Map** — entities with a recorded location, with their connections
@@ -94,7 +94,7 @@ The header's **Show undocumented** switch hides undocumented entities in every v
 - **Dashed, faded node** = undocumented (no registered document yet)
 - **Node ring** = gap severity (red = 3+ gaps, orange = 1-2 gaps)
 - **Edge style** = solid (both entities list the connection) / dashed (one-way)
-- **Color mode toggle** = Clusters (manual), Communities (NetworkX greedy modularity), Bottleneck (heatmap by composite score)
+- **Color mode toggle** = Clusters (manual), Communities (NetworkX greedy modularity), Betweenness (heatmap, hub removed)
 
 ## How this compares
 
@@ -221,11 +221,11 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
 
 | Export | Contents |
 |--------|----------|
-| `graph` | D3-ready node-link format with gap flags, `documented`, bridge analysis, reciprocity |
+| `graph` | D3-ready node-link format with gap flags, `documented`, degree, bridge analysis |
 | `insights` | Top bridges, research priorities, multi-flag entities, cluster connectivity |
 | `analysis` | Hop distance (BFS), sole connectors, evidence chains |
 | `report` | Gap analysis — dangling connections and evidence, missing evidence, undocumented entities, orphans, one-way connections, type inconsistencies, cluster isolation, flow evidence gaps |
-| `networkx` | Betweenness, PageRank, eigenvector, community detection, k-core decomposition, structural signatures |
+| `networkx` | Betweenness (with and without the hub, with rank ranges), PageRank, eigenvector, community detection, k-core decomposition, structural metrics. All on the undirected graph |
 | `graph.toon` | TOON compact format — about 87% smaller than graph.json, for LLM context |
 | `entities.ftm.jsonl` | FollowTheMoney entities (people, companies, payments, documents) |
 | `graph.gexf` / `graph.graphml` | GEXF and GraphML for Gephi, Cytoscape and similar tools |

@@ -60,7 +60,12 @@ class Metrics(unittest.TestCase):
         self.assertEqual(core["s6"], 1)
 
     def test_pagerank_sums_to_one(self):
-        self.assertAlmostEqual(sum(analyze.compute_pagerank(self.d).values()), 1.0, places=6)
+        self.assertAlmostEqual(sum(analyze.compute_pagerank(self.u).values()), 1.0, places=6)
+
+    def test_pagerank_ignores_which_side_declared_a_link(self):
+        _, a = analyze.build_graphs(self.nodes, [{"source": "h", "target": "s1"}, {"source": "s1", "target": "s2"}])
+        _, b = analyze.build_graphs(self.nodes, [{"source": "s1", "target": "h"}, {"source": "s2", "target": "s1"}])
+        self.assertEqual(analyze.compute_pagerank(a), analyze.compute_pagerank(b))
 
     def test_communities_are_deterministic_and_cover_every_node(self):
         a = analyze.detect_communities(self.u)
@@ -79,6 +84,35 @@ class Metrics(unittest.TestCase):
         self.assertEqual(info["largest_size"], 2)
 
 
+class HubRemoved(unittest.TestCase):
+    """Hub h; behind it a chain s1-s2-s3-s4 and a triangle s5-s6-s7."""
+
+    def setUp(self):
+        nodes, links = star(8, extra=[("s1", "s2"), ("s2", "s3"), ("s3", "s4"),
+                                      ("s5", "s6"), ("s6", "s7"), ("s5", "s7")])
+        _, self.u = analyze.build_graphs(nodes, links)
+
+    def test_hub_is_the_highest_degree_entity(self):
+        self.assertEqual(analyze.find_hub(self.u), "h")
+
+    def test_ranks_without_the_hub(self):
+        out = analyze.hub_removed_betweenness(self.u, "h", resamples=20)
+        self.assertNotIn("h", out)
+        self.assertEqual(out["s2"]["rank"], 1)          # middle of the chain
+        self.assertEqual(out["s2"]["rank"], out["s3"]["rank"])
+        self.assertEqual(out["s8"]["betweenness_no_hub"], 0)
+        for v in out.values():
+            self.assertLessEqual(v["rank_lo"], v["rank_hi"])
+
+    def test_same_seed_same_result(self):
+        a = analyze.hub_removed_betweenness(self.u, "h", resamples=20, seed=3)
+        b = analyze.hub_removed_betweenness(self.u, "h", resamples=20, seed=3)
+        self.assertEqual(a, b)
+
+    def test_competition_ranking(self):
+        self.assertEqual(analyze._ranks({"a": 3, "b": 3, "c": 1}), {"a": 1, "b": 1, "c": 3})
+
+
 class Signatures(unittest.TestCase):
     """The published signatures are measured values only (2026-12 sweep): no
     network type is scored and no metric carries an interpretation label."""
@@ -87,7 +121,7 @@ class Signatures(unittest.TestCase):
         nodes, links = star(8, extra=[("s1", "s2"), ("s2", "s3"), ("s1", "s3"), ("s4", "s5")])
         d, u = analyze.build_graphs(nodes, links)
         self.sig = analyze.compute_structural_signatures(
-            d, u, analyze.detect_communities(u),
+            u, analyze.detect_communities(u),
             analyze.compute_betweenness_centrality(u), analyze.compute_kcore(u))
 
     def test_no_pattern_scores_or_labels(self):
@@ -100,12 +134,16 @@ class Signatures(unittest.TestCase):
     def test_values_are_json_and_present(self):
         json.dumps(self.sig)
         for key in ("degree_distribution", "assortativity", "transitivity", "centralization",
-                    "broker_detection", "core_periphery", "reciprocity"):
+                    "broker_detection", "core_periphery"):
             self.assertIn(key, self.sig)
+
+    def test_no_direction_based_measures(self):
+        self.assertNotIn("reciprocity", self.sig)
+        self.assertNotIn("triad_census", self.sig)
 
     def test_small_graph_is_refused(self):
         d, u = analyze.build_graphs([{"id": "a"}, {"id": "b"}], [{"source": "a", "target": "b"}])
-        self.assertIn("error", analyze.compute_structural_signatures(d, u, [], {}, {}))
+        self.assertIn("error", analyze.compute_structural_signatures(u, [], {}, {}))
 
 
 class Toon(unittest.TestCase):

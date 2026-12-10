@@ -51,7 +51,7 @@ def main():
     lines.append("")
 
     # Entity table
-    fields = "id,name,cluster,types,out,in,gaps,evidence,mentions,community,betweenness,pagerank,coreness,wikidata"
+    fields = "id,name,cluster,types,degree,gaps,evidence,mentions,community,betweenness,pagerank,coreness,wikidata"
     lines.append(f"entities[{len(nodes)}]{{{fields}}}:")
     for n in sorted(nodes, key=lambda x: x["id"]):
         nx = nx_nodes.get(n["id"], {})
@@ -60,8 +60,7 @@ def main():
             escape(n["name"]),
             escape(n["cluster"]),
             "|".join(escape(t) for t in n.get("types", [])),
-            str(n.get("connection_count", 0)),
-            str(n.get("inbound_count", 0)),
+            str(n.get("degree", 0)),
             str(n.get("gap_count", 0)),
             "Y" if n.get("has_evidence") else "N",
             str(n.get("mention_count", 0)),
