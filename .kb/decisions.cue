@@ -253,4 +253,25 @@ _decisions: {
 		related: {"ADR-004": true, "ADR-006": true, "ADR-009": true, "ADR-010": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
 	}
+
+	d012: core.#Decision & {
+		id:      "ADR-012"
+		title:   "DugganUSA corroboration is not capped at 100"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "ADR-011 bounded the DugganUSA name search to the top 100 pending candidates by Exposed document count. After the first promotion review (ticket 18) only 163 of 1,930 candidates had the two independent extractions ADR-004 rule 2 requires; 1,569 had only an Epstein Exposed extraction. The maintainer asked whether the graph was being held small on purpose. ADR-004 had already removed ADR-002's ~140-150 ceiling, so the remaining limits are the 100-candidate DugganUSA bound and the review queue's 20 per batch."
+		decision: """
+			candidate_sweep.py may query DugganUSA for every pending candidate with an Exposed extraction (--duggan-top 0); the default stays 100. Everything else in ADR-011 stands: EFTA IDs only (ADR-010), one query per candidate, the gitignored cache, and a stop at the first rate-limit refusal so a later run resumes from the cache.
+			The graph has no size target. ADR-004's per-candidate gates (dedup, two independent extractions, a connection to an existing entity, human approval, the excluded classes) decide what enters. Review continues in batches of at most 20.
+			"""
+		rationale: "The bound was a cost guard, not a quality rule. Each DugganUSA hit is a DOJ EFTA ID, an independent primary record, and corroboration only makes a candidate eligible for human review; it never promotes anyone. Lifting it lets the 2-source rule work across the whole pool instead of only the most-mentioned names."
+		consequences: [
+			"Amends ADR-011's 'bounded to the top 100' clause; restates that ADR-004 removed ADR-002's ceiling",
+			"candidate_sweep.py gains --duggan-top N (0 = all)",
+			"A full run is about 1,700 queries; on a rate-limited key it completes over several runs from the cache",
+			"More candidates reach the review queue; batches stay at 20",
+		]
+		related: {"ADR-002": true, "ADR-004": true, "ADR-010": true, "ADR-011": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
 }
