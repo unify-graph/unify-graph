@@ -9,8 +9,10 @@ The README's table sits between the two marker lines below and is built only
 from the ticket files: number, title (the `# NN — Title` heading), Type,
 Status and Blocked by. READMEs without the markers are left alone.
 
-claim_ticket.py imports update_readme() so a claim or release commits the
-ticket and its refreshed table together, and main never goes stale.
+The table shows each ticket's Status on main only. Claims live on the
+forgejo `claims` branch (ticket 53) and are listed by `just claims`, not here,
+so the table is deterministic for a given main. claim_ticket.py `new` imports
+update_readme() to add the new stub's row to the working tree's table.
 """
 from __future__ import annotations
 

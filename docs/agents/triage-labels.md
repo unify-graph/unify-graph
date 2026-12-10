@@ -10,7 +10,7 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 | `ready-for-human`          | `ready-for-human`    | Requires human implementation            |
 | `wontfix`                  | `wontfix`            | Will not be actioned                     |
 
-Two workflow states sit outside the triage roles: `claimed` (someone is working on it; set only by `just claim NN`, see `issue-tracker.md`) and `done`.
+Two workflow states sit outside the triage roles: `claimed` (someone is working on it; since ticket 53 a claim lives on the `forgejo/claims` branch and is listed by `just claims`, not written to `Status:`; older tickets may still carry `Status: claimed` from before, see `issue-tracker.md`) and `done`.
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
 
