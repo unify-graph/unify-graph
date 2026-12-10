@@ -336,6 +336,7 @@ entities: {
 
 	wexner: {
 		name: "Les Wexner"
+		aliases: ["Leslie Wexner", "Leslie H. Wexner"]
 		"@type": {Person: true, FinancialEnabler: true}
 		cluster: "financial"
 		mention_count: 92
@@ -363,6 +364,7 @@ entities: {
 
 	robert_mueller: {
 		name: "Robert Mueller"
+		aliases: ["Robert S. Mueller", "Robert S. Mueller III"]
 		"@type": {Person: true, GovernmentOfficial: true}
 		cluster: "doj"
 		mention_count: 85
@@ -734,6 +736,7 @@ entities: {
 
 	bill_barr: {
 		name: "William Barr"
+		aliases: ["William P. Barr"]
 		"@type": {Person: true, GovernmentOfficial: true}
 		cluster: "doj"
 		mention_count: 1000
@@ -1043,6 +1046,7 @@ entities: {
 
 	kathryn_ruemmler: {
 		name: "Kathryn Ruemmler"
+		aliases: ["Kathy Ruemmler"]
 		"@type": {Person: true}
 		cluster: "legal"
 		mention_count: 38
@@ -1083,6 +1087,7 @@ entities: {
 
 	alberto_gonzales: {
 		name: "Alberto Gonzales"
+		aliases: ["Alberto R. Gonzales"]
 		"@type": {Person: true, GovernmentOfficial: true}
 		cluster: "doj"
 		mention_count: 110
