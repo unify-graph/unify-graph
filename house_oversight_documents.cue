@@ -27,8 +27,9 @@
 //     raw https://gist.githubusercontent.com/segyges/aff315da48c09c779f6a754a3b18c57b/raw/34a3b70ea23e87740403dee95d0de778c9f5d982/HOUSE_OVERSIGHT_009.csv
 //     retrieved 2026-12-09  sha256 001bf8d91b8e571f15f203a2005faedb8efddc7c3e23cbc0086ba6228b9d4f64
 // Items: 21 transcripts/report, 1 Bates item, 58 EFTA stubs (+1 registered elsewhere: mentions only), 12 estate load-file rows (KEEP).
-// Load-file rows: metadata (author, email parties, titles) names an entity; a human kept
-// each one. Only Bates IDs, dates, extensions and entity keys come from the load file.
+// Load-file rows: metadata (author, email parties, titles) names an entity, and the row
+// is listed in the script's hand-maintained KEEP set. Only Bates IDs, dates, extensions
+// and entity keys come from the load file.
 // mentions: exact name/alias matches (scripts/_match.py) plus each transcript's witness.
 package creeps
 

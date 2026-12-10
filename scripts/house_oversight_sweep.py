@@ -151,15 +151,15 @@ LOAD_FILE = {
     "raw_url": ("https://gist.githubusercontent.com/segyges/aff315da48c09c779f6a754a3b18c57b/raw/"
                 "34a3b70ea23e87740403dee95d0de778c9f5d982/HOUSE_OVERSIGHT_009.csv"),
     "sha256": "001bf8d91b8e571f15f203a2005faedb8efddc7c3e23cbc0086ba6228b9d4f64",
-    "cache": ".cache/oversight/HOUSE_OVERSIGHT_009.csv",
 }
+LOAD_FILE_CACHE = CACHE / LOAD_FILE["name"]
 
 # Load-file rows registered as documents: a human keeps each one (ticket 27).
 # Run with --load-file to print every matched row. Rows naming only Epstein
 # (the custodian of every row), template titles and news clippings are left out.
 # PROPOSED by the agent on 2026-12-09; the human confirms before merge.
 KEEP = {
-    "HOUSE_OVERSIGHT_010715": "a newsletter by Peggy Siegal (title names her; mentions only)",
+    "HOUSE_OVERSIGHT_010715": "a newsletter by Peggy Siegal (filename names her; mentions only)",
     "HOUSE_OVERSIGHT_012103": "a court filing concerning Virginia Giuffre (mentions only)",
     "HOUSE_OVERSIGHT_015650": "a filing in civil litigation naming Alan Dershowitz (mentions only)",
     "HOUSE_OVERSIGHT_019849": "a later newsletter by Peggy Siegal, draft copy (mentions only)",
@@ -310,12 +310,15 @@ def match_text(text, entities, name_toks, fuzzy=True):
 # Metadata columns matched against entity names. Custodian/Source is left out:
 # it is Epstein on every row. Party columns hold "Last, First" or
 # "Name <address>" values; title columns are free text and are never flipped.
-PARTY_COLUMNS = ["Author", "Email From", "Email To", "Email CC", "Email BCC"]
+EMAIL_PARTY_COLUMNS = {"Email From", "Email To", "Email CC", "Email BCC"}
+PARTY_COLUMNS = ["Author", *sorted(EMAIL_PARTY_COLUMNS)]
 TITLE_COLUMNS = ["Email Subject/Title", "Document Title", "Original Filename"]
 LOAD_FILE_COLUMNS = PARTY_COLUMNS + TITLE_COLUMNS
 ADDRESS = re.compile(r"<[^>]*>|\S+@\S+")
 LAST_FIRST = re.compile(r"^([^,]+),\s*([^,]+)$")
 LOAD_FILE_SOURCE = "House Oversight Committee, Epstein estate records (2025-11-12)"
+EMAIL_EXTENSIONS = {"msg", "eml"}
+MDY = re.compile(r"^(\d{2})/(\d{2})/(\d{4})$")
 
 
 @dataclass(frozen=True)
@@ -361,7 +364,7 @@ def read_load_file(path, sha256):
     path = Path(path)
     if not path.exists():
         sys.exit(f"load file {path} not found. Fetch {LOAD_FILE['raw_url']} into "
-                 f"{LOAD_FILE['cache']} (sha256 {sha256}).")
+                 f"{LOAD_FILE_CACHE.relative_to(REPO)} (sha256 {sha256}).")
     got = hashlib.sha256(path.read_bytes()).hexdigest()
     if got != sha256:
         sys.exit(f"load file {path}: sha256 {got} is not the pinned {sha256}")
@@ -369,11 +372,8 @@ def read_load_file(path, sha256):
         return list(csv.DictReader(f))
 
 
-EMAIL_EXTENSIONS = {"msg", "eml"}
-MDY = re.compile(r"^(\d{2})/(\d{2})/(\d{4})$")
-
-
 def iso_date(mdy):
+    """The load file's MM/DD/YYYY as YYYY-MM-DD; None when blank or malformed."""
     m = MDY.match(mdy.strip())
     return f"{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else None
 
@@ -397,9 +397,9 @@ def load_file_documents(rows, hits, keep, entities):
         d = d or iso_date(r.get("Date Created") or "")
         ents = by_row[bid]
         name = lambda e: entities[e]["name"]  # noqa: E731
-        party = sorted(e for e, c in ents.items() if c & set(PARTY_COLUMNS[1:]))
+        party = sorted(e for e, c in ents.items() if c & EMAIL_PARTY_COLUMNS)
         author = sorted(e for e, c in ents.items() if "Author" in c)
-        titled = sorted(e for e, c in ents.items() if not c & set(PARTY_COLUMNS))
+        titled = sorted(e for e, c in ents.items() if c.isdisjoint(PARTY_COLUMNS))
         roles = []
         if party:
             roles.append("with " + ", ".join(map(name, party)) + " as a party")
@@ -420,9 +420,33 @@ def load_file_documents(rows, hits, keep, entities):
             docs[bid]["date"] = d
         for e in party:
             evidence.setdefault(e, {})[bid] = "email"
-        for e in author:
+        for e in author:  # an author who is also an email party keeps "email"
             evidence.setdefault(e, {}).setdefault(bid, "documentary")
     return docs, evidence
+
+
+def apply_load_file(path, entities, docs, evidence, provenance):
+    """Add the KEEP rows' documents and citations; return every match for the
+    review printout. The CSV is read whenever KEEP is non-empty, so a run
+    without --load-file never drops kept rows."""
+    if not (KEEP or path):
+        return []
+    path = path or LOAD_FILE_CACHE
+    rows = read_load_file(path, LOAD_FILE["sha256"])
+    hits = match_load_rows(rows, entities)
+    ldocs, lev = load_file_documents(rows, hits, KEEP, entities)
+    lost = sorted(set(KEEP) - set(ldocs))
+    if lost:
+        sys.exit(f"KEEP rows no longer match an entity: {lost}")
+    docs.update(ldocs)
+    for e, cites in lev.items():
+        evidence.setdefault(e, {}).update(cites)
+    got = date.fromtimestamp(Path(path).stat().st_mtime).isoformat()
+    provenance.append(f"{LOAD_FILE['name']}  gist {LOAD_FILE['gist']} revision {LOAD_FILE['revision']} "
+                      f"(created {LOAD_FILE['gist_created']})")
+    provenance.append(f"  raw {LOAD_FILE['raw_url']}")
+    provenance.append(f"  retrieved {got}  sha256 {LOAD_FILE['sha256']}")
+    return hits
 
 
 def footnote_context(lines, i):
@@ -466,7 +490,7 @@ def main():
     ap.add_argument("--offline", action="store_true", help="no discovery, no downloads")
     ap.add_argument("--dry-run", action="store_true", help="print, do not write CUE")
     ap.add_argument("--load-file", metavar="PATH", type=Path,
-                    help=f"estate load file to read (default {LOAD_FILE['cache']}); "
+                    help=f"estate load file to read (default {LOAD_FILE_CACHE.relative_to(REPO)}); "
                          "also prints every matched row for the KEEP review")
     args = ap.parse_args()
 
@@ -524,25 +548,8 @@ def main():
         for e in b["mentions"]:
             evidence.setdefault(e, {})[bid] = "documentary"
 
-    # Estate load-file rows a human kept (ticket 27). Read whenever KEEP is
-    # non-empty, so a run without --load-file never drops them.
-    load_hits = []
-    if KEEP or args.load_file:
-        lpath = args.load_file or REPO / LOAD_FILE["cache"]
-        load_rows = read_load_file(lpath, LOAD_FILE["sha256"])
-        load_hits = match_load_rows(load_rows, entities)
-        ldocs, lev = load_file_documents(load_rows, load_hits, KEEP, entities)
-        lost = sorted(set(KEEP) - set(ldocs))
-        if lost:
-            sys.exit(f"KEEP rows no longer match an entity: {lost}")
-        docs.update(ldocs)
-        for e, cites in lev.items():
-            evidence.setdefault(e, {}).update(cites)
-        got = date.fromtimestamp(Path(lpath).stat().st_mtime).isoformat()
-        provenance.append(f"{LOAD_FILE['name']}  gist {LOAD_FILE['gist']} revision {LOAD_FILE['revision']} "
-                          f"(created {LOAD_FILE['gist_created']})")
-        provenance.append(f"  raw {LOAD_FILE['raw_url']}")
-        provenance.append(f"  retrieved {got}  sha256 {LOAD_FILE['sha256']}")
+    # Estate load-file rows listed in KEEP (ticket 27).
+    load_hits = apply_load_file(args.load_file, entities, docs, evidence, provenance)
 
     # EFTA IDs cited in the report
     lines = report_text.splitlines()
@@ -620,8 +627,9 @@ def main():
         f"// Items: {len(ITEMS)} transcripts/report, {len(BATES)} Bates item, "
         f"{n_new_efta} EFTA stubs (+{len(efta_ctx) - n_new_efta} registered elsewhere: mentions only), "
         f"{len(KEEP)} estate load-file rows (KEEP).",
-        "// Load-file rows: metadata (author, email parties, titles) names an entity; a human kept",
-        "// each one. Only Bates IDs, dates, extensions and entity keys come from the load file.",
+        "// Load-file rows: metadata (author, email parties, titles) names an entity, and the row",
+        "// is listed in the script's hand-maintained KEEP set. Only Bates IDs, dates, extensions",
+        "// and entity keys come from the load file.",
         "// mentions: exact name/alias matches (scripts/_match.py) plus each transcript's witness.",
         "package creeps",
         "",
