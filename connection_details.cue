@@ -53,7 +53,7 @@ entities: {
 	dershowitz: {
 		connections: {lolita_express: true, obama: true, paul_cassell: true, sarah_kellen: true}
 		connection_details: {
-			epstein: {confidence: "low", rel_type: "social", notes: "friend. LittleSis (social)"}
+			epstein: {confidence: "medium", rel_type: "legal", notes: "Worked on Epstein's legal defense (court opinion, brown_v_maxwell); also listed as a friend (LittleSis social) and named in interview testimony. Maintainer decision 2026-12-10 (ticket 84)"}
 			obama: {confidence: "medium", rel_type: "financial", notes: "Campaign Contribution. $1,000. LittleSis (donation)", period: "2004-2004"}
 			paul_cassell: {confidence: "low", rel_type: "associate", notes: "LittleSis (generic)"}
 			trump: {confidence: "medium", rel_type: "financial", notes: "Attorney. LittleSis (transaction)", period: "2020"}
@@ -86,7 +86,7 @@ entities: {
 			adriana_ross: {confidence: "medium", rel_type: "professional", notes: "LittleSis (position)"}
 			bill_clinton: {confidence: "low", rel_type: "social", notes: "Friend . LittleSis (social)", period: "2002-2005"}
 			bill_gates: {confidence: "low", rel_type: "social", notes: "LittleSis (social)"}
-			dershowitz: {confidence: "low", rel_type: "social", notes: "friend. LittleSis (social)"}
+			dershowitz: {confidence: "medium", rel_type: "legal", evidence: {brown_v_maxwell: "court_filing"}, notes: "Defense counsel to Epstein (court opinion, brown_v_maxwell); also listed as a friend (LittleSis social). Maintainer decision 2026-12-10 (ticket 84)"}
 			ehud_barak: {confidence: "low", rel_type: "professional", notes: "LittleSis (professional)"}
 			elon_musk: {confidence: "low", rel_type: "social", notes: "LittleSis (social)"}
 			glenn_dubin: {confidence: "low", rel_type: "social", notes: "LittleSis (social)"}

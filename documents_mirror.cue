@@ -6,7 +6,7 @@
 // Only EFTA IDs already registered in the graph; adds no documents,
 // citations or IDs. removed_from_origin is set only where the manifest
 // recorded HTTP 404 at scan time.
-// Registered EFTA: 412; mirrored: 408; removed: 1; not in manifest: 4
+// Registered EFTA: 411; mirrored: 407; removed: 1; not in manifest: 4
 package creeps
 
 documents: {
@@ -251,7 +251,6 @@ documents: {
 	"EFTA01326054": mirror: {sha256: "8697da182f4c480cd18759b297ed23c2402f499740fd166a4f9c103be18770d8", snapshot: "hashes-2026-09-14"}
 	"EFTA01326080": mirror: {sha256: "a4630cf1227f7433ef4a259c0da045f92c95f58951de37729a02d9fdf23e9dfa", snapshot: "hashes-2026-09-14"}
 	"EFTA01333242": mirror: {sha256: "478be164ffb93f5bb60f55cd2019b9e990ccbd99dcedbfadffc32d3f46d01037", snapshot: "hashes-2026-09-14"}
-	"EFTA01333681": mirror: {sha256: "6c2b70b2aedc1f1e2dddf11d6a190c2c3d8d15829e89924e1e21a2091fbbd02e", snapshot: "hashes-2026-09-14"}
 	"EFTA01334040": mirror: {sha256: "edf68dcab0504a14921785739720714ed55382ec2f3aa15c2a59e9a388db7980", snapshot: "hashes-2026-09-14"}
 	"EFTA01334055": mirror: {sha256: "cea5f2b2dc78cd4c3d96b6ccaba6486efd2f65831b993a1c32fbfa28391da8c2", snapshot: "hashes-2026-09-14"}
 	"EFTA01334058": mirror: {sha256: "b6af4a4ffa482fa3091042e6a4b947f0b8a101ea8bc2f7e746d2d8aa6a0bcb69", snapshot: "hashes-2026-09-14"}

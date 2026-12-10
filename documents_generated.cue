@@ -3,7 +3,7 @@
 // Regenerate: mise exec -- python3 scripts/duggan_sweep.py --offline
 // Source: EFTA IDs cited in duggan_evidence.cue. documents.cue stays
 // authoritative: IDs registered there get only `mentions` here.
-// Stubs: 284 (282 new, 2 hand-registered)
+// Stubs: 283 (281 new, 2 hand-registered)
 package creeps
 
 documents: {
@@ -18,7 +18,7 @@ documents: {
 	"EFTA00010243": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {mar_a_lago: true}}
 	"EFTA00010249": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brunel: true}}
 	"EFTA00010305": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {kushner: true, michael_milken: true}}
-	"EFTA00010710": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {apollo: true, josh_harris: true, kushner: true, robert_mueller: true}}
+	"EFTA00010710": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {apollo: true, josh_harris: true, kushner: true, robert_mueller: true}}
 	"EFTA00010724": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {kushner: true}}
 	"EFTA00010819": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {blockchain_capital: true}}
 	"EFTA00011074": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {josh_harris: true}}
@@ -169,7 +169,6 @@ documents: {
 	"EFTA01326054": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {alfredo_rodriguez: true}}
 	"EFTA01326080": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {alfredo_rodriguez: true}}
 	"EFTA01333242": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {dershowitz: true}}
-	"EFTA01333681": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {nadia_marcinkova: true, sarah_kellen: true}}
 	"EFTA01334040": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brock_pierce: true, casey_wasserman: true, kevin_spacey: true}}
 	"EFTA01334055": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {kevin_spacey: true}}
 	"EFTA01334058": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {brett_ratner: true}}

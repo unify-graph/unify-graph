@@ -110,6 +110,9 @@ entities: {
 		mention_count: 30
 		role: "Private equity — Black & Harris"
 		connections: {leon_black: true, josh_harris: true, epstein: true}
+		connection_details: {
+			epstein: {confidence: "low", rel_type: "associate", notes: "Through Leon Black, per the review Apollo commissioned (EFTA02730996); maintainer decision 2026-12-10 (ticket 84)"}
+		}
 		evidence: {}
 	}
 

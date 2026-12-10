@@ -192,7 +192,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-04-30"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/05/Waitt-Transcript.pdf"
-		mentions:    {bill_clinton: true, chelsea_clinton: true, maxwell: true}
+		mentions:    {bill_clinton: true, bill_gates: true, brunel: true, chelsea_clinton: true, clinton_foundation: true, darren_indyke: true, epstein: true, faith_kates: true, little_st_james: true, maxwell: true, terramar: true, trump: true, victoria_secret: true, virginia_giuffre: true, wexner: true, zorro_ranch: true}
 	}
 	"HOC-wexner-2026-02-18": {
 		description: "House Oversight deposition of Les Wexner (2026-02-18)"

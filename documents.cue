@@ -60,11 +60,10 @@ documents: {
 
 	"EFTA02731039": {
 		description: "Lesley Groff — scheduler role and NPA immunity"
-		doc_type:    "court_filing"
+		doc_type:    "report"
 		mentions: {
 			lesley_groff: true
 			epstein:      true
-			reid_hoffman: true
 		}
 		source: "DOJ EFTA Release Feb 2026"
 		notes:  "Documents Groff arranging meetings. NPA immunity details."
@@ -72,7 +71,7 @@ documents: {
 
 	"EFTA02731082": {
 		description: "SDNY memorandum (Geoffrey Berman)"
-		doc_type:    "court_filing"
+		doc_type:    "report"
 		mentions: {
 			geoffrey_berman: true
 			epstein:         true
@@ -83,7 +82,7 @@ documents: {
 
 	"EFTA02730996": {
 		description: "Dechert LLP — Leon Black $158M investigation"
-		doc_type:    "financial_record"
+		doc_type:    "report"
 		mentions: {
 			dechert_llp: true
 			leon_black:  true
@@ -211,7 +210,7 @@ documents: {
 
 	"PBSO-2005-INVESTIGATION": {
 		description: "Palm Beach Sheriff's Office investigation report — El Brillo Way"
-		doc_type:    "court_filing"
+		doc_type:    "report"
 		mentions: {
 			epstein:         true
 			el_brillo_way:   true
@@ -252,7 +251,7 @@ documents: {
 
 	"MCC-DOJ-2019-DEATH": {
 		description: "DOJ Inspector General report on Epstein death at MCC"
-		doc_type:    "court_filing"
+		doc_type:    "report"
 		mentions: {
 			epstein:       true
 			mcc_manhattan: true
@@ -265,7 +264,7 @@ documents: {
 
 	"NM-AG-2019-ZORRO": {
 		description: "New Mexico AG investigation into Zorro Ranch operations"
-		doc_type:    "court_filing"
+		doc_type:    "report"
 		mentions: {
 			epstein:     true
 			zorro_ranch: true

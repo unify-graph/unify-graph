@@ -51,7 +51,7 @@ entities: {
 	mcc_manhattan: evidence: {"EFTA00035412": "documentary", "EFTA00036037": "testimonial", "EFTA00036067": "photograph"}
 	melania_trump: evidence: {"EFTA00032417": "email", "EFTA00021202": "testimonial"}
 	mort_zuckerman: evidence: {"EFTA00014164": "documentary", "EFTA00031936": "testimonial", "EFTA01334067": "photograph"}
-	nadia_marcinkova: evidence: {"EFTA01333681": "flight_log", "EFTA01282018": "testimonial", "EFTA00040089": "testimonial"}
+	nadia_marcinkova: evidence: {"EFTA01282018": "testimonial", "EFTA00040089": "testimonial"}
 	naomi_campbell: evidence: {"EFTA00024275": "testimonial", "EFTA01304453": "testimonial", "EFTA00008870": "testimonial"}
 	palantir: evidence: {"EFTA01738841": "email"}
 	peggy_siegal: evidence: {"EFTA02230065": "email", "EFTA02224006": "email", "EFTA02224414": "email"}
@@ -62,7 +62,7 @@ entities: {
 	richard_branson: evidence: {"EFTA00013635": "testimonial", "EFTA01295770": "testimonial", "EFTA01315570": "email"}
 	rothschild_geneva: evidence: {"EFTA00027019": "testimonial", "EFTA02215417": "email"}
 	sarah_ferguson: evidence: {"EFTA01296860": "flight_log", "EFTA01297066": "flight_log", "EFTA01297125": "flight_log"}
-	sarah_kellen: evidence: {"EFTA01311028": "testimonial", "EFTA01333681": "flight_log", "EFTA00040089": "testimonial"}
+	sarah_kellen: evidence: {"EFTA01311028": "testimonial", "EFTA00040089": "testimonial"}
 	sergey_brin: evidence: {"EFTA02239084": "email", "EFTA00013635": "testimonial"}
 	seth_lloyd: evidence: {"EFTA02225125": "email", "EFTA02225716": "email", "EFTA02225726": "email"}
 	stephen_hawking: evidence: {"EFTA00018441": "testimonial", "EFTA00018466": "testimonial"}
@@ -119,11 +119,11 @@ entities: {
 	victoria_secret: evidence: {"EFTA00016800": "testimonial", "EFTA02731226": "testimonial"}
 	wells_fargo: evidence: {"EFTA00020171": "testimonial", "EFTA01279501": "testimonial", "EFTA01279505": "testimonial"}
 	wexner: evidence: {"EFTA01318259": "testimonial", "EFTA01319582": "email", "EFTA01314029": "testimonial"}
-	apollo: evidence: {"EFTA02730996": "testimonial", "EFTA02731018": "testimonial", "EFTA00010710": "photograph"}
+	apollo: evidence: {"EFTA02730996": "testimonial", "EFTA02731018": "testimonial", "EFTA00010710": "email"}
 	barclays: evidence: {"EFTA01301206": "testimonial", "EFTA01483486": "financial_record", "EFTA01483636": "documentary"}
-	josh_harris: evidence: {"EFTA00011084": "photograph", "EFTA00010710": "photograph", "EFTA00011074": "email"}
-	kushner: evidence: {"EFTA00010710": "photograph", "EFTA00010305": "photograph", "EFTA00010724": "photograph"}
+	josh_harris: evidence: {"EFTA00011084": "photograph", "EFTA00010710": "email", "EFTA00011074": "email"}
+	kushner: evidence: {"EFTA00010710": "email", "EFTA00010305": "photograph", "EFTA00010724": "photograph"}
 	marie_villafana: evidence: {"EFTA01325031": "testimonial", "EFTA01325051": "testimonial", "EFTA00020711": "testimonial"}
-	robert_mueller: evidence: {"EFTA00032932": "testimonial", "EFTA00032642": "testimonial", "EFTA00010710": "photograph"}
+	robert_mueller: evidence: {"EFTA00032932": "testimonial", "EFTA00032642": "testimonial", "EFTA00010710": "email"}
 	trump: evidence: {"EFTA01297785": "testimonial", "EFTA00016732": "email", "EFTA00028716": "email"}
 }
