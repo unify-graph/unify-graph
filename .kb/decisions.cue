@@ -274,4 +274,29 @@ _decisions: {
 		related: {"ADR-002": true, "ADR-004": true, "ADR-010": true, "ADR-011": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
 	}
+
+	d013: core.#Decision & {
+		id:      "ADR-013"
+		title:   "kabasshouse DOJ OCR corpus as a candidate-corroboration extraction"
+		status:  "accepted"
+		date:    "2026-12-09"
+		context: "After ADR-012, 168 pending candidates have the two independent extractions ADR-004 rule 2 requires; most have only an Epstein Exposed extraction. The DugganUSA name search is rate-limited. The Hugging Face dataset kabasshouse/epstein-data (CC BY 4.0) holds full text for 1,424,673 DOJ EFTA files: 856k OCR'd with Gemini 2.5 Flash Lite by kabasshouse, and 531,279 DataSet 9 files imported as Tesseract text from rhowardstone/Epstein-research-data (now CC BY-NC-SA, SRC-004). Each documents row's file_key is the file's EFTA ID. The dataset also ships ML-recovered text from under DOJ redaction bars (recovered_redactions) and a persons registry with a victim category. The maintainer approved its use on 2026-12-09."
+		decision: """
+			The documents layer is a corroboration extraction under ADR-004 rule 2 and ADR-011: kabasshouse is a different party from Epstein Exposed and DugganUSA, and reading the same DOJ corpus is allowed. Source key `doc:doj_ocr`, value the smallest matching EFTA ID, as for the other document sources.
+			A hit counts only in a row with Gemini text (ocr_source null) that is not a photo (is_photo false). DataSet 9 Tesseract rows are rhowardstone's OCR, so counting them would turn a SRC-004 lead (ADR-009) into an extraction; their hits are counted in the sweep log only. Photo rows hold Gemini's own descriptions, which can name people by face, not DOJ text.
+			Matching is the ADR-011 rule: the candidate's full name or a full-name alias, exact after the same normalisation as the other document sources, never a surname, never fuzzy, and "X Jr." is not "X". Every pending candidate that is not protected is searched, including rhowardstone-only ones: one pass over the corpus checks all names at once, so the cost does not grow with the pool, and a hit never promotes anyone (ADR-004 rules 3 and 4 still apply). Protected candidates are never searched.
+			Internal use only. Only EFTA IDs (DOJ identifiers, facts under ADR-010) are committed or published. No dataset text, entity rows, summaries or document-type labels are committed. The corpus lives in the gitignored .cache/doj-ocr/, pinned by dataset commit sha and a per-file sha256; the sweep refuses a cache that does not match the pins. ADR-011's privacy rule is unchanged: a candidate with no public basis stays hashed, and so does its EFTA ID.
+			Hard rules: the recovered_redactions layer is never downloaded or used, because DOJ redacted victims' names. The persons registry's victim category may only be used to exclude or protect a candidate, never to add or corroborate one; the sweep does not fetch persons today (its 1,614 rows look like the rhowardstone v6 registry the sweep already reads). DataSet 9 text may carry rhowardstone's NC licence, so it stays internal like everything else.
+			"""
+		rationale: "A full-text corpus covering nearly the whole DOJ release gives every pending candidate an offline, rate-limit-free check against primary documents, recording only DOJ's own identifiers. Restricting hits to kabasshouse's own Gemini text keeps the extraction independent of rhowardstone. Skipping photo descriptions and redaction recoveries keeps model guesses about identity out of corroboration."
+		consequences: [
+			"#SourceRole gains \"extraction\": a source that only corroborates candidates; it cites no evidence, emits no #Document stubs and raises no candidates. No #DataSource value is needed, since nothing enters the graph",
+			"scripts/doj_ocr_fetch.py downloads the 15 documents parquet files plus LICENSE and PROVENANCE.md at the pinned commit and verifies their sha256",
+			"candidate_sweep.py gains --doj-ocr (off by default) and the doc:doj_ocr extraction",
+			"Reading the parquet needs the zstd command-line tool; Python stays stdlib-only",
+			"The first write of doc:doj_ocr to candidates.cue waits for ticket 18's candidates.cue changes to merge",
+		]
+		related: {"ADR-004": true, "ADR-009": true, "ADR-010": true, "ADR-011": true, "ADR-012": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
 }
