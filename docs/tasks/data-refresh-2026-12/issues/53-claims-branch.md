@@ -1,7 +1,8 @@
 # 53 — Move ticket claims off main
 
 Type: task
-Status: ready-for-agent
+Status: claimed
+Claimed-by: skills-setup-todo (2026-12-10; was ready-for-agent)
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
