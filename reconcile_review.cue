@@ -96,15 +96,25 @@ reconcile_review: wikidata: {
 }
 
 reconcile_review: opensanctions: {
-	adam_back: rejected: "pl-wanted-af0f9dea2c49ac98b2706aace7c32bf6b1d53775": "Polish wanted list, \"PEK ADAM\" born 1980; not the British cryptographer."
+	adam_back: {
+		rejected: "pl-wanted-af0f9dea2c49ac98b2706aace7c32bf6b1d53775": "Polish wanted list, \"PEK ADAM\" born 1980; not the British cryptographer."
+		none: "Q348671 is not in OpenSanctions (opensanctions.org/entities/Q348671 404, 2026-12-10); \"Adam R Black\" (TX medical exclusions) is a different person."
+	}
 	adriana_ross: {
 		rejected: Q75448879: "Ross Adrian Knatchbull-Hugessen, born 1969."
+		none:  "No OpenSanctions record (2026-12-10): candidates are \"Adrian Christopher Roos\" (ZA legislator), \"Aljosha Adrian Gross\" and \"ADRIANA ROSA ROSALES TIRADO\", all different people."
 		notes: ["Earlier run: za-pmg (South African parliament) match, also a different person."]
 	}
-	alfredo_rodriguez: rejected: "us-finra-a064dfc6c866e561cc3ff801399fb8e46432740b": "FINRA-barred \"ALFRED RODRIGUEZ\"; different name and person."
-	bill_gates: rejected: Q4912157:                                                   "Billy Bates, baseball player born 1963."
-	boris_nikolic: rejected: Q115276076:                                              "yente merges the right Wikidata item with me-gov-39e3b23600bae5bff0ae1cee4c568b8ce17326fe, a Montenegrin tourism official, so the record shows a false PEP position."
-	brad_edwards: rejected: "us-fed-excl-brad-edward-joseph-15241-pittsburgh":        "HHS/SAM exclusion for \"Brad Edward Joseph\", a Pittsburgh chiropractor; not the Florida attorney."
+	alfredo_rodriguez: {
+		rejected: "us-finra-a064dfc6c866e561cc3ff801399fb8e46432740b": "FINRA-barred \"ALFRED RODRIGUEZ\"; different name and person."
+		none: "No OpenSanctions record for Epstein's house manager (2026-12-10): FINRA and HHS/SAM namesakes only, nothing links any to him."
+	}
+	bill_gates: rejected: Q4912157:      "Billy Bates, baseball player born 1963."
+	boris_nikolic: rejected: Q115276076: "yente merges the right Wikidata item with me-gov-39e3b23600bae5bff0ae1cee4c568b8ce17326fe, a Montenegrin tourism official, so the record shows a false PEP position."
+	brad_edwards: {
+		rejected: "us-fed-excl-brad-edward-joseph-15241-pittsburgh": "HHS/SAM exclusion for \"Brad Edward Joseph\", a Pittsburgh chiropractor; not the Florida attorney."
+		none: "No OpenSanctions record for the Florida attorney (2026-12-10): candidates are Brady namesakes (HHS/SAM, Wikidata Q1253873)."
+	}
 	brunel: notes: ["Earlier run: cz-person \"Jean-Luc Tuzes\" (score 0.71), not Jean-Luc Brunel."]
 	epstein: rejected: "us-finra-jeffrey-r-epstein":                              "FINRA action against \"JEFFREY R. EPSTEIN\"; Jeffrey E. Epstein is Q2904131."
 	gordon_brown: rejected: Q3110844:                                             "Gord Brown, Canadian MP; Gordon Brown is Q10648."
@@ -127,15 +137,32 @@ reconcile_review: opensanctions: {
 	sarah_kellen: rejected: "us-fed-excl-sarah-da-salvia-keller-33186-miami": "HHS/SAM exclusion for \"SARAH DA SALVIA KELLER\"; different person."
 	sergey_brin: rejected: Q120855335:                                        "\"Birin Sergej Yurevich\", Wagner PMC member born 1991; Sergey Brin is Q92764."
 	stephen_hawking: rejected: Q7326327:                                      "Richard Hawkins, Bishop of Crediton."
-	steve_cohen: rejected: Q512330:                                           "Steve Cohen, US congressman; Steven A. Cohen is Q590212."
-	trump: rejected: Q3713655:                                                "Donald Trump Jr.; Donald Trump is Q22686."
+	steve_cohen: {
+		rejected: Q512330: "Steve Cohen, US congressman; Steven A. Cohen is Q590212."
+		none: "Q590212 is not in OpenSanctions (opensanctions.org/entities/Q590212 404, 2026-12-10); \"Steve Chen\", OCC \"Cohen, Steven\" and \"Stephen Cohen\" are namesakes."
+	}
+	trump: rejected: Q3713655: "Donald Trump Jr.; Donald Trump is Q22686."
+
+	// Ticket 52 (2026-12-10): the remaining review queue. Absence checked on the
+	// public opensanctions.org as well as the local yente index (Q22686 as control).
+	jamie_dimon: none: "Not in OpenSanctions: Q922169 is absent from opensanctions.org (404, 2026-12-10), not just from the local index. \"Jami R. Dion\" (SAM/HHS) is a namesake."
+	john_duffy: none:  "No OpenSanctions record for the JPMorgan executive (2026-12-10): \"John L. Duffy\" (HHS/SAM exclusions, born 1933), Michael Duffy (Q6829967) and Robert Duffy (Q2156924) are namesakes."
+	michael_wolff: {
+		none: "The journalist is Q6835425 (born 1953-08-27), not in OpenSanctions (404, 2026-12-10)."
+		rejected: {
+			Q1630670: "Michael Wolff, German philosopher born 1942."
+			Q6828101: "Michael A. Wolff, American politician born 1945."
+		}
+	}
+	paul_morris: none:              "No OpenSanctions record (2026-12-10): \"Raymond Paul MORRIS\" (SAM), \"THOMAS PAUL MORRIS\" (FINRA) and \"Paul Morris Watson\" are namesakes."
+	sultan_ahmed_bin_sulayem: none: "No OpenSanctions record (2026-12-10): Q840815 is Muhammad ibn Sulayem (born 1961), and the Al Qasimi candidates are different people."
 }
 
 // LittleSis: reviewed 2026-12-09 against every same-name LittleSis entry
 // (namesakes surfaced by the shared matcher's tie guard, ticket 11).
 // littlesis_enrich.py applies these through reconcile_common (ticket 29).
 reconcile_review: littlesis: {
-	trump: {confirmed: "15108", rejected: {"102193": "Donald Trump Jr.", "47307": "Donald L Trump, Roswell Park CEO"}}
+	trump:       {confirmed: "15108", rejected: {"102193": "Donald Trump Jr.", "47307": "Donald L Trump, Roswell Park CEO"}}
 	peter_thiel: {confirmed: "15408", rejected: {"323139": "Peter Thiel, AutoNation VP"}}
 	steve_cohen: {
 		confirmed: "14974"
@@ -148,13 +175,13 @@ reconcile_review: littlesis: {
 		notes: ["Graph entity is Steven A. Cohen, Point72/SAC Capital (alias in people.cue)."]
 	}
 	alfredo_rodriguez: {confirmed: "360804", rejected: {"361377": "Alfredo Rodriguez, NY bail bondsman"}}
-	brad_edwards: {confirmed: "176931", rejected: {"179208": "Brad Edwards, ESPN analyst", "19025": "J Brad Edwards, lobbyist"}}
-	gordon_brown: {confirmed: "37814", rejected: {"54358": "Gordon Brown, parliamentary candidate", "434956": "Gordon Samuel Brown, Loomis CA"}}
-	josh_harris: {confirmed: "6143", rejected: {"164307": "Josh Harris, Future of Privacy Forum"}}
-	robert_mueller: {confirmed: "33484", rejected: {"331173": "Robert Mueller, insurance/banking executive", "78582": "Robert J Mueller, Urstadt Biddle director"}}
-	geoffrey_berman: {confirmed: "278532", rejected: {"176027": "Geoffrey L Berman, Development Specialists"}}
-	marie_villafana: {confirmed: "337781", notes: ["A. Marie Villafaña, AUSA S.D. Fla.; matches 'AUSA who worked under Acosta'."]}
-	eva_dubin: {confirmed: "37772", notes: ["Eva Andersson-Dubin, former Miss Sweden, wife of Glenn Dubin."]}
+	brad_edwards:      {confirmed: "176931", rejected: {"179208": "Brad Edwards, ESPN analyst", "19025": "J Brad Edwards, lobbyist"}}
+	gordon_brown:      {confirmed: "37814", rejected: {"54358": "Gordon Brown, parliamentary candidate", "434956": "Gordon Samuel Brown, Loomis CA"}}
+	josh_harris:       {confirmed: "6143", rejected: {"164307": "Josh Harris, Future of Privacy Forum"}}
+	robert_mueller:    {confirmed: "33484", rejected: {"331173": "Robert Mueller, insurance/banking executive", "78582": "Robert J Mueller, Urstadt Biddle director"}}
+	geoffrey_berman:   {confirmed: "278532", rejected: {"176027": "Geoffrey L Berman, Development Specialists"}}
+	marie_villafana:   {confirmed: "337781", notes: ["A. Marie Villafaña, AUSA S.D. Fla.; matches 'AUSA who worked under Acosta'."]}
+	eva_dubin:         {confirmed: "37772", notes: ["Eva Andersson-Dubin, former Miss Sweden, wife of Glenn Dubin."]}
 }
 
 // SEC EDGAR CIKs: maintainer decisions 2026-12-09 on ticket 23's review list,
@@ -164,24 +191,24 @@ reconcile_review: littlesis: {
 reconcile_review: sec: {
 	apollo: {
 		confirmed: "0001411494"
-		notes: ["Former Apollo Global Management LLC/Inc. (renamed Apollo Asset Management, Inc. in 2022): the legal entity during the Leon Black era. 0001858681 is the current Apollo Global Management, Inc. (post-2022 holding company)."]
+		notes:     ["Former Apollo Global Management LLC/Inc. (renamed Apollo Asset Management, Inc. in 2022): the legal entity during the Leon Black era. 0001858681 is the current Apollo Global Management, Inc. (post-2022 holding company)."]
 	}
 	credit_suisse: {confirmed: "0001159510", notes: ["CREDIT SUISSE GROUP AG (parent). 0001321482 'CREDIT SUISSE' is a 13G filer alias."]}
-	ubs: {confirmed: "0001114446", notes: ["UBS AG (the bank). Wikidata lists 0001610520 UBS Group AG, the holding company."]}
+	ubs:           {confirmed: "0001114446", notes: ["UBS AG (the bank). Wikidata lists 0001610520 UBS Group AG, the holding company."]}
 	victoria_secret: none: "Graph entity is the pre-2021 L Brands subsidiary, which had no CIK; 0001856437 is the 2021 spin-off. L Brands carries 0000701985."
 	southern_trust: {
-		none: "No EDGAR filer found for Epstein's Southern Trust Company (USVI)."
+		none:     "No EDGAR filer found for Epstein's Southern Trust Company (USVI)."
 		rejected: {"0000073124": "NORTHERN TRUST CORP, fuzzy name match only"}
 	}
 	highbridge_capital: {
 		confirmed: "0000919185"
-		rejected: {"0000886925": "HIGHBRIDGE CAPITAL CORPORATION, Grand Cayman fund vehicle (FOCUSN/X-17A-5, last 2005)"}
+		rejected:  {"0000886925": "HIGHBRIDGE CAPITAL CORPORATION, Grand Cayman fund vehicle (FOCUSN/X-17A-5, last 2005)"}
 	}
-	bear_stearns: {confirmed: "0000777001", notes: ["BEAR STEARNS COMPANIES INC (parent). 0000918134 is the broker-dealer subsidiary."]}
+	bear_stearns:      {confirmed: "0000777001", notes: ["BEAR STEARNS COMPANIES INC (parent). 0000918134 is the broker-dealer subsidiary."]}
 	cantor_fitzgerald: {confirmed: "0001024896", notes: ["CANTOR FITZGERALD, L.P. (parent, 13F filer). 0000017018 and 0001127534 are broker-dealer registrations."]}
 	blockchain_capital: notes: ["Unresolved: 0001730474 Blockchain Capital Group, LLC (Sunnyvale, one Form D 2018) is plausible but unconfirmed; 0001808666 is a fund (Blockchain Capital V, LP). Nothing written."]
 	honeycomb: {
 		rejected: {"0001604374": "HoneyComb Corp, Wilsonville OR, unrelated"}
-		notes: ["Unresolved: 0001675688 Honeycomb Asset Management LP (NY, 13F) may be the vehicle (Steve Cohen $10M) but nothing confirms it. Nothing written."]
+		notes:    ["Unresolved: 0001675688 Honeycomb Asset Management LP (NY, 13F) may be the vehicle (Steve Cohen $10M) but nothing confirms it. Nothing written."]
 	}
 }
