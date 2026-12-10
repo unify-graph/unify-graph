@@ -308,6 +308,7 @@ entities: {
 
 	bill_clinton: {
 		name: "Bill Clinton"
+		aliases: ["William Jefferson Clinton"]  // legal name, as on IRS Form 990 returns (SRC-025)
 		"@type": {Person: true, Politician: true}
 		cluster: "political"
 		mention_count: 129

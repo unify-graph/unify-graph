@@ -277,6 +277,19 @@ class CandidateFeedTest(unittest.TestCase):
         self.assertNotIn("Pellam", json.dumps(out))
         self.assertNotIn("IRS990-000000001-201912", json.dumps(out))
 
+    def test_plain_record_gets_hashed_990_value(self):
+        recs = {"zelda_quixwell": {"key": "zelda_quixwell", "name": "Zelda Quixwell",
+                                   "extractions": {cs.SRC_IRS990: "IRS990-000000001-201912",
+                                                   cs.SRC_EXPOSED: "zelda-quixwell"}},
+                "h": {"key_hash": "sha256:" + "0" * 64,
+                      "extractions": {cs.SRC_IRS990: "sha256:" + "1" * 64}}}
+        cs.hash_irs990_on_plain(recs, "ab" * 32)
+        v = recs["zelda_quixwell"]["extractions"][cs.SRC_IRS990]
+        self.assertEqual(v, cs.sha("ab" * 32, cs.SRC_IRS990, "IRS990-000000001-201912"))
+        self.assertEqual(recs["zelda_quixwell"]["extractions"][cs.SRC_EXPOSED], "zelda-quixwell")
+        cs.hash_irs990_on_plain(recs, "ab" * 32)   # idempotent
+        self.assertEqual(recs["zelda_quixwell"]["extractions"][cs.SRC_IRS990], v)
+
     def test_no_manifest_means_carry(self):
         self.assertIsNone(cs.irs990_records(set(), root=self.root / "absent"))
 

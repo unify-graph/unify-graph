@@ -409,15 +409,6 @@ const CLUSTER_COLORS = {
   family: '#e84393', unclassified: '#636e72'
 };
 
-// IRS employer identification numbers (public identifiers) of the foundations
-// in the graph, used only for links to ProPublica Nonprofit Explorer. The 990
-// figures stay internal and are not published (SRC-024).
-const NONPROFIT_EINS = {
-  clinton_foundation: '311580204',
-  gratitude_america: '660789697',
-  terramar: '455091884',
-  wexner_foundation: '237320631',
-};
 let graphData, reportData, insightsData, analysisData, entitiesData, flowsData, docsData, networkxData, enrichedData;
 let selectedNode = null;
 let currentColorMode = 'clusters';
@@ -992,9 +983,10 @@ function selectNode(d) {
     })()}
 
     ${(() => {
-      // Link to the foundation's ProPublica Nonprofit Explorer page by IRS EIN.
-      // ProPublica's 990 figures are not republished here (SRC-024).
-      const ein = NONPROFIT_EINS[d.id];
+      // The EIN comes from the entity (external_ids.ein, from the IRS's own
+      // records, SRC-025). The link goes to ProPublica Nonprofit Explorer; its
+      // 990 figures are not republished here (SRC-024).
+      const ein = extIds.ein;
       if (!ein) return '';
       return `<div class="inspector-section"><h3>IRS Form 990</h3>
         <div class="field"><span class="field-label">EIN</span><span class="field-value"><a href="https://projects.propublica.org/nonprofits/organizations/${ein}" target="_blank" rel="noopener">${ein} on ProPublica Nonprofit Explorer</a></span></div>
