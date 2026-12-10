@@ -74,8 +74,9 @@ claim ticket:
     {{mx}} python3 -I scripts/claim_ticket.py claim {{ticket}}
 
 # File a new ticket: reserves the next number on forgejo/claims and writes a needs-triage stub into the working tree (tickets 46, 53)
+[positional-arguments]
 new-ticket slug *args:
-    {{mx}} python3 -I scripts/claim_ticket.py new {{slug}} {{args}}
+    {{mx}} python3 -I scripts/claim_ticket.py new "$@"
 
 release ticket:
     {{mx}} python3 -I scripts/claim_ticket.py release {{ticket}}
