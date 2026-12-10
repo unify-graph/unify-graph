@@ -1,6 +1,6 @@
 name: Check
 
-# Same steps as `just check`: vet, kb-vet, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, doj-ocr-test, upstream-check.
+# Same steps as `just check`: vet, kb-vet, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, doj-ocr-test, match-test, upstream-check.
 on:
   push:
   pull_request:
@@ -63,4 +63,5 @@ jobs:
       - run: just claim-test
       - run: just stack-test
       - run: just doj-ocr-test
+      - run: just match-test
       - run: just upstream-check
