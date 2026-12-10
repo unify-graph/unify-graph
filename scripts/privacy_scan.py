@@ -19,7 +19,7 @@ Fails (exit 1) on:
     the local file (CI) this class is skipped with a note.
   - an @duck.com address;
   - a NAME_TOKEN= / NAME_KEY= / NAME_SECRET= assignment with a real value
-    (placeholders such as <token>, ${VAR}, $(cmd) or values with "..." pass);
+    (placeholders such as <token>, ${VAR}, $(cmd) or a value ending in "..." pass);
   - any value of 8+ characters from ${UNIFY_SECRETS_DIR:-~/.config/unify-graph}/*.env
     (skipped with a note when that directory is absent);
   - a candidates.local.cue in the scanned content.
@@ -70,7 +70,9 @@ def trie_regex(words):
         node[""] = {}
 
     def walk(node):
-        alts = [re.escape(ch) + walk(sub) for ch, sub in sorted(node.items()) if ch]
+        # A space in a name matches any whitespace run (double spaces, line breaks).
+        alts = [(r"\s+" if ch == " " else re.escape(ch)) + walk(sub)
+                for ch, sub in sorted(node.items()) if ch]
         if not alts:
             return ""
         s = alts[0] if len(alts) == 1 else "(?:" + "|".join(alts) + ")"
@@ -101,7 +103,7 @@ def load_withheld(kb):
         for h, rec in (local.get(section) or {}).items():
             if h not in committed or h in allowed:
                 continue
-            name, key = rec.get("name") or "", rec.get("key") or ""
+            name, key = " ".join((rec.get("name") or "").split()), rec.get("key") or ""
             if len(name.split()) >= 2:
                 out[name] = (h, False)
             if len(key.split("_")) >= 2:
@@ -133,7 +135,7 @@ def load_env_secrets():
 def is_placeholder(v):
     v = v.strip("'\"`")
     v = re.split(r"['\"`]", v, maxsplit=1)[0]
-    return (not v or v[0] in "$<{%[(" or "..." in v or "…" in v)
+    return not v or v[0] in "$<{" or v.endswith(("...", "\u2026"))
 
 
 class Scanner:
@@ -167,7 +169,7 @@ class Scanner:
         text = data.decode("utf-8", errors="replace")
         if self.name_re is not None:
             for m in self.name_re.finditer(text):
-                h, key_form = self.names[m.group(0)]
+                h, key_form = self.names[" ".join(m.group(0).split())]
                 extra = " (key form)" if key_form else ""
                 if self.show_hashes:
                     extra += f" [{h}]"
@@ -207,17 +209,45 @@ def git(*args, data=None):
 
 
 def cat_blobs(oids):
-    """Yield (oid, bytes) for each blob id, through one cat-file --batch."""
+    """Yield (oid, bytes) for each blob id, through one cat-file --batch.
+    A missing object (shallow or partial clone) is a git error: exit 2."""
     if not oids:
         return
     raw = git("cat-file", "--batch", data=("\n".join(oids) + "\n").encode())
     i = 0
     while i < len(raw):
         nl = raw.index(b"\n", i)
-        oid, typ, size = raw[i:nl].decode().split()
+        head = raw[i:nl].decode().split()
+        if len(head) != 3:
+            print(f"privacy-scan: git object {head[0][:10]} is missing; cannot scan", file=sys.stderr)
+            sys.exit(2)
+        oid, _typ, size = head
         start = nl + 1
-        yield oid, typ, raw[start:start + int(size)]
+        yield oid, raw[start:start + int(size)]
         i = start + int(size) + 1
+
+
+def raw_blobs(*diff_args):
+    """({blob oid: [paths]}, [paths]) from `git <diff_args> --raw -z`: every
+    path a diff adds or changes, and the regular-file blobs it writes there."""
+    out = git(*diff_args, "--raw", "-z", "--no-abbrev", "--no-renames").decode("utf-8", "surrogateescape")
+    fields = out.split("\0")
+    blobs, paths = {}, []
+    i = 0
+    while i < len(fields) - 1:
+        meta = fields[i].lstrip("\n")
+        if not meta.startswith(":"):
+            i += 1
+            continue
+        _old_mode, new_mode, _old, new, status = meta[1:].split()
+        path = fields[i + 1]
+        i += 2
+        if status.startswith("D") or set(new) == {"0"}:
+            continue
+        paths.append(path)
+        if new_mode.startswith("100"):           # regular file (not a link or submodule)
+            blobs.setdefault(new, []).append(path)
+    return blobs, paths
 
 
 def scan_tree(sc):
@@ -231,42 +261,32 @@ def scan_tree(sc):
 
 
 def scan_staged(sc):
-    paths = [p for p in git("diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR").decode()
-             .split("\0") if p]
-    oids = {}
+    blobs, paths = raw_blobs("diff", "--cached")
     for p in paths:
         sc.path(p)
-        entry = git("ls-files", "-s", "-z", "--", p).decode().split("\0")[0]
-        if entry:
-            mode, oid = entry.split()[:2]
-            if mode != "120000":
-                oids.setdefault(oid, []).append(p)
-    for oid, _typ, data in cat_blobs(list(oids)):
-        for p in oids[oid]:
+    for oid, data in cat_blobs(list(blobs)):
+        for p in blobs[oid]:
             sc.text(p, data)
     return f"staged ({len(paths)} files)"
 
 
 def scan_rev(sc, rev):
     git("rev-parse", "-q", "--verify", f"{rev}^{{commit}}")
-    objs = {}
-    for ln in git("rev-list", "--objects", rev).decode().splitlines():
-        oid, _, path = ln.partition(" ")
-        if path:
-            objs[oid] = path
-            sc.path(path)
-    blobs = 0
-    for oid, typ, data in cat_blobs(list(objs)):
-        if typ == "blob":
-            blobs += 1
-            sc.text(f"{objs[oid]} (blob {oid[:10]})", data)
+    # Every blob a commit wrote (root commit and merge resolutions included),
+    # under every path it was written at.
+    blobs, paths = raw_blobs("log", "-m", "--root", "--format=", rev)
+    for p in sorted(set(paths)):
+        sc.path(p)
+    for oid, data in cat_blobs(list(blobs)):
+        for p in sorted(set(blobs[oid])):
+            sc.text(f"{p} (blob {oid[:10]})", data)
     log = git("log", "--format=%H%x00%B%x00", rev).decode("utf-8", errors="replace")
     parts = log.split("\0")
     commits = 0
     for h, msg in zip(parts[0::2], parts[1::2]):
         commits += 1
         sc.text(f"commit message {h.strip()[:10]}", msg.encode())
-    return f"rev {rev} ({commits} commits, {blobs} blobs)"
+    return f"rev {rev} ({commits} commits, {len(blobs)} blobs)"
 
 
 def main(argv):
