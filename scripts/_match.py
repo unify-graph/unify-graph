@@ -81,6 +81,11 @@ def entity_names(entity: dict) -> List[str]:
 # ── normalisation ────────────────────────────────────────────────
 
 def _ascii(s: str) -> str:
+    # Dash punctuation (Unicode category Pd: em/en dash, non-breaking hyphen,
+    # ...) separates words like an ASCII hyphen. The ASCII fold below would
+    # drop it and glue "Giuffre—a" into "giuffrea" (ticket 79). Other
+    # punctuation keeps its old behaviour (a curly apostrophe is still dropped).
+    s = "".join(" " if unicodedata.category(c) == "Pd" else c for c in s)
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
 
 

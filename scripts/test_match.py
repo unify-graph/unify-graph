@@ -19,6 +19,30 @@ def found(text, name):
     return cs.TokenIndex(text).has(_match.normalize(name).split())
 
 
+class UnicodeDashes(unittest.TestCase):
+    """Ticket 79: an em or en dash separates words, like an ASCII hyphen."""
+
+    def test_em_dash_separates(self):
+        self.assertEqual(_match.normalize("Giuffre—a plaintiff"), "giuffre a plaintiff")
+
+    def test_en_dash_separates(self):
+        self.assertEqual(_match.normalize("Andersson–Dubin"), "andersson dubin")
+
+    def test_same_as_ascii_hyphen(self):
+        self.assertEqual(_match.normalize("Mountbatten—Windsor"),
+                         _match.normalize("Mountbatten-Windsor"))
+
+    def test_name_before_em_dash_is_found_in_text(self):
+        self.assertTrue(found("The plaintiff, Virginia Giuffre—a minor at the time—sued.",
+                              "Virginia Giuffre"))
+
+    def test_curly_apostrophe_still_dropped(self):
+        self.assertEqual(_match.normalize("O’Neil"), "oneil")
+
+    def test_diacritics_still_folded(self):
+        self.assertEqual(_match.normalize("Boris Nikolić"), "boris nikolic")
+
+
 class OrganisationHeadWord(unittest.TestCase):
     def test_name_inside_foundation_name_is_a_miss(self):
         self.assertFalse(found("a grant from the Bill and Melinda Gates Foundation.", "Melinda Gates"))
