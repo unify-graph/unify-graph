@@ -1,6 +1,6 @@
 # Task: Schema.org Submission
 
-Status: ready-for-human — unblocked 2026-12-10: the site is public again at https://unify-graph.github.io/unify-graph/
+Status: ready-for-human
 
 ## Goal
 Submit unify-graph JSON-LD context and dataset schema to Schema.org community group for standardization and interoperability feedback. Contribute vocabulary extensions if needed.

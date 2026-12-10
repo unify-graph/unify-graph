@@ -101,7 +101,7 @@ Tickets: [`docs/tasks/data-refresh-2026-12/`](docs/tasks/data-refresh-2026-12/RE
 - [x] README honest framing (CUE strengths, not uniqueness claims)
 - [x] compare.html consistency fixes
 - [x] Dual deployment: GitLab Pages + GitHub Pages (GitHub Pages removed 2026-12-09; see the next item)
-- [x] **2026-12-10:** GitHub repo public again and Pages re-enabled (workflow deploy) from the scrubbed history (`just publish-github`, 0 privacy findings). GitHub history is rewritten; publish only through `just publish-github`. Still open: check whether the GitLab project (`.gitlab-ci.yml`) serves a public Pages copy.
+- [x] **2026-12-10:** public again via the GitHub mirror; Pages re-enabled
 - [x] NetworkX data integrated into entity inspector (betweenness, PageRank, eigenvector, k-core, community)
 - [x] Force graph color mode toggle (clusters / algorithmic communities / bottleneck heatmap)
 - [x] Community vs cluster disagreement counter in legend

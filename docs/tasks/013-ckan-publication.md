@@ -1,6 +1,6 @@
 # Task: Publish Dataset on CKAN
 
-Status: ready-for-human — unblocked 2026-12-10: the site is public again at https://unify-graph.github.io/unify-graph/
+Status: ready-for-human
 
 ## Goal
 Publish unify-graph dataset on CKAN (Comprehensive Knowledge Archive Network) or similar open data platform to increase discoverability and enable federated data pipelines.
