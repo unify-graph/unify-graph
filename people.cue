@@ -1,6 +1,7 @@
+// HAND-CURATED: first written by scripts/generate_cue.py from DugganUSA API discovery (2026-02);
+// edited by hand since, so don't re-run generate_cue.py over it.
 // People — all Person entities across all tiers.
 // Tier 1: 100+ corpus hits. Tier 2: 10-99. Tier 3: <10.
-// Generated from DugganUSA API discovery (88 entities).
 package creeps
 
 entities: {

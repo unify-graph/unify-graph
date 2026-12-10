@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Network analysis patterns for investigation graph.
 //
 // Adapted from infrastructure dependency analysis to social/investigative

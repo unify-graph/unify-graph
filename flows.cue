@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Financial flows — documented money movement.
 //
 // Every flow.source and flow.destination MUST resolve to a

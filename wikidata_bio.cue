@@ -1,5 +1,7 @@
+// HAND-CURATED
 // Wikidata SPARQL enrichment — biographical dates, nationalities.
-// Auto-generated from scripts/wikidata_enriched.json
+// First written from scripts/wikidata_enriched.json (scripts/wikidata_enrich.py output);
+// no script writes this file now.
 // 74 birth dates, 9 death dates, 25 founding dates, 132/132 nationalities
 package creeps
 

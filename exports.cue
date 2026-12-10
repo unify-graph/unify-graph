@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Computed exports for visualization and analysis.
 // CUE unification lazily resolves all derived metrics — the site
 // receives pre-computed data, no joins needed in JS.
