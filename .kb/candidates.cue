@@ -275,6 +275,8 @@ candidates: {
 
 	barry_josephson: {name: "Barry Josephson", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "barry-josephson"}, leads: {rhowardstone_v6: "barry-josephson"}, doc_count: 1917, flight_count: 0, last_seen: "2026-12-09"}
 
+	bella_klein: {name: "Bella Klein", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-kahn-2026-03-11", epstein_exposed: "bella-klein"}, leads: {rhowardstone_v6: "bella-klein"}, doc_count: 26158, flight_count: 0, promoted_as: "bella_klein", last_seen: "2026-12-09"}
+
 	ben_stiller: {name: "Ben Stiller", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "ben-stiller"}, leads: {rhowardstone_v6: "ben-stiller"}, doc_count: 47, flight_count: 0, last_seen: "2026-12-09"}
 
 	benjamin_netanyahu: {name: "Benjamin Netanyahu", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:house_oversight": "HOC-majority-report-2026-11-10", epstein_exposed: "benjamin-netanyahu"}, doc_count: 895, flight_count: 0, last_seen: "2026-12-09"}
@@ -304,6 +306,8 @@ candidates: {
 	carole_radziwill: {name: "Carole Radziwill", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "carole-radziwill"}, doc_count: 4, flight_count: 0, last_seen: "2026-12-09"}
 
 	cate_blanchett: {name: "Cate Blanchett", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "cate-blanchett"}, leads: {rhowardstone_v6: "cate-blanchett"}, doc_count: 64, flight_count: 0, last_seen: "2026-12-09"}
+
+	cecile_de_jongh: {name: "Cecile de Jongh", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-kahn-2026-03-11", epstein_exposed: "cecile-de-jongh"}, leads: {rhowardstone_v6: "cecile-de-jongh"}, doc_count: 8725, flight_count: 0, promoted_as: "cecile_de_jongh", last_seen: "2026-12-09"}
 
 	charlie_albright: {name: "Charlie Albright", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "charlie-albright"}, doc_count: 247, flight_count: 0, last_seen: "2026-12-09"}
 
@@ -359,11 +363,15 @@ candidates: {
 
 	ehud_olmert: {name: "Ehud Olmert", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "ehud-olmert"}, leads: {rhowardstone_v6: "ehud-olmert"}, doc_count: 141, flight_count: 0, last_seen: "2026-12-09"}
 
+	eileen_alexanderson: {name: "Eileen Alexanderson", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:senate_finance": "SFC-wyden-report-2026-08-04", epstein_exposed: "eileen-alexanderson"}, doc_count: 6933, flight_count: 0, promoted_as: "eileen_alexanderson", last_seen: "2026-12-09"}
+
 	eliot_spitzer: {name: "Eliot Spitzer", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "eliot-spitzer"}, doc_count: 184, flight_count: 0, last_seen: "2026-12-09"}
 
 	elizabeth_hurley: {name: "Elizabeth Hurley", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "liz-hurley"}, leads: {rhowardstone_v6: "liz-hurley"}, doc_count: 8, flight_count: 0, last_seen: "2026-12-09"}
 
 	elle_macpherson: {name: "Elle Macpherson", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "elle-macpherson"}, leads: {rhowardstone_v6: "elle-macpherson"}, doc_count: 6, flight_count: 0, last_seen: "2026-12-09"}
+
+	faith_kates: {name: "Faith Kates", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-groff-2026-06-09", epstein_exposed: "faith-kates"}, leads: {rhowardstone_v6: "faith-kates"}, doc_count: 6497, flight_count: 0, promoted_as: "faith_kates", last_seen: "2026-12-09"}
 
 	felicia_taylor: {name: "Felicia Taylor", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "felicia-taylor"}, leads: {rhowardstone_v6: "felicia-taylor"}, doc_count: 408, flight_count: 3, last_seen: "2026-12-09"}
 
@@ -385,6 +393,8 @@ candidates: {
 
 	hardeep_singh_puri: {name: "Hardeep Singh Puri", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "hardeep-singh-puri"}, leads: {rhowardstone_v6: "hardeep-singh-puri"}, doc_count: 190, flight_count: 0, last_seen: "2026-12-09"}
 
+	harry_beller: {name: "Harry Beller", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-groff-2026-06-09", "doc:senate_finance": "SFC-wyden-report-2026-08-04", epstein_exposed: "harry-beller"}, leads: {rhowardstone_v6: "harry-beller"}, doc_count: 10514, flight_count: 0, promoted_as: "harry_beller", last_seen: "2026-12-09"}
+
 	helena_bonham_carter: {name: "Helena Bonham Carter", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "helena-bonham-carter"}, leads: {rhowardstone_v6: "helena-bonham-carter"}, doc_count: 43, flight_count: 0, last_seen: "2026-12-09"}
 
 	helena_christensen: {name: "Helena Christensen", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "helena-christensen"}, leads: {rhowardstone_v6: "helena-christensen"}, doc_count: 9, flight_count: 0, last_seen: "2026-12-09"}
@@ -402,6 +412,8 @@ candidates: {
 	jack_lang: {name: "Jack Lang", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "jack-lang"}, leads: {rhowardstone_v6: "jack-lang"}, doc_count: 842, flight_count: 0, last_seen: "2026-12-09"}
 
 	james_palumbo: {name: "James Palumbo", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "james-palumbo"}, doc_count: 80, flight_count: 0, last_seen: "2026-12-09"}
+
+	jamie_dimon: {name: "Jamie Dimon", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-staley-2026-07-24", "doc:senate_finance": "SFC-wyden-report-2026-08-04", epstein_exposed: "jamie-dimon"}, leads: {rhowardstone_v6: "jamie-dimon"}, doc_count: 320, flight_count: 0, promoted_as: "jamie_dimon", last_seen: "2026-12-09"}
 
 	jamie_foxx: {name: "Jamie Foxx", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "jamie-foxx"}, leads: {rhowardstone_v6: "jamie-foxx"}, doc_count: 48, flight_count: 0, last_seen: "2026-12-09"}
 
@@ -441,6 +453,8 @@ candidates: {
 
 	john_de_jongh: {name: "John de Jongh", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:house_oversight": "HOC-kahn-2026-03-11", epstein_exposed: "john-de-jongh"}, leads: {rhowardstone_v6: "john-de-jongh"}, doc_count: 61, flight_count: 0, last_seen: "2026-12-09"}
 
+	john_duffy: {name: "John Duffy", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-staley-2026-07-24", "doc:senate_finance": "SFC-wyden-report-2026-08-04", epstein_exposed: "john-duffy"}, leads: {rhowardstone_v6: "john-duffy"}, doc_count: 233, flight_count: 0, promoted_as: "john_duffy", last_seen: "2026-12-09"}
+
 	john_glenn: {name: "John Glenn", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {"doc:house_oversight": "HOC-bill-clinton-2026-02-27", epstein_exposed: "john-glenn"}, leads: {rhowardstone_v6: "john-glenn"}, doc_count: 16, flight_count: 1, last_seen: "2026-12-09"}
 
 	john_kerry: {name: "John Kerry", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "john-kerry"}, leads: {rhowardstone_v6: "john-kerry"}, doc_count: 688, flight_count: 0, last_seen: "2026-12-09"}
@@ -479,6 +493,8 @@ candidates: {
 
 	kjell_magne_bondevik: {name: "Kjell Magne Bondevik", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "kjell-magne-bondevik"}, doc_count: 87, flight_count: 0, last_seen: "2026-12-09"}
 
+	larry_visoski: {name: "Larry Visoski", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-band-2026-06-30", epstein_exposed: "larry-visoski"}, leads: {rhowardstone_v6: "larry-visoski"}, doc_count: 27747, flight_count: 158, promoted_as: "larry_visoski", last_seen: "2026-12-09"}
+
 	lea_black: {name: "Lea Black", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "lea-black"}, doc_count: 28, flight_count: 0, last_seen: "2026-12-09"}
 
 	lenny_kravitz: {name: "Lenny Kravitz", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "lenny-kravitz"}, leads: {rhowardstone_v6: "lenny-kravitz"}, doc_count: 24, flight_count: 0, last_seen: "2026-12-09"}
@@ -507,6 +523,8 @@ candidates: {
 
 	martha_stewart: {name: "Martha Stewart", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "martha-stewart"}, leads: {rhowardstone_v6: "martha-stewart"}, doc_count: 411, flight_count: 0, last_seen: "2026-12-09"}
 
+	mary_erdoes: {name: "Mary Erdoes", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-staley-2026-07-24", "doc:senate_finance": "SFC-wyden-report-2026-08-04", epstein_exposed: "mary-erdoes"}, leads: {rhowardstone_v6: "mary-erdoes"}, doc_count: 575, flight_count: 0, promoted_as: "mary_erdoes", last_seen: "2026-12-09"}
+
 	matt_groening: {name: "Matt Groening", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "matt-groening"}, leads: {rhowardstone_v6: "matt-groening"}, doc_count: 27, flight_count: 0, last_seen: "2026-12-09"}
 
 	megane_lemiel: {name: "Megane Lemiel", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "megane-lemiel"}, doc_count: 47, flight_count: 0, last_seen: "2026-12-09"}
@@ -516,6 +534,8 @@ candidates: {
 	michael_bloomberg: {name: "Michael Bloomberg", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "michael-bloomberg"}, leads: {rhowardstone_v6: "michael-bloomberg"}, doc_count: 264, flight_count: 0, last_seen: "2026-12-09"}
 
 	michael_douglas: {name: "Michael Douglas", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "michael-douglas"}, doc_count: 183, flight_count: 0, last_seen: "2026-12-09"}
+
+	michael_wolff: {name: "Michael Wolff", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-band-2026-06-30", epstein_exposed: "michael-wolff"}, leads: {rhowardstone_v6: "michael-wolff"}, doc_count: 6292, flight_count: 0, promoted_as: "michael_wolff", last_seen: "2026-12-09"}
 
 	mick_jagger: {name: "Mick Jagger", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {"doc:house_oversight": "HOC-groff-2026-06-09", epstein_exposed: "mick-jagger"}, leads: {rhowardstone_v6: "mick-jagger"}, doc_count: 180, flight_count: 0, last_seen: "2026-12-09"}
 
@@ -552,6 +572,8 @@ candidates: {
 	pat_benatar: {name: "Pat Benatar", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "pat-benatar"}, leads: {rhowardstone_v6: "pat-benatar"}, doc_count: 7, flight_count: 0, last_seen: "2026-12-09"}
 
 	patrick_demarchelier: {name: "Patrick Demarchelier", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "patrick-demarchelier"}, doc_count: 26, flight_count: 0, last_seen: "2026-12-09"}
+
+	paul_morris: {name: "Paul Morris", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-band-2026-06-30", "doc:senate_finance": "SFC-wyden-report-2026-08-04", epstein_exposed: "paul-morris"}, leads: {rhowardstone_v6: "paul-morris"}, doc_count: 30205, flight_count: 0, promoted_as: "paul_morris", last_seen: "2026-12-09"}
 
 	paul_ryan: {name: "Paul Ryan", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "paul-ryan"}, doc_count: 185, flight_count: 0, last_seen: "2026-12-09"}
 
@@ -821,8 +843,6 @@ candidates: {
 
 	"sha256:0c8c6c943e76803442b32f3c49c35d929a676f4d3692418423e33da8e90eac8b": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:1ccadd3462d2ace4f6271c5f675d7d24f5f951f5b130dbd12a2a2f6bbc05a5aa"}, key_hash: "sha256:0c8c6c943e76803442b32f3c49c35d929a676f4d3692418423e33da8e90eac8b", last_seen: "2026-12-09"}
 
-	"sha256:0ca1649b9af53818694eae404a5a650223b808e1ba1ef2bf44243c2aff5d9600": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:7b5a27b6fcc264a73b4f98cae83d9225c14cbe320e6f30303a1f11219baaf701", epstein_exposed: "sha256:af470b20a8bd9f2fbd6cf7312ec0035258ef59e588835832e9cc805235fd2539"}, key_hash: "sha256:0ca1649b9af53818694eae404a5a650223b808e1ba1ef2bf44243c2aff5d9600", last_seen: "2026-12-09"}
-
 	"sha256:0cbcf90943a19f099e26cd6e16889c711ba99b4c5350b50e940170f5da2489f2": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:2b3cedc0a600e4f24cbd1ab87d772eabfdc9d7f813ea71841b50489a4ed26425"}, key_hash: "sha256:0cbcf90943a19f099e26cd6e16889c711ba99b4c5350b50e940170f5da2489f2", last_seen: "2026-12-09"}
 
 	"sha256:0cd0df176113609408cd2d105386e84121cbde75bf29331470256719f67fe141": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:2df0b4ba752b97e9198226d41ab6355c02131a4e2a27ae8a01840b631590fa1a"}, key_hash: "sha256:0cd0df176113609408cd2d105386e84121cbde75bf29331470256719f67fe141", last_seen: "2026-12-09"}
@@ -854,8 +874,6 @@ candidates: {
 	"sha256:0f37514cae2dbb211904b87e87af6ad54dea99ba070d7c25bb6422e286772ef1": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:b915e0b0c7b2df50ba7f8fe59a16c729500c91e280598f15e35b558b5acbb757"}, key_hash: "sha256:0f37514cae2dbb211904b87e87af6ad54dea99ba070d7c25bb6422e286772ef1", last_seen: "2026-12-09"}
 
 	"sha256:0f4f37e01922088717d9156511d52923c916be515272dbe73e9eb495be323528": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:90a48906a6a1710d20a4e2a5a74c2c7ac46d5d0f8661d3a7f45a44d4f0a1450c"}, key_hash: "sha256:0f4f37e01922088717d9156511d52923c916be515272dbe73e9eb495be323528", last_seen: "2026-12-09"}
-
-	"sha256:0f80c170c4bdab0ab98925ac9941db4625412ff765aa5bd55382b78fe36d70d9": {status: "pending", nominated_by: "sweep", extractions: {"doc:senate_finance": "sha256:01b72014687c71e8ed4391e9c7e2e599a9ce4cda8c40d2e0b4cd72292c8a7d10", epstein_exposed: "sha256:5ac7e35190e7e08dac4f7afa43c00398855fbf49b83ad8d186be1d20eea45a55"}, key_hash: "sha256:0f80c170c4bdab0ab98925ac9941db4625412ff765aa5bd55382b78fe36d70d9", last_seen: "2026-12-09"}
 
 	"sha256:0febb7efc48598f0834b520f4a4392b85eaf33d27061ee50f650b257e667db8d": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:6bac4c755b99bd9e60593e9890bfbd02569076466f63a192fd6caf7fd62902bd"}, key_hash: "sha256:0febb7efc48598f0834b520f4a4392b85eaf33d27061ee50f650b257e667db8d", last_seen: "2026-12-09"}
 
@@ -1094,8 +1112,6 @@ candidates: {
 	"sha256:23e6452c9081745e4ed3e7baf842c7c315b3d525ad3c3729a4fa4f9ac7dd4ac0": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:cee071e5f716f6c3fa59d5b5215f92228aa8dd2e9160b6310eee9c7ba60a6a3b"}, key_hash: "sha256:23e6452c9081745e4ed3e7baf842c7c315b3d525ad3c3729a4fa4f9ac7dd4ac0", last_seen: "2026-12-09"}
 
 	"sha256:2432b7136ec69df6b34b571346ca7e04cb3a1dfa9482181ddc5f9209d3dbc870": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:5b0f496855a55489415d48f2754aed2a9447b02104651bf7982d29a569871512"}, key_hash: "sha256:2432b7136ec69df6b34b571346ca7e04cb3a1dfa9482181ddc5f9209d3dbc870", last_seen: "2026-12-09"}
-
-	"sha256:248cb7bded962fd6b5305fb4ff7fc9530b4b13bd023640329e54d4576615aa1b": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:7b5a27b6fcc264a73b4f98cae83d9225c14cbe320e6f30303a1f11219baaf701", epstein_exposed: "sha256:4d277547b00f899cf62e4256fd9298137592c284c6154bffb1005a4ac7457aac"}, key_hash: "sha256:248cb7bded962fd6b5305fb4ff7fc9530b4b13bd023640329e54d4576615aa1b", last_seen: "2026-12-09"}
 
 	"sha256:24bf4172b8dedbff6299ea3678c50d4e207f7c8d071f12d0721b3280bd1d5443": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:e1e206908e063394aa8c74399a118a2dc3a456318c410bbf8a95a5d15bbf8d85"}, key_hash: "sha256:24bf4172b8dedbff6299ea3678c50d4e207f7c8d071f12d0721b3280bd1d5443", last_seen: "2026-12-09"}
 
@@ -1475,8 +1491,6 @@ candidates: {
 
 	"sha256:4424984f110ae418043fabea35def832f290a96d03cccbbbd296a54c215c3c0d": {status: "pending", nominated_by: "sweep", extractions: {}, key_hash: "sha256:4424984f110ae418043fabea35def832f290a96d03cccbbbd296a54c215c3c0d", last_seen: "2026-12-09"}
 
-	"sha256:442bc350deef02a6eb52134d0f96013c56eac490c9414590e5e1349b90f01d85": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:1067f956c344498fefd8a7199b0ff66a563b5b3f7c75961758376abff4792bff", "doc:senate_finance": "sha256:01b72014687c71e8ed4391e9c7e2e599a9ce4cda8c40d2e0b4cd72292c8a7d10", epstein_exposed: "sha256:4ada2483b75c7ef654a03bbd18bafbd684d5afcf5187f99936d3420c2097a40b"}, key_hash: "sha256:442bc350deef02a6eb52134d0f96013c56eac490c9414590e5e1349b90f01d85", last_seen: "2026-12-09"}
-
 	"sha256:449d0c9dde9c64b7f2fc66212cd14efbf5f6659bf08fe14d8a74687b45573bbf": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:7b5a27b6fcc264a73b4f98cae83d9225c14cbe320e6f30303a1f11219baaf701", epstein_exposed: "sha256:f4bae7df3e52304cc8713a8b890361f4179573df1ab96ecef6aa38dc8558a632"}, key_hash: "sha256:449d0c9dde9c64b7f2fc66212cd14efbf5f6659bf08fe14d8a74687b45573bbf", last_seen: "2026-12-09"}
 
 	"sha256:44ad7596abcd7e41ebb10a0b7295191253ce731ff3224c633c4c36f53caaf5ce": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:a0d1ab345049dadd166e6756890cfeb0b7bff47bc38d88e30abd2cd94cecba31", epstein_exposed: "sha256:afa083c1baab4a7175172286160b6e3c33ee87af322cada25445dc9bc520d3e4"}, key_hash: "sha256:44ad7596abcd7e41ebb10a0b7295191253ce731ff3224c633c4c36f53caaf5ce", last_seen: "2026-12-09"}
@@ -1752,8 +1766,6 @@ candidates: {
 	"sha256:57d60eea308d5f4cd1ac72a2d4757a2d04e6fdd9cb90c0cf3d450ab16846c8e3": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:7959a055c87236109bb285f84163d91a68ffae3716263d091599a69bfa58f927"}, key_hash: "sha256:57d60eea308d5f4cd1ac72a2d4757a2d04e6fdd9cb90c0cf3d450ab16846c8e3", last_seen: "2026-12-09"}
 
 	"sha256:5851851b546d2bd8635564e16e90557e1e3da8b8b2ef16ea290611a69b452f89": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:3bc80c9a6f5a96745f9edd142b818ad7b4dff53315b0345da0d725333e89d3af"}, key_hash: "sha256:5851851b546d2bd8635564e16e90557e1e3da8b8b2ef16ea290611a69b452f89", last_seen: "2026-12-09"}
-
-	"sha256:585ddc6fd8d5c06154bd8f7141e154ce2d35624f438a2734692c897aecd375e3": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:1067f956c344498fefd8a7199b0ff66a563b5b3f7c75961758376abff4792bff", "doc:senate_finance": "sha256:01b72014687c71e8ed4391e9c7e2e599a9ce4cda8c40d2e0b4cd72292c8a7d10", epstein_exposed: "sha256:b3867eff95f2cc24c2b8a942fd281f539a03bde4e1fbf61e735de6a7596f9b38"}, key_hash: "sha256:585ddc6fd8d5c06154bd8f7141e154ce2d35624f438a2734692c897aecd375e3", last_seen: "2026-12-09"}
 
 	"sha256:5860aeb77758edeff0b01e6320c9efbea2a7b2d07615d323b04cca93661a5d55": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:274ed31fcc722f9f3990f186df45c936ed42d2eeec12b74f0306bd11a2066ddb"}, key_hash: "sha256:5860aeb77758edeff0b01e6320c9efbea2a7b2d07615d323b04cca93661a5d55", last_seen: "2026-12-09"}
 
@@ -2441,7 +2453,7 @@ candidates: {
 
 	"sha256:8c005d7923f4da893e37d685803c427576d3a6283c4bc1dd6042fd329b03be8c": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:7b5e5766737b19734fb1121c4938afcf6cbdd569cb45eccb94d975189ade5250"}, key_hash: "sha256:8c005d7923f4da893e37d685803c427576d3a6283c4bc1dd6042fd329b03be8c", last_seen: "2026-12-09"}
 
-	"sha256:8c00b8387d3a759e518ff67c8c6a9e83351f3fc28ef0fc59b9b3075138900838": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:d410c0ce74253e718bb6f4a5f50dce1cfc780aaf40cd34af315e791a753808ec", "doc:senate_finance": "sha256:01b72014687c71e8ed4391e9c7e2e599a9ce4cda8c40d2e0b4cd72292c8a7d10", epstein_exposed: "sha256:2d456e12bee0a424527e01ff8dd0158d4f3484d639f39f911335a2987fdd0670"}, key_hash: "sha256:8c00b8387d3a759e518ff67c8c6a9e83351f3fc28ef0fc59b9b3075138900838", last_seen: "2026-12-09"}
+	"sha256:8c00b8387d3a759e518ff67c8c6a9e83351f3fc28ef0fc59b9b3075138900838": {status: "rejected", reason: "family link only; no documented connection to Epstein in registered documents (Senate Finance hit was the Foundation name)", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:d410c0ce74253e718bb6f4a5f50dce1cfc780aaf40cd34af315e791a753808ec", "doc:senate_finance": "sha256:01b72014687c71e8ed4391e9c7e2e599a9ce4cda8c40d2e0b4cd72292c8a7d10", epstein_exposed: "sha256:2d456e12bee0a424527e01ff8dd0158d4f3484d639f39f911335a2987fdd0670"}, key_hash: "sha256:8c00b8387d3a759e518ff67c8c6a9e83351f3fc28ef0fc59b9b3075138900838", last_seen: "2026-12-09"}
 
 	"sha256:8c02e323640dba1639c1beb3833fa17a299d33571525ebfcbe02b39d942929cb": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:407df232fe6bf7e6a85216bc25c7ef24660b64f3ce07034c283c4ccfa40a020e"}, key_hash: "sha256:8c02e323640dba1639c1beb3833fa17a299d33571525ebfcbe02b39d942929cb", last_seen: "2026-12-09"}
 
@@ -2486,8 +2498,6 @@ candidates: {
 	"sha256:8dcefe65c3d737791b185b40b4423ab6bcacff27c27ca086b0d645c96dde30c3": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:324e6acc396378707feb20857ed577a3af1b080c70836844e4d15f5553bffa6a"}, key_hash: "sha256:8dcefe65c3d737791b185b40b4423ab6bcacff27c27ca086b0d645c96dde30c3", last_seen: "2026-12-09"}
 
 	"sha256:8dd1e2dbacb81ebdfa2cb875f5c89dfbddf3ebdf88c569f3b12f0e0d70e40432": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:3cdfa75ace6b464ae1f928a55d47f35f7c1f3bf40db99ffaa8106dccad5a7d07"}, key_hash: "sha256:8dd1e2dbacb81ebdfa2cb875f5c89dfbddf3ebdf88c569f3b12f0e0d70e40432", last_seen: "2026-12-09"}
-
-	"sha256:8df8898b7f1814693e3a437ee1e04a2f933ceb0d3922d8d567f908a6f66b3479": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:7b5a27b6fcc264a73b4f98cae83d9225c14cbe320e6f30303a1f11219baaf701", epstein_exposed: "sha256:28376d2f710479acf4596526c8f4734a8c31d525eaa2d7f7434eabd5b00b1157"}, key_hash: "sha256:8df8898b7f1814693e3a437ee1e04a2f933ceb0d3922d8d567f908a6f66b3479", last_seen: "2026-12-09"}
 
 	"sha256:8e35f2ec148ff0119c9a5e5f9efb80fd52ff814cebba8691651e4a84c3301a4b": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:47f85823e9224ab05f9c4da4e8294102be0ab58cbffbbfe196214a7317ffbbc2"}, key_hash: "sha256:8e35f2ec148ff0119c9a5e5f9efb80fd52ff814cebba8691651e4a84c3301a4b", last_seen: "2026-12-09"}
 
@@ -2891,8 +2901,6 @@ candidates: {
 
 	"sha256:aa6ae1c253861bb8a7931d5124427f3e36f6a78d3eb849a5cc00a427ebee685c": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:7875839638b6bfa2a291a510aa58a1a57c363e042e6d1fd193ddbb23bbfc30f8", epstein_exposed: "sha256:19d66c8aa65ed9fcf26a647a9ad65d3f947926acc39ecd1415e95fee7c7ebcb9"}, key_hash: "sha256:aa6ae1c253861bb8a7931d5124427f3e36f6a78d3eb849a5cc00a427ebee685c", last_seen: "2026-12-09"}
 
-	"sha256:aa9af13a77162f28308d5f5c5d16aec0a7779000bbc94a77fa1260690a52429a": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:73d748da8a0ae3079acd337d65877c765d8f953a40344f1dbae763248bb86641", epstein_exposed: "sha256:d462cfe500c15b2d8f51742a0a256e8e60fdfb6a395d544d42c42a9cbbe4de73"}, key_hash: "sha256:aa9af13a77162f28308d5f5c5d16aec0a7779000bbc94a77fa1260690a52429a", last_seen: "2026-12-09"}
-
 	"sha256:aaa617fb98de598c3d4d6d18fa9ff95e3bf23697039b1dd33f7188b2fb248324": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:3fbc330144b0fd85b98d346e49ca1a1542c6418843f1ee51ed932ebeac98ad28"}, key_hash: "sha256:aaa617fb98de598c3d4d6d18fa9ff95e3bf23697039b1dd33f7188b2fb248324", last_seen: "2026-12-09"}
 
 	"sha256:aab16665fef59c9c386565d8de917b21821c5f65af0a322960c67255a7305936": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:411fa2e674ca3da87a401c7c72196e364c7b234650a114d1b69ec5f463220210"}, key_hash: "sha256:aab16665fef59c9c386565d8de917b21821c5f65af0a322960c67255a7305936", last_seen: "2026-12-09"}
@@ -3283,8 +3291,6 @@ candidates: {
 
 	"sha256:c8fdcf96522cb0719d83f28f3369f34075050f1dcafe0cbbc933f37f1d6b8f41": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:c44ad94e3f1145d8587e8e61a9fef72b02e1abb90fc1f6119b9a2721fa6a2f2f"}, key_hash: "sha256:c8fdcf96522cb0719d83f28f3369f34075050f1dcafe0cbbc933f37f1d6b8f41", last_seen: "2026-12-09"}
 
-	"sha256:c91847a18a382ffe1ae7b649010608fae672e41aeb41114f6a9201a242903cd4": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:73d748da8a0ae3079acd337d65877c765d8f953a40344f1dbae763248bb86641", epstein_exposed: "sha256:81d9b5d786ae394f2732199aaabcb21e6d930f9bac31eea92d049820f606a0e0"}, key_hash: "sha256:c91847a18a382ffe1ae7b649010608fae672e41aeb41114f6a9201a242903cd4", last_seen: "2026-12-09"}
-
 	"sha256:c918959728a96ca15608599f6997d19aed8d70e683978a6ba1c648afce4a5d96": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:416d087c86a2c6a14674241306dfe8c939c5a60a45938202bd9f069ddad93775"}, key_hash: "sha256:c918959728a96ca15608599f6997d19aed8d70e683978a6ba1c648afce4a5d96", last_seen: "2026-12-09"}
 
 	"sha256:c979072097f18acb97bd20c9fe28fd5f9121c6717ec8824e9dd65b712deef0d2": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:b5ba2d64acb2c38699713cfda2c3a586239ccb0f89bfcf8f93b9becf70c465f8"}, key_hash: "sha256:c979072097f18acb97bd20c9fe28fd5f9121c6717ec8824e9dd65b712deef0d2", last_seen: "2026-12-09"}
@@ -3509,8 +3515,6 @@ candidates: {
 
 	"sha256:d8ea6a56819fc14037ce26bd412f4de3b8824609ef4e5f158ecb7831f2429209": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:c7e806e519661f1f18ba4a081ea7931ac35acf06826733814dfaf0d7807853d1"}, key_hash: "sha256:d8ea6a56819fc14037ce26bd412f4de3b8824609ef4e5f158ecb7831f2429209", last_seen: "2026-12-09"}
 
-	"sha256:d9012592e00608739c67846501a10108c270d3630246e1ffb00dff42b36bb447": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:73d748da8a0ae3079acd337d65877c765d8f953a40344f1dbae763248bb86641", "doc:senate_finance": "sha256:01b72014687c71e8ed4391e9c7e2e599a9ce4cda8c40d2e0b4cd72292c8a7d10", epstein_exposed: "sha256:ff8ab8f47e260d2aaae147a7c546e2f8275904cf88844635f663781545e58e93"}, key_hash: "sha256:d9012592e00608739c67846501a10108c270d3630246e1ffb00dff42b36bb447", last_seen: "2026-12-09"}
-
 	"sha256:d9188778f5bee8012d183f01b693eed0c06b5d8cbed527cb171295c07f94fe82": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:72ac2d814f41fba6e80a1b1cd0c44a0ac16e7047552119e52c9e11efa57c3b86"}, key_hash: "sha256:d9188778f5bee8012d183f01b693eed0c06b5d8cbed527cb171295c07f94fe82", last_seen: "2026-12-09"}
 
 	"sha256:d92ce1ffe0666b31f103f36282add74e989880ab31ee0a5c9dd8c534802615e3": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:7354f18a7c231d412c39736293291615bb5399426267a1906b916799884490db"}, key_hash: "sha256:d92ce1ffe0666b31f103f36282add74e989880ab31ee0a5c9dd8c534802615e3", last_seen: "2026-12-09"}
@@ -3642,8 +3646,6 @@ candidates: {
 	"sha256:e2860f75ba05fb74287bc1e2e7ce79c113142c9cb588fbe3eb41d6677c6534dc": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:295142ebe9f3d4fad12516585813781ba2c3018648ca34fc39b6ce5012898971"}, key_hash: "sha256:e2860f75ba05fb74287bc1e2e7ce79c113142c9cb588fbe3eb41d6677c6534dc", last_seen: "2026-12-09"}
 
 	"sha256:e287c7503bcc4fb9574b54ce4bb73c9cdb7dcf94427180dc969a62bcc9ee3284": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:34ad866efdd0b53f6485338db93686fa800c40fe717d2ceb26fd7ab64d7cb9de"}, key_hash: "sha256:e287c7503bcc4fb9574b54ce4bb73c9cdb7dcf94427180dc969a62bcc9ee3284", last_seen: "2026-12-09"}
-
-	"sha256:e2ce9a8f22e3b75053b30fbcc18dcad65a9d71e46bedef21412f4f802ca2d33c": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:7875839638b6bfa2a291a510aa58a1a57c363e042e6d1fd193ddbb23bbfc30f8", epstein_exposed: "sha256:b6d0a4bac69f4c2f20cfb01aeb1ac50d7e7cf1493f3434210891164fc9221b79"}, key_hash: "sha256:e2ce9a8f22e3b75053b30fbcc18dcad65a9d71e46bedef21412f4f802ca2d33c", last_seen: "2026-12-09"}
 
 	"sha256:e334ce21639348c1a1888b186bdc12451c041e1488f7e54b428a4af5952404c0": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:b3ed682f83146140fefa18847f212b1715e8f61ab9a0ddd1247b1ba117898c4c"}, key_hash: "sha256:e334ce21639348c1a1888b186bdc12451c041e1488f7e54b428a4af5952404c0", last_seen: "2026-12-09"}
 
@@ -3796,8 +3798,6 @@ candidates: {
 	"sha256:ee2d46e26b32d6206a754e3d74d84ccd1d9c6e6b9118bb179b99a276d00dba8d": {status: "pending", nominated_by: "sweep", extractions: {}, key_hash: "sha256:ee2d46e26b32d6206a754e3d74d84ccd1d9c6e6b9118bb179b99a276d00dba8d", last_seen: "2026-12-09"}
 
 	"sha256:ee498df0aea9fbd95970c3412c45f494e9f54a59e9644f962e7b153f0991ce1f": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:c7b8ff543ccedb5aac7a6aaa34dff53fbbffd5ec5c6fad3bed26bce25c84de21"}, key_hash: "sha256:ee498df0aea9fbd95970c3412c45f494e9f54a59e9644f962e7b153f0991ce1f", last_seen: "2026-12-09"}
-
-	"sha256:ee5f7250e2893828d57185c3fb2f30307bf07774218af08b49af18df0aeae5bc": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:7b5a27b6fcc264a73b4f98cae83d9225c14cbe320e6f30303a1f11219baaf701", "doc:senate_finance": "sha256:01b72014687c71e8ed4391e9c7e2e599a9ce4cda8c40d2e0b4cd72292c8a7d10", epstein_exposed: "sha256:794ae81f42177a90a6a2f7674c7483eaa8f237f24e111c431f477b1310df87e4"}, key_hash: "sha256:ee5f7250e2893828d57185c3fb2f30307bf07774218af08b49af18df0aeae5bc", last_seen: "2026-12-09"}
 
 	"sha256:ee78eeb32e408a59697b88a697e3d1885af1757a64250c1e46575fdfd5bc234a": {status: "pending", nominated_by: "sweep", extractions: {}, key_hash: "sha256:ee78eeb32e408a59697b88a697e3d1885af1757a64250c1e46575fdfd5bc234a", last_seen: "2026-12-09"}
 
@@ -3957,8 +3957,6 @@ candidates: {
 
 	"sha256:faca4e64975f0cb07ce6638e2963b15a6e9941b5016a75148aa31d09cfac6fa0": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:7393b44782c379f3ceb00c825e92122c25b23572dfcb81e7978b35684087ad37"}, key_hash: "sha256:faca4e64975f0cb07ce6638e2963b15a6e9941b5016a75148aa31d09cfac6fa0", last_seen: "2026-12-09"}
 
-	"sha256:fad05ae8149251b944b27b2a949aa5d66359ec149de873bafc98cd9589af96bf": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:1067f956c344498fefd8a7199b0ff66a563b5b3f7c75961758376abff4792bff", "doc:senate_finance": "sha256:01b72014687c71e8ed4391e9c7e2e599a9ce4cda8c40d2e0b4cd72292c8a7d10", epstein_exposed: "sha256:bc030c53457f3ce7747a9fab7eae3c858503370f6d634b1f036682c852c4b854"}, key_hash: "sha256:fad05ae8149251b944b27b2a949aa5d66359ec149de873bafc98cd9589af96bf", last_seen: "2026-12-09"}
-
 	"sha256:faecea1d67a726fcd012e82364e9f5792eb8773a2eadb65f683c8a092f16465b": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:81d6d68e25b696d0ec4feeef566347506fe20c69746fffbbfc644844eae0535b"}, key_hash: "sha256:faecea1d67a726fcd012e82364e9f5792eb8773a2eadb65f683c8a092f16465b", last_seen: "2026-12-09"}
 
 	"sha256:fb1432abdb1d927d24dacd3827ef0bf716251c9908d6083633893b8ac3086c69": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:9dbf995842bab964278ff8fc6302e888c6c9aeb9aa34c0398c869ca5bae79107"}, key_hash: "sha256:fb1432abdb1d927d24dacd3827ef0bf716251c9908d6083633893b8ac3086c69", last_seen: "2026-12-09"}
@@ -3998,8 +3996,6 @@ candidates: {
 	"sha256:fd498b5b27e6e57e6f33600964c156b90f08ad7297daaed6fff86310cf57a627": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:30915fcb45df978a3553d6ef472f9a8c4390d5baec85d3ff2ffe0520c1a5933d"}, key_hash: "sha256:fd498b5b27e6e57e6f33600964c156b90f08ad7297daaed6fff86310cf57a627", last_seen: "2026-12-09"}
 
 	"sha256:fd4b69bacb23540bdde801a2b99d2a3516ec39c812d3106c185909e4d5ccb492": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:f10e9513bf0fe8bd249ad4a01a458b50786e6dec8803f4465285f42fcf972292"}, key_hash: "sha256:fd4b69bacb23540bdde801a2b99d2a3516ec39c812d3106c185909e4d5ccb492", last_seen: "2026-12-09"}
-
-	"sha256:fd6073d22af4ccfade8704a1d2c4445d99ab9fc1619bef6f8579e2e7d8abb0dd": {status: "pending", nominated_by: "sweep", extractions: {"doc:house_oversight": "sha256:7875839638b6bfa2a291a510aa58a1a57c363e042e6d1fd193ddbb23bbfc30f8", "doc:senate_finance": "sha256:01b72014687c71e8ed4391e9c7e2e599a9ce4cda8c40d2e0b4cd72292c8a7d10", epstein_exposed: "sha256:1b6d654dc154dda39e5569869892091c49b5b728acccfeaf8122dcee83fd3202"}, key_hash: "sha256:fd6073d22af4ccfade8704a1d2c4445d99ab9fc1619bef6f8579e2e7d8abb0dd", last_seen: "2026-12-09"}
 
 	"sha256:fe07a32552e1634fd82a8a14f872eb408ff9711ced826196dbffca6beacda279": {status: "pending", nominated_by: "sweep", extractions: {epstein_exposed: "sha256:0de64956d8994e396f5d3033b3420dec884f693b2ad7deeadb6ea4231af87b06"}, key_hash: "sha256:fe07a32552e1634fd82a8a14f872eb408ff9711ced826196dbffca6beacda279", last_seen: "2026-12-09"}
 
@@ -4046,6 +4042,10 @@ candidates: {
 	steven_mnuchin: {name: "Steven Mnuchin", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "steven-mnuchin"}, leads: {rhowardstone_v6: "steven-mnuchin"}, doc_count: 145, flight_count: 0, last_seen: "2026-12-09"}
 
 	steven_spielberg: {name: "Steven Spielberg", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:celebrity", extractions: {epstein_exposed: "steven-spielberg"}, leads: {rhowardstone_v6: "steven-spielberg"}, doc_count: 142, flight_count: 0, last_seen: "2026-12-09"}
+
+	stewart_oldfield: {name: "Stewart Oldfield", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-kahn-2026-03-11", "doc:senate_finance": "SFC-wyden-report-2026-08-04", epstein_exposed: "stewart-oldfield"}, doc_count: 28153, flight_count: 0, promoted_as: "stewart_oldfield", last_seen: "2026-12-09"}
+
+	sultan_ahmed_bin_sulayem: {name: "Sultan Ahmed bin Sulayem", status: "promoted", reason: "ticket 18 human review 2026-12-09: promoted; documented connection to an existing entity (ADR-004/007)", nominated_by: "sweep", public_basis: "human_verified", extractions: {"doc:house_oversight": "HOC-band-2026-06-30", epstein_exposed: "sultan-ahmed-bin-sulayem"}, leads: {rhowardstone_v6: "sultan-ahmed-bin-sulayem"}, doc_count: 6193, flight_count: 0, promoted_as: "sultan_ahmed_bin_sulayem", last_seen: "2026-12-09"}
 
 	susan_rice: {name: "Susan Rice", status: "pending", nominated_by: "sweep", public_basis: "epstein_exposed_category:politician", extractions: {epstein_exposed: "susan-rice"}, doc_count: 127, flight_count: 0, last_seen: "2026-12-09"}
 
