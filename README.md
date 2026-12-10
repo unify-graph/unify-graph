@@ -9,7 +9,7 @@ This project does something CUE is suited for that document processing isn't: **
 - **Type inconsistencies** = logical gaps (e.g. `FinancialEnabler` entities with no documented financial flows)
 - **Cluster isolation** = entities disconnected from their own community
 
-The result: 135 entities modeled in depth, where the data model itself tells you what to investigate next.
+The result: 148 entities modeled in depth, where the data model itself tells you what to investigate next.
 
 ## Why CUE?
 
@@ -26,12 +26,12 @@ Most network analyses start with raw data and compute metrics at query time or i
 *.cue files  →  cue vet  →  cue export  →  JSON  →  static D3 site
 ```
 
-**135 curated entities vs. 1.5M extracted nodes** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a document ID, every gap is classified and ranked. Both are useful. This is the depth side.
+**148 curated entities vs. 1.5M extracted nodes** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a document ID, every gap is classified and ranked. Both are useful. This is the depth side.
 
 ## What the model shows
 
-- **Fragility** — 50 cluster pairs depend on a single bridge entity. The graph looks dense but is actually hub-and-spoke. Example: Virginia Giuffre is the only link between the victim cluster and three others (core, allegations, legal). If her testimony is discredited, those connections disappear from the public record. See the [sole connectors view](https://unify-graph.github.io/unify-graph/) and [structural analysis](https://unify-graph.github.io/unify-graph/) for the full SPOF breakdown.
-- **Work queue** — 135/135 entities are documented: at least one evidence citation resolves to a registered document (ADR-007). Cited is weaker: a citation to a document ID that isn't registered doesn't count. Documented isn't reviewed either: 282 of the 465 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The site draws undocumented entities dashed and faded, lists them in the Gap Dashboard's Undocumented card, and can hide them with the "Show undocumented" switch. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows entities with many corpus mentions and few citations, the best candidates for document linking.
+- **Fragility** — 53 cluster pairs depend on a single bridge entity. The graph looks dense but is actually hub-and-spoke. Example: Virginia Giuffre is the only link between the victim cluster and three others (core, allegations, legal). If her testimony is discredited, those connections disappear from the public record. See the [sole connectors view](https://unify-graph.github.io/unify-graph/) and [structural analysis](https://unify-graph.github.io/unify-graph/) for the full SPOF breakdown.
+- **Work queue** — 148/148 entities are documented: at least one evidence citation resolves to a registered document (ADR-007). Cited is weaker: a citation to a document ID that isn't registered doesn't count. Documented isn't reviewed either: 282 of the 465 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The site draws undocumented entities dashed and faded, lists them in the Gap Dashboard's Undocumented card, and can hide them with the "Show undocumented" switch. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows entities with many corpus mentions and few citations, the best candidates for document linking.
 - **Perspective bias** — most connections are one-way. We modeled "Epstein → Deutsche Bank" from investigation records, but Deutsche Bank doesn't connect back — because the model reflects who investigators connected to whom, not mutual relationships. The graph is the investigation's view, not the network's actual topology.
 
 ## Graph analysis: infrastructure patterns adapted
@@ -95,7 +95,7 @@ This project starts from a hand-curated model and adds what CUE *is* good at —
 Entities → Typed Schema → Constraint Violations → Structured leads
 ```
 
-135 entities modeled in CUE. The compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something *doesn't* satisfy the schema, that's not a bug — it's a lead:
+148 entities modeled in CUE. The compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something *doesn't* satisfy the schema, that's not a bug — it's a lead:
 
 - **Dangling reference** → someone mentions a person not yet modeled. Who are they?
 - **Empty evidence map** → entity exists in the graph but no document citation. Unverified.
@@ -110,11 +110,11 @@ Entities → Typed Schema → Constraint Violations → Structured leads
 | **Layer** | Search | Extract→Viz | Extract→Viz | Extract→Viz | Extract→Viz | Search | Archive | **Typed model** |
 | **Core question** | What's in the docs? | Who connects? | What relationships? | What clusters? | Sufficient for conviction? | What's in the corpus? | Where are the files? | **What's incomplete?** |
 | **Docs indexed** | 71k+ | 19,154 | House Oversight | 69k chunks | 14,674 | 51k+ | ~20k pages + DOJ + FBI | Consumes DugganUSA API |
-| **Entities** | — | 47 | 15k+ triples | 31 | 30+ | 86k | — | **135 (typed, curated)** |
+| **Entities** | — | 47 | 15k+ triples | 31 | 30+ | 86k | — | **148 (typed, curated)** |
 | **Entity method** | API search results | pdfplumber + regex | Claude AI + dedup | Ollama embeddings | OWL autonomous | NLP pipeline | OCR text | **Human-authored CUE schemas** |
 | **Analysis** | Preset visualizations | Co-occurrence | Cluster filtering | Embedding clusters, RAG | Legal framework | Full-text search | — | **Sole connectors, exposure cascades, evidence chains, BFS, structural analysis, NetworkX (betweenness, PageRank, community detection, k-core)** |
 | **Completeness enforcement** | — | — | — | — | — | — | — | **CUE type constraints** |
-| **External ID reconciliation** | — | — | — | — | — | — | — | **115/135 Wikidata QIDs** |
+| **External ID reconciliation** | — | — | — | — | — | — | — | **115/148 Wikidata QIDs** |
 | **Tech** | Custom backend | Python + vis-network | React + Claude + SQLite | Python + Plotly + Ollama | Vanilla JS + D3 | React + Express + SQLite | CSV + GDrive | **CUE + Python/NetworkX + D3 (static, zero backend)** |
 
 ### Complementary, not competing
@@ -203,7 +203,7 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
 
 - DOJ EFTA Release documents (OCR corpus, 71k+ documents)
 - [DugganUSA](https://analytics.dugganusa.com/epstein/) Epstein Files search API
-- [Wikidata](https://www.wikidata.org/) entity reconciliation (115/135 QIDs) + SPARQL enrichment
+- [Wikidata](https://www.wikidata.org/) entity reconciliation (115/148 QIDs) + SPARQL enrichment
 - [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) IRS 990 filings for foundations
 - Public court filings and reporting
 
@@ -215,7 +215,7 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
   validate.cue         10 validation checks, report export
   exports.cue          Graph/insights exports with CUE unification
   analysis.cue         BFS reachability, sole connectors, exposure cascades, structural analysis
-  external_ids.cue     Wikidata QIDs for 115/135 entities (additive overlay)
+  external_ids.cue     Wikidata QIDs for 115/148 entities (additive overlay)
   people.cue           Person entities
   organizations.cue    Organization entities
   financial_*.cue      Financial institution entities

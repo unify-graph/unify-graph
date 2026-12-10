@@ -1218,7 +1218,7 @@ entities: {
 		connection_details: {
 			epstein:       {confidence: "medium", rel_type: "client", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.113: lead banker for Epstein's accounts"}
 			jp_morgan:     {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.26: JPMC banker; in 2010 ranked Epstein among his largest clients"}
-			deutsche_bank: {confidence: "medium", rel_type: "employer", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.102: moved from JPMorgan to Deutsche Bank and brought Epstein's accounts over; SFC p.49: relationship manager at Deutsche Bank"}
+			deutsche_bank: {confidence: "medium", rel_type: "employer", evidence: {"HOC-kahn-2026-03-11": "testimonial", "SFC-wyden-report-2026-08-04": "documentary"}, notes: "HOC-kahn p.102: moved from JPMorgan to Deutsche Bank and brought Epstein's accounts over; SFC p.49: relationship manager at Deutsche Bank"}
 		}
 		evidence: {}
 	}
@@ -1364,7 +1364,7 @@ entities: {
 		role:    "Journalist"
 		connections: {epstein: true, bill_gates: true}
 		connection_details: {
-			epstein:    {confidence: "medium", rel_type: "social", evidence: {"HOC-groff-2026-06-09": "testimonial"}, notes: "HOC-groff p.205: Groff says they were friends; HOC-band p.77 calls him the journalist"}
+			epstein:    {confidence: "medium", rel_type: "social", evidence: {"HOC-groff-2026-06-09": "testimonial", "HOC-band-2026-06-30": "testimonial"}, notes: "HOC-groff p.205: Groff says they were friends; HOC-band p.77 calls him the journalist"}
 			bill_gates: {confidence: "low", evidence: {"HOC-gates-2026-06-10": "testimonial"}, notes: "HOC-gates p.111: Wolff is the source of an allegation put to Gates, not a party to a relationship"}
 		}
 		evidence: {}
@@ -1377,7 +1377,7 @@ entities: {
 		role:    "Emirati businessman"
 		connections: {epstein: true, jp_morgan: true}
 		connection_details: {
-			epstein:   {confidence: "medium", rel_type: "social", evidence: {"HOC-groff-2026-06-09": "testimonial"}, notes: "HOC-groff p.204: Groff knew they knew each other; the majority report p.125 names him as an email recipient"}
+			epstein:   {confidence: "medium", rel_type: "social", evidence: {"HOC-groff-2026-06-09": "testimonial", "HOC-majority-report-2026-11-10": "documentary"}, notes: "HOC-groff p.204: Groff knew they knew each other; the majority report p.125 names him as an email recipient"}
 			jp_morgan: {confidence: "medium", rel_type: "client", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.86: among the people Epstein referred to the bank"}
 		}
 		evidence: {}
