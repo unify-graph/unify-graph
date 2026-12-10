@@ -9,12 +9,18 @@ Checks (maintainer decisions 2026-12-10):
   - site/data/wikidata_enriched.json must hold no family-member or email keys
     (email, father, mother, spouse, child, sibling, partner) at any depth, and
     no email-shaped string anywhere (keys or values).
+  - Every key in site/data/wikidata_enriched.json is allowlisted (ticket 72):
+    each record holds only qid/properties, and each property name is in
+    scripts/enrichment_allowlist.py. Adding a property means editing that file.
 Exit 1 with one line per problem; exit 0 when clean.
 """
 import json
 import pathlib
 import re
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import enrichment_allowlist as allowlist  # noqa: E402
 
 FORBIDDEN_FILES = ("propublica_enriched.json",)
 FORBIDDEN_KEYS = frozenset({"email", "father", "mother", "spouse", "child", "sibling", "partner"})
@@ -34,6 +40,28 @@ def _walk(node, path):
         yield path, None, node
 
 
+def _unlisted_keys(wd, data):
+    """Yield a problem for each key outside the Wikidata allowlist."""
+    if not isinstance(data, dict):
+        yield f"{wd}: $: expected an object of entity records"
+        return
+    props = allowlist.wikidata_keys()
+    for ent, rec in data.items():
+        if not isinstance(rec, dict):
+            yield f"{wd}: $.{ent}: expected an object"
+            continue
+        for k in rec:
+            if k not in allowlist.WIKIDATA_RECORD_KEYS:
+                yield f"{wd}: $.{ent}.{k}: key {k!r} not allowlisted (scripts/enrichment_allowlist.py)"
+        p = rec.get("properties", {})
+        if not isinstance(p, dict):
+            yield f"{wd}: $.{ent}.properties: expected an object"
+            continue
+        for k in p:
+            if k not in props and k not in FORBIDDEN_KEYS:
+                yield f"{wd}: $.{ent}.properties.{k}: property {k!r} not allowlisted (scripts/enrichment_allowlist.py)"
+
+
 def problems(data_dir):
     data_dir = pathlib.Path(data_dir)
     for name in FORBIDDEN_FILES:
@@ -47,6 +75,7 @@ def problems(data_dir):
     except (OSError, ValueError) as e:
         yield f"{wd}: cannot read: {e}"
         return
+    yield from _unlisted_keys(wd, data)
     for path, key, text in _walk(data, "$"):
         if key is not None and key in FORBIDDEN_KEYS:
             yield f"{wd}: {path}.{key}: forbidden key {key!r} (privacy)"

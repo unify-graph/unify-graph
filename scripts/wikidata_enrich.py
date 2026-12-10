@@ -3,7 +3,8 @@
 
 Queries Wikidata for structured properties (employers, education,
 memberships, residences, external IDs) for each reconciled entity.
-Family members are never fetched or written (see PERSON_PROPS).
+Only the properties in enrichment_allowlist.WIKIDATA are fetched; family
+members and email never are.
 
 Uses the Wikidata Query Service SPARQL endpoint. Rate limited to ~1 req/sec.
 
@@ -20,56 +21,17 @@ import urllib.request
 import urllib.parse
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import enrichment_allowlist as allowlist  # noqa: E402
+
 SPARQL_ENDPOINT = "https://query.wikidata.org/sparql"
 UA = "unify-graph/1.0 (https://github.com/unify-graph/unify-graph; entity enrichment)"
 
-# Properties to extract for persons
-PERSON_PROPS = {
-    "P69":  "educated_at",
-    "P108": "employer",
-    "P39":  "position_held",
-    "P463": "member_of",
-    # Family members (P451 partner, P26 spouse, P22 father, P25 mother,
-    # P40 child, P3373 sibling) are not published: privacy, maintainer
-    # decision 2026-12-10. Do not add them back.
-    "P551": "residence",
-    "P27":  "citizenship",
-    "P106": "occupation",
-    "P1399": "convicted_of",
-    "P509": "cause_of_death",
-    "P119": "place_of_burial",
-    "P569": "date_of_birth",
-    "P570": "date_of_death",
-    "P742": "pseudonym",
-    # Email (P968) is not fetched or published: privacy, maintainer
-    # decision 2026-12-10. Do not add it back.
-}
-
-# Properties for organizations
-ORG_PROPS = {
-    "P112": "founded_by",
-    "P127": "owned_by",
-    "P159": "headquarters",
-    "P17":  "country",
-    "P571": "inception",
-    "P576": "dissolved",
-    "P169": "ceo",
-    "P749": "parent_org",
-    "P355": "subsidiary",
-    "P452": "industry",
-}
-
-# External identifier properties (for all entity types)
-EXT_ID_PROPS = {
-    "P214": "viaf",
-    "P244": "loc_authority",
-    "P227": "gnd",
-    "P345": "imdb",
-    "P646": "freebase",
-    "P535": "find_a_grave",
-    "P1566": "geonames",
-    "P213": "isni",
-}
+# Properties come only from the reviewed allowlist in enrichment_allowlist.py
+# (ticket 72). Family members and email are never fetched; see that file.
+PERSON_PROPS = allowlist.wikidata_props("person")
+ORG_PROPS = allowlist.wikidata_props("organization")
+EXT_ID_PROPS = allowlist.wikidata_props("external_id")
 
 
 def sparql_query(query: str) -> list[dict]:
@@ -130,11 +92,12 @@ def batch_enrich(qid_map: dict[str, str], batch_size: int = 20) -> dict:
             if not key:
                 continue
 
+            prop_name = prop_reverse.get(b["prop"]["value"])
+            if prop_name is None:
+                continue  # not allowlisted: never written
+
             if key not in all_results:
                 all_results[key] = {"qid": qid, "properties": {}}
-
-            prop_uri = b["prop"]["value"]
-            prop_name = prop_reverse.get(prop_uri, prop_uri.split("/")[-1])
 
             val = b.get("valLabel", b["val"])
             val_str = val.get("value", "")

@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _match  # noqa: E402
+import enrichment_allowlist as allowlist  # noqa: E402
 
 SEARCH_API = "https://projects.propublica.org/nonprofits/api/v2/search.json"
 ORG_API = "https://projects.propublica.org/nonprofits/api/v2/organizations/{ein}.json"
@@ -87,24 +88,10 @@ def get_org_detail(ein):
     if data and "organization" in data:
         org = data["organization"]
         filings = data.get("filings_with_data", [])
-        return {
-            "ein": org.get("ein"),
-            "name": org.get("name"),
-            "city": org.get("city"),
-            "state": org.get("state"),
-            "ntee_code": org.get("ntee_code"),
-            "total_revenue": org.get("income_amount"),
-            "total_assets": org.get("asset_amount"),
-            "filings": [
-                {
-                    "tax_period": f.get("tax_prd_yr"),
-                    "revenue": f.get("totrevenue"),
-                    "assets": f.get("totassetsend"),
-                    "expenses": f.get("totfuncexpns"),
-                }
-                for f in filings
-            ],
-        }
+        # Only the reviewed fields in enrichment_allowlist.py (ticket 72)
+        detail = allowlist.pick(org, allowlist.PROPUBLICA_ORG)
+        detail["filings"] = [allowlist.pick(f, allowlist.PROPUBLICA_FILING) for f in filings]
+        return detail
     return None
 
 
