@@ -82,6 +82,7 @@ jobs:
       - run: just hooks-test
       - run: just claim-test
       - run: just stack-test
+      - run: just land-tickets-test
       - run: just doj-ocr-test
       - run: just match-test
       - run: just privacy-test

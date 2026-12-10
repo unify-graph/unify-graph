@@ -115,6 +115,15 @@ stack-test:
 stack branch *ARGS:
     {{mx}} python3 -I scripts/stack.py {{branch}} {{ARGS}}
 
+# Land a branch that changes only docs/tasks/ on forgejo/main: fast-forward, never forced;
+# refuses on any other path (renames included), a private-wording hit, or a failed check-fast
+land-tickets branch:
+    bash scripts/land_tickets.sh {{branch}}
+
+# land-tickets refusal paths on throwaway repos
+land-tickets-test:
+    cd scripts && {{mx}} python3 -m unittest test_land_tickets
+
 # List claimed tickets (forgejo/claims, plus legacy Claimed-by lines on forgejo/main)
 claims:
     {{mx}} python3 -I scripts/claim_ticket.py status
@@ -207,8 +216,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
-check: vet kb-vet ticket-table check-headers build check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test
+check: vet kb-vet ticket-table check-headers build check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged

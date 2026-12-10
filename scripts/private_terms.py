@@ -1,6 +1,6 @@
 """Private wording check for the publish gate (ticket 73).
 
-Usage: python3 -I scripts/private_terms.py <rev> <rules-dir>    (run inside the repo)
+Usage: python3 -I scripts/private_terms.py <rev> <rules-dir> [--paths-from FILE]    (run inside the repo)
 
 Scans every file in the tree of <rev> (the tip tree only: history is covered by
 the replace-text/replace-message rules and the privacy scan in publish_verify.sh)
@@ -80,7 +80,7 @@ def read_blobs(oids):
     return blobs
 
 
-def scan(rev, rules_dir):
+def scan(rev, rules_dir, only=None):
     rules = Path(rules_dir) / RULES_FILE
     if not rules.is_file():
         say(f"note: no {RULES_FILE} in the publish rules dir; private wording check skipped")
@@ -88,6 +88,8 @@ def scan(rev, rules_dir):
     matchers, bad = load_rules(rules)
     hit = lambda s: any(m(s) for m in matchers)   # noqa: E731
     entries = list(tree_blobs(rev))
+    if only is not None:   # --paths-from: just these files (e.g. what a branch changes)
+        entries = [(p, o) for p, o in entries if p in only]
     blobs = read_blobs(sorted({oid for _, oid in entries}))
     hits = 0
     for n, (path, oid) in enumerate(entries, 1):
@@ -107,11 +109,16 @@ def scan(rev, rules_dir):
 
 
 def main(argv):
+    only = None
+    if len(argv) == 5 and argv[3] == "--paths-from":
+        with open(argv[4], encoding="utf-8") as f:
+            only = {line.rstrip("\n") for line in f if line.strip()}
+        argv = argv[:3]
     if len(argv) != 3:
         print(__doc__.split("\n\n")[1], file=sys.stderr)
         return 2
     try:
-        return scan(argv[1], argv[2])
+        return scan(argv[1], argv[2], only)
     except subprocess.CalledProcessError as e:
         say(f"git failed: {' '.join(e.cmd[:3])}")
         return 2
