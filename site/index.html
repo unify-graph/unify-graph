@@ -249,6 +249,7 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
     by Rye Howard-Stone, now CC BY-NC-SA 4.0. unify-graph reuses identifiers only, matched against v3.0.
     Document hashes from <a href="https://github.com/rhowardstone/doj-rescan">doj-rescan</a> by Rye Howard-Stone.
     Candidate corroboration uses DOJ OCR text from <a href="https://huggingface.co/datasets/kabasshouse/epstein-data">epstein-data</a> by kabasshouse (CC BY 4.0); only EFTA IDs are kept.
+    Foundation 990 figures are data from <a href="https://projects.propublica.org/nonprofits/">ProPublica Nonprofit Explorer</a> (IRS filings), under ProPublica's <a href="https://projects.propublica.org/datastore/terms/">Data Terms of Use</a>, not CC BY.
     <br><br>
     <span style="color:#888">CUE files are the source of truth. <a href="https://github.com/unify-graph/unify-graph">Source on GitHub</a> · <a href="https://cuelang.org">cuelang.org</a></span>
   </div>
@@ -869,8 +870,8 @@ function selectNode(d) {
       const wd = enrichedData[d.id];
       if (!wd || !wd.properties || Object.keys(wd.properties).length === 0) return '';
       const p = wd.properties;
-      const show = ['employer','educated_at','member_of','position_held','partner','spouse','convicted_of','pseudonym','occupation','residence','child','sibling','father','mother','founded_by','owned_by','headquarters','ceo','industry'];
-      const labels = {employer:'Employer',educated_at:'Education',member_of:'Member of',position_held:'Position',partner:'Partner',spouse:'Spouse',convicted_of:'Convicted',pseudonym:'Pseudonym',occupation:'Occupation',residence:'Residence',child:'Children',sibling:'Siblings',father:'Father',mother:'Mother',founded_by:'Founded by',owned_by:'Owned by',headquarters:'HQ',ceo:'CEO',industry:'Industry'};
+      const show = ['employer','educated_at','member_of','position_held','convicted_of','pseudonym','occupation','residence','founded_by','owned_by','headquarters','ceo','industry'];
+      const labels = {employer:'Employer',educated_at:'Education',member_of:'Member of',position_held:'Position',convicted_of:'Convicted',pseudonym:'Pseudonym',occupation:'Occupation',residence:'Residence',founded_by:'Founded by',owned_by:'Owned by',headquarters:'HQ',ceo:'CEO',industry:'Industry'};
       const rows = show.filter(k => p[k]).map(k =>
         `<div class="field"><span class="field-label">${labels[k]||k}</span><span class="field-value">${p[k].map(v => esc(v.replace(/ \(Q\d+\)$/,''))).join(', ')}</span></div>`
       ).join('');
