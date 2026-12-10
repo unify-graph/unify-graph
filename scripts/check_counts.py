@@ -10,10 +10,10 @@ Ground truth comes from a single `cue export` of the repo root. Every figure
 found in the scanned files ends up in exactly one bucket:
 
   checked   tied to a metric below; a mismatch is an error (exit 1)
-  warned    a figure the CUE data can't produce (NetworkX output), or a
-            percentage on an evidence line (the retired evidence_coverage_pct;
-            quote the documented share instead); printed with file:line,
-            never fails the run
+  warned    a percentage on an evidence line (the retired
+            evidence_coverage_pct; quote the documented share instead), a
+            NetworkX figure when .venv is absent (see below), or a figure no
+            rule claims; printed with file:line, never fails the run
   ignored   not about this graph (other projects' sizes, date ranges);
             counted in the summary, listed with -v
 
@@ -38,6 +38,22 @@ Metrics (all from CUE):
                         citations (documents_generated.cue, source
                         "DOJ EFTA via DugganUSA"); stubs, not reviewed
 
+NetworkX metrics (from site/data/networkx.json, written by
+scripts/analyze.py during `just build`; ticket 45). Checked only when .venv
+exists, because build.sh skips analyze.py without it; then a missing
+networkx.json, or one whose nodes/edges differ from the CUE graph, is an
+error (run `just build`). Without .venv these figures are warnings.
+  nx_communities        len(communities), greedy modularity (deterministic:
+                        no random seed involved, see analyze.py)
+  nx_mismatch           entities whose manual cluster differs from the most
+                        common cluster in their community (the rule behind
+                        the "cluster/community mismatches" legend in
+                        site/index.html; ties go to the cluster seen first in
+                        networkx.json node order)
+  nx_c0_size            members of community 0 (the largest)
+  nx_c0_clusters        distinct manual clusters among them
+  nx_c0_top             members of the largest single cluster among them
+
 In site/index.html, figures wrapped in <span data-count="KEY">N</span> are
 filled at runtime from site/data/*.json; this script checks the literal
 fallback N against the same KEY.
@@ -51,6 +67,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,7 +83,10 @@ CUE_EXPR = """{
   n_documented: len([for k, e in entities if e.documented {k}])
   n_documents: len(documents)
   n_duggan_docs: len([for k, d in documents if d.source == "DOJ EFTA via DugganUSA" {k}])
+  node_clusters: {for n in graph.nodes {(n.id): n.cluster}}
+  link_pairs: [for l in graph.links {[l.source, l.target]}]
 }"""
+NX_FILE = ROOT / "site" / "data" / "networkx.json"
 
 
 def cue_cmd():
@@ -88,7 +108,7 @@ def load_metrics():
     d = json.loads(proc.stdout)
     r = d["reach"]
     total = r["total_reachable"]
-    return {
+    metrics = {
         "entities": d["n_entities"],
         "connections": d["n_connections"],
         "clusters": d["n_clusters"],
@@ -99,6 +119,44 @@ def load_metrics():
         "documented": d["n_documented"],
         "documents": d["n_documents"],
         "duggan_docs": d["n_duggan_docs"],
+    }
+    nx_metrics = load_nx_metrics(d["node_clusters"], d["link_pairs"])
+    if nx_metrics:
+        metrics.update(nx_metrics)
+    return metrics
+
+
+def load_nx_metrics(clusters, link_pairs):
+    """NetworkX figures from networkx.json, or None without .venv (build.sh
+    then skips analyze.py, so there is nothing to check against)."""
+    if not (ROOT / ".venv").is_dir():
+        return None
+    rel = NX_FILE.relative_to(ROOT)
+    stale = "run `just build` (build.sh runs scripts/analyze.py)"
+    if not NX_FILE.is_file():
+        sys.exit(f"check_counts: {rel} missing; {stale}")
+    nx = json.loads(NX_FILE.read_text(encoding="utf-8"))
+    # analyze.py builds an undirected nx.Graph from graph.links: one edge per
+    # unordered pair, a self-loop counted once.
+    edges = len({frozenset(p) for p in link_pairs})
+    if set(nx["nodes"]) != set(clusters) or nx["meta"]["edges"] != edges:
+        sys.exit(f"check_counts: {rel} is stale ({len(nx['nodes'])} nodes, "
+                 f"{nx['meta']['edges']} edges; CUE has {len(clusters)}, {edges}); {stale}")
+    members = {}
+    for node, attrs in nx["nodes"].items():
+        members.setdefault(attrs["community"], []).append(node)
+    # Counter keeps first-seen order and most_common sorts stably, so ties
+    # resolve like the stable sort in site/index.html's updateLegend.
+    top = {c: Counter(clusters[m] for m in ms).most_common(1)[0][0]
+           for c, ms in members.items()}
+    mismatch = sum(clusters[n] != top[a["community"]] for n, a in nx["nodes"].items())
+    c0 = Counter(clusters[m] for m in nx["communities"][0]["members"]) if nx["communities"] else Counter()
+    return {
+        "nx_communities": len(nx["communities"]),
+        "nx_mismatch": mismatch,
+        "nx_c0_size": sum(c0.values()),
+        "nx_c0_clusters": len(c0),
+        "nx_c0_top": max(c0.values(), default=0),
     }
 
 
@@ -121,11 +179,20 @@ CHECK_RULES = [
     r"(?P<duggan_docs>\d+) of (?:the )?(?P<documents>\d+) registered documents",
 ]
 
+# NetworkX figures: checked when the nx_* metrics loaded (.venv present),
+# warned otherwise.
+NX_RULES = [
+    r"(?P<nx_mismatch>\d+)/(?P<entities>\d+) entities (?:structurally belong|mismatch)",
+    r"(?P<nx_communities>\d+) communities",
+    r"Community 0 alone spans (?P<nx_c0_size>\d+) entities across (?P<nx_c0_clusters>\d+) clusters",
+    r"no one cluster holds more than (?P<nx_c0_top>\d+) of them",
+]
+
 EVIDENCE_PCT = ("evidence percentage: report.summary.evidence_coverage_pct "
                 "counts dangling evidence keys and is not published (ticket 14); "
                 "quote the documented share (metric `documented`) instead")
 NETWORKX = ("NetworkX output (scripts/analyze.py -> site/data/networkx.json), "
-            "not computable from CUE")
+            "not checked without .venv")
 
 # Warned figures: (regex, reason). The whole match is reported.
 # A "(?i)evidence" line filter applies to percentages: any percentage on a line
@@ -133,9 +200,6 @@ NETWORKX = ("NetworkX output (scripts/analyze.py -> site/data/networkx.json), "
 EVIDENCE_LINE = re.compile(r"evidence", re.I)
 WARN_RULES = [
     (r"\b\d+(?:\.\d+)?%", EVIDENCE_PCT),
-    (r"\b\d+/\d+ entities (?:structurally belong|mismatch)", NETWORKX),
-    (r"\b\d+ communities", NETWORKX),
-    (r"Community \d+ alone spans \d+ entities across \d+ clusters", NETWORKX),
 ]
 
 # Ignored figures: (regex, reason).
@@ -187,6 +251,10 @@ def scan(metrics):
     {lineno: [(start, end, new)]}."""
     errors, warnings, ignored = [], [], []
     fixes = {}
+    have_nx = "nx_communities" in metrics
+    check_rules = CHECK_RULES + (NX_RULES if have_nx else [])
+    warn_rules = WARN_RULES + ([] if have_nx else [(r, NETWORKX) for r in NX_RULES])
+    data_count_keys = {"communities": "nx_communities"}
     for path in FILES:
         rel = path.relative_to(ROOT)
         for n, line, ok in scannable_lines(path):
@@ -202,15 +270,15 @@ def scan(metrics):
                     fixes.setdefault(path, {}).setdefault(n, []).append((start, end, str(want)))
 
             for m in DATA_COUNT.finditer(line):
-                key = m.group("key")
+                key = data_count_keys.get(m.group("key"), m.group("key"))
                 if key in metrics:
                     check(m.start("val"), m.end("val"), key, m.group("val"))
                 else:
                     taken.append(m.span("val"))
-                    warnings.append(f'{rel}:{n}: data-count="{key}" fallback '
-                                    f'{m.group("val")}: {NETWORKX if key == "communities" else "no CUE metric"}; '
+                    warnings.append(f'{rel}:{n}: data-count="{m.group("key")}" fallback '
+                                    f'{m.group("val")}: {NETWORKX if key == "nx_communities" else "no CUE metric"}; '
                                     f"rendered from data at runtime")
-            for rule in CHECK_RULES:
+            for rule in check_rules:
                 for m in re.finditer(rule, line):
                     if overlaps(m.span(), taken):
                         continue
@@ -223,7 +291,7 @@ def scan(metrics):
                     if not overlaps(m.span(), taken):
                         taken.append(m.span())
                         ignored.append(f"{rel}:{n}: {m.group(0)!r} ({reason})")
-            for rule, reason in WARN_RULES:
+            for rule, reason in warn_rules:
                 if reason is EVIDENCE_PCT and not EVIDENCE_LINE.search(line):
                     continue
                 for m in re.finditer(rule, line):
