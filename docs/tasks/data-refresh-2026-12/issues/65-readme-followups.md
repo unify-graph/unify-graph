@@ -17,6 +17,7 @@ Left over from ticket 63's accuracy pass (each item verified there):
 - ADR-011 lists CourtListener filings and grand jury transcripts as corroborating documents, but `candidate_sweep.py` uses only the House Oversight and Senate Finance texts: amend the ADR or the script.
 - `site/data/graph.gexf` builds as 0 bytes: find the cause (a type error on `reciprocity_pct` was seen in an earlier build) and fix, or drop the export.
 - `site/CNAME` and `deploy.sh` belong to an old deployment; remove them if the Pages workflow doesn't need them.
+- `.github/workflows/pages.yml` is manual-only (`workflow_dispatch`) with a comment saying the repo is private and Pages is gone; both are stale. Deploy on push to `main` again (so `just publish-github` deploys the site), and fix the comment.
 - The attribution lists are written four times (README, site about panel, comparison footer, `docs/sources/README.md`): generate or check them from `.kb/sources.cue`.
 
 ## Done when
