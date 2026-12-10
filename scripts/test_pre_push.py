@@ -18,6 +18,7 @@ NEVER = [ln for ln in (Path(__file__).resolve().parent / "never_published.txt").
 
 HOOKS = Path(__file__).resolve().parent / "hooks"
 UPSTREAMS = Path(__file__).resolve().parent / "check_upstreams.sh"
+FF_CHECK = Path(__file__).resolve().parent / "publish_ff_check.sh"
 
 PROJECT = "project@example.invalid"
 PRIVATE = "private@example.invalid"
@@ -243,6 +244,56 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.commit(path="b.txt")   # main builds on raw Forgejo history
         self.assertRefused(self.sb.push("main"), "refs/remotes/forgejo/*")
 
+    # Rewrite guard (ticket 86): a non-fast-forward push to main needs UNIFY_ALLOW_REWRITE=1.
+    def published_then_rewritten(self):
+        self.sb.commit()
+        self.sb.commit(path="b.txt")
+        self.assertAllowed(self.sb.push("main"))
+        self.sb.git("reset", "-q", "--hard", "HEAD~1")
+        self.sb.commit(path="c.txt", message="Rewritten")
+
+    def test_allows_fast_forward_push(self):
+        self.sb.commit()
+        self.assertAllowed(self.sb.push("main"))
+        self.sb.commit(path="b.txt")
+        published = self.sb.git("rev-parse", "origin/main").stdout.strip()
+        self.assertAllowed(self.sb.push(f"--force-with-lease=main:{published}", "main"))
+
+    def test_refuses_non_fast_forward_without_approval(self):
+        self.published_then_rewritten()
+        r = self.sb.push("--force", "main")
+        self.assertRefused(r, "would rewrite published history")
+        self.assertIn("UNIFY_ALLOW_REWRITE=1", r.stderr)
+        self.assertIn("explicit approval", r.stderr)
+        self.assertNotEqual(self.sb.git("rev-parse", "main").stdout,
+                            self.sb.git("rev-parse", "main", cwd=self.sb.github).stdout)
+
+    def test_refuses_non_fast_forward_when_published_commit_is_unknown_here(self):
+        self.sb.commit()
+        self.assertAllowed(self.sb.push("main"))
+        # A history built elsewhere that never held the published commit.
+        self.sb.git("checkout", "-q", "--orphan", "other")
+        self.sb.commit(path="x.txt")
+        self.sb.git("branch", "-D", "main")
+        self.sb.git("branch", "-m", "main")
+        self.sb.git("update-ref", "-d", "refs/remotes/origin/main")
+        self.sb.git("reflog", "expire", "--expire=now", "--all")
+        self.sb.git("gc", "-q", "--prune=now")
+        self.assertRefused(self.sb.push("--force", "main"), "would rewrite published history")
+
+    def test_allows_non_fast_forward_with_approval(self):
+        self.published_then_rewritten()
+        self.sb.env["UNIFY_ALLOW_REWRITE"] = "1"
+        self.assertAllowed(self.sb.push("--force", "main"))
+        self.assertEqual(self.sb.git("rev-parse", "main").stdout,
+                         self.sb.git("rev-parse", "main", cwd=self.sb.github).stdout)
+
+    def test_approval_does_not_skip_publish_checks(self):
+        self.published_then_rewritten()
+        self.sb.commit(path="notes.txt", text=f"see {SECRET_TEXT}\n")
+        self.sb.env["UNIFY_ALLOW_REWRITE"] = "1"
+        self.assertRefused(self.sb.push("--force", "main"), "replace-text.txt rule 1 matches")
+
     def test_non_github_remote_unchanged(self):
         self.sb.identity(PRIVATE)
         self.sb.commit(path="a private file", text=f"{SECRET_TEXT}\n")
@@ -275,6 +326,65 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.git("config", "core.hooksPath", str(HOOKS), cwd=out)
         self.sb.git("remote", "add", "origin", str(self.sb.github), cwd=out)
         self.assertAllowed(self.sb.git("push", "origin", "main", cwd=out, check=False))
+
+
+class PublishFastForwardCheck(unittest.TestCase):
+    """scripts/publish_ff_check.sh, the last step of `just publish-github` (ticket 86).
+
+    The sandbox repo stands in for the publish copy; its origin is the local bare
+    'github' remote, so nothing touches the network.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="unify-ff-check-")
+        self.sb = Sandbox(self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def run_check(self):
+        return subprocess.run(["bash", str(FF_CHECK)], cwd=self.sb.repo, env=self.sb.env,
+                              capture_output=True, text=True)
+
+    def publish(self):
+        self.sb.git("push", "-q", "--no-verify", "origin", "main")
+        return self.sb.git("rev-parse", "main").stdout.strip()
+
+    def test_first_publish_prints_lease_for_absent_main(self):
+        self.sb.commit()
+        r = self.run_check()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"git -C {self.sb.repo} push --force-with-lease=main: origin main", r.stdout)
+
+    def test_fast_forward_prints_lease_line(self):
+        self.sb.commit()
+        published = self.publish()
+        self.sb.commit(path="b.txt")
+        r = self.run_check()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"git -C {self.sb.repo} push --force-with-lease=main:{published} origin main", r.stdout)
+        self.assertNotIn("REWRITES", r.stdout + r.stderr)
+        self.assertNotIn("--force ", r.stdout)
+
+    def test_non_fast_forward_exits_non_zero_with_warning(self):
+        self.sb.commit()
+        self.sb.commit(path="b.txt")
+        self.sb.commit(path="c.txt")
+        self.publish()
+        self.sb.git("reset", "-q", "--hard", "HEAD~2")
+        self.sb.commit(path="d.txt", message="Rewritten")
+        r = self.run_check()
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("REWRITES PUBLISHED HISTORY: needs maintainer OK", r.stderr)
+        self.assertIn("2 currently published commits would become unreachable", r.stderr)
+        self.assertNotIn("push", r.stdout)
+
+    def test_unreadable_origin_fails(self):
+        self.sb.commit()
+        self.sb.git("remote", "set-url", "origin", str(self.sb.root / "missing.git"))
+        r = self.run_check()
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertEqual(r.stdout, "")
 
 
 class UpstreamWarning(unittest.TestCase):

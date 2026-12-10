@@ -6,6 +6,8 @@
 
 Use `just publish-github` only. It rewrites a copy of `forgejo/main` with the private rules in `~/.config/unify-graph/publish/`, verifies the result with `scripts/publish_verify.sh` (the privacy scan, and the private wordlist `private-terms.txt` over the published tree when that file exists; see [`public-wording.md`](public-wording.md)), and prints the push command. A human runs the push. The pre-push hook refuses anything else sent to GitHub (ticket 33).
 
+**Rewriting published history needs approval (ticket 86).** Last, `publish-github` fetches the published `main` and compares it with the copy (`scripts/publish_ff_check.sh`). When the copy fast-forwards it, or nothing is published yet, it prints a `--force-with-lease=main:<published sha>` push line. When it doesn't, it prints `REWRITES PUBLISHED HISTORY: needs maintainer OK` and how many published commits would become unreachable, exits non-zero, and leaves the copy for inspection. An agent stops there and reports. Only with the maintainer's explicit approval does anyone push that copy, with `UNIFY_ALLOW_REWRITE=1` set in the environment: without it the pre-push hook refuses any push to `main` that does not fast-forward GitHub's current `main`. The variable skips only that check; every other publish check still runs.
+
 ## Before a repository is made public, and to confirm one is still safe
 
 GitHub keeps unreachable objects from earlier pushes (deleted branches, rewritten history) and serves them by commit SHA once a repository is public. `publish_verify.sh` and `privacy_scan.py rev` only see history reachable from the pushed ref, so they can't catch this. Run:

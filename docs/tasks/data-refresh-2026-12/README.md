@@ -91,5 +91,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 82 | [Check tracked files for conflict markers and the site HTML for syntax errors](issues/82-html-conflict-check.md) | task | ready-for-agent | — |
 | 83 | [Retro follow-ups from ticket 67](issues/83-retro-67-followups.md) | task | done | — |
 | 84 | [Fix document types and gaps found in the connection evidence review](issues/84-connection-evidence-fixes.md) | task | ready-for-agent | — |
-| 86 | [Publishing refuses to rewrite published history without explicit approval](issues/86-publish-rewrite-guard.md) | task | ready-for-agent | — |
+| 86 | [Publishing refuses to rewrite published history without explicit approval](issues/86-publish-rewrite-guard.md) | task | done | — |
 <!-- ticket-table:end -->
