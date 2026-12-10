@@ -95,27 +95,39 @@ def search_littlesis(name):
     return []
 
 
+def _party(url):
+    """(id, name) from a LittleSis entity URL such as
+    https://littlesis.org/person/469307-James_B_Zamzow."""
+    slug = (url or "").rstrip("/").rsplit("/", 1)[-1]
+    lsid, _, name = slug.partition("-")
+    return lsid, name.replace("_", " ")
+
+
+def normalize_relationship(item):
+    """One /entities/{id}/relationships item, flattened. `entity` is the
+    entity1 URL and `related` the entity2 URL; their slugs carry the names."""
+    attrs = item.get("attributes", {})
+    return {
+        "id": item.get("id") or attrs.get("id"),
+        "description": " ".join((attrs.get("description") or "").split()),
+        "description1": attrs.get("description1", ""),
+        "description2": attrs.get("description2", ""),
+        "category_id": attrs.get("category_id"),
+        "entity1_id": attrs.get("entity1_id"),
+        "entity2_id": attrs.get("entity2_id"),
+        "entity1": _party(item.get("entity")),
+        "entity2": _party(item.get("related")),
+        "start_date": attrs.get("start_date"),
+        "end_date": attrs.get("end_date"),
+        "amount": attrs.get("amount"),
+    }
+
+
 def get_relationships(entity_id):
-    """Get relationships for a LittleSis entity ID."""
-    url = RELATIONSHIPS.format(id=entity_id)
-    data = api_get(url)
+    """First page (up to 100) of relationships for a LittleSis entity ID."""
+    data = api_get(RELATIONSHIPS.format(id=entity_id))
     if data and "data" in data:
-        # Normalize relationship data
-        rels = []
-        for item in data["data"]:
-            attrs = item.get("attributes", {})
-            rels.append({
-                "id": item.get("id") or attrs.get("id"),
-                "description1": attrs.get("description1", ""),
-                "description2": attrs.get("description2", ""),
-                "category_id": attrs.get("category_id"),
-                "entity1_id": attrs.get("entity1_id"),
-                "entity2_id": attrs.get("entity2_id"),
-                "start_date": attrs.get("start_date"),
-                "end_date": attrs.get("end_date"),
-                "amount": attrs.get("amount"),
-            })
-        return rels
+        return [normalize_relationship(item) for item in data["data"]]
     return []
 
 
@@ -132,23 +144,26 @@ def search_all_names(entity):
     return out
 
 
-def extract_notable_relationships(relationships):
-    """Extract notable relationships (board seats, donations, etc.)."""
+# LittleSis relationship categories kept as notable: positions (board seats,
+# founder, director, executive, trustee, officer), memberships, donations and
+# ownership. Checked against live API data 2026-12-09.
+NOTABLE_CATEGORIES = {1: "Position", 3: "Membership", 5: "Donation", 10: "Ownership"}
+
+
+def extract_notable_relationships(relationships, ls_id):
+    """Notable relationships of entity `ls_id`, each naming the other party."""
     notable = []
     for rel in relationships:
-        rel_type = rel.get("type", "")
-        # Include board memberships, donations, and other financial relationships
-        if any(keyword in rel_type.lower() for keyword in [
-            "board", "donation", "position", "founder", "director",
-            "executive", "trustee", "officer", "membership"
-        ]):
-            notable.append({
-                "type": rel_type,
-                "target": rel.get("target", {}).get("name", "Unknown"),
-                "description": rel.get("description", ""),
-                "ls_id": rel.get("target", {}).get("id"),
-            })
-
+        kind = NOTABLE_CATEGORIES.get(rel.get("category_id"))
+        if not kind:
+            continue
+        other = rel["entity1"] if str(rel.get("entity2_id")) == str(ls_id) else rel["entity2"]
+        notable.append({
+            "type": kind,
+            "target": other[1] or "Unknown",
+            "description": rel.get("description", ""),
+            "ls_id": other[0] or None,
+        })
     return notable
 
 
@@ -234,7 +249,7 @@ def main():
             time.sleep(RATE_LIMIT_SECONDS)
 
             # Extract notable relationships
-            notable = extract_notable_relationships(rels)
+            notable = extract_notable_relationships(rels, pick)
 
             matches[key] = {
                 "name": name,
