@@ -57,6 +57,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _cache  # noqa: E402
 from _match import Matcher, cue_export, names_agree, normalize  # noqa: E402
 import reconcile_common as rc  # noqa: E402
 
@@ -64,7 +65,7 @@ SOURCE = "sec"        # reconcile_review section
 FIELD = "sec_cik"     # external_ids field
 
 REPO = Path(__file__).resolve().parent.parent
-CACHE = REPO / ".cache" / "sec"
+CACHE = _cache.cache_dir("sec")
 WD_UA = "unify-graph-research/1.0"
 MIN_INTERVAL = 0.15  # seconds between SEC requests (< 10 req/s)
 BROWSE_COUNT = 100

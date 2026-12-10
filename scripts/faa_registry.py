@@ -39,13 +39,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir
+import _cache  # noqa: E402
 import _docs  # noqa: E402
 
 URL = "https://registry.faa.gov/database/ReleasableAircraft.zip"
 UA = "Mozilla/5.0 (X11; Linux x86_64) unify-graph-faa-overlay/1.0"
 SOURCE = "FAA Releasable Aircraft Registry"
 REPO = Path(__file__).resolve().parent.parent
-CACHE = REPO / ".cache" / "faa"
+CACHE = _cache.cache_dir("faa")
 WANTED = {"MASTER.txt", "DEREG.txt", "ACFTREF.txt"}
 
 N_RE = re.compile(r"\bN([1-9][0-9]{0,4}[A-HJ-NP-Z]{0,2})\b")

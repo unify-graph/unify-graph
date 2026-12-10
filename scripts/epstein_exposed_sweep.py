@@ -45,13 +45,14 @@ import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import _cache  # noqa: E402
 import _match  # noqa: E402
 
 URL = "https://epsteinexposed.com/api/v2/export/persons"
 SOURCE = "SRC-003 Epstein Exposed persons export"
 UA = "Mozilla/5.0 (X11; Linux x86_64) unify-graph-exposed-sweep/2.0"
 REPO = pathlib.Path(__file__).resolve().parent.parent
-CACHE = REPO / ".cache" / "exposed"
+CACHE = _cache.cache_dir("exposed")
 OVERLAY = REPO / "epstein_exposed_ids.cue"
 SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*$")
 EXISTING_RE = re.compile(r'^\t(\w+): external_ids: epstein_exposed: "([^"]+)"', re.M)
@@ -93,7 +94,7 @@ def fetch():
         "ratelimit": {k: headers[k] for k in headers if k.startswith("x-ratelimit")},
     }
     path.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
-    print(f"Fetched {meta['rows']} rows -> {path.relative_to(REPO)} "
+    print(f"Fetched {meta['rows']} rows -> {_cache.display(path)} "
           f"(rate limit remaining {meta['ratelimit'].get('x-ratelimit-remaining', '?')})",
           file=sys.stderr)
     return path
