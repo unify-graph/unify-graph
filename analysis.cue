@@ -3,7 +3,9 @@
 //
 // Adapted from infrastructure dependency analysis to social/investigative
 // network analysis. Key differences from infrastructure graphs:
-//   - Connections are bidirectional (social ties, not directed dependencies)
+//   - Connections are undirected. Which entity's file a link is written in is
+//     bookkeeping, not a property of the link, so every measure here reads
+//     the undirected _adjacency and never the declared direction.
 //   - Cycles exist (A→B→C→A is normal in social networks)
 //
 // Export:
@@ -22,6 +24,30 @@ _adjacency: {
 	if _entityNames[_conn] != _|_ {
 		(_ename): (_conn): true
 		(_conn): (_ename): true
+	}
+}
+
+// Degree: number of distinct neighbours.
+_degree: {
+	for _e, _ in entities {
+		if _adjacency[_e] != _|_ {
+			(_e): len([for _n, _ in _adjacency[_e] {_n}])
+		}
+		if _adjacency[_e] == _|_ {
+			(_e): 0
+		}
+	}
+}
+
+// Neighbours in the entity's own cluster.
+_clusterNeighborCounts: {
+	for _e, _ in entities {
+		if _adjacency[_e] != _|_ {
+			(_e): len([for _n, _ in _adjacency[_e] if entities[_n].cluster == entities[_e].cluster {_n}])
+		}
+		if _adjacency[_e] == _|_ {
+			(_e): 0
+		}
 	}
 }
 
@@ -99,18 +125,18 @@ _hopFromEpstein: {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// SOLE CONNECTORS — entities that are the ONLY bridge between
-// two clusters. Removing them disconnects those worlds.
-// Investigation analog of Single Points of Failure.
+// SOLE CONNECTORS — for an ordered cluster pair A|B, the entities
+// of A with a neighbour in B. A pair with exactly one such entity
+// has a single direct link on the A side. The clusters usually stay
+// connected through other paths; this is not a cut of the graph.
 // ═══════════════════════════════════════════════════════════════
 
-// For each directed cluster pair, which entities bridge them?
+// For each ordered cluster pair, which entities of the first cluster link to the second?
 _clusterPairBridges: {
-	for _ename, _e in entities
-	for _conn, _ in _e.connections
-	if _entityNames[_conn] != _|_
-	if _e.cluster != entities[_conn].cluster {
-		"\(_e.cluster)|\(entities[_conn].cluster)": (_ename): true
+	for _ename, _nbrs in _adjacency
+	for _conn, _ in _nbrs
+	if entities[_ename].cluster != entities[_conn].cluster {
+		"\(entities[_ename].cluster)|\(entities[_conn].cluster)": (_ename): true
 	}
 }
 
@@ -199,32 +225,16 @@ _clusteringCoeff: {
 	}
 }
 
-// ── POWER ASYMMETRY ─────────────────────────────────────────
-// (inbound - outbound) / total, scaled -100..+100.
-// +100 = pure authority (everyone connects TO you)
-// -100 = pure claimer (you connect to everyone, nobody reciprocates)
-
-_powerAsymmetry: {
-	for _e, _ in entities {
-		if (_totalValidConns[_e] + _inboundCounts[_e]) > 0 {
-			(_e): (_inboundCounts[_e] - _totalValidConns[_e]) * 100 / (_totalValidConns[_e] + _inboundCounts[_e])
-		}
-		if (_totalValidConns[_e] + _inboundCounts[_e]) == 0 {
-			(_e): 0
-		}
-	}
-}
-
 // ── CLUSTER AFFINITY ────────────────────────────────────────
-// % of connections within declared cluster. Low affinity +
+// % of neighbours within declared cluster. Low affinity +
 // high connections to another cluster = possible misclassification.
 
 _clusterAffinity: {
 	for _e, _ in entities {
-		if _totalValidConns[_e] > 0 {
-			(_e): _clusterConnCounts[_e] * 100 / _totalValidConns[_e]
+		if _degree[_e] > 0 {
+			(_e): _clusterNeighborCounts[_e] * 100 / _degree[_e]
 		}
-		if _totalValidConns[_e] == 0 {
+		if _degree[_e] == 0 {
 			(_e): 0
 		}
 	}
@@ -254,7 +264,7 @@ _clusterMemberCount: {
 
 // ── CLUSTER PAIR BRIDGE COUNTS ──────────────────────────────
 // Extends sole connectors: how many entities bridge each pair?
-// 1 = SPOF, 2 = fragile, 3+ = healthy redundancy.
+// 1 = single entity, 2 = two entities, 3+ = several.
 
 _clusterPairBridgeCounts: {
 	for _pair, _members in _clusterPairBridges {
@@ -266,29 +276,29 @@ _clusterPairBridgeCounts: {
 }
 
 // ── CASCADING ORPHANIZATION ─────────────────────────────────
-// If entity X is removed, which entities lose ALL inbound?
-// Those entities' only lifeline into the graph was through X.
+// If entity X is removed, which entities are left with no neighbour?
+// Their only recorded link is to X.
 
 _orphansIfRemoved: {
 	for _target, _ in entities {
 		(_target): [
 			for _other, _ in entities
 			if _other != _target
-			if _inboundFrom[_other] != _|_
-			if _inboundFrom[_other][_target] != _|_
-			if len([for _src, _ in _inboundFrom[_other] {_src}]) == 1 {_other},
+			if _adjacency[_other] != _|_
+			if _adjacency[_other][_target] != _|_
+			if len([for _src, _ in _adjacency[_other] {_src}]) == 1 {_other},
 		]
 	}
 }
 
 // ── MULTI-WAVE CASCADE FAILURE ────────────────────────────────
 // Extends cascading orphanization: after wave 1 orphans are also
-// gone, who NOW loses all inbound? Adapted from quicue.ca
+// gone, who NOW has no neighbour left? Adapted from quicue.ca
 // #CascadeAnalysis (resilience.cue) — domino failure simulation.
 //
 // Wave 0: entity X removed
-// Wave 1: entities whose only inbound was X (immediate orphans)
-// Wave 2: entities whose remaining inbound were all wave 1 orphans
+// Wave 1: entities whose only neighbour was X
+// Wave 2: entities whose remaining neighbours were all in wave 1
 
 // Set of all removed entities after wave 1 (target + wave 1 orphans)
 _removedAfterWave1: {
@@ -302,15 +312,15 @@ _removedAfterWave1: {
 	}
 }
 
-// Wave 2: among survivors, who now has zero inbound?
+// Wave 2: among survivors, who now has no neighbour?
 _wave2Orphans: {
 	for _target, _ in entities {
 		(_target): [
 			for _other, _ in entities
 			if _removedAfterWave1[_target][_other] == _|_
-			if _inboundFrom[_other] != _|_
+			if _adjacency[_other] != _|_
 			if len([
-				for _src, _ in _inboundFrom[_other]
+				for _src, _ in _adjacency[_other]
 				if _removedAfterWave1[_target][_src] == _|_ {_src},
 			]) == 0 {_other},
 		]
@@ -324,13 +334,7 @@ _cascadeImpact: {
 	}
 }
 
-// ── BOTTLENECK RANKING ────────────────────────────────────────
-// Composite criticality score per entity. Adapted from quicue.ca
-// #BottleneckAnalysis (resilience.cue) — fan-in ranking + tiers.
-//
-// Score = inbound connections + (sole bridge pairs × 3) + (cascade impact × 2)
-// Weights: sole bridges are severe (disconnects entire cluster pairs),
-// cascade impact matters but inbound is the base signal.
+// ── SOLE PAIR COUNT PER ENTITY ────────────────────────────────
 
 _soleConnPairCount: {
 	for _ename, _ in entities {
@@ -343,21 +347,11 @@ _soleConnPairCount: {
 	}
 }
 
-_bottleneckScore: {
-	for _ename, _ in entities {
-		(_ename): _inboundCounts[_ename] + (_soleConnPairCount[_ename] * 3) + (_cascadeImpact[_ename] * 2)
-	}
-}
-
 // ── NETWORK RESILIENCE ────────────────────────────────────────
-// Aggregate fragility metrics. Adapted from quicue.ca
-// #ResilienceScore (resilience.cue) — composite score 0-100.
-//
-// Penalties for: high SPOF count, concentrated bottlenecks,
-// high max cascade impact.
+// Aggregate counts.
 
 _totalEntities:       len([for _e, _ in entities {_e}])
-_spofPairs:           len(_soleConnectorPairs)
+_singlePairs:         len(_soleConnectorPairs)
 _totalClusterPairs:   len([for _p, _ in _clusterPairBridgeCounts {_p}])
 _entitiesWithCascade: len([for _e, _ in entities if _cascadeImpact[_e] > 0 {_e}])
 
@@ -450,13 +444,13 @@ analysis: {
 				(_pair): {
 					bridge_count:    _data.count
 					bridge_entities: _data.entities
-					is_spof:         _data.count == 1
-					is_fragile:      _data.count == 2
+					is_single:       _data.count == 1
+					is_pair:         _data.count == 2
 				}
 			}
 		}
 
-		// Cascading orphans — entities that become orphans if a key entity is removed
+		// Cascading orphans — entities left with no neighbour if an entity is removed
 		cascading_orphans: [
 			for _target, _ in entities
 			if len(_orphansIfRemoved[_target]) > 0 {
@@ -471,27 +465,26 @@ analysis: {
 		// Low-affinity entities — cluster assignment may not match behavior
 		low_affinity: [
 			for _e, _ in entities
-			if _totalValidConns[_e] >= 3
+			if _degree[_e] >= 3
 			if _clusterAffinity[_e] < 30 {
 				entity:           _e
 				name:             entities[_e].name
 				declared_cluster: entities[_e].cluster
 				affinity_pct:     _clusterAffinity[_e]
-				in_cluster:       _clusterConnCounts[_e]
-				total_conns:      _totalValidConns[_e]
+				in_cluster:       _clusterNeighborCounts[_e]
+				total_conns:      _degree[_e]
 			},
 		]
 
-		// Bottleneck ranking — entities ranked by composite criticality
-		// Score = inbound + (sole bridge pairs × 3) + (cascade impact × 2)
+		// Per-entity structural counts: degree, sole pairs, and how many
+		// entities have no other neighbour (waves 1 and 2). No composite score.
 		bottleneck: [
 			for _e, _ in entities
-			if _bottleneckScore[_e] > 0 {
+			if (_soleConnPairCount[_e] + _cascadeImpact[_e]) > 0 {
 				entity:           _e
 				name:             entities[_e].name
 				cluster:          entities[_e].cluster
-				score:            _bottleneckScore[_e]
-				inbound:          _inboundCounts[_e]
+				degree:           _degree[_e]
 				sole_bridge:      _soleConnPairCount[_e]
 				cascade_wave1:    len(_orphansIfRemoved[_e])
 				cascade_wave2:    len(_wave2Orphans[_e])
@@ -502,9 +495,9 @@ analysis: {
 		// Network resilience summary
 		resilience: {
 			total_entities:       _totalEntities
-			spof_pairs:           _spofPairs
+			single_pairs:         _singlePairs
 			total_cluster_pairs:  _totalClusterPairs
-			spof_pct:             _spofPairs * 100 / _totalClusterPairs
+			single_pct:           _singlePairs * 100 / _totalClusterPairs
 			entities_with_cascade: _entitiesWithCascade
 		}
 	}

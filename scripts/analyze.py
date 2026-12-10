@@ -2,11 +2,21 @@
 """
 NetworkX-based graph analysis for unify-graph.
 
-Computes multiple centrality metrics, community detection, and graph statistics
-on the node-link JSON format graph. Outputs comprehensive analysis to JSON.
+Computes centrality metrics, community detection, and graph statistics on the
+node-link JSON format graph. Outputs the analysis to JSON.
+
+Every measure is computed on the undirected graph. Which entity's file a link
+is written in is bookkeeping, not a property of the link.
+
+The graph is collected outward from one entity (the hub), which lies on almost
+every shortest path. Betweenness is therefore also reported with the hub
+removed, with a rank interval from resampling: RANK_RESAMPLES times,
+RANK_DROP_FRACTION of the links are dropped at random (fixed seed) and the
+ranking recomputed; the interval is the 5th to 95th percentile of the rank.
 """
 
 import json
+import random
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +28,10 @@ import networkx as nx
 _SITE_DATA = Path(__file__).resolve().parent.parent / "site" / "data"
 INPUT_FILE = _SITE_DATA / "graph.json"
 OUTPUT_FILE = _SITE_DATA / "networkx.json"
+
+RANK_RESAMPLES = 200
+RANK_DROP_FRACTION = 0.10
+RANK_SEED = 0
 
 
 def load_graph_json(filepath: Path) -> Tuple[List[Dict], List[Dict]]:
@@ -68,8 +82,8 @@ def compute_betweenness_centrality(G: nx.Graph) -> Dict[str, float]:
         return {node: 0.0 for node in G.nodes()}
 
 
-def compute_pagerank(G: nx.DiGraph, max_iter: int = 100) -> Dict[str, float]:
-    """Compute PageRank on directed graph."""
+def compute_pagerank(G: nx.Graph, max_iter: int = 100) -> Dict[str, float]:
+    """Compute PageRank on the undirected graph."""
     try:
         if len(G) == 0:
             return {}
@@ -98,18 +112,57 @@ def compute_eigenvector_centrality(
         return {node: 0.0 for node in G.nodes()}
 
 
-def compute_degree_centrality(
-    digraph: nx.DiGraph, undirected: nx.Graph
-) -> Tuple[Dict[str, float], Dict[str, float]]:
-    """Compute in-degree and out-degree centrality."""
-    try:
-        in_degree = nx.in_degree_centrality(digraph)
-        out_degree = nx.out_degree_centrality(digraph)
-        return in_degree, out_degree
-    except Exception as e:
-        print(f"Warning: Degree centrality failed: {e}", file=sys.stderr)
-        empty = {node: 0.0 for node in undirected.nodes()}
-        return empty, empty
+def compute_degree_centrality(undirected: nx.Graph) -> Dict[str, float]:
+    """Degree centrality on the undirected graph."""
+    return nx.degree_centrality(undirected)
+
+
+def find_hub(undirected: nx.Graph) -> str:
+    """The entity with the most neighbours (ties: first by id)."""
+    return min(undirected.nodes, key=lambda n: (-undirected.degree(n), n))
+
+
+def _ranks(scores: Dict[str, float]) -> Dict[str, int]:
+    """Competition ranking, 1 = highest; equal scores share a rank."""
+    ordered = sorted(scores.values(), reverse=True)
+    first = {}
+    for i, v in enumerate(ordered):
+        first.setdefault(v, i + 1)
+    return {n: first[v] for n, v in scores.items()}
+
+
+def hub_removed_betweenness(
+    undirected: nx.Graph, hub: str,
+    resamples: int = RANK_RESAMPLES, drop: float = RANK_DROP_FRACTION, seed: int = RANK_SEED,
+) -> Dict[str, Dict[str, Any]]:
+    """Betweenness with the hub removed, its rank, and a rank interval.
+
+    Returns {entity: {"betweenness_no_hub", "rank", "rank_lo", "rank_hi"}} for
+    every entity but the hub. Deterministic for a given graph and seed.
+    """
+    g = undirected.copy()
+    g.remove_node(hub)
+    base = nx.betweenness_centrality(g, normalized=True)
+    rank = _ranks(base)
+    edges = sorted(tuple(sorted(e)) for e in g.edges)
+    rng = random.Random(seed)
+    seen: Dict[str, List[int]] = {n: [] for n in g.nodes}
+    k = int(len(edges) * drop)
+    for _ in range(resamples):
+        h = g.copy()
+        h.remove_edges_from(rng.sample(edges, k))
+        for n, r in _ranks(nx.betweenness_centrality(h, normalized=True)).items():
+            seen[n].append(r)
+    out = {}
+    for n in g.nodes:
+        rs = sorted(seen[n]) or [rank[n]]
+        out[n] = {
+            "betweenness_no_hub": round(base[n], 6),
+            "rank": rank[n],
+            "rank_lo": rs[int(0.05 * (len(rs) - 1))],
+            "rank_hi": rs[int(round(0.95 * (len(rs) - 1)))],
+        }
+    return out
 
 
 def detect_communities(G: nx.Graph) -> List[frozenset]:
@@ -165,16 +218,16 @@ def get_top_n(scores: Dict[str, float], n: int = 20) -> List[Dict[str, Any]]:
 
 def build_output(
     nodes: List[Dict],
-    digraph: nx.DiGraph,
     undirected: nx.Graph,
     betweenness: Dict[str, float],
     pagerank: Dict[str, float],
     eigenvector: Dict[str, float],
-    in_degree: Dict[str, float],
-    out_degree: Dict[str, float],
+    degree: Dict[str, float],
     coreness: Dict[str, int],
     communities: List[frozenset],
     components_info: Dict[str, Any],
+    hub: str,
+    no_hub: Dict[str, Dict[str, Any]],
 ) -> Dict[str, Any]:
     """Build comprehensive output structure."""
     # Map community membership
@@ -193,10 +246,17 @@ def build_output(
                 "pagerank": round(pagerank.get(node_id, 0.0), 6),
                 "eigenvector": round(eigenvector.get(node_id, 0.0), 6),
                 "community": community_map.get(node_id, -1),
-                "in_degree_centrality": round(in_degree.get(node_id, 0.0), 6),
-                "out_degree_centrality": round(out_degree.get(node_id, 0.0), 6),
+                "degree_centrality": round(degree.get(node_id, 0.0), 6),
                 "coreness": coreness.get(node_id, 0),
             }
+            if node_id in no_hub:
+                h = no_hub[node_id]
+                nodes_output[node_id].update({
+                    "betweenness_no_hub": h["betweenness_no_hub"],
+                    "betweenness_rank": h["rank"],
+                    "betweenness_rank_lo": h["rank_lo"],
+                    "betweenness_rank_hi": h["rank_hi"],
+                })
 
     # Build communities output
     communities_output = [
@@ -214,19 +274,24 @@ def build_output(
             "generated": datetime.now(timezone.utc).isoformat(),
             "nodes": len(nodes),
             "edges": undirected.number_of_edges(),
+            "hub": hub,
+            "rank_resamples": RANK_RESAMPLES,
+            "rank_drop_fraction": RANK_DROP_FRACTION,
+            "rank_seed": RANK_SEED,
         },
         "nodes": nodes_output,
         "communities": communities_output,
         "components": components_info,
         "top_betweenness": get_top_n(betweenness, 20),
         "top_pagerank": get_top_n(pagerank, 20),
+        "top_betweenness_no_hub": get_top_n({n: h["betweenness_no_hub"] for n, h in no_hub.items()}, 20),
     }
 
     return output
 
 
 def compute_structural_signatures(
-    digraph: nx.DiGraph, undirected: nx.Graph, communities: List[frozenset],
+    undirected: nx.Graph, communities: List[frozenset],
     betweenness: Dict[str, float], coreness: Dict[str, int],
 ) -> Dict[str, Any]:
     """
@@ -329,20 +394,7 @@ def compute_structural_signatures(
         "core_members": sorted(core_nodes),
     }
 
-    # ── 8. Triad census (directed graph) ────────────────────────
-    triad_census = nx.triadic_census(digraph)
-    # Compare to notable types
-    result["triad_census"] = {
-        "003": triad_census.get("003", 0),  # empty
-        "012": triad_census.get("012", 0),  # single edge
-        "021D": triad_census.get("021D", 0),  # brokerage/mediation
-        "030C": triad_census.get("030C", 0),  # hierarchical control
-        "030T": triad_census.get("030T", 0),  # transitive
-        "111U": triad_census.get("111U", 0),  # mixed
-        "300": triad_census.get("300", 0),  # complete
-    }
-
-    # ── 9. Community modularity ─────────────────────────────────
+    # ── 8. Community modularity ─────────────────────────────────
     if communities:
         community_map = {}
         for idx, comm in enumerate(communities):
@@ -358,12 +410,6 @@ def compute_structural_signatures(
         }
     else:
         result["modularity"] = {"error": "no communities detected"}
-
-    # ── 10. Reciprocity (directed) ──────────────────────────────
-    recip = nx.reciprocity(digraph)
-    result["reciprocity"] = {
-        "value": round(recip, 4),
-    }
 
     return result
 
@@ -412,11 +458,7 @@ def main():
     print(f"Loaded {len(nodes)} nodes and {len(links)} links", file=sys.stderr)
 
     print("Building NetworkX graphs...", file=sys.stderr)
-    digraph, undirected = build_graphs(nodes, links)
-    print(
-        f"Directed graph: {digraph.number_of_nodes()} nodes, {digraph.number_of_edges()} edges",
-        file=sys.stderr,
-    )
+    _, undirected = build_graphs(nodes, links)
     print(
         f"Undirected graph: {undirected.number_of_nodes()} nodes, {undirected.number_of_edges()} edges",
         file=sys.stderr,
@@ -424,9 +466,13 @@ def main():
 
     print("Computing centrality metrics...", file=sys.stderr)
     betweenness = compute_betweenness_centrality(undirected)
-    pagerank = compute_pagerank(digraph)
+    pagerank = compute_pagerank(undirected)
     eigenvector = compute_eigenvector_centrality(undirected)
-    in_degree, out_degree = compute_degree_centrality(digraph, undirected)
+    degree = compute_degree_centrality(undirected)
+
+    hub = find_hub(undirected)
+    print(f"Hub: {hub}; betweenness with the hub removed, {RANK_RESAMPLES} resamples...", file=sys.stderr)
+    no_hub = hub_removed_betweenness(undirected, hub)
 
     print("Computing k-core decomposition...", file=sys.stderr)
     coreness = compute_kcore(undirected)
@@ -444,7 +490,7 @@ def main():
 
     print("Computing structural signatures...", file=sys.stderr)
     signatures = compute_structural_signatures(
-        digraph, undirected, communities, betweenness, coreness,
+        undirected, communities, betweenness, coreness,
     )
 
     print("Exporting graph interchange formats...", file=sys.stderr)
@@ -453,16 +499,16 @@ def main():
     print("Building output structure...", file=sys.stderr)
     output = build_output(
         nodes,
-        digraph,
         undirected,
         betweenness,
         pagerank,
         eigenvector,
-        in_degree,
-        out_degree,
+        degree,
         coreness,
         communities,
         components_info,
+        hub,
+        no_hub,
     )
     output["structural_signatures"] = signatures
 
