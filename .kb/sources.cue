@@ -474,4 +474,18 @@ _sources: {
 		extracted_at: "2026-12-10"
 		description: "IRS Form 990 Series Downloads: e-filed 990, 990-PF and 990-EZ returns as XML, listed in yearly index CSVs (apps.irs.gov/pub/epostcard/990/xml/<year>/index_<year>.csv, 2019 on, tax years 2018 on) and shipped in monthly batch ZIPs of 0.2-2.6 GB; plus the Exempt Organizations Business Master File extract (www.irs.gov/pub/irs-soi/eo1-4.csv) for whether an EIN is still on file. scripts/irs990_sweep.py range-reads only the needed returns into the shared cache (irs990/). A return is registered as a #Document (IRS990-<EIN>-<YYYYMM>, doc_type financial_record) when it backs something in the graph: the filing foundation's evidence and EIN, a grant to an existing organisation (a donation flow and a low-confidence connection), or an officer who is an existing person (a low-confidence connection). People named in a return enter only as hashed candidates (doc:irs_990, scripts/candidate_sweep.py). The sweep also writes scripts/irs990_summary.json, published as site/data/irs990_summary.json (ticket 78): per foundation and tax year, filed totals, grants to graph entities by entity ID and the registered document ID; allowlisted keys only, no person named (scripts/enrichment_allowlist.py, scripts/check_site_data.py). Pre-2018 returns are in no current IRS bulk distribution (ticket 67, maintainer decision 2026-12-10)."
 	}
+
+	src026: {
+		id:          "SRC-026"
+		file:        "https://www.fec.gov/data/browse-data/?tab=bulk-data"
+		format:      "csv"
+		origin:      "fec-bulk"
+		role:        ["evidence", "id_overlay"]
+		status:      "active"
+		script:      "scripts/fec_sweep.py"
+		overlays:    ["fec_documents.cue", "fec_ids.cue"]
+		licence:     "US government work (public domain). 52 U.S.C. 30111(a)(4): information about individual contributors may not be sold or used for soliciting contributions or for any commercial purpose (fec.gov 'Sale or use of contributor information', checked 2026-12-10)"
+		attribution: "Federal Election Commission (https://www.fec.gov)"
+		description: "FEC bulk data per two-year cycle: contributions by individuals (indivYY.zip), committee master (cmYY.zip), candidate master (cnYY.zip). No key needed; the OpenFEC API's DEMO_KEY is too rate-limited for a sweep. First pass: cycles 1990-2020, Person entities with US political, finance, legal or core-network roles. A contributor matches on exact first name and surname plus an employer or occupation word from the entity's role or Wikidata employers (never a place name); the rest goes to docs/sources/fec-review.tsv. Rows are de-duplicated first: memo rows skipped, superseded amended filings dropped (latest FILE_NUM kept), earmarked conduit pass-throughs (ActBlue, WinRed) counted once at the final recipient. Evidence: one financial_record document per person and election cycle (count, total, first and last date, top recipients with amounts, FEC filing and record IDs). ID overlay: FEC candidate IDs on Politician entities only. Contributor addresses, cities, ZIP codes, employers and occupations are never published. Downloads cached in the shared cache (fec/)."
+	}
 }

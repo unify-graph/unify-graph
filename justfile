@@ -401,6 +401,11 @@ reconcile-test:
     cd scripts && python3 -m unittest test_reconcile_common
     python3 scripts/_match.py --selftest
 
+# FEC contributions (SRC-026; writes fec_documents.cue, fec_ids.cue, docs/sources/fec-review.tsv).
+# Bulk files (~10 GB for 1990-2020) are cached in the shared cache fec/; --offline uses only the cache (ticket 77)
+fec *ARGS:
+    {{mx}} python3 -I scripts/fec_sweep.py {{ARGS}}
+
 # SEC EDGAR CIK overlay (writes sec_ids.cue). The SEC User-Agent comes only from
 # SEC_USER_AGENT in a local env file outside the repo (mode 600, outside the repo).
 sec *ARGS:
