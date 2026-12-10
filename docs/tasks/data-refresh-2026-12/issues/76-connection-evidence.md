@@ -52,3 +52,28 @@ Every entity cites at least one registered document, but most connections do not
 
   `--apply` never writes `confidence`. It writes only on a direction listed in `connections`; vet fails otherwise. It skips a document the detail already cites.
 - **Tested.** `just connection-evidence-test` uses synthetic dicts and a temp copy of the package, where it accepts one candidate and runs apply: vet passes, the strength matches the doc_type, `confidence` is unchanged, and a second apply is a no-op. Running `just connection-evidence` twice leaves the file byte-identical, and `just connection-evidence --check` exits 0. `just check` passes.
+
+**2026-12-10 (review batch 1):** The review file was refreshed against current data first (294 unevidenced pairs before this batch). Maintainer decisions applied:
+
+- **Accepted** one document each on 11 pairs; `--apply` added 11 citations, evidence keys only (no `confidence` or connection change):
+
+  | Connection | Document | Strength |
+  |---|---|---|
+  | acosta → epstein | HOC-majority-report-2026-11-10 | documentary |
+  | bill_barr → epstein | HOC-majority-report-2026-11-10 | documentary |
+  | bill_clinton → chelsea_clinton | IRS990-311580204-201812 | financial_record |
+  | brad_edwards → epstein | HOC-bill-clinton-2026-02-27 | testimonial |
+  | darren_indyke → richard_kahn | IRS990-660789697-201812 | financial_record |
+  | dechert_llp → epstein | EFTA02730996 | financial_record |
+  | dershowitz → epstein | HOC-groff-2026-06-09 | testimonial |
+  | dershowitz → virginia_giuffre | HOC-ruemmler-2026-07-15 | testimonial |
+  | east_71st → epstein | HOC-kahn-2026-03-11 | testimonial |
+  | harvard_university → epstein | HOC-majority-report-2026-11-10 | documentary |
+  | leon_black → apollo | EFTA02730996 | financial_record |
+
+  The other candidates of these pairs stay pending. Unevidenced pairs: 283.
+- **Rejected by decision** (all candidates, 8 in all): acosta–marie_villafana, bill_barr–mcc_manhattan, east_71st–wexner.
+- **Left pending:** pairs with no cached text on their candidates, apollo–epstein (held for a connection review), and apollo–josh_harris, epstein–geoffrey_berman (held until their documents' types are fixed, ticket 84).
+- **Tier-3 rule: co-mention only (2026-12-10).** Where a pair's top candidate is a deposition and no candidate passage names both entities in a relationship (a roll call, a name list, unrelated adjacency, or the names never within 300 characters of each other), every candidate is rejected. The review file has no reason field, so the rule is recorded here. 59 pairs, 207 candidates:
+  acosta|ken_starr, bill_clinton|harvey_weinstein, bill_richardson|george_mitchell, brad_edwards|jack_scarola, brad_edwards|virginia_giuffre, brunel|lolita_express, brunel|maxwell, casey_wasserman|epstein, casey_wasserman|maxwell, dalton_school|wexner, david_copperfield|epstein, dershowitz|ken_starr, dershowitz|laura_menninger, dershowitz|lolita_express, dershowitz|obama, dershowitz|sarah_kellen, dershowitz|trump, east_71st|maxwell, ehud_barak|peter_thiel, elon_musk|jeff_bezos, elon_musk|maxwell, elon_musk|peter_thiel, epstein|harvey_weinstein, epstein|james_comey, epstein|obama, epstein|peggy_siegal, epstein|robert_mueller, epstein|terramar, epstein|tony_blair, glenn_dubin|obama, glenn_dubin|virginia_giuffre, harvey_weinstein|maxwell, harvey_weinstein|obama, harvey_weinstein|trump, jack_scarola|maxwell, james_comey|robert_mueller, james_comey|trump, jeff_bezos|trump, jes_staley|obama, larry_summers|martin_nowak, larry_summers|maxwell, larry_summers|obama, little_st_james|prince_andrew, lolita_express|maxwell, lolita_express|prince_andrew, lolita_express|trump, mark_epstein|southern_trust, marvin_minsky|virginia_giuffre, maxwell|mc2_agency, maxwell|melania_trump, maxwell|naomi_campbell, maxwell|peter_mandelson, maxwell|sarah_ferguson, melania_trump|trump, obama|tom_pritzker, obama|trump, peter_thiel|reid_hoffman, prince_andrew|sarah_ferguson, southern_trust|wexner.
+- Data problems found while reading the candidates are filed as ticket 84.

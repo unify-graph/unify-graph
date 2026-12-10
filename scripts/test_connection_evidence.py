@@ -130,12 +130,16 @@ class CueApply(unittest.TestCase):
     def test_accept_then_apply(self):
         d = ce.load(self.repo)
         review = ce.propose(d["U"], d["D"], d["R"])
-        # first pair, in sorted order, where some direction already has a detail
+        # first undecided pair, in sorted order, where some direction already has
+        # a hand-written detail (not one created by connection_evidence_applied)
         pick = None
         for a in sorted(review):
             for b in sorted(review[a]):
+                if not review[a][b] or any(c["decision"] != "pending" for c in review[a][b]):
+                    continue
                 for x, y in ((a, b), (b, a)):
-                    if review[a][b] and y in d["E"][x]["connections"] and y in d["E"][x]["details"]:
+                    if (y in d["E"][x]["connections"] and y in d["E"][x]["details"]
+                            and y not in d["A"].get(x, {})):
                         pick = (a, b, x, y)
                         break
                 if pick:
