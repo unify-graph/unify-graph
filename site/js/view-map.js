@@ -8,7 +8,7 @@
 
 function renderMap() {
   const dash = document.getElementById('dashboard');
-  dash.innerHTML = '<h2 style="margin-bottom:4px">Geographic Map</h2><p style="margin-bottom:12px">Entities with a recorded location (mostly properties), with their connections. ' + undocNote() + '</p><div id="map-container" style="width:100%;height:calc(100vh - 140px)"></div>';
+  dash.innerHTML = '<h2 style="margin-bottom:4px">Geographic Map</h2><p style="margin-bottom:12px">Entities with a recorded location (mostly properties), with their connections. ' + undocNote() + '</p><div id="map-container" style="width:100%;height:min(60vh, 560px)"></div>';
 
   const container = document.getElementById('map-container');
   const width = container.clientWidth || 900;
@@ -22,7 +22,10 @@ function renderMap() {
   }).map(n => {
     const ent = entitiesData[n.id];
     return { ...n, lat: ent.location.lat, lon: ent.location.lon, address: ent.location.address || '' };
-  });
+  }).sort((a, b) => b.lat - a.lat || a.lon - b.lon);
+  // Places can sit a few pixels apart, so markers carry a number and the
+  // names are in the list under the map.
+  locations.forEach((l, i) => l.num = i + 1);
 
   if (!locations.length) {
     container.innerHTML = '<p style="color:#888;padding:40px">No entities with location data found.</p>';
@@ -32,13 +35,30 @@ function renderMap() {
   // Find connected people for each location
   const locationConnections = {};
   locations.forEach(loc => {
-    const conns = Object.keys(entitiesData[loc.id]?.connections || {});
-    locationConnections[loc.id] = conns.filter(c => {
+    const conns = new Set();
+    graphData.links.forEach(l => {
+      const s = l.source.id || l.source, t = l.target.id || l.target;
+      if (s === loc.id) conns.add(t);
+      if (t === loc.id) conns.add(s);
+    });
+    locationConnections[loc.id] = [...conns].filter(c => {
       if (!shown(c)) return false;
       const e = entitiesData[c];
       return e && !e.location; // people, not other locations
     });
   });
+
+  // The list: one row per place, keyboard reachable, same numbers as the map
+  const list = document.createElement('table');
+  list.style.marginTop = '12px';
+  list.innerHTML = `<thead><tr><th>#</th><th>Place</th><th>Address</th><th>Connected entities</th></tr></thead><tbody>
+    ${locations.map(l => `<tr class="clickable ${undocRow(l.id)}" onclick="switchToGraphAndSelect('${esc(l.id)}')">
+      <td style="color:#f0ad4e;font-weight:600">${l.num}</td>
+      <td><strong>${esc(l.name)}</strong></td>
+      <td style="white-space:normal;color:#888">${esc(l.address)}</td>
+      <td style="white-space:normal">${locationConnections[l.id].length}: ${locationConnections[l.id].slice(0, 8).map(c => entityBadge(c)).join(' ')}${locationConnections[l.id].length > 8 ? ' …' : ''}</td>
+    </tr>`).join('')}</tbody>`;
+  container.after(list);
 
   const svg = d3.select('#map-container').append('svg')
     .attr('width', width).attr('height', height)
@@ -113,27 +133,20 @@ function renderMap() {
       .attr('opacity', 0.9)
       .classed('undoc-mark', isUndoc);
 
-    // Labels
+    // Number label, matching the list under the map
     markers.append('text')
-      .text(d => d.name)
-      .attr('x', 10).attr('y', 4)
-      .attr('fill', '#c8c8d0')
-      .attr('font-size', '11px')
-      .attr('font-family', 'inherit');
-
-    // Connected entity count badge
-    markers.append('text')
-      .text(d => {
-        const count = locationConnections[d.id]?.length || 0;
-        return count ? `${count} connected` : '';
-      })
-      .attr('x', 10).attr('y', 16)
-      .attr('fill', '#888')
-      .attr('font-size', '9px')
-      .attr('font-family', 'inherit');
+      .text(d => d.num)
+      .attr('x', 11).attr('y', -7)
+      .attr('fill', '#f0ad4e')
+      .attr('font-size', '12px')
+      .attr('font-weight', 600)
+      .attr('font-family', 'inherit')
+      .attr('paint-order', 'stroke').attr('stroke', '#080812').attr('stroke-width', 3);
 
     // Tooltip on hover
+    d3.selectAll('.map-tooltip').remove();
     const tooltip = d3.select('body').append('div')
+      .attr('class', 'map-tooltip')
       .style('position', 'absolute')
       .style('background', '#1a1a2a')
       .style('border', '1px solid #333')
@@ -148,7 +161,7 @@ function renderMap() {
     markers.on('mouseover', (e, d) => {
       const people = locationConnections[d.id] || [];
       const names = people.slice(0, 8).map(pid => entitiesData[pid]?.name || pid).join(', ');
-      tooltip.html(`<strong>${esc(d.name)}</strong><br>${esc(d.address)}<br><br>` +
+      tooltip.html(`<strong>${d.num}. ${esc(d.name)}</strong><br>${esc(d.address)}<br><br>` +
         `<span style="color:#6ea8fe">${people.length} connected entities</span>` +
         (names ? `<br><span style="color:#888">${esc(names)}${people.length > 8 ? '...' : ''}</span>` : ''))
         .style('display', 'block')
@@ -157,7 +170,7 @@ function renderMap() {
     }).on('mousemove', e => {
       tooltip.style('left', (e.pageX + 12) + 'px').style('top', (e.pageY - 10) + 'px');
     }).on('mouseout', () => tooltip.style('display', 'none'))
-    .on('click', (e, d) => { selectNode(d); e.stopPropagation(); });
+    .on('click', (e, d) => { tooltip.style('display', 'none'); switchToGraphAndSelect(d.id); e.stopPropagation(); });
 
     // Zoom
     svg.call(d3.zoom().scaleExtent([0.5, 8]).on('zoom', e => {

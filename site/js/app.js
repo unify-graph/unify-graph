@@ -86,5 +86,15 @@ document.getElementById('about-btn').addEventListener('click', () => {
   p.style.display = p.style.display === 'none' ? 'block' : 'none';
 });
 
+// Redraw the open view when the window changes size (rotation, split screen).
+// The force graph scales through its viewBox and needs no redraw.
+let _resizeTimer = null, _lastWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (!graphData || window.innerWidth === _lastWidth) return;   // ignore mobile URL-bar height changes
+  _lastWidth = window.innerWidth;
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => { if (currentView !== 'graph') switchView(currentView); }, 200);
+});
+
 // Boot
 loadData();

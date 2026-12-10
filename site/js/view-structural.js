@@ -77,7 +77,7 @@ function renderStructural() {
 
     if (tab === 'holes') {
       content.innerHTML = `
-        <p style="color:#888;margin-bottom:8px;font-size:11px">Clustering coefficient = % of your neighbor pairs that are also connected to each other. CC=0% means you sit in a <strong style="color:#f0ad4e">structural hole</strong> — your neighbors don't know each other. You're the information broker.</p>
+        <p style="color:#888;margin-bottom:8px;font-size:11px">Clustering coefficient = % of your neighbor pairs that are also connected to each other. CC=0% with two or more neighbours is a <strong style="color:#f0ad4e">structural hole</strong>: none of the entity's neighbours are linked to each other. With two neighbours the value can only be 0% or 100%.</p>
         <table><thead><tr>
           <th>Entity</th><th>Cluster</th><th>CC%</th><th>Degree</th><th>Bridges</th><th>Gaps</th>
         </tr></thead><tbody>

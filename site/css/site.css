@@ -141,3 +141,31 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
 .undoc-caveat { color: #666; font-size: 10px; line-height: 1.2; }
 .undoc-caveat-text { color: #c8c8d0; }
 .error-banner { background: #2a1a1a; border: 1px solid #5a3a3a; color: #f85149; padding: 12px 16px; margin: 16px; border-radius: 4px; }
+
+/* Narrow screens: header wraps, the tab bar scrolls sideways, the inspector
+   sits under the graph, and wide tables scroll inside their own box. */
+@media (max-width: 760px) {
+  body { overflow: hidden; height: 100dvh; }
+  .app { height: 100dvh; }
+  header { flex-wrap: wrap; gap: 6px 12px; padding: 8px 10px; }
+  header h1 { font-size: 13px; flex: 1 1 100%; }
+  .stats { flex-wrap: wrap; gap: 4px 10px; flex: 1 1 100%; }
+  header > div:last-child { flex: 1 1 100%; flex-wrap: wrap; }
+  .undoc-switch { flex: 1 1 100%; }
+  .search-box { flex: 1 1 auto; }
+  .search-box input { width: 100%; font-size: 16px; }
+  nav { overflow-x: auto; padding: 4px 10px; scrollbar-width: thin; }
+  nav button { flex: 0 0 auto; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+  .main { overflow-y: auto; }
+  .main.graph-mode { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
+  #inspector { border-left: 0; border-top: 1px solid #2a2a3a; overflow-y: visible; }
+  #inspector.empty { padding: 20px 12px; }
+  #dashboard { padding: 10px; }
+  #dashboard table { display: block; overflow-x: auto; white-space: nowrap; }
+  #dashboard th { position: static; }
+  .graph-controls { flex-wrap: wrap; right: 10px; }
+  .graph-controls button { padding: 6px 9px; font-size: 11px; }
+  .dash-filter { padding: 7px 10px; }
+  .legend { max-width: calc(100% - 20px); }
+  .field-label { min-width: 90px; }
+}

@@ -8,10 +8,10 @@
 
 function renderTimeline() {
   const dash = document.getElementById('dashboard');
-  dash.innerHTML = '<h2 style="margin-bottom:4px">Network Timeline</h2><p style="margin-bottom:12px">Entities with first and last appearance dates, against key events in the case. ' + undocNote() + '</p><div id="timeline-container" style="width:100%;height:calc(100vh - 140px);overflow-y:auto"></div>';
+  dash.innerHTML = '<h2 style="margin-bottom:4px">Network Timeline</h2><p style="margin-bottom:12px">Entities with first and last appearance dates, against key events in the case. ' + undocNote() + '</p><div id="timeline-container" style="width:100%;overflow-x:auto;height:calc(100vh - 140px);overflow-y:auto"></div>';
 
   const container = document.getElementById('timeline-container');
-  const width = container.clientWidth || 900;
+  const width = Math.max(720, container.clientWidth || 900);   // narrower than this the bars vanish; the view scrolls sideways
 
   // Parse dates from entities
   const parseDate = s => {
