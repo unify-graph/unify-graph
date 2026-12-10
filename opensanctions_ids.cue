@@ -2,7 +2,7 @@
 // External identifiers — OpenSanctions IDs for entity reconciliation.
 // Review decisions live in reconcile_review.cue and are copied here as comments.
 //
-// 52 entities matched; 9 candidates awaiting review (scripts/opensanctions_results.json)
+// 53 entities matched; 0 candidates awaiting review (scripts/opensanctions_results.json)
 package creeps
 
 entities: {
@@ -28,6 +28,7 @@ entities: {
 	// boris_nikolic: REJECTED Q115276076 — yente merges the right Wikidata item with me-gov-39e3b23600bae5bff0ae1cee4c568b8ce17326fe, a Montenegrin tourism official, so the record shows a false PEP position.
 	// brad_edwards: REJECTED us-fed-excl-brad-edward-joseph-15241-pittsburgh — HHS/SAM exclusion for "Brad Edward Joseph", a Pittsburgh chiropractor; not the Florida attorney.
 	// brad_edwards: NONE — No OpenSanctions record for the Florida attorney (2026-12-10): candidates are Brady namesakes (HHS/SAM, Wikidata Q1253873).
+	// brice_gordon: NONE — No OpenSanctions record (2026-12-10): public search is empty; candidates Q5585684 (Canadian politician), Q4978247 (business executive born 1946) and a California medical exclusion are namesakes.
 	brock_pierce: external_ids: opensanctions: "Q2925904"
 	// brunel: Earlier run: cz-person "Jean-Luc Tuzes" (score 0.71), not Jean-Luc Brunel.
 	cantor_fitzgerald: external_ids: opensanctions: "us-cftc-85e2bfed08ab771045c15991d1e026950867b224"
@@ -35,6 +36,10 @@ entities: {
 	chelsea_clinton: external_ids: opensanctions: "Q229671"
 	citibank: external_ids: opensanctions: "gem-own-e100002017151"
 	credit_suisse: external_ids: opensanctions: "NK-k7rWnhNEBPPvx3fjnfqu4F"
+	// david_mitchell: REJECTED Q5235468 — David J. Mitchell, Canadian politician born 1954.
+	// david_mitchell: REJECTED Q5237629 — David Mitchell, English Conservative politician (1928-2014).
+	// david_mitchell: REJECTED usplum-f0e986da69a3040de4e68d51d24fae4e3b7b051a — Plum Book entry for a NASA senior advisor; nothing links it to Mitchell Holdings.
+	// david_mitchell: NONE — No OpenSanctions record for the Mitchell Holdings businessman (2026-12-10): no Wikidata item found for him; FINRA and HHS/SAM namesakes only, nothing links any to him.
 	dershowitz: external_ids: opensanctions: "Q183058"
 	deutsche_bank: external_ids: opensanctions: "NK-7tn3PhCYDQ6HiZP4Suw7rK"
 	donald_barr: external_ids: opensanctions: "Q5294012"
@@ -71,6 +76,7 @@ entities: {
 	// liquid_funding: REJECTED icijol-82004676 — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns. An ICIJ Offshore Leaks enrichment entity (Paradise Papers/Appleby), last archived 2026-06-12: http://web.archive.org/web/20260612210625/https://www.opensanctions.org/entities/icijol-82004676/
 	// marie_villafana: REJECTED Q69898508 — Mari Carmen Maeztu, Spanish politician.
 	// martin_nowak: REJECTED pl-wanted-04d1be47a2547de9e2d61e1dfb2bc13b93a103ee — Polish wanted list, "NOWAK MARCIN" born 1987; not the Harvard professor.
+	// martin_weinberg: NONE — The defence attorney is Q128797314 (born 1946), not in OpenSanctions (404 public and local, 2026-12-10); public search is empty and "Stanley Weisberg", "Kristina Winberg" are namesakes.
 	melania_trump: external_ids: opensanctions: "Q432473"
 	michael_milken: external_ids: opensanctions: "Q918376"
 	// michael_wolff: REJECTED Q1630670 — Michael Wolff, German philosopher born 1942.
@@ -81,8 +87,12 @@ entities: {
 	morgan_stanley: external_ids: opensanctions: "NK-erui2AtZpSUo3YB6FYDiiS"
 	// naomi_campbell: REJECTED Q199369 — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns. Also absent from OpenSanctions' own wikidata dataset export (20261209134022-eya). She was in only as a Wikidata relative/associate of a Russian PEP (archived 2024-04-26: http://web.archive.org/web/20240426130845/https://www.opensanctions.org/entities/Q199369/).
 	// naomi_campbell: NONE — No OpenSanctions record for this person as of 2026-12-10 (ticket 56); name search finds no candidate. Lift together with the QID rejection if the QID returns.
+	// noam_chomsky: Same person: Q9049 is the American linguist and MIT professor born 1928-12-07 (wikidata dataset). https://www.opensanctions.org/entities/Q9049/
+	noam_chomsky: external_ids: opensanctions: "Q9049"
 	obama: external_ids: opensanctions: "Q76"
 	pam_bondi: external_ids: opensanctions: "Q7128915"
+	// paul_barrett: REJECTED Q7149243 — Paul Barrett, British singer and manager (1940-2019); not the J.P. Morgan banker.
+	// paul_barrett: NONE — No OpenSanctions record for the J.P. Morgan banker (2026-12-10): no Wikidata item found for him; SAM/NY medical exclusion candidates are namesakes.
 	paul_cassell: external_ids: opensanctions: "Q7150777"
 	// paul_morris: NONE — No OpenSanctions record (2026-12-10): "Raymond Paul MORRIS" (SAM), "THOMAS PAUL MORRIS" (FINRA) and "Paul Morris Watson" are namesakes.
 	peter_mandelson: external_ids: opensanctions: "Q310046"
@@ -90,6 +100,9 @@ entities: {
 	// philippe_laffont: REJECTED Q65587193 — Frédéric Laffont, French politician.
 	prince_andrew: external_ids: opensanctions: "Q153330"
 	reid_hoffman: external_ids: opensanctions: "Q211098"
+	// richard_barnett: REJECTED Q104742053 — Richard "Bigo" Barnett, January 6 participant; not the New York butler.
+	// richard_barnett: REJECTED us-finra-richard-a-barnett — FINRA action against "RICHARD A. BARNETT"; nothing links it to the butler.
+	// richard_barnett: NONE — No OpenSanctions record (2026-12-10): exact-name candidates are namesakes.
 	// richard_branson: REJECTED plural-c80052d90d153e3b624cd745bb05ee969419a0b5 — Brandon Prichard, North Dakota state legislator born 2001; kept by the earlier review, caught by the 2026-12-09 sanity sweep.
 	// richard_branson: REJECTED usplum-6a84238ab637bd0effbcb649c5f342737667b657 — Plum Book entry for Richard Brandon, CFTC CFO.
 	// robert_maxwell: REJECTED Q2743288 — Kenneth Maxwell, historian.
@@ -106,11 +119,16 @@ entities: {
 	steve_bannon: external_ids: opensanctions: "Q16146870"
 	// steve_cohen: REJECTED Q512330 — Steve Cohen, US congressman; Steven A. Cohen is Q590212.
 	// steve_cohen: NONE — Q590212 is not in OpenSanctions (opensanctions.org/entities/Q590212 404, 2026-12-10); "Steve Chen", OCC "Cohen, Steven" and "Stephen Cohen" are namesakes.
+	// steve_hanson: NONE — No OpenSanctions record for the B.R. Guest restaurateur (2026-12-10): no Wikidata item found for him, public search for "Steve Hanson" and "Stephen Hanson" is empty; Q108743717 (Iowa legislator) and Q16193144 (Georgia state senator) are namesakes.
 	// sultan_ahmed_bin_sulayem: NONE — No OpenSanctions record (2026-12-10): Q840815 is Muhammad ibn Sulayem (born 1961), and the Al Qasimi candidates are different people.
+	// tazia_smith: NONE — No OpenSanctions record (2026-12-10): public search is empty; the FINRA "Tania" Smith candidates are different names.
 	tony_blair: external_ids: opensanctions: "Q9545"
 	// trump: REJECTED Q3713655 — Donald Trump Jr.; Donald Trump is Q22686.
 	trump: external_ids: opensanctions: "Q22686"
 	ubs: external_ids: opensanctions: "us-cftc-9f2896285c87d1a0c686094298b7ceea68e7956b"
+	// vahe_stepanian: REJECTED Q4442021 — Vahe Stepanyan, Armenian justice minister born 1948.
+	// vahe_stepanian: REJECTED am-hetq-10449 — Armenian official with surname Tsaturyan (Stepan is the patronymic); not the Deutsche Bank associate.
+	// vahe_stepanian: NONE — No OpenSanctions record (2026-12-10): public search is empty.
 	wells_fargo: external_ids: opensanctions: "ir-br-co-606cb5e44db03837e8f84f83e195d31585a6adbb"
 	woody_allen: external_ids: opensanctions: "Q25089"
 }

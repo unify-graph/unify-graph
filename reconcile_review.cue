@@ -140,7 +140,7 @@ reconcile_review: opensanctions: {
 	sergey_brin: rejected: Q120855335:                                        "\"Birin Sergej Yurevich\", Wagner PMC member born 1991; Sergey Brin is Q92764."
 	sergey_brin: rejected: Q92764:                                            _osDeadWD
 	sergey_brin: none: _osNonePerson
-	stephen_hawking: rejected: Q7326327:                                      "Richard Hawkins, Bishop of Crediton."
+	stephen_hawking: rejected: Q7326327: "Richard Hawkins, Bishop of Crediton."
 	steve_cohen: {
 		rejected: Q512330: "Steve Cohen, US congressman; Steven A. Cohen is Q590212."
 		none: "Q590212 is not in OpenSanctions (opensanctions.org/entities/Q590212 404, 2026-12-10); \"Steve Chen\", OCC \"Cohen, Steven\" and \"Stephen Cohen\" are namesakes."
@@ -194,6 +194,44 @@ reconcile_review: opensanctions: {
 	naomi_campbell: {
 		rejected: Q199369: "\(_osDeadWD) She was in only as a Wikidata relative/associate of a Russian PEP (archived 2024-04-26: http://web.archive.org/web/20240426130845/https://www.opensanctions.org/entities/Q199369/)."
 		none: _osNonePerson
+	}
+}
+
+// Ticket 58 (2026-12-10): the review queue left by ticket 51's new entities.
+// Absence checked on the public opensanctions.org search and entity pages as
+// well as the local yente index (Q22686 as control).
+reconcile_review: opensanctions: {
+	brice_gordon: none: "No OpenSanctions record (2026-12-10): public search is empty; candidates Q5585684 (Canadian politician), Q4978247 (business executive born 1946) and a California medical exclusion are namesakes."
+	david_mitchell: {
+		rejected: {
+			Q5237629:                                          "David Mitchell, English Conservative politician (1928-2014)."
+			Q5235468:                                          "David J. Mitchell, Canadian politician born 1954."
+			"usplum-f0e986da69a3040de4e68d51d24fae4e3b7b051a": "Plum Book entry for a NASA senior advisor; nothing links it to Mitchell Holdings."
+		}
+		none: "No OpenSanctions record for the Mitchell Holdings businessman (2026-12-10): no Wikidata item found for him; FINRA and HHS/SAM namesakes only, nothing links any to him."
+	}
+	martin_weinberg: none:   "The defence attorney is Q128797314 (born 1946), not in OpenSanctions (404 public and local, 2026-12-10); public search is empty and \"Stanley Weisberg\", \"Kristina Winberg\" are namesakes."
+	noam_chomsky: confirmed: "Q9049"
+	noam_chomsky: notes:     ["Same person: Q9049 is the American linguist and MIT professor born 1928-12-07 (wikidata dataset). https://www.opensanctions.org/entities/Q9049/"]
+	paul_barrett: {
+		rejected: Q7149243: "Paul Barrett, British singer and manager (1940-2019); not the J.P. Morgan banker."
+		none: "No OpenSanctions record for the J.P. Morgan banker (2026-12-10): no Wikidata item found for him; SAM/NY medical exclusion candidates are namesakes."
+	}
+	richard_barnett: {
+		rejected: {
+			Q104742053:                   "Richard \"Bigo\" Barnett, January 6 participant; not the New York butler."
+			"us-finra-richard-a-barnett": "FINRA action against \"RICHARD A. BARNETT\"; nothing links it to the butler."
+		}
+		none: "No OpenSanctions record (2026-12-10): exact-name candidates are namesakes."
+	}
+	steve_hanson: none: "No OpenSanctions record for the B.R. Guest restaurateur (2026-12-10): no Wikidata item found for him, public search for \"Steve Hanson\" and \"Stephen Hanson\" is empty; Q108743717 (Iowa legislator) and Q16193144 (Georgia state senator) are namesakes."
+	tazia_smith: none:  "No OpenSanctions record (2026-12-10): public search is empty; the FINRA \"Tania\" Smith candidates are different names."
+	vahe_stepanian: {
+		rejected: {
+			"am-hetq-10449": "Armenian official with surname Tsaturyan (Stepan is the patronymic); not the Deutsche Bank associate."
+			Q4442021:        "Vahe Stepanyan, Armenian justice minister born 1948."
+		}
+		none: "No OpenSanctions record (2026-12-10): public search is empty."
 	}
 }
 
