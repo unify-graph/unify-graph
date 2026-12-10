@@ -88,4 +88,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 79 | [_match.normalize glues words joined by an em/en dash](issues/79-match-normalize-unicode-dashes.md) | task | done | — |
 | 80 | [Publish rewrite strips ProPublica data from history](issues/80-publish-strips-propublica-history.md) | task | done | — |
 | 81 | [IRS 990 gaps: pre-2018 returns, missing batches, COUQ](issues/81-irs-990-gaps.md) | task | ready-for-human | — |
+| 82 | [Check tracked files for conflict markers and the site HTML for syntax errors](issues/82-html-conflict-check.md) | task | needs-triage | — |
 <!-- ticket-table:end -->
