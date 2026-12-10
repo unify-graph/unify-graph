@@ -110,9 +110,22 @@ import "list"
 	// Optional: data provenance — which sources contributed to this entity
 	sources?: [...#DataSource]
 
-	// Allow extension for entity-specific fields
-	...
+	// Biographical data (wikidata_bio.cue, generated from Wikidata)
+	nationality?:   string
+	birth_date?:    #Date
+	death_date?:    #Date
+	founding_date?: #Date
+
+	// Derived in validate.cue (ADR-007); never hand-set
+	documented?: bool
+
+	// Closed (ticket 35): a field not declared above fails cue vet, so a
+	// misspelt or invented field in an entity file is caught. Add new fields
+	// here first.
 }
+
+// ISO 8601 date at year, month or day precision: 1955, 1955-10, 1955-10-28
+#Date: =~"^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
 
 // ═══════════════════════════════════════════════════════════════
 // DOCUMENT — evidence items (EFTA releases, court filings, etc.)

@@ -1,10 +1,15 @@
 #!/bin/sh
-# Pre-push: refuse to push private correspondence drafts to the public GitHub mirror.
+# Pre-push: guard the public GitHub mirror (ticket 33).
 #
-# Outreach drafts (docs/*outreach-draft*.md) were committed in the past and
-# still sit in Forgejo history. Any push to a GitHub remote that would add
-# one of them is refused. Publish with `just publish-github`, which builds a
-# copy of history with the drafts removed.
+# Forgejo history holds private outreach drafts, private identities and private
+# paths. GitHub gets only the rewritten copy that `just publish-github` builds.
+# For a GitHub remote (URL contains "github") this hook refuses:
+#   - any ref other than refs/heads/main (deletions are allowed);
+#   - history that shares a commit with refs/remotes/forgejo/* (a rewrite never does);
+#   - history that fails scripts/publish_verify.sh, the checks publish-github runs,
+#     over everything reachable from the pushed commit (not only what GitHub lacks);
+#   - any push when the publish rules dir is missing.
+# Other remotes are not checked. Tests: just hooks-test
 remote="$1"
 url="$2"
 
@@ -13,23 +18,37 @@ case "$url" in
   *) exit 0 ;;
 esac
 
+verify="$(cd "$(dirname "$0")/.." && pwd)/publish_verify.sh"
 zero=0000000000000000000000000000000000000000
 status=0
-while read -r local_ref local_sha remote_ref remote_sha; do
-  [ "$local_sha" = "$zero" ] && continue   # branch deletion
-  # Commits being pushed that the remote doesn't already have.
-  if ! hits=$(git log --format='%h %s' --diff-filter=AM "$local_sha" --not --remotes="$remote" \
-           -- 'docs/*outreach-draft*.md' 2>&1); then
-    echo "pre-push: could not inspect $local_ref for private drafts; refusing ($hits)" >&2
-    status=1
+refuse() {
+  echo "pre-push: refusing $remote_ref to $remote: $1" >&2
+  status=1
+}
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue   # deletion
+  if [ "$remote_ref" != refs/heads/main ]; then
+    refuse "only refs/heads/main may be pushed to GitHub."
     continue
   fi
-  if [ -n "$hits" ]; then
-    echo "pre-push: refusing to push $local_ref to $remote ($url)." >&2
-    echo "These commits add a private outreach draft:" >&2
-    echo "$hits" | sed 's/^/  /' >&2
-    echo "Publish with 'just publish-github' (history with the drafts removed)." >&2
-    status=1
+  # A publish-github rewrite shares no commit with Forgejo; raw history does.
+  forgejo=$(git for-each-ref --format='%(objectname)' 'refs/remotes/forgejo/')
+  if [ -n "$forgejo" ]; then
+    # shellcheck disable=SC2086 # one argument per object id
+    git merge-base "$local_sha" $forgejo >/dev/null 2>&1
+    case $? in
+      0) refuse "its history shares commits with refs/remotes/forgejo/* (raw Forgejo history). Publish with 'just publish-github'."
+         continue ;;
+      1) ;;   # no common commit
+      *) refuse "could not compare its history with refs/remotes/forgejo/*."
+         continue ;;
+    esac
+  else
+    echo "pre-push: note: no refs/remotes/forgejo/* here; only the publish checks apply." >&2
+  fi
+  # The full history being pushed, with the checks publish-github runs.
+  if ! bash "$verify" "$local_sha"; then
+    refuse "its history fails the publish checks (counts above). Publish with 'just publish-github'."
   fi
 done
 exit $status

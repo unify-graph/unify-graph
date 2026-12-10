@@ -42,6 +42,7 @@ entities: {
 
 	little_st_james: {
 		name: "Little St. James Island"
+		aliases: ["Little Saint James", "Little Saint James Island"]
 		"@type": {Property: true}
 		cluster: "core"
 		mention_count: 255

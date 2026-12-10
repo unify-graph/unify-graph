@@ -23,7 +23,13 @@
 //   HOC-barr-2025-08-18  retrieved 2026-12-09  sha256 df2b311310593be15e39d8e846ec207e3f408c692b1884e2a724dbffa0f84a26
 //   HOC-acosta-2025-09-19  retrieved 2026-12-09  sha256 a49064bcacf7fc0932df1e42e1fcb10eccd06f92001684fd49b6ef6963323207
 //   HOC-majority-report-2026-11-10  retrieved 2026-12-09  sha256 549f38337f556f309c695b9608e820eff121fa7b0149a2189bb4523eab76b5bc
-// Items: 21 transcripts/report, 1 Bates item, 58 EFTA stubs (+1 registered elsewhere: mentions only).
+//   HOUSE_OVERSIGHT_009.csv  gist https://gist.github.com/segyges/aff315da48c09c779f6a754a3b18c57b revision b7ec2e8356ca2ca11a3f766a7ea74ad8ebe4801b (created 2025-11-13)
+//     raw https://gist.githubusercontent.com/segyges/aff315da48c09c779f6a754a3b18c57b/raw/34a3b70ea23e87740403dee95d0de778c9f5d982/HOUSE_OVERSIGHT_009.csv
+//     retrieved 2026-12-09  sha256 001bf8d91b8e571f15f203a2005faedb8efddc7c3e23cbc0086ba6228b9d4f64
+// Items: 21 transcripts/report, 1 Bates item, 58 EFTA stubs (+1 registered elsewhere: mentions only), 12 estate load-file rows (KEEP).
+// Load-file rows: metadata (author, email parties, titles) names an entity, and the row
+// is listed in the script's hand-maintained KEEP set. Only Bates IDs, dates, extensions
+// and entity keys come from the load file.
 // mentions: exact name/alias matches (scripts/_match.py) plus each transcript's witness.
 package creeps
 
@@ -42,7 +48,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-06-30"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/07/Band-Final-Transcript-7.16.26.pdf"
-		mentions:    {bill_clinton: true, bill_gates: true, bill_richardson: true, brunel: true, casey_wasserman: true, chelsea_clinton: true, clinton_foundation: true, darren_indyke: true, david_copperfield: true, dershowitz: true, ehud_barak: true, elon_musk: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, kevin_spacey: true, larry_summers: true, leon_black: true, lesley_groff: true, martin_nowak: true, mort_zuckerman: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_branson: true, richard_kahn: true, sarah_ferguson: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, tom_pritzker: true, tony_blair: true, trump: true, virginia_giuffre: true, woody_allen: true}
+		mentions:    {bill_clinton: true, bill_gates: true, bill_richardson: true, brunel: true, casey_wasserman: true, chelsea_clinton: true, clinton_foundation: true, darren_indyke: true, david_copperfield: true, dershowitz: true, ehud_barak: true, elon_musk: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, kevin_spacey: true, larry_summers: true, larry_visoski: true, leon_black: true, lesley_groff: true, little_st_james: true, martin_nowak: true, michael_wolff: true, mort_zuckerman: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_branson: true, richard_kahn: true, sarah_ferguson: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, tony_blair: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true}
 	}
 	"HOC-barr-2025-08-18": {
 		description: "House Oversight deposition of William Barr (2025-08-18)"
@@ -58,7 +64,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-02-27"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/WJC-Final-Transcript.pdf"
-		mentions:    {bill_clinton: true, bill_gates: true, bill_richardson: true, brad_edwards: true, brunel: true, casey_wasserman: true, clinton_foundation: true, couq_foundation: true, darren_indyke: true, dershowitz: true, ehud_barak: true, george_mitchell: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, kevin_spacey: true, larry_summers: true, leon_black: true, lesley_groff: true, lolita_express: true, mar_a_lago: true, naomi_campbell: true, pam_bondi: true, peggy_siegal: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_branson: true, richard_kahn: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, terramar: true, tony_blair: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true, zorro_ranch: true}
+		mentions:    {bill_clinton: true, bill_gates: true, bill_richardson: true, brad_edwards: true, brunel: true, casey_wasserman: true, clinton_foundation: true, couq_foundation: true, darren_indyke: true, dershowitz: true, ehud_barak: true, george_mitchell: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, jp_morgan: true, kathryn_ruemmler: true, kevin_spacey: true, larry_summers: true, leon_black: true, lesley_groff: true, little_st_james: true, lolita_express: true, mar_a_lago: true, naomi_campbell: true, pam_bondi: true, paul_morris: true, peggy_siegal: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_branson: true, richard_kahn: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, terramar: true, tony_blair: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true, zorro_ranch: true}
 	}
 	"HOC-black-2026-06-26": {
 		description: "House Oversight transcribed interview of Leon Black (2026-06-26)"
@@ -66,7 +72,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-06-26"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/07/Leon-Black-Final-Transcript-7.16.26.pdf"
-		mentions:    {apollo: true, bear_stearns: true, bill_clinton: true, bill_gates: true, bill_richardson: true, dalton_school: true, ehud_barak: true, elon_musk: true, epstein: true, george_mitchell: true, larry_summers: true, leon_black: true, leon_botstein: true, maxwell: true, peter_thiel: true, reid_hoffman: true, sergey_brin: true, steve_bannon: true, tom_pritzker: true, wexner: true, woody_allen: true}
+		mentions:    {apollo: true, bear_stearns: true, bill_clinton: true, bill_gates: true, bill_richardson: true, dalton_school: true, ehud_barak: true, elon_musk: true, epstein: true, george_mitchell: true, kathryn_ruemmler: true, larry_summers: true, leon_black: true, leon_botstein: true, maxwell: true, peter_thiel: true, reid_hoffman: true, sergey_brin: true, steve_bannon: true, tom_pritzker: true, wexner: true, woody_allen: true}
 	}
 	"HOC-black-2026-09-03": {
 		description: "House Oversight deposition record: Leon Black did not appear (2026-09-03)"
@@ -82,7 +88,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-05-29"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/06/Final-Bondi-Transcript.pdf"
-		mentions:    {bill_clinton: true, dershowitz: true, elon_musk: true, epstein: true, glenn_dubin: true, howard_lutnick: true, jes_staley: true, larry_summers: true, leon_black: true, maxwell: true, pam_bondi: true, prince_andrew: true, trump: true, wexner: true}
+		mentions:    {bill_clinton: true, dershowitz: true, elon_musk: true, epstein: true, glenn_dubin: true, howard_lutnick: true, jes_staley: true, jp_morgan: true, larry_summers: true, leon_black: true, maxwell: true, pam_bondi: true, prince_andrew: true, trump: true, wexner: true}
 	}
 	"HOC-gates-2026-06-10": {
 		description: "House Oversight transcribed interview of Bill Gates (2026-06-10)"
@@ -90,7 +96,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-06-10"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/06/Bill-Gates-Transcript.pdf"
-		mentions:    {bill_clinton: true, bill_gates: true, boris_nikolic: true, brunel: true, darren_indyke: true, dershowitz: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, harvey_weinstein: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, josh_harris: true, larry_summers: true, leon_black: true, lesley_groff: true, mort_zuckerman: true, obama: true, peter_mandelson: true, prince_andrew: true, sarah_kellen: true, sergey_brin: true, southern_trust: true, steve_bannon: true, tom_pritzker: true, trump: true, wexner: true, woody_allen: true, zorro_ranch: true}
+		mentions:    {bill_clinton: true, bill_gates: true, boris_nikolic: true, brunel: true, darren_indyke: true, dershowitz: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, harvey_weinstein: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, josh_harris: true, jp_morgan: true, kathryn_ruemmler: true, larry_summers: true, leon_black: true, lesley_groff: true, little_st_james: true, michael_wolff: true, mort_zuckerman: true, obama: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, sarah_kellen: true, sergey_brin: true, southern_trust: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, trump: true, wexner: true, woody_allen: true, zorro_ranch: true}
 	}
 	"HOC-groff-2026-06-09": {
 		description: "House Oversight transcribed interview of Lesley Groff (2026-06-09)"
@@ -98,7 +104,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-06-09"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/06/Lesley-Groff-Transcript.pdf"
-		mentions:    {bill_clinton: true, bill_gates: true, brunel: true, butterfly_trust: true, darren_indyke: true, david_copperfield: true, dershowitz: true, east_71st: true, ehud_barak: true, elon_musk: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, harvey_weinstein: true, howard_lutnick: true, jes_staley: true, larry_summers: true, leon_black: true, leon_botstein: true, lesley_groff: true, lolita_express: true, mar_a_lago: true, martin_nowak: true, marvin_minsky: true, maxwell: true, mc2_agency: true, melania_trump: true, mort_zuckerman: true, naomi_campbell: true, peter_mandelson: true, prince_andrew: true, richard_branson: true, richard_kahn: true, sarah_ferguson: true, sarah_kellen: true, steve_bannon: true, tom_pritzker: true, trump: true, virginia_giuffre: true, wexner: true, zorro_ranch: true}
+		mentions:    {bill_clinton: true, bill_gates: true, brunel: true, butterfly_trust: true, darren_indyke: true, david_copperfield: true, dershowitz: true, east_71st: true, ehud_barak: true, elon_musk: true, eva_dubin: true, faith_kates: true, george_mitchell: true, glenn_dubin: true, harry_beller: true, harvey_weinstein: true, howard_lutnick: true, jes_staley: true, kathryn_ruemmler: true, larry_summers: true, larry_visoski: true, leon_black: true, leon_botstein: true, lesley_groff: true, little_st_james: true, lolita_express: true, mar_a_lago: true, martin_nowak: true, marvin_minsky: true, maxwell: true, mc2_agency: true, melania_trump: true, michael_wolff: true, mort_zuckerman: true, naomi_campbell: true, peter_mandelson: true, prince_andrew: true, richard_branson: true, richard_kahn: true, sarah_ferguson: true, sarah_kellen: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, trump: true, virginia_giuffre: true, wexner: true, zorro_ranch: true}
 	}
 	"HOC-hillary-clinton-2026-02-26": {
 		description: "House Oversight deposition of Hillary Clinton (2026-02-26)"
@@ -106,7 +112,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-02-26"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/HRC-Final-Transcript.pdf"
-		mentions:    {acosta: true, alberto_gonzales: true, bill_clinton: true, bill_gates: true, bill_richardson: true, brunel: true, cantor_fitzgerald: true, casey_wasserman: true, clinton_foundation: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, ehud_barak: true, elon_musk: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harvey_weinstein: true, howard_lutnick: true, james_comey: true, jeff_bezos: true, jes_staley: true, larry_summers: true, leon_black: true, lesley_groff: true, lolita_express: true, pam_bondi: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_kahn: true, robert_maxwell: true, robert_mueller: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, terramar: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true}
+		mentions:    {acosta: true, alberto_gonzales: true, bill_clinton: true, bill_gates: true, bill_richardson: true, brunel: true, cantor_fitzgerald: true, casey_wasserman: true, clinton_foundation: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, ehud_barak: true, elon_musk: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harvey_weinstein: true, howard_lutnick: true, james_comey: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, larry_summers: true, larry_visoski: true, leon_black: true, lesley_groff: true, little_st_james: true, lolita_express: true, pam_bondi: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_kahn: true, robert_maxwell: true, robert_mueller: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, terramar: true, trump: true, virginia_giuffre: true, wexner: true, woody_allen: true}
 	}
 	"HOC-indyke-2026-03-19": {
 		description: "House Oversight deposition of Darren Indyke (2026-03-19)"
@@ -114,7 +120,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-03-19"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/Indyke-Final-Transcript.pdf"
-		mentions:    {acosta: true, bank_of_america: true, bear_stearns: true, bill_gates: true, brunel: true, butterfly_trust: true, cantor_fitzgerald: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, financial_trust: true, glenn_dubin: true, gratitude_america: true, howard_lutnick: true, hsbc: true, jes_staley: true, ken_starr: true, leon_black: true, mort_zuckerman: true, prince_andrew: true, southern_trust: true, trump: true, valar_ventures: true, victoria_secret: true, wexner: true, zorro_ranch: true}
+		mentions:    {acosta: true, bank_of_america: true, bear_stearns: true, bill_gates: true, brunel: true, butterfly_trust: true, cantor_fitzgerald: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, financial_trust: true, glenn_dubin: true, gratitude_america: true, howard_lutnick: true, hsbc: true, jes_staley: true, jp_morgan: true, ken_starr: true, leon_black: true, little_st_james: true, mort_zuckerman: true, prince_andrew: true, southern_trust: true, trump: true, valar_ventures: true, victoria_secret: true, wexner: true, zorro_ranch: true}
 	}
 	"HOC-kahn-2026-03-11": {
 		description: "House Oversight deposition of Richard Kahn (2026-03-11)"
@@ -122,7 +128,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-03-11"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/Kahn-Final-Transcript.pdf"
-		mentions:    {bank_of_america: true, bear_stearns: true, brunel: true, butterfly_trust: true, clinton_foundation: true, couq_foundation: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, east_71st: true, ehud_barak: true, eva_dubin: true, glenn_dubin: true, gratitude_america: true, highbridge_capital: true, howard_lutnick: true, hsbc: true, jes_staley: true, leon_black: true, lesley_groff: true, mark_epstein: true, mc2_agency: true, melania_trump: true, mort_zuckerman: true, prince_andrew: true, richard_kahn: true, sarah_kellen: true, southern_trust: true, trump: true, wexner: true, zorro_ranch: true}
+		mentions:    {bank_of_america: true, bear_stearns: true, bella_klein: true, brunel: true, butterfly_trust: true, cecile_de_jongh: true, clinton_foundation: true, couq_foundation: true, darren_indyke: true, dershowitz: true, deutsche_bank: true, east_71st: true, ehud_barak: true, eva_dubin: true, glenn_dubin: true, gratitude_america: true, highbridge_capital: true, howard_lutnick: true, hsbc: true, jes_staley: true, jp_morgan: true, kathryn_ruemmler: true, leon_black: true, lesley_groff: true, little_st_james: true, mark_epstein: true, mc2_agency: true, melania_trump: true, mort_zuckerman: true, paul_morris: true, prince_andrew: true, richard_kahn: true, sarah_kellen: true, southern_trust: true, stewart_oldfield: true, trump: true, wexner: true, zorro_ranch: true}
 	}
 	"HOC-kellen-2026-05-21": {
 		description: "House Oversight transcribed interview of Sarah Kellen (2026-05-21)"
@@ -138,7 +144,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-05-06"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/05/Lutnick-Transcript.pdf"
-		mentions:    {bill_clinton: true, cantor_fitzgerald: true, darren_indyke: true, east_71st: true, epstein: true, eva_dubin: true, howard_lutnick: true, leon_black: true, maxwell: true, melania_trump: true, richard_kahn: true, trump: true, wexner: true, woody_allen: true}
+		mentions:    {bill_clinton: true, cantor_fitzgerald: true, darren_indyke: true, east_71st: true, epstein: true, eva_dubin: true, howard_lutnick: true, leon_black: true, little_st_james: true, maxwell: true, melania_trump: true, richard_kahn: true, trump: true, wexner: true, woody_allen: true}
 	}
 	"HOC-majority-report-2026-11-10": {
 		description: "House Oversight majority staff report: A Review of the Federal Government's Mishandling of the Epstein and Maxwell Criminal Investigations"
@@ -146,7 +152,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-11-10"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/A-Review-of-the-Federal-Governments-Mishandling-of-the-Jeffrey-Epstein-and-Ghislaine-Maxwell-Criminal-Investigations_OGR-Maj-Report.pdf"
-		mentions:    {acosta: true, apollo: true, barclays: true, bill_clinton: true, bill_gates: true, boris_nikolic: true, brett_ratner: true, brunel: true, butterfly_trust: true, cantor_fitzgerald: true, clinton_foundation: true, darren_indyke: true, dechert_llp: true, dershowitz: true, deutsche_bank: true, ehud_barak: true, epstein: true, glenn_dubin: true, gratitude_america: true, harvard_university: true, highbridge_capital: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, joichi_ito: true, kathryn_ruemmler: true, l_brands: true, lawrence_krauss: true, leon_black: true, leon_botstein: true, lesley_groff: true, mar_a_lago: true, marie_villafana: true, mark_epstein: true, martin_nowak: true, maxwell: true, mc2_agency: true, mcc_manhattan: true, pam_bondi: true, prince_andrew: true, richard_kahn: true, robert_maxwell: true, sarah_ferguson: true, sarah_kellen: true, seth_lloyd: true, southern_trust: true, trump: true, victoria_secret: true, virginia_giuffre: true, wexner: true, woody_allen: true}
+		mentions:    {acosta: true, alberto_gonzales: true, apollo: true, barclays: true, bella_klein: true, bill_barr: true, bill_clinton: true, bill_gates: true, boris_nikolic: true, brett_ratner: true, brunel: true, butterfly_trust: true, cantor_fitzgerald: true, clinton_foundation: true, darren_indyke: true, dechert_llp: true, dershowitz: true, deutsche_bank: true, ehud_barak: true, epstein: true, glenn_dubin: true, gratitude_america: true, harry_beller: true, harvard_university: true, highbridge_capital: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, joichi_ito: true, jp_morgan: true, kathryn_ruemmler: true, l_brands: true, lawrence_krauss: true, leon_black: true, leon_botstein: true, lesley_groff: true, mar_a_lago: true, marie_villafana: true, mark_epstein: true, martin_nowak: true, maxwell: true, mc2_agency: true, mcc_manhattan: true, pam_bondi: true, prince_andrew: true, richard_kahn: true, robert_maxwell: true, robert_mueller: true, sarah_ferguson: true, sarah_kellen: true, seth_lloyd: true, southern_trust: true, sultan_ahmed_bin_sulayem: true, trump: true, victoria_secret: true, virginia_giuffre: true, wexner: true, woody_allen: true}
 	}
 	"HOC-maxwell-2026-02-09": {
 		description: "House Oversight deposition of Ghislaine Maxwell (2026-02-09)"
@@ -162,7 +168,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-05-18"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/06/Tova-Noel-Transcript.pdf"
-		mentions:    {maxwell: true, mcc_manhattan: true}
+		mentions:    {jp_morgan: true, maxwell: true, mcc_manhattan: true}
 	}
 	"HOC-ruemmler-2026-07-15": {
 		description: "House Oversight transcribed interview of Kathryn Ruemmler (2026-07-15)"
@@ -170,7 +176,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-07-15"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/07/Ruemmler-Final-Transcript_Redact-7.28.26.pdf"
-		mentions:    {bill_clinton: true, bill_gates: true, brunel: true, darren_indyke: true, david_copperfield: true, dershowitz: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harvey_weinstein: true, jes_staley: true, kathryn_ruemmler: true, ken_starr: true, larry_summers: true, laura_menninger: true, leon_black: true, lesley_groff: true, martin_nowak: true, maxwell: true, mcc_manhattan: true, obama: true, peter_mandelson: true, prince_andrew: true, richard_branson: true, richard_kahn: true, sarah_kellen: true, steve_bannon: true, tom_pritzker: true, trump: true, virginia_giuffre: true, wexner: true, zorro_ranch: true}
+		mentions:    {bella_klein: true, bill_clinton: true, bill_gates: true, brunel: true, darren_indyke: true, david_copperfield: true, dershowitz: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harry_beller: true, harvey_weinstein: true, jes_staley: true, kathryn_ruemmler: true, ken_starr: true, larry_summers: true, laura_menninger: true, leon_black: true, lesley_groff: true, little_st_james: true, martin_nowak: true, maxwell: true, mcc_manhattan: true, obama: true, peter_mandelson: true, prince_andrew: true, richard_branson: true, richard_kahn: true, sarah_kellen: true, steve_bannon: true, tom_pritzker: true, trump: true, virginia_giuffre: true, wexner: true, zorro_ranch: true}
 	}
 	"HOC-staley-2026-07-24": {
 		description: "House Oversight transcribed interview of Jes Staley (2026-07-24)"
@@ -178,7 +184,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-07-24"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/08/Jes-Staley-Final-Transcript_Redacted-8.26.26.pdf"
-		mentions:    {andrew_farkas: true, barclays: true, bill_clinton: true, bill_gates: true, bill_richardson: true, boris_nikolic: true, brett_ratner: true, brunel: true, darren_indyke: true, deutsche_bank: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harvey_weinstein: true, highbridge_capital: true, jes_staley: true, kathryn_ruemmler: true, ken_starr: true, larry_summers: true, leon_black: true, lesley_groff: true, maxwell: true, mcc_manhattan: true, mort_zuckerman: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_kahn: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, tom_pritzker: true, wexner: true, woody_allen: true, zorro_ranch: true}
+		mentions:    {andrew_farkas: true, barclays: true, bill_clinton: true, bill_gates: true, bill_richardson: true, boris_nikolic: true, brett_ratner: true, brunel: true, darren_indyke: true, deutsche_bank: true, ehud_barak: true, elon_musk: true, epstein: true, eva_dubin: true, george_mitchell: true, glenn_dubin: true, goldman_sachs: true, harvey_weinstein: true, highbridge_capital: true, jes_staley: true, john_duffy: true, jp_morgan: true, kathryn_ruemmler: true, ken_starr: true, larry_summers: true, leon_black: true, lesley_groff: true, little_st_james: true, mary_erdoes: true, maxwell: true, mcc_manhattan: true, mort_zuckerman: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, reid_hoffman: true, richard_kahn: true, sarah_kellen: true, sergey_brin: true, steve_bannon: true, sultan_ahmed_bin_sulayem: true, tom_pritzker: true, wexner: true, woody_allen: true, zorro_ranch: true}
 	}
 	"HOC-waitt-2026-04-30": {
 		description: "House Oversight transcribed interview of Ted Waitt (2026-04-30)"
@@ -194,7 +200,7 @@ documents: {
 		source:      "House Oversight Committee"
 		date:        "2026-02-18"
 		url:         "https://oversight.house.gov/wp-content/uploads/2026/11/Wexner-Final-Transcript.pdf"
-		mentions:    {bear_stearns: true, bill_clinton: true, bill_gates: true, brunel: true, couq_foundation: true, darren_indyke: true, dershowitz: true, east_71st: true, ehud_barak: true, eva_dubin: true, financial_trust: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, l_brands: true, larry_summers: true, leon_black: true, lesley_groff: true, mark_epstein: true, peter_mandelson: true, prince_andrew: true, richard_kahn: true, robert_maxwell: true, sarah_kellen: true, trump: true, victoria_secret: true, virginia_giuffre: true, wexner: true}
+		mentions:    {bear_stearns: true, bill_clinton: true, bill_gates: true, brunel: true, couq_foundation: true, darren_indyke: true, dershowitz: true, east_71st: true, ehud_barak: true, eva_dubin: true, financial_trust: true, glenn_dubin: true, howard_lutnick: true, jeff_bezos: true, jes_staley: true, kathryn_ruemmler: true, l_brands: true, larry_summers: true, leon_black: true, lesley_groff: true, mark_epstein: true, paul_morris: true, peter_mandelson: true, prince_andrew: true, richard_kahn: true, robert_maxwell: true, sarah_kellen: true, trump: true, victoria_secret: true, virginia_giuffre: true, wexner: true}
 	}
 	"HOUSE_OVERSIGHT_000400": {
 		description: "Epstein estate production pages (address book) reproduced in the 2026-11-10 majority report"
@@ -203,6 +209,100 @@ documents: {
 		bates_range: "HOUSE_OVERSIGHT_000400-HOUSE_OVERSIGHT_000401"
 		date:        "2025-09-08"
 		mentions:    {epstein: true}
+	}
+	"HOUSE_OVERSIGHT_010715": {
+		description: "Epstein estate file (pdf) whose title or filename names Peggy Siegal (2014)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_010715-HOUSE_OVERSIGHT_010722"
+		date:        "2014-03-20"
+		mentions:    {peggy_siegal: true}
+	}
+	"HOUSE_OVERSIGHT_012103": {
+		description: "Epstein estate file (pdf) whose title or filename names Virginia Giuffre (2011)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_012103-HOUSE_OVERSIGHT_012129"
+		date:        "2011-05-17"
+		mentions:    {virginia_giuffre: true}
+	}
+	"HOUSE_OVERSIGHT_015650": {
+		description: "Epstein estate file (pdf) whose title or filename names Alan Dershowitz (2016)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_015650-HOUSE_OVERSIGHT_015670"
+		date:        "2016-02-08"
+		mentions:    {dershowitz: true}
+	}
+	"HOUSE_OVERSIGHT_019849": {
+		description: "Epstein estate file (docx) whose title or filename names Peggy Siegal (2017)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_019849-HOUSE_OVERSIGHT_019855"
+		date:        "2017-03-13"
+		mentions:    {peggy_siegal: true}
+	}
+	"HOUSE_OVERSIGHT_019864": {
+		description: "Epstein estate file (pdf) whose title or filename names Peggy Siegal (2017)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_019864-HOUSE_OVERSIGHT_019870"
+		date:        "2017-03-30"
+		mentions:    {peggy_siegal: true}
+	}
+	"HOUSE_OVERSIGHT_023120": {
+		description: "Epstein estate file (docx) authored by Lawrence Krauss (2018)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_023120-HOUSE_OVERSIGHT_023120"
+		date:        "2018-04-21"
+		mentions:    {lawrence_krauss: true}
+	}
+	"HOUSE_OVERSIGHT_023121": {
+		description: "Epstein estate file (docx) authored by Lawrence Krauss (2018)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_023121-HOUSE_OVERSIGHT_023122"
+		date:        "2018-04-21"
+		mentions:    {lawrence_krauss: true}
+	}
+	"HOUSE_OVERSIGHT_023123": {
+		description: "Epstein estate file (docx) authored by Lawrence Krauss (2018)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_023123-HOUSE_OVERSIGHT_023124"
+		date:        "2018-04-21"
+		mentions:    {lawrence_krauss: true}
+	}
+	"HOUSE_OVERSIGHT_024271": {
+		description: "Epstein estate file (pdf) whose title or filename names Blockchain Capital"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_024271-HOUSE_OVERSIGHT_024293"
+		mentions:    {blockchain_capital: true}
+	}
+	"HOUSE_OVERSIGHT_025797": {
+		description: "Epstein estate file (doc) authored by Tom Pritzker (2012)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_025797-HOUSE_OVERSIGHT_025811"
+		date:        "2012-08-04"
+		mentions:    {tom_pritzker: true}
+	}
+	"HOUSE_OVERSIGHT_026854": {
+		description: "Epstein estate file (pdf) authored by Darren Indyke"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_026854-HOUSE_OVERSIGHT_026855"
+		mentions:    {darren_indyke: true}
+	}
+	"HOUSE_OVERSIGHT_031533": {
+		description: "Epstein estate file (docx) authored by Ken Starr (2016)"
+		doc_type:    "unknown"
+		source:      "House Oversight Committee, Epstein estate records (2025-11-12)"
+		bates_range: "HOUSE_OVERSIGHT_031533-HOUSE_OVERSIGHT_031539"
+		date:        "2016-11-29"
+		mentions:    {ken_starr: true}
 	}
 	"EFTA00001954": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00128267": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
@@ -213,18 +313,18 @@ documents: {
 	"EFTA00161958": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00169189": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00319920": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {lesley_groff: true}}
-	"EFTA00320148": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
+	"EFTA00320148": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {kathryn_ruemmler: true}}
 	"EFTA00320870": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
-	"EFTA00326474": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
+	"EFTA00326474": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {kathryn_ruemmler: true}}
 	"EFTA00362214": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00419052": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {lesley_groff: true}}
 	"EFTA00656412": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00741531": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00779450": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00817688": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
-	"EFTA00833425": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {epstein: true, richard_kahn: true}}
+	"EFTA00833425": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {epstein: true, kathryn_ruemmler: true, richard_kahn: true}}
 	"EFTA00873874": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {boris_nikolic: true, epstein: true}}
-	"EFTA00876407": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {epstein: true, lesley_groff: true}}
+	"EFTA00876407": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {epstein: true, kathryn_ruemmler: true, lesley_groff: true}}
 	"EFTA00880783": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00886085": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00894090": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
@@ -233,7 +333,7 @@ documents: {
 	"EFTA00908180": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA00989511": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA01111961": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {southern_trust: true}}
-	"EFTA01182862": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
+	"EFTA01182862": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {kathryn_ruemmler: true}}
 	"EFTA01299330": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA01300651": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA01352693": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {deutsche_bank: true}}
@@ -249,15 +349,15 @@ documents: {
 	"EFTA02064623": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA02218713": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA02248430": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {lesley_groff: true}}
-	"EFTA02254252": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {lesley_groff: true}}
+	"EFTA02254252": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {kathryn_ruemmler: true, lesley_groff: true}}
 	"EFTA02332447": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA02362154": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA02410216": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA02414935": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {prince_andrew: true}}
 	"EFTA02415281": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {prince_andrew: true}}
 	"EFTA02440777": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {leon_black: true, lesley_groff: true}}
-	"EFTA02605800": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {epstein: true}}
-	"EFTA02629165": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
+	"EFTA02605800": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {epstein: true, kathryn_ruemmler: true}}
+	"EFTA02629165": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {kathryn_ruemmler: true}}
 	"EFTA02711056": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
 	"EFTA02731082": mentions: {epstein: true}
 	"EFTA02731862": {description: "EFTA document cited in the House Oversight majority report (2026-11-10)", doc_type: "efta_release", source: "DOJ EFTA via House Oversight majority report (2026-11-10)", mentions: {}}
