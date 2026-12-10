@@ -1,8 +1,7 @@
 # 46 — Retro housekeeping
 
 Type: task
-Status: claimed
-Claimed-by: unify-graph-claude (2026-12-10; was ready-for-agent)
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -24,3 +23,11 @@ Smaller findings from the ticket 06 retro, one commit each:
 ## Comments
 
 **2026-12-09:** filed from the ticket 06 retro (findings from two sessions).
+
+**2026-12-10 — done.**
+
+- `just new-ticket <slug> --title "…"` (`claim_ticket.py new`): commits a `needs-triage` stub with the next free number, plus the refreshed ticket table, straight to `forgejo/main`, retrying if another session files first. Tested in `test_claim_ticket.py`, and used to file 48 and 49. Documented in `docs/agents/issue-tracker.md`.
+- Overlay headers: split to **48**. It touches about 12 generators, each needing a re-run to verify, plus classification calls on files like `people.cue` (generated in the initial commit, hand-edited since).
+- `.kb` script/overlay rule: split to **49** (blocked by 48). It needs a decision on exemptions (deferred, subset and defunct sources) and a Python existence check.
+- Agent brief line added to `docs/agents/issue-tracker.md`: claim first, work on `ticket/NN-<slug>`, push before reporting.
+- Stale references: ticket 04's answer already says `/to-spec` and `/to-tickets` weren't installed, so it's left as a record. `.github/workflows/pages.yml` now runs only on manual dispatch (private free-plan repo, no Pages; Forgejo uses `.forgejo/workflows`). `TODO.md`'s dual-deployment item now says GitHub Pages was removed, pointing at the open publishing item.
