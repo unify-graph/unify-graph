@@ -8,7 +8,7 @@ Spec: [spec.md](../spec.md)
 
 ## What
 
-On 2026-12-09 at 08:47 the branch `chore/cue-v0.18.0` was pushed to `origin` (the public GitHub mirror) with unscrubbed Forgejo history, including `a private file`. The local branch had `origin` as its upstream, so a plain `git push` sent it to GitHub. The pre-push hook did not exist yet (added at 11:39, `b36d274`). An older branch from February, `claude/setup-project-todos-WSIZT`, also carried pre-scrub history. Both branches were deleted from GitHub the same day, and local `main` now tracks `forgejo/main`. Copies that were already fetched or cached may survive.
+A push from a local branch whose upstream was the GitHub mirror could send raw Forgejo history (which still holds material the publish rules remove) straight to GitHub, bypassing `just publish-github`. The guard that existed then only checked commits the remote lacked and only matched one path pattern.
 
 The current hook (`scripts/hooks/pre-push`) still leaves two gaps:
 
