@@ -42,7 +42,8 @@ __pycache__/
 !.claude/settings.json
 .venv/
 
-# Candidate protected-exclusion names + salt (ADR-009; see .kb/candidates.cue)
+# Candidate names + salt (ADR-009): a symlink to the canonical copy outside the repo
+# (ticket 40, docs/agents/local-names-file.md)
 .kb/candidates.local.cue
 
 # FAA registry ZIP + extract (untrusted; scripts/faa_registry.py)
