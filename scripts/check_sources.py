@@ -11,18 +11,55 @@ script/overlays rule fails here too) and checks, per source:
 Then every GENERATED root .cue must be listed as some source's overlay, so a
 new generator can't land without a source claiming it. CUE can't see the
 filesystem, which is why this is Python.
+
+Attribution lists (ticket 65): the credit lines are written by hand in
+ATTRIBUTION_LISTS (README, LICENSE-DATA, the site's about panel, the comparison
+page footer, docs/sources/README.md, docs/PUBLICATION.md). Each list must credit every source that
+sets `attribution` and is not `published: false`, matched on the credit's URL
+(host and path, without scheme or www.) or, with no URL, the last parenthesised
+name. Only the marked region of each file counts. Extra credits are allowed.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _docs  # noqa: E402
 from check_headers import CURATED_RE, GENERATED_RE  # noqa: E402
+
+MARKER_START = r"<!-- attribution:start[^>]*-->"
+MARKER_END = r"<!-- attribution:end[^>]*-->"
+
+
+# Plain text: from an "Attribution" heading underlined with dashes to the next
+# underlined heading.
+HEADING_BOUNDS = (r"(?m)^Attribution\n-{3,}\n", r"(?m)^[^\n]+\n-{3,}\n")
+
+
+class Region(NamedTuple):
+    """A file and the regexes bounding its attribution list."""
+    path: str
+    start: str
+    end: str
+
+
+ATTRIBUTION_LISTS = [
+    Region("README.md", MARKER_START, MARKER_END),
+    Region("docs/sources/README.md", MARKER_START, MARKER_END),
+    Region("docs/PUBLICATION.md", MARKER_START, MARKER_END),
+    Region("site/index.html", MARKER_START, MARKER_END),
+    Region("site/compare.html", MARKER_START, MARKER_END),
+    Region("LICENSE-DATA", *HEADING_BOUNDS),
+]
+
+_URL_RE = re.compile(r"https?://(?:www\.)?([^\s),]+)")
+_PAREN_RE = re.compile(r"\(([^()]+)\)")
 
 
 def load_sources(root: Path) -> dict:
@@ -68,11 +105,46 @@ def problems(sources: dict, root: Path):
             yield f"{f.name}: GENERATED root file that no .kb source lists in overlays"
 
 
+def credit_token(attribution: str) -> str:
+    """What a list must contain to credit a source: the attribution's first URL
+    without scheme, www. or trailing slash; else its last parenthesised name."""
+    m = _URL_RE.search(attribution)
+    if m:
+        return m.group(1).rstrip("/.")
+    names = _PAREN_RE.findall(attribution)
+    return (names[-1] if names else attribution).strip()
+
+
+def _region(text: str, region: Region):
+    start = re.search(region.start, text)
+    if not start:
+        return None
+    end = re.compile(region.end).search(text, start.end())
+    return text[start.end():end.start()] if end else None
+
+
+def attribution_problems(sources: dict, root: Path, regions=ATTRIBUTION_LISTS):
+    owed = sorted((src.get("id", key), credit_token(src["attribution"]))
+                  for key, src in sources.items()
+                  if src.get("attribution") and src.get("published", True))
+    for region in regions:
+        f = root / region.path
+        body = _region(f.read_text(encoding="utf-8"), region) if f.is_file() else None
+        if body is None:
+            yield f"{region.path}: no attribution list (markers not found)"
+            continue
+        body = body.lower()
+        for sid, token in owed:
+            if token.lower() not in body:
+                yield f"{region.path}: attribution list does not credit {sid} ({token})"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     root = ap.parse_args().root
-    found = list(problems(load_sources(root), root))
+    sources = load_sources(root)
+    found = list(problems(sources, root)) + list(attribution_problems(sources, root))
     for p in found:
         print(f"check-sources: {p}", file=sys.stderr)
     return 1 if found else 0

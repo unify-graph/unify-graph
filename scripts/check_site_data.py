@@ -6,6 +6,8 @@ Usage: python3 -I scripts/check_site_data.py [SITE_DATA_DIR]   (default site/dat
 Checks (maintainer decisions 2026-12-10):
   - site/data/propublica_enriched.json must not exist: ProPublica's Data Terms
     forbid stand-alone redistribution, so that file is internal only (SRC-024).
+  - no file in site/data may be empty: an export that wrote 0 bytes (as
+    graph.gexf once did) is a failed export (ticket 65).
   - site/data/wikidata_enriched.json must hold no family-member or email keys
     (email, father, mother, spouse, child, sibling, partner) at any depth, and
     no email-shaped string anywhere (keys or values).
@@ -39,6 +41,9 @@ def problems(data_dir):
     for name in FORBIDDEN_FILES:
         if (data_dir / name).exists():
             yield f"{data_dir / name}: must not be published (internal only, SRC-024)"
+    for f in sorted(data_dir.glob("*")):
+        if f.is_file() and f.stat().st_size == 0:
+            yield f"{f}: empty export (0 bytes)"
     wd = data_dir / "wikidata_enriched.json"
     if not wd.exists():
         return

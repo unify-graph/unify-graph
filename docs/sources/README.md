@@ -8,7 +8,6 @@ Add a source to both places.
 
 Findings on what changed between 2026-04-25 and 2026-12-09 go in
 [`docs/epstein-primary-sources-2026-research.md`](../epstein-primary-sources-2026-research.md).
-That note is on branch `worktree-agent-a0085b509e89a305f`, so the link works once both branches are merged.
 
 New sources the note found are now covered: the Oversight majority report (2026-11-10)
 under SRC-005, rhowardstone v6 (SQLite, 2026-11-22) under SRC-004 as a lead only, the
@@ -32,7 +31,7 @@ and 022 were checked on 2026-12-09, and SRC-024's on 2026-12-10; the citations a
 | 004 | rhowardstone/Epstein-research-data | https://github.com/rhowardstone/Epstein-research-data | CSV, SQLite (v6) | Git clone / raw files / releases. **Licence: CC BY-NC-SA 4.0**, no longer public domain. **Internal use OK; publish IDs only** (ADR-009): v6 is a lead, and published facts need a non-NC extraction or a primary document | `scripts/rhowardstone_merge.py`, `rhowardstone_ids.cue` |
 | 005 | House Oversight Committee releases | https://oversight.house.gov/ | PDF | Per-release downloads | none |
 | 006 | Unsealed grand jury transcripts: SDNY 2019, Maxwell 2020, FL 2005/2007 | various courts | PDF | Per-document | none |
-| 007 | DugganUSA EFTA API | https://analytics.dugganusa.com/api/v1/search | JSON | API. **Licence unverified:** only draft terms exist and they bar passing the data on. EFTA IDs are DOJ's and stay publishable; DugganUSA doc-type labels await a maintainer decision (ticket 26) | `duggan_evidence.cue` |
+| 007 | DugganUSA EFTA API | https://analytics.dugganusa.com/api/v1/search | JSON | API. **No open licence:** only draft terms exist and they bar passing the data on. Published on a facts-only basis (ADR-010): EFTA IDs (DOJ's own), which DOJ document mentions which entity, and a document-type label, attributed "citations found via DugganUSA"; never DugganUSA text | `duggan_evidence.cue` |
 | 008 | OpenSanctions (self-hosted yente) | local yente stack | JSON | API. **CC BY-NC 4.0** data: internal use OK; publish IDs only (ADR-009) | `opensanctions_ids.cue` |
 | 009 | LittleSis | littlesis.org API | JSON | API. **CC BY-SA 4.0**: publish bare IDs only, since properties would trigger ShareAlike | `scripts/littlesis_enrich.py`, `littlesis_ids.cue` |
 | 010 | Wikidata | SPARQL endpoint | JSON | API | `scripts/wikidata_*.py`, `wikidata_bio.cue` |
@@ -61,7 +60,29 @@ April and December 2026 is **unconfirmed** until the research note says otherwis
 | 019 | SEC EDGAR | Filings for financial organizations already in the graph | https://www.sec.gov/edgar | JSON | Full API | later |
 | 020 | MuckRock | FOIA results from the FBI and Bureau of Prisons that never reach the FBI vault | https://www.muckrock.com/ | PDF | Website and API. FOIA releases are US government works, but the **ToS bar commercial and derivative use and data mining**; MuckRock's own metadata is not publishable | later |
 | 021 | Internet Archive / DocumentCloud mirrors of SRC-001 | Fallback copies if DOJ replaces or removes files, and a way to see what changed | https://web.archive.org/cdx/search/cdx, DocumentCloud API | JSON | APIs | **now** |
-| 022 | rhowardstone/doj-rescan SHA-256 manifest of justice.gov (mirror) | Baseline for DOJ change detection: per-file status, size, SHA-256 and Last-Modified for 1,393,164 files | https://github.com/rhowardstone/doj-rescan/releases/tag/hashes-2026-09-14 | CSV.gz | GitHub release asset. **No licence declared** (not CC BY-NC-SA); publishing hashes awaits a maintainer decision (ticket 26) | **now** |
+| 022 | rhowardstone/doj-rescan SHA-256 manifest of justice.gov (mirror) | Baseline for DOJ change detection: per-file status, size, SHA-256 and Last-Modified for 1,393,164 files | https://github.com/rhowardstone/doj-rescan/releases/tag/hashes-2026-09-14 | CSV.gz | GitHub release asset. **No licence declared** (not CC BY-NC-SA). SHA-256 hashes and scan dates are reproducible facts about public DOJ files and are published with attribution (ADR-010) | **now** |
+
+## Attribution
+
+Credit owed wherever the published data is used, one line per `attribution` in
+`.kb/sources.cue`. The same credits appear in the README's source table, the site's
+about panel, the comparison page footer, `LICENSE-DATA` and `docs/PUBLICATION.md`; `just check-sources`
+fails when one of those lists misses a published source's credit. SRC-024 is
+internal only (`published: false`), so its credit is owed only where its data is used.
+
+<!-- attribution:start (scripts/check_sources.py checks this list against .kb/sources.cue) -->
+
+- SRC-002: Epstein Document Archive (epsteininvestigation.org)
+- SRC-003: Epstein Exposed (https://epsteinexposed.com)
+- SRC-004: Person slugs from Epstein-research-data by Rye Howard-Stone (https://github.com/rhowardstone/Epstein-research-data), now CC BY-NC-SA 4.0. unify-graph reuses identifiers only, matched against v3.0.
+- SRC-007: Citations found via DugganUSA (https://analytics.dugganusa.com)
+- SRC-008: OpenSanctions (https://www.opensanctions.org)
+- SRC-009: LittleSis (https://littlesis.org)
+- SRC-011: Court records via CourtListener (Free Law Project, https://www.courtlistener.com)
+- SRC-022: doj-rescan by Rye Howard-Stone (https://github.com/rhowardstone/doj-rescan)
+- SRC-023: DOJ OCR text from epstein-data by kabasshouse (https://huggingface.co/datasets/kabasshouse/epstein-data), CC BY 4.0. unify-graph records only EFTA IDs found through it.
+
+<!-- attribution:end -->
 
 ## Adding a source
 
@@ -77,3 +98,5 @@ April and December 2026 is **unconfirmed** until the research note says otherwis
    (`deferred`, `subset`, `hand-curated` or `no-overlay`) and `exempt_reason`. `just check-sources`
    checks that the named files exist, that the headers agree, and that every GENERATED root file
    belongs to a source (ticket 49).
+4. If the source sets `attribution` and is published, add its credit to every attribution list
+   (see [Attribution](#attribution)); `just check-sources` fails until each one credits it.

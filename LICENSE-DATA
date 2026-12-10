@@ -57,8 +57,8 @@ Attribution
 -----------
 
 Credits owed by the published data, from .kb/sources.cue (licences checked
-2026-12-09 and 2026-12-10). Re-check this list against .kb/sources.cue before
-each release.
+2026-12-09 and 2026-12-10). `just check-sources` checks that this list
+credits every published source with an attribution line in .kb/sources.cue.
 
 - SRC-001, 005, 016, 018, 019: US Department of Justice (Epstein Files
   Transparency Act data sets), US House Committee on Oversight, US Senate

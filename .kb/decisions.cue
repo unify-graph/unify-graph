@@ -249,6 +249,7 @@ _decisions: {
 			"candidate_sweep.py gains document-text corroboration and a bounded DugganUSA query",
 			"Committed candidates.cue holds mostly hashes; candidateQueue shows names only when the local file is present",
 			"Ticket 17 reworked before merge; its earlier branch with plain names is not merged",
+			"Amended by ADR-014: CourtListener filings and grand jury transcripts are not document-text sources; only House Oversight and Senate Finance text is read",
 		]
 		related: {"ADR-004": true, "ADR-006": true, "ADR-009": true, "ADR-010": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
@@ -298,6 +299,25 @@ _decisions: {
 			"The first write of doc:doj_ocr to candidates.cue is its own commit, after ticket 18's candidates.cue changes merged",
 		]
 		related: {"ADR-004": true, "ADR-009": true, "ADR-010": true, "ADR-011": true, "ADR-012": true}
+		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
+	}
+
+	d014: core.#Decision & {
+		id:      "ADR-014"
+		title:   "Document-text corroboration reads House Oversight and Senate Finance text only"
+		status:  "accepted"
+		date:    "2026-12-10"
+		context: "ADR-011 listed CourtListener filings and grand jury transcripts among the registered documents whose own text can corroborate a candidate. candidate_sweep.py has never read either: the CourtListener cache holds docket party lists, not the text of registered #Documents, and no grand jury transcript text is held, by design (SRC-006 is a set of tags on SRC-001 documents). Ticket 65 found the mismatch."
+		decision: """
+			The document-text extractions under ADR-011 (1) are doc:house_oversight (registered HOC-* documents, text in the sweep's gitignored cache) and doc:senate_finance (the Wyden report). CourtListener filings and grand jury transcripts are not document-text sources. The sweep is unchanged; this records what it does.
+			Adding another document-text source needs its registered documents' own text in a gitignored cache and the ADR-011 matching rule (full name or full-name alias, exact after normalisation).
+			"""
+		rationale: "An ADR that names sources the sweep does not read overstates how candidates are corroborated. Docket party lists name lawyers and parties without a registered document's text behind them, so counting them would weaken rule 2 rather than match ADR-011's intent."
+		consequences: [
+			"Amends ADR-011's list of document-text sources; everything else in ADR-011 stands",
+			"candidate_sweep.py is unchanged; its docstring already says CourtListener and grand jury transcripts are not used",
+		]
+		related: {"ADR-011": true, "ADR-013": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
 	}
 }

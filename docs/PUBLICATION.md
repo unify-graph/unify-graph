@@ -93,6 +93,8 @@ decisions in [`.kb/decisions.cue`](../.kb/decisions.cue):
 Paste this list into the portal's attribution or "notes" field. Licence wording
 comes from [`.kb/sources.cue`](../.kb/sources.cue) (checked 2026-12-09).
 
+<!-- attribution:start (scripts/check_sources.py checks this table against .kb/sources.cue) -->
+
 | SRC | Source | What the published data takes from it | Licence basis |
 |---|---|---|---|
 | 001 | US DOJ, Epstein Files Transparency Act data sets | EFTA document IDs, document metadata | US government work (public domain) |
@@ -100,8 +102,8 @@ comes from [`.kb/sources.cue`](../.kb/sources.cue) (checked 2026-12-09).
 | 003 | Epstein Exposed (https://epsteinexposed.com) | Person IDs | "Public Interest, Attribution Requested" |
 | 004 | Epstein-research-data by Rye Howard-Stone (https://github.com/rhowardstone/Epstein-research-data) | Person slugs only, matched against v3.0 | Now CC BY-NC-SA 4.0; identifiers only (ADR-009) |
 | 005 | US House Committee on Oversight releases | Document records, mentions | US government work (public domain) |
-| 006, 011, 013, 014 | Court records; CourtListener (Free Law Project) | Docket and filing IDs, filing metadata | Public court records; CourtListener bulk data under Public Domain Mark 1.0 |
-| 007 | DugganUSA EFTA search (citations found via DugganUSA) | EFTA IDs, which DOJ document mentions which entity, document-type labels | No open licence; facts verifiable in the DOJ record only (ADR-010) |
+| 006, 011, 013, 014 | Court records; CourtListener (Free Law Project, https://www.courtlistener.com) | Docket and filing IDs, filing metadata | Public court records; CourtListener bulk data under Public Domain Mark 1.0 |
+| 007 | DugganUSA EFTA search (citations found via DugganUSA, https://analytics.dugganusa.com) | EFTA IDs, which DOJ document mentions which entity, document-type labels | No open licence; facts verifiable in the DOJ record only (ADR-010) |
 | 008 | OpenSanctions (https://www.opensanctions.org) | Entity IDs only | CC BY-NC 4.0; IDs only (ADR-009) |
 | 009 | LittleSis (https://littlesis.org) | Entity IDs only | CC BY-SA 4.0; IDs only |
 | 010 | Wikidata | QIDs and selected statements | CC0 1.0 |
@@ -111,14 +113,17 @@ comes from [`.kb/sources.cue`](../.kb/sources.cue) (checked 2026-12-09).
 | 022 | doj-rescan by Rye Howard-Stone (https://github.com/rhowardstone/doj-rescan) | SHA-256 hashes and scan dates of DOJ files | No licence declared; reproducible facts, attributed (ADR-010) |
 | 023 | epstein-data by kabasshouse (https://huggingface.co/datasets/kabasshouse/epstein-data) | EFTA IDs only | CC BY 4.0; IDs only (ADR-013) |
 
+<!-- attribution:end -->
+
 Not listed: sources that contribute nothing to the published files (SRC-012, 015,
 017, 020, 021 are evidence candidates or mirrors not yet used in an export).
-Re-check this table against `.kb/sources.cue` before each release.
+`just check-sources` fails when this table misses the credit of a published source
+with an `attribution` line in `.kb/sources.cue`; re-check the other columns by hand.
 
 ## Resources
 
-The public files are what the site's deploy builds (`.github/workflows/pages.yml`,
-mirroring `build.sh`). Base URL: `https://unify-graph.github.io/unify-graph/data/`.
+The public files are what the site's deploy builds (`.github/workflows/pages.yml`
+runs `build.sh`). Base URL: `https://unify-graph.github.io/unify-graph/data/`.
 Sizes are from a local build on 2026-12-10 and change with every refresh.
 
 | File | Format | Contents | Size |
@@ -130,16 +135,15 @@ Sizes are from a local build on 2026-12-10 and change with every refresh.
 | `analysis.json` | JSON | Hop distance, sole connectors, exposure cascades, evidence chains, structural measures | ~217 KB |
 | `insights.json` | JSON | Derived findings: top bridges, research priorities, cluster connectivity | ~79 KB |
 | `report.json` | JSON | Gap report: dangling references, missing evidence, undocumented entities, one-way connections | ~56 KB |
-| `networkx.json` | JSON | NetworkX measures (betweenness, PageRank, eigenvector, k-core, communities) | not built locally (needs `.venv`) |
-| `graph.toon` | TOON (text) | Compact tabular form of the graph for LLM use | not built locally (needs `.venv`) |
+| `networkx.json` | JSON | NetworkX measures (betweenness, PageRank, eigenvector, k-core, communities) | ~52 KB |
+| `graph.toon` | TOON (text) | Compact tabular form of the graph for LLM use | ~35 KB |
+| `graph.gexf` / `graph.graphml` | GEXF / GraphML | The undirected graph with scalar node and edge attributes, for Gephi and Cytoscape | ~224 KB / ~175 KB |
+| `entities.ftm.jsonl` | FollowTheMoney JSONL | People, companies, payments and documents for OCCRP Aleph | ~417 KB |
 | `wikidata_enriched.json` | JSON | Wikidata QIDs and selected statements per entity | ~112 KB |
 | `context.jsonld` | JSON-LD context | Term mapping to Schema.org, Dublin Core and FOAF ([SCHEMA-ORG.md](SCHEMA-ORG.md)) | ~1 KB |
 
-Not deployed today:
+Not published:
 
-- `entities.ftm.jsonl` (FollowTheMoney format) is written by
-  `scripts/ftm_export.py` in a local `build.sh` run with `.venv`, but the deploy
-  workflow does not run it. It goes in the release bundle from a local build.
 - The `external_ids.json` and `analysis_export.json` named in the original ticket
   do not exist. External IDs are inside `entities.json`.
 

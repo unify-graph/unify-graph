@@ -1,6 +1,6 @@
 # Epstein Network — CUE Investigation Model
 
-There are [15+ open-source Epstein network projects](https://github.com/topics/epstein-files) now — from [DugganUSA](https://analytics.dugganusa.com/epstein/)'s 71k-document search engine to [Andrew Walsh](https://github.com/Tsardoz)'s AI-powered OCR pipeline to SomaliScan's 1.5M-node graph. They process documents, extract entities, and build relationship graphs at scales this project can't match.
+There are [many open-source Epstein network projects](https://github.com/topics/epstein-files) now — from [DugganUSA](https://analytics.dugganusa.com/epstein/)'s full-text search engine to [Andrew Walsh](https://github.com/Tsardoz)'s AI-powered OCR pipeline to graphs extracted automatically from the whole corpus. They process documents, extract entities, and build relationship graphs at scales this project can't match.
 
 This project does something CUE is suited for that document processing isn't: **typed data modeling where the schema enforces completeness**. It uses [CUE](https://cuelang.org)'s type system so that constraint violations surface as structured leads:
 
@@ -50,7 +50,7 @@ Most network analyses start with raw data and compute metrics at query time or i
 *.cue files  →  cue vet  →  cue export  →  JSON  →  static D3 site
 ```
 
-**164 curated entities vs. 1.5M extracted nodes** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a registered document, every gap is classified and ranked. Both are useful. This is the depth side.
+**164 curated entities vs. graphs of extracted names many times larger** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a registered document, every gap is classified and ranked. Both are useful. This is the depth side.
 
 ## What the model shows
 
@@ -116,7 +116,7 @@ Most projects in this space start from documents:
 Documents → OCR → NLP/LLM → Entities → Graph
 ```
 
-They differ in scale (47 entities to 1.5M nodes), extraction method (regex to Claude AI), and visualization (2D force to 3D cloud). CUE can't compete at document processing — that's not what it's for.
+They differ in scale (a few dozen entities to whole-corpus graphs), extraction method (regex to Claude AI), and visualization (2D force to 3D cloud). CUE can't compete at document processing — that's not what it's for.
 
 This project starts from a reviewed model and adds what CUE *is* good at — referential integrity, type constraints, and pre-computed derived metrics:
 
@@ -230,7 +230,7 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
 | `networkx` | Betweenness, PageRank, eigenvector, community detection, k-core decomposition, structural signatures |
 | `graph.toon` | TOON compact format — about 87% smaller than graph.json, for LLM context |
 | `entities.ftm.jsonl` | FollowTheMoney entities (people, companies, payments, documents) |
-| `graph.graphml` | GraphML for Gephi and similar tools |
+| `graph.gexf` / `graph.graphml` | GEXF and GraphML for Gephi, Cytoscape and similar tools |
 | `wikidata_enriched` | Wikidata SPARQL data for matched entities (descriptions, properties; no family members or email addresses) |
 | `entities` / `flows` / `documents` | Raw data |
 
@@ -242,12 +242,14 @@ Sources are registered in [`.kb/sources.cue`](.kb/sources.cue) with a role, a st
 
 The published graph carries facts and identifiers, never a source's expression: no copied prose, descriptions, summaries or annotations (ADR-010). Facts are not copyrightable, and government and court records are public domain. Non-commercial sources are used internally for matching and review; only their bare IDs are published, with attribution (ADR-009).
 
+<!-- attribution:start (scripts/check_sources.py checks this table against .kb/sources.cue) -->
+
 | Source | Role | What is published |
 |---|---|---|
 | DOJ EFTA data sets (incl. grand jury transcripts and exhibits) | evidence | Registered documents by EFTA ID. Public domain |
 | House Oversight Committee releases | evidence | Documents by Bates ID or URL, short citations. Public domain |
 | Senate Finance Committee (Wyden report) | evidence | Document citations. Public domain |
-| CourtListener (incl. Doe v. United States, Maxwell appeal) | evidence, ID overlay | Docket IDs and filing metadata. Court records; bulk data under the Public Domain Mark |
+| [CourtListener](https://www.courtlistener.com) (Free Law Project; incl. Doe v. United States, Maxwell appeal) | evidence, ID overlay | Docket IDs and filing metadata. Court records; bulk data under the Public Domain Mark |
 | FAA aircraft registry | evidence, ID overlay | N-numbers on aircraft. Public domain |
 | SEC EDGAR | evidence, ID overlay | CIKs on organisations. Public domain |
 | [DugganUSA](https://analytics.dugganusa.com/epstein/) | evidence | EFTA IDs, which DOJ document mentions which entity, a document-type label. Facts only, never DugganUSA text: "citations found via DugganUSA" |
@@ -260,6 +262,8 @@ The published graph carries facts and identifiers, never a source's expression: 
 | [doj-rescan](https://github.com/rhowardstone/doj-rescan) (rhowardstone) | mirror | SHA-256 hashes and scan dates of DOJ files |
 | [kabasshouse/epstein-data](https://huggingface.co/datasets/kabasshouse/epstein-data) | extraction | Nothing beyond EFTA IDs; used internally to corroborate candidates |
 | [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) | ID overlay (SRC-024), internal only | EINs and IRS 990 figures for foundations, kept in the gitignored `scripts/propublica_enriched.json` (regenerate with `scripts/propublica_enrich.py`) and never published: ProPublica's Data Terms of Use forbid stand-alone redistribution. The site only links to each foundation's Nonprofit Explorer page |
+
+<!-- attribution:end -->
 
 Registered but not yet swept: Palm Beach County Clerk, DOJ OPR/OIG reports, USVI probate filings, MuckRock (no automated sweeps under its terms), and Internet Archive / DocumentCloud mirrors.
 
