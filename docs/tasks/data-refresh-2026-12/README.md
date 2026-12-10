@@ -46,13 +46,13 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 37 | [Close #Document, #Flow and #Event](issues/37-close-document-flow-event.md) | task | done | 35 |
 | 38 | [Claim step](issues/38-claim-step.md) | task | done | — |
 | 39 | [Privacy and secrets scan](issues/39-privacy-secrets-scan.md) | task | claimed | — |
-| 40 | [One canonical local names file](issues/40-canonical-local-names-file.md) | task | claimed | — |
+| 40 | [One canonical local names file](issues/40-canonical-local-names-file.md) | task | done | — |
 | 41 | [just stack](issues/41-just-stack.md) | task | done | — |
 | 42 | [Shared cache directory](issues/42-shared-cache-dir.md) | task | ready-for-agent | — |
 | 43 | [CI status from the CLI](issues/43-ci-status.md) | task | done | — |
 | 44 | [Generated ticket table](issues/44-generated-ticket-table.md) | task | done | — |
 | 45 | [NetworkX figures in check](issues/45-networkx-figures-in-check.md) | task | done | — |
-| 46 | [Retro housekeeping](issues/46-retro-housekeeping.md) | task | claimed | — |
+| 46 | [Retro housekeeping](issues/46-retro-housekeeping.md) | task | done | — |
 | 47 | [Check dates as #Date; close #ConnectionDetail](issues/47-dates-and-connection-detail.md) | task | done | 37 |
 | 48 | [Overlay file headers: GENERATED or HAND-CURATED](issues/48-overlay-headers.md) | task | ready-for-agent | — |
 | 49 | [.kb rule: each source names its script and overlay](issues/49-kb-source-script-overlay.md) | task | ready-for-agent | 48 |
