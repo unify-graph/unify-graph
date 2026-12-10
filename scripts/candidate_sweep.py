@@ -77,6 +77,7 @@ import unicodedata
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import _cache  # noqa: E402
 import _doj_ocr  # noqa: E402
 import _duggan_client  # noqa: E402
 import _match  # noqa: E402
@@ -89,8 +90,7 @@ OUT = KB / "candidates.cue"
 STATE = pathlib.Path(os.environ.get("UNIFY_STATE_DIR") or pathlib.Path.home() / ".local/state/unify-graph")
 LOCAL = STATE / "candidates.local.cue"
 KB_LOCAL = KB / "candidates.local.cue"
-CACHE = REPO / ".cache"
-RHS_CACHE = CACHE / "rhowardstone"
+RHS_CACHE = _cache.cache_dir("rhowardstone")
 
 SRC_EXPOSED = "epstein_exposed"     # extraction (same key as external_ids)
 SRC_RHS = "rhowardstone_v6"         # lead only (ADR-009)
@@ -101,8 +101,8 @@ DUGGAN_TOP = 100
 
 # Held document text -> (extraction source key, registered document ID).
 DOC_TEXTS = [
-    ("doc:house_oversight", CACHE / "oversight" / "text", "*.txt", lambda p: f"HOC-{p.stem}"),
-    ("doc:senate_finance", CACHE / "senate-finance", "report.txt",
+    ("doc:house_oversight", _cache.cache_dir("oversight") / "text", "*.txt", lambda p: f"HOC-{p.stem}"),
+    ("doc:senate_finance", _cache.cache_dir("senate-finance"), "report.txt",
      lambda p: "SFC-wyden-report-2026-08-04"),
 ]
 

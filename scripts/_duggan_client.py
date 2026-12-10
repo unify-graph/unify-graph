@@ -23,13 +23,17 @@ import hashlib
 import json
 import os
 import pathlib
+import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import _cache  # noqa: E402
+
 REPO = pathlib.Path(__file__).resolve().parent.parent
-CACHE = REPO / ".cache" / "duggan-names"
+CACHE = _cache.cache_dir("duggan-names")
 KEY_FILE = pathlib.Path.home() / ".config" / "unify-graph" / "duggan.env"
 API_URL = "https://analytics.dugganusa.com/api/v1/search"
 UA = "unify-graph/1.0 (candidate corroboration)"
