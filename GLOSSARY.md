@@ -44,7 +44,7 @@ The underlying body of primary documents that one or more sources are derived fr
 One source's structured reading of a corpus. Two extractions are independent if produced by different parties, even when they read the same corpus.
 
 **Source role**:
-What a source may contribute: *ID overlay*, *evidence*, *candidate feed*, *mirror*, *extraction* (corroborates candidates only, ADR-013), or a combination.
+What a source may contribute: *ID overlay*, *evidence*, *candidate feed*, *mirror*, *extraction* (corroborates candidates only, ADR-013), *lead* (internal only: ranks what to examine; nothing from it is committed or published, ticket 67), or a combination.
 
 **ID overlay**:
 A source's contribution limited to external identifiers on existing entities.

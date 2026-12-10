@@ -14,8 +14,9 @@ What this covers
 - The root *.cue files (package creeps: entities, connections, documents,
   evidence and ID overlays).
 - The generated files in site/data/ built from them by build.sh.
-- Not covered and not published: scripts/propublica_enriched.json, a
-  gitignored internal file (see "ProPublica" below).
+- Not covered and not published: propublica_enriched.json, an internal
+  file kept in the shared cache outside the repository (see "ProPublica"
+  below).
 
 The code (scripts, site HTML/JavaScript, build and CI files) is under the MIT
 licence in LICENSE. Vendored CUE modules under cue.mod/ and .kb/cue.mod/ keep
@@ -93,9 +94,11 @@ ProPublica
 SRC-024: Data from ProPublica Nonprofit Explorer
 (https://projects.propublica.org/nonprofits/), whose figures come from IRS
 Form 990 filings and the IRS Exempt Organizations Business Master File.
-scripts/propublica_enriched.json (EINs, revenue, assets and filing history
-for a few foundations) is NOT licensed under CC BY 4.0 and is NOT published:
-it is gitignored, kept for internal use only, and never copied to site/data.
+propublica_enriched.json (EINs, revenue, assets and filing history for a few
+foundations) is NOT licensed under CC BY 4.0 and is NOT published: it is a
+lead kept in the shared cache outside the repository, for internal use only,
+and never copied to site/data. Figures that enter the graph cite the IRS
+filing itself (SRC-025), not ProPublica.
 It is ProPublica data under ProPublica's Data Terms of Use
 (https://projects.propublica.org/datastore/terms/), which require citing
 ProPublica and do not allow sub-licensing or stand-alone redistribution. The

@@ -10,7 +10,10 @@ import "quicue.ca/kg/ext@v0"
 // kg types; add fields here.
 // extraction (ADR-013): corroborates candidates only (ADR-004 rule 2). It cites
 // no evidence, emits no #Document stubs and raises no candidates.
-#SourceRole: "id_overlay" | "evidence" | "candidate_feed" | "mirror" | "extraction"
+// lead (ADR-009, ticket 67): used internally only, to rank what to examine and
+// to spot gaps. Nothing from it is committed or published; the facts it points
+// to enter the graph only by citing a primary source.
+#SourceRole: "id_overlay" | "evidence" | "candidate_feed" | "mirror" | "extraction" | "lead"
 
 #Source: {
 	ext.#SourceFile...
@@ -440,14 +443,28 @@ _sources: {
 		file:          "https://projects.propublica.org/nonprofits/api/v2/organizations/{ein}.json"
 		format:        "json"
 		origin:        "propublica-nonprofit-explorer"
-		role:          ["id_overlay"]
+		role:          ["lead"]
 		status:        "active"
 		script:        "scripts/propublica_enrich.py"
 		exempt:        "no-overlay"
 		published:     false
-		exempt_reason: "internal enrichment; not published. propublica_enrich.py writes the gitignored scripts/propublica_enriched.json (EIN plus 990 summary figures per foundation) for internal use; build.sh and CI never copy it to site/data, and it writes no root .cue overlay"
+		exempt_reason: "lead only, internal (ticket 67). propublica_enrich.py writes $UNIFY_CACHE_DIR/propublica/propublica_enriched.json in the shared cache (EIN plus 990 summary figures per foundation); never site/data, a tracked file or a root .cue overlay"
 		licence:       "ProPublica Data Terms of Use (projects.propublica.org/datastore/terms/, linked from the API page projects.propublica.org/nonprofits/api: 'Usage constitues agreement to our Data Terms of Use'; checked 2026-12-10). Not an open licence: cite ProPublica when publishing; no republishing the raw data in its entirety or distributing it (in whole or in part) on a stand-alone basis; no changes except to update or correct; no charging for access or selling ads against it; no sub-licensing or resale. Underlying figures are IRS Form 990 / EO BMF data. Excluded from the CC BY 4.0 grant (LICENSE-DATA). Maintainer decision 2026-12-10: internal use only, not published; the site links to each foundation's Nonprofit Explorer page by EIN"
 		attribution:   "Data from ProPublica Nonprofit Explorer (https://projects.propublica.org/nonprofits/), based on IRS Form 990 filings"
-		description:   "ProPublica Nonprofit Explorer API v2 — EINs plus 990 summary figures (revenue, assets, expenses, filing history) for 4 foundations (Clinton Foundation, Gratitude America, Terramar, Wexner Foundation). Anonymous, no key. Internal enrichment; not published: the output is gitignored, never copied to site/data, and no root .cue holds it. The site inspector shows only a link to the foundation's Nonprofit Explorer page by EIN."
+		description:   "ProPublica Nonprofit Explorer API v2 — EINs plus 990 summary figures (revenue, assets, expenses, filing history) for the graph's foundations. Anonymous, no key. A lead (ADR-009 pattern, maintainer decision 2026-12-10, ticket 67): it ranks which foundation and shell entities to examine and spots gaps, such as a foundation with no IRS-confirmed EIN. scripts/irs990_sweep.py checks its EINs against the IRS's own index and EO BMF, and anything that enters the graph cites the IRS filing (SRC-025), never ProPublica. The output stays in the shared cache. The site inspector shows only a link to the foundation's Nonprofit Explorer page by EIN."
+	}
+
+	src025: {
+		id:          "SRC-025"
+		file:        "https://www.irs.gov/charities-non-profits/form-990-series-downloads"
+		format:      "xml"
+		origin:      "irs-form-990"
+		role:        ["evidence", "id_overlay", "candidate_feed"]
+		status:      "active"
+		script:      "scripts/irs990_sweep.py"
+		overlays:    ["irs990_documents.cue"]
+		licence:     "Public disclosure records (IRC 6104). IRS-compiled files (the yearly index CSVs, the EO BMF extract) are US government works (17 USC 105). Return content is filer-authored: publish figures, EINs, tax periods, grant amounts and recipient organisations as facts; never copy narrative (mission, Schedule O) beyond a brief quote (ADR-010). Checked 2026-12-10"
+		extracted_at: "2026-12-10"
+		description: "IRS Form 990 Series Downloads: e-filed 990, 990-PF and 990-EZ returns as XML, listed in yearly index CSVs (apps.irs.gov/pub/epostcard/990/xml/<year>/index_<year>.csv, 2019 on, tax years 2018 on) and shipped in monthly batch ZIPs of 0.2-2.6 GB; plus the Exempt Organizations Business Master File extract (www.irs.gov/pub/irs-soi/eo1-4.csv) for whether an EIN is still on file. scripts/irs990_sweep.py range-reads only the needed returns into the shared cache (irs990/). A return is registered as a #Document (IRS990-<EIN>-<YYYYMM>, doc_type financial_record) when it backs something in the graph: the filing foundation's evidence and EIN, a grant to an existing organisation (a donation flow and a low-confidence connection), or an officer who is an existing person (a low-confidence connection). People named in a return enter only as hashed candidates (doc:irs_990, scripts/candidate_sweep.py). Pre-2018 returns are in no current IRS bulk distribution (ticket 67, maintainer decision 2026-12-10)."
 	}
 }

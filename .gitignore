@@ -24,7 +24,7 @@ scripts/courtlistener_results.json
 scripts/courtlistener_cases.json
 scripts/wikidata_enrichment.json
 # ProPublica 990 figures: internal use only, never committed or published
-# (ProPublica Data Terms, SRC-024). Regenerate: python3 scripts/propublica_enrich.py
+# (ProPublica Data Terms, SRC-024). It now lives in the shared cache ($UNIFY_CACHE_DIR/propublica/); this line keeps an old copy out of git.
 scripts/propublica_enriched.json
 # opensanctions_ids.cue is tracked (manually reviewed)
 # wikidata_bio.cue is tracked (manually reviewed)

@@ -7,7 +7,7 @@ The sweep scripts keep downloads and extracted text in caches that are slow or r
 | Path | What |
 |------|------|
 | `$UNIFY_CACHE_DIR` | The shared root. Defaults to `~/.cache/unify-graph`. Mode 700, because some caches hold Oversight PDFs and OCR text. |
-| `$UNIFY_CACHE_DIR/<name>/` | One directory per cache: `courtlistener`, `doj-ocr`, `doj-rescan`, `duggan-names`, `exposed`, `faa`, `oversight`, `rhowardstone`, `sec`, `senate-finance`. |
+| `$UNIFY_CACHE_DIR/<name>/` | One directory per cache: `courtlistener`, `doj-ocr`, `doj-rescan`, `duggan-names`, `exposed`, `faa`, `irs990`, `oversight`, `propublica`, `rhowardstone`, `sec`, `senate-finance`. |
 | `$UNIFY_CACHE_DIR/conflicts/<worktree>-<UTC time>/` | Files that `cache-link` found in a worktree which differ from the shared copy. They are kept for review. |
 | `.cache` | A gitignored symlink to the root, one per worktree. Paths such as `.cache/venv/bin/python3` keep working. |
 

@@ -41,7 +41,7 @@ else
 fi
 
 # Copy pre-computed enrichment data (not regenerated on every build).
-# scripts/propublica_enriched.json is internal only and never published:
+# propublica_enriched.json (shared cache) is internal only and never published:
 # ProPublica's Data Terms forbid stand-alone redistribution (SRC-024).
 # Remove any copy an older build left in site/data.
 rm -f site/data/propublica_enriched.json

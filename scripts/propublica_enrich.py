@@ -5,12 +5,15 @@ Queries the ProPublica Nonprofit Explorer API to retrieve 990 filing
 data (EIN, revenue, assets, filings history) for foundations in the
 entity graph.
 
-Internal use only (SRC-024, maintainer decision 2026-12-10). The output,
-scripts/propublica_enriched.json, is gitignored and never copied to site/data:
+Internal use only (SRC-024, role lead; maintainer decisions 2026-12-10). The
+output, $UNIFY_CACHE_DIR/propublica/propublica_enriched.json, lives in the
+shared cache (ticket 42), never in site/data or a tracked file (ticket 67):
 ProPublica's Data Terms of Use forbid redistributing the data in whole or in
 part on a stand-alone basis, and a committed file in a public repo would be
-that. The site links to each foundation's Nonprofit Explorer page by EIN
-instead. Rerun this script to regenerate the file locally.
+that. It is a lead: it ranks which foundation and shell entities to examine
+and spots gaps; scripts/irs990_sweep.py checks its EINs against the IRS's own
+records (SRC-025), and only the IRS filing is cited in the graph. The site
+links to each foundation's Nonprofit Explorer page by EIN.
 
 Usage:
   Local:  .venv/bin/python3 scripts/propublica_enrich.py
@@ -31,6 +34,7 @@ import subprocess
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _cache  # noqa: E402
 import _match  # noqa: E402
 import enrichment_allowlist as allowlist  # noqa: E402
 
@@ -51,7 +55,7 @@ EXTRA_SEARCHES = {
     "wexner_foundation": "Wexner Foundation",
     "jeffrey_epstein_vi_foundation": "Jeffrey Epstein VI Foundation",
     "terramar": "Terramar Project",
-    "couq_foundation": "COUQ Foundation",
+    "couq_foundation": "C O U Q Foundation",   # the IRS's spelling
 }
 
 def api_get(url):
@@ -111,9 +115,9 @@ def main():
             targets[key] = entity["name"]
 
     # Merge extra searches (may overlap, that is fine)
+    # (an entry for a graph entity replaces its search string: the IRS spelling)
     for key, name in EXTRA_SEARCHES.items():
-        if key not in targets:
-            targets[key] = name
+        targets[key] = name
 
     print(f"Enriching {len(targets)} foundations via ProPublica Nonprofit Explorer...\n")
 
@@ -146,7 +150,9 @@ def main():
         time.sleep(0.5)
 
         # Shared matcher (scripts/_match.py): name + aliases, no top-1 on ties
-        best, _score, competing = _match.best_result(entities.get(key, {"name": name}), hits)
+        ent = entities.get(key, {"name": name})
+        ent = {**ent, "aliases": list(ent.get("aliases") or []) + [name]}
+        best, _score, competing = _match.best_result(ent, hits)
         if not best:
             not_found.append(key)
             print(f"AMBIGUOUS {competing}" if competing else "NOT FOUND")
@@ -172,9 +178,12 @@ def main():
             print("DETAIL FAILED")
 
     # Write output
-    outpath = "scripts/propublica_enriched.json"
+    outdir = _cache.cache_dir("propublica")
+    outdir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    outpath = outdir / "propublica_enriched.json"
     with open(outpath, "w") as f:
         json.dump(results, f, indent=2)
+    outpath.chmod(0o600)
 
     print(f"\nDone: {len(results)} enriched, {len(not_found)} not found")
     if not_found:

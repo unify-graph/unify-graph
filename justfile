@@ -186,6 +186,11 @@ cache-test:
 sec-test:
     cd scripts && {{mx}} python3 -m unittest test_sec_edgar
 
+# IRS 990 sweep (SRC-025, ticket 67): parsing, range reads, overlay, hashed 990 candidates,
+# ProPublica lead writes the shared cache only; synthetic data, no network
+irs990-test:
+    cd scripts && {{mx}} python3 -m unittest test_irs990
+
 # Move this worktree's .cache/ into the shared root $UNIFY_CACHE_DIR (default
 # ~/.cache/unify-graph, mode 700) and link .cache to it. Idempotent; byte-identical
 # duplicates are dropped, differing files kept under conflicts/. Prints paths only.
@@ -207,8 +212,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
-check: vet kb-vet ticket-table check-headers build check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, irs990-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
+check: vet kb-vet ticket-table check-headers build check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test irs990-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged

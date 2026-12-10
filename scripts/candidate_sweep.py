@@ -9,6 +9,12 @@ Candidate feeds (raise candidates):
           An EXTRACTION. Gives doc_count, flight_count and `category`.
   SRC-004 rhowardstone v6 registry    .cache/rhowardstone/persons_registry-*.json
           A LEAD only (ADR-009): never counted, names and slugs only.
+  SRC-025 IRS Form 990 returns         .cache/irs990/ (scripts/irs990_sweep.py)
+          People named in registered IRS990-* returns (officers, directors,
+          trustees, key employees; ticket 67). An EXTRACTION, source key
+          doc:irs_990, value the smallest registered return ID. Never a public
+          basis: a 990-only candidate is always hashed. Without the cache,
+          earlier doc:irs_990 values are kept.
 
 Corroboration (ADR-011; each an extraction, value = document ID):
   doc:house_oversight  registered HOC-* documents, text in .cache/oversight/text/
@@ -88,6 +94,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _cache  # noqa: E402
 import _doj_ocr  # noqa: E402
 import _duggan_client  # noqa: E402
+import _irs990  # noqa: E402
 import _match  # noqa: E402
 import epstein_exposed_sweep as exposed  # noqa: E402
 
@@ -104,6 +111,7 @@ SRC_EXPOSED = "epstein_exposed"     # extraction (same key as external_ids)
 SRC_RHS = "rhowardstone_v6"         # lead only (ADR-009)
 SRC_DUGGAN = "duggan_usa"           # extraction, EFTA IDs only (ADR-010/011)
 SRC_DOJ_OCR = "doc:doj_ocr"         # extraction, EFTA IDs only (ADR-013, SRC-023)
+SRC_IRS990 = "doc:irs_990"          # feed + extraction, IRS990-* document IDs (SRC-025, ticket 67)
 PROTECTED = ("victim_not_self_identified", "minor")
 # Entity a pending candidate may duplicate (fuzzy name match), for review (ticket 57).
 DUP = "possible_duplicate_of"
@@ -408,6 +416,50 @@ def person_records(persons, registry):
     return recs
 
 
+def irs990_records(registered, root=None, stats=None):
+    """People named in registered IRS 990 returns (SRC-025), one record per
+    name, slug = the smallest return ID naming them. None when the cache has
+    no filings manifest (another machine, CI): the caller carries old values."""
+    root = root or _irs990.cache_root()
+    manifest = _irs990.load_filings(root)
+    if not manifest:
+        return None
+    by_key = {}
+    for did in sorted(manifest):
+        if did not in registered:
+            continue
+        xml = root / "xml" / _irs990.member_name(manifest[did]["object_id"])
+        if not xml.exists():
+            if stats is not None:
+                stats.inc("irs990_xml_missing")
+            continue
+        for person in _irs990.parse(xml.read_bytes())["people"]:
+            name = display_name(clean(person["name"]))
+            if name.isupper():
+                name = name.title()
+            k = key_of(name)
+            if k and k not in by_key:
+                by_key[k] = {"src": SRC_IRS990, "slug": did, "name": name, "aliases": [],
+                             "docs": None, "flights": None, "category": "",
+                             "victim_words": False, "protected": None}
+    return [by_key[k] for k in sorted(by_key)]
+
+
+def carry_irs990(groups, existing, local, hash_of_key, stats):
+    """Without the IRS 990 cache, keep each pending candidate's earlier
+    doc:irs_990 value, so a sweep elsewhere does not erase it."""
+    for key in doj_ocr_targets(groups, existing, hash_of_key):
+        rec = existing.get(key)
+        if rec is not None and "key_hash" not in rec:
+            prev = (rec.get("extractions") or {}).get(SRC_IRS990)
+        else:
+            prev = ((local["hashed"].get(hash_of_key.get(key, "")) or {})
+                    .get("extractions") or {}).get(SRC_IRS990)
+        if prev:
+            groups[key]["extractions"].setdefault(SRC_IRS990, prev)
+            stats.inc("irs990_carried")
+
+
 def sweep(entities, recs, local_keys, stats):
     """Filter and merge source records into candidate groups."""
     ext_ids = {SRC_EXPOSED: set(), SRC_RHS: set()}
@@ -430,7 +482,7 @@ def sweep(entities, recs, local_keys, stats):
     for r in recs:
         s = r["src"]
         stats.inc(f"raw.{s}")
-        if r["slug"] in ext_ids[s]:
+        if r["slug"] in ext_ids.get(s, ()):
             stats.inc(f"drop_entity_id.{s}")
             continue
         bad = unusable(r["name"])
@@ -478,14 +530,17 @@ def sweep(entities, recs, local_keys, stats):
         by_src = {}
         for r in members:
             cur = by_src.get(r["src"])
-            # one ID per source: the record with most documents, then slug
-            if cur is None or ((r["docs"] or 0), r["slug"]) > ((cur["docs"] or 0), cur["slug"]):
+            # one ID per source: the record with most documents, then slug;
+            # for IRS 990 returns, the smallest return ID
+            better = (cur is None or (r["slug"] < cur["slug"] if r["src"] == SRC_IRS990 else
+                      ((r["docs"] or 0), r["slug"]) > ((cur["docs"] or 0), cur["slug"])))
+            if better:
                 if cur is not None:
                     stats.inc(f"same_source_merge.{r['src']}")
                 by_src[r["src"]] = r
             else:
                 stats.inc(f"same_source_merge.{r['src']}")
-        primary = by_src.get(SRC_EXPOSED) or by_src[SRC_RHS]
+        primary = by_src.get(SRC_EXPOSED) or by_src.get(SRC_RHS) or by_src[SRC_IRS990]
         key = key_of(primary["name"])
         prot = next((r["protected"] for r in members if r["protected"]), None)
         if prot is None and key in local_keys:
@@ -936,7 +991,11 @@ def main():
     hash_of_key = {p["key"]: h for h, p in local["hashed"].items()}
 
     stats = Stats()
-    groups = sweep(entities, person_records(persons, registry), local_keys, stats)
+    irs = irs990_records(registered, stats=stats)
+    stats["irs990_people"] = len(irs or [])
+    groups = sweep(entities, person_records(persons, registry) + (irs or []), local_keys, stats)
+    if irs is None:
+        carry_irs990(groups, existing, local, hash_of_key, stats)
     docs, dstats = load_doc_texts(registered)
     stats.update(dstats)
     corroborate_docs(groups, docs, stats)

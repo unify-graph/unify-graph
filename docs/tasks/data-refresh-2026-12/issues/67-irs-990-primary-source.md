@@ -1,7 +1,7 @@
 # 67 — IRS Form 990 as a primary source; ProPublica as internal lead
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -24,3 +24,15 @@ Start after the change that removes `propublica_enriched.json` from the publishe
 - At least the graph's foundation entities have their IRS 990 filings checked; any change to flows or descriptions cites a registered IRS filing
 - 990-named people go through the candidate pipeline, not straight into the graph
 - `just check` passes
+
+## Comments
+
+**2026-12-10.** Maintainer decisions: the IRS Form 990 Series Downloads (e-file XML) plus the EO BMF extract; licence basis "public disclosure records, facts only"; a registered return may back the filer's evidence and EIN, grant flows, corrections and low-confidence connections; 990-named people are always hashed.
+
+- **SRC-025** (`.kb/sources.cue`, `docs/sources/README.md`): `scripts/irs990_sweep.py` range-reads only the returns it needs from the IRS batch ZIPs into the shared cache (`irs990/`) and writes `irs990_documents.cue`: one `IRS990-<EIN>-<YYYYMM>` `financial_record` per return (form, EIN, tax period, filed totals), `external_ids.ein` (new `#Entity` field), flows for grants to existing organisations, and connections at confidence low for grant recipients and for officers who are existing people. Exact name or alias matches only; grants to individuals are counted, never named. `--dry-run`, `--offline` (keeps the existing overlay when the cache misses a file), re-runs are no-ops.
+- **Foundations checked** (recorded in the overlay header too): clinton_foundation, 5 returns (TY2018, 2020, 2022-2024); gratitude_america, 3 returns (TY2018, 2020, 2022), not on the current EO BMF; terramar, 1 return (TY2018, 990-EZ), not on the current EO BMF; couq_foundation, no IRS-confirmed EIN: the lead's EIN has no return in the IRS index 2019-2026 and is not on the EO BMF. The TY2021 returns of clinton_foundation and gratitude_america are in the IRS index but in no batch ZIP; clinton_foundation has no TY2019 e-filed return in the index. Pre-2018 returns are in no current IRS bulk distribution.
+- **Graph changes:** 9 documents; officer connections terramar-maxwell and gratitude_america-richard_kahn (low). No Schedule I or 990-PF grant went to an existing organisation, so no flows. No existing flow involves these foundations, so nothing was corrected. Terramar's last e-filed return (TY2018) is not marked final; the "Dissolved after Maxwell's arrest" note in `organizations.cue` is left for a human.
+- **People:** `scripts/candidate_sweep.py` reads the people in registered returns as source `doc:irs_990` (a feed and an extraction, value the smallest return ID). It never gives a public basis. First write: 42 new hashed candidates; 2 existing plain records gained a `doc:irs_990` value; 4 names matched entities and were dropped. Written with `--date 2026-12-09` to avoid rewriting every `last_seen`, then the new records' `last_seen` set to 2026-12-10.
+- **SRC-024** is role `lead` (new `#SourceRole` value, GLOSSARY): `propublica_enrich.py` writes only the shared cache (`propublica/`); `irs990_sweep.py` prints, for a foundation with no IRS-confirmed EIN, what the IRS records show under the lead's EIN, and writes nothing from it.
+- Tests: `just irs990-test` (15, synthetic, no network), also in CI.
+

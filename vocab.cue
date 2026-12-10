@@ -43,7 +43,7 @@ import "list"
 	"opencorporates" | "court_filing" |
 	"epstein_archive" | "epstein_exposed" | "rhowardstone" |
 	"doj_efta" | "house_oversight" | "grand_jury" |
-	"faa" | "sec_edgar" | "senate_finance" | "doj_rescan" | *"unknown"
+	"faa" | "sec_edgar" | "senate_finance" | "doj_rescan" | "irs_990" | *"unknown"
 
 // ═══════════════════════════════════════════════════════════════
 // ENTITY — the core node type (analogous to quicue.ca #Resource)
@@ -106,6 +106,7 @@ import "list"
 		rhowardstone?:    string
 		faa?:             string // FAA registry N-number, e.g., "N908JE"
 		sec_cik?:         string // SEC EDGAR Central Index Key
+		ein?:             string // IRS employer identification number (SRC-025)
 	}
 
 	// Optional: data provenance — which sources contributed to this entity
