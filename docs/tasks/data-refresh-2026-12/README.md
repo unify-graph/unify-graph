@@ -65,7 +65,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 56 | [OpenSanctions accepted IDs that 404 publicly](issues/56-opensanctions-dead-accepted-ids.md) | task | done | — |
 | 57 | [Fuzzy dedup drops pending candidates without review](issues/57-fuzzy-dedup-drops-candidates.md) | task | done | — |
 | 58 | [OpenSanctions review queue for the ticket 51 entities](issues/58-opensanctions-queue-51.md) | task | done | — |
-| 59 | [Agent worktrees: names link, shared cache and venv on setup](issues/59-worktree-setup.md) | task | ready-for-agent | — |
+| 59 | [Agent worktrees: names link, shared cache and venv on setup](issues/59-worktree-setup.md) | task | done | — |
 | 60 | [Claim tooling refuses to run from a stale checkout](issues/60-claim-script-freshness.md) | task | done | — |
 | 61 | [Going public needs a GitHub purge or fresh repo first](issues/61-publish-purge-gate.md) | task | ready-for-agent | — |
 | 62 | [Retro tooling: candidate inspector, unlinked cache report, sweep privacy note](issues/62-retro-tooling-candidate-cache.md) | task | done | — |

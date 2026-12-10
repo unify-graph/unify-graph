@@ -92,8 +92,12 @@ class Sandbox:
         git(self.repo, "add", "-A")
         git(self.repo, "commit", "-q", "-m", msg)
 
-    def scan(self, *args):
-        env = {**os.environ, "UNIFY_PRIVACY_KB": str(self.kb), "UNIFY_SECRETS_DIR": str(self.secrets)}
+    def scan(self, *args, ci=False):
+        env = {k: v for k, v in os.environ.items()
+               if k not in ("CI", "GITHUB_ACTIONS", "FORGEJO_ACTIONS", "GITEA_ACTIONS")}
+        env.update({"UNIFY_PRIVACY_KB": str(self.kb), "UNIFY_SECRETS_DIR": str(self.secrets)})
+        if ci:
+            env["CI"] = "true"
         return subprocess.run(["python3", "-I", str(SCAN), *args], cwd=self.repo, env=env,
                               capture_output=True, text=True)
 
@@ -167,12 +171,20 @@ class PrivacyScan(unittest.TestCase):
         s = self.sandbox(allow=False)
         self.assert_fails(s.scan("tree"), "README.md:1")
 
-    def test_missing_local_names_file_skips_names_with_note(self):
+    def test_missing_local_names_file_skips_names_with_note_in_ci(self):
         s = self.sandbox(local=False)
         s.write("f.md", f"{WITHHELD}\n")
-        out = s.scan("tree")
+        out = s.scan("tree", ci=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertIn("names file absent", out.stderr)
+
+    def test_missing_local_names_file_fails_outside_ci(self):
+        # ticket 59: an unlinked worktree must not pass the withheld-name scan silently
+        s = self.sandbox(local=False)
+        s.write("f.md", "nothing here\n")
+        out = s.scan("tree")
+        self.assertEqual(out.returncode, 1, out.stderr)
+        self.assertIn("just setup", out.stderr)
 
     # ── secrets ──
     def test_duck_address_fails(self):

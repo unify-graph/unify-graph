@@ -14,6 +14,8 @@ on:
 env:
   # "latest" resolves to the current release tag; set e.g. v0.18.0 to pin one run.
   CUE_VERSION: "latest"
+  # privacy_scan.py skips the withheld-name class only in CI (ticket 59); set it explicitly
+  CI: "true"
 
 jobs:
   check:

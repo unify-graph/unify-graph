@@ -154,6 +154,13 @@ sec-test:
 cache-link:
     python3 -I scripts/_cache.py link
 
+# One shared venv for every worktree (requirements.txt + pypdf) under the cache root; .venv links to it (ticket 59)
+venv-link:
+    {{mx}} python3 -I scripts/_cache.py venv
+
+# Set up a fresh worktree: names-file link, shared cache link, shared venv. Idempotent (ticket 59)
+setup: names-link cache-link venv-link
+
 # List each shared cache: size, file count, newest file date (UTC), pin check
 cache-status:
     python3 -I scripts/_cache.py status

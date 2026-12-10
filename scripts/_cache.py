@@ -361,16 +361,62 @@ def status(repo=REPO, base=None, out=print, pins=None) -> int:
     return rc
 
 
+# --- shared venv (`just setup`, ticket 59) ----------------------------------
+
+VENV = "venv"
+VENV_EXTRAS = ["pypdf"]     # house_oversight_sweep.py; not needed by CI's build
+
+
+def _venv_stamp(repo) -> str:
+    req = (pathlib.Path(repo) / "requirements.txt").read_bytes()
+    return hashlib.sha256(req + b"\n" + " ".join(VENV_EXTRAS).encode()).hexdigest()
+
+
+def venv(repo=REPO, base=None, out=print, python=None, run=subprocess.run) -> int:
+    """One venv for every worktree at <root>/venv, built from requirements.txt
+    plus VENV_EXTRAS and rebuilt when they change; .venv links to it. A real
+    .venv directory is left alone. Returns an exit code."""
+    repo = pathlib.Path(repo)
+    base = ensure_root(pathlib.Path(base) if base is not None else root())
+    env_dir, stamp = base / VENV, base / VENV / ".unify-requirements"
+    link = repo / ".venv"
+    if link.exists() and not link.is_symlink():
+        out(f"venv: {link} is a real directory; left alone (remove it to use the shared venv)")
+        return 0
+    want = _venv_stamp(repo)
+    if not (stamp.is_file() and stamp.read_text().strip() == want):
+        py = python or sys.executable
+        out(f"venv: building {display(env_dir)} with {py}")
+        for cmd in ([py, "-m", "venv", "--clear", str(env_dir)],
+                    [str(env_dir / "bin" / "python"), "-m", "pip", "install", "-q", "--disable-pip-version-check",
+                     "-r", str(repo / "requirements.txt"), *VENV_EXTRAS]):
+            r = run(cmd)
+            if r.returncode:
+                out(f"venv: {' '.join(cmd[:4])} failed")
+                return 1
+        stamp.write_text(want + "\n")
+    else:
+        out(f"venv: {display(env_dir)} is current")
+    if link.is_symlink() and link.resolve() != env_dir.resolve():
+        link.unlink()
+    if not link.is_symlink():
+        link.symlink_to(env_dir)
+    out(f"venv: {link} -> {display(env_dir)}")
+    return 0
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv == ["link"]:
         return link()
+    if argv == ["venv"]:
+        return venv()
     if argv == ["status"]:
         return status()
     if argv == ["root"]:
         print(root())
         return 0
-    print("usage: _cache.py link|status|root", file=sys.stderr)
+    print("usage: _cache.py link|venv|status|root", file=sys.stderr)
     return 2
 
 

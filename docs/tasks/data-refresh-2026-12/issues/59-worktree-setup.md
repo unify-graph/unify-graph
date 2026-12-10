@@ -1,7 +1,7 @@
 # 59 — Agent worktrees: names link, shared cache and venv on setup
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -24,3 +24,13 @@ Fix:
 - `just setup` in a fresh worktree makes `just check` (including the withheld-name scan) and `just opensanctions --help` work
 - `privacy-check` fails locally without the names file and still skips in CI
 - `just check` passes
+
+## Comments
+
+**2026-12-10 (agent, mth-peaceful-walrus):** done.
+
+- `just setup` runs `names-link`, `cache-link` and the new `venv-link`, and is idempotent. The venv is a single shared one at `~/.cache/unify-graph/venv`, built from `requirements.txt` plus `pypdf` (for `house_oversight_sweep.py`, which uses `.cache/venv`, the same directory). It is rebuilt only when those change, using mise's Python 3.12. CI uses `uv`, but `uv` isn't installed on this box; `python -m venv` with pip gives the same pinned packages. `.venv` links to the shared venv. A real `.venv` directory is left alone. The `.gitignore` entry is now `.venv`, since a trailing slash doesn't match a symlink.
+- `privacy-check` and `privacy-staged` now fail outside CI when the names file is missing, with a message pointing at `just setup`. CI keeps the skip-with-note: the runner sets `CI=true`, and `check.yml` now sets it explicitly too.
+- The repo `CLAUDE.md`, the agent brief and the `build.sh` hint now point at `just setup`.
+- Tests: `test_privacy_scan` (fails locally, skips in CI) and `test_cache` (venv build, link, idempotence, rebuild on requirements change, a real `.venv` left alone).
+- All existing worktrees were already moved onto the shared cache earlier today (retro, ticket 62 follow-up). Their names links and venvs are not touched here; `just setup` fixes each one when it is next used.
