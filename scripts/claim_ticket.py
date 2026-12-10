@@ -15,6 +15,9 @@ checkout, and the working tree and index are not touched: the commit is built
 with plumbing on top of the fetched tip and pushed as a fast-forward, retried
 if another push lands first. Claiming your own claim again is a no-op.
 
+If the feature README has a generated ticket table (ticket 44), the same
+commit refreshes it, so `just check` on the remote's main stays green.
+
 The claim line keeps the previous status so release can restore it:
   Status: claimed
   Claimed-by: NAME (2026-12-09; was ready-for-agent)
@@ -30,6 +33,10 @@ import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ticket_table  # noqa: E402
 
 CLAIMABLE = {"ready-for-agent", "ready-for-human"}
 STATUS_RE = re.compile(r"^Status:[ \t]*(\S+)[ \t]*$", re.M)
@@ -87,13 +94,33 @@ def released_text(text, previous):
     return STATUS_RE.sub(f"Status: {previous}", text, count=1)
 
 
-def commit_file(tip, path, text, message):
-    mode = git("ls-tree", tip, "--", path).split()[0]
+def with_table(tip, path, text):
+    """{path: text}, plus the feature README with its table refreshed if it has one."""
+    files = {path: text}
+    feature = path.rsplit("/issues/", 1)[0]
+    readme_path = f"{feature}/README.md"
+    if not git("ls-tree", tip, "--", readme_path).strip():
+        return files
+    tickets = {}
+    for p in git("ls-tree", "--name-only", tip, "--", f"{feature}/issues/").splitlines():
+        name = p.rsplit("/", 1)[1]
+        if ticket_table.NAME_RE.match(name):
+            tickets[name] = text if p == path else git("show", f"{tip}:{p}")
+    readme = git("show", f"{tip}:{readme_path}")
+    new = ticket_table.update_readme(readme, tickets)
+    if new is not None and new != readme:
+        files[readme_path] = new
+    return files
+
+
+def commit_files(tip, files, message):
     with tempfile.TemporaryDirectory() as d:
         env = {"GIT_INDEX_FILE": os.path.join(d, "index")}
         git("read-tree", tip, env=env)
-        blob = git("hash-object", "-w", "--stdin", inp=text).strip()
-        git("update-index", "--cacheinfo", f"{mode},{blob},{path}", env=env)
+        for path, text in files.items():
+            mode = git("ls-tree", tip, "--", path).split()[0]
+            blob = git("hash-object", "-w", "--stdin", inp=text).strip()
+            git("update-index", "--cacheinfo", f"{mode},{blob},{path}", env=env)
         tree = git("write-tree", env=env).strip()
     return git("commit-tree", tree, "-p", tip, "-m", message).strip()
 
@@ -128,7 +155,7 @@ def act(args):
             if claim[0] != args.by:
                 raise Refused(f"ticket {num} is claimed by {claim[0]}, not {args.by}")
             new, msg = released_text(text, claim[2]), f"tasks: release {num} ({args.by})"
-        sha = commit_file(tip, path, new, msg)
+        sha = commit_files(tip, with_table(tip, path, new), msg)
         if push(args.remote, args.branch, sha):
             print(f"{msg} -> {args.remote}/{args.branch} {sha[:7]}")
             return 0
