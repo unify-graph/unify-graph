@@ -169,6 +169,24 @@ entities: {
 	brunel: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
 	// p.16 (as Alex Acosta): 2008 non-prosecution agreement
 	acosta: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+
+	// Ticket 18: entities promoted 2026-12-09 from the review queue. Some of
+	// them appear in the "not graph entities" list in the header above,
+	// which predates their promotion.
+	// p.26, p.49: JPMC then Deutsche Bank banker for Epstein
+	paul_morris: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.49, p.51: Deutsche Bank relationship manager for Epstein
+	stewart_oldfield: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.5, p.15, p.51-54: Epstein's accountant, power of attorney at JPMC
+	harry_beller: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.23-24, p.32: JPMC executive overseeing Epstein's accounts
+	mary_erdoes: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.16: JPMC CEO
+	jamie_dimon: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.23-24: JPMC executive
+	john_duffy: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.13: head of Black's family office, correspondence with Epstein
+	eileen_alexanderson: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
 }
 
 flows: {
