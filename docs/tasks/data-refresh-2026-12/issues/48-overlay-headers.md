@@ -1,7 +1,8 @@
 # 48 — Overlay file headers: GENERATED or HAND-CURATED
 
 Type: task
-Status: ready-for-agent
+Status: claimed
+Claimed-by: unify-graph-claude (2026-12-10; was ready-for-agent)
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
