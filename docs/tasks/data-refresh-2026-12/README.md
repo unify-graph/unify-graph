@@ -54,4 +54,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 45 | [NetworkX figures in check](issues/45-networkx-figures-in-check.md) | task | claimed | — |
 | 46 | [Retro housekeeping](issues/46-retro-housekeeping.md) | task | claimed | — |
 | 47 | [Check dates as #Date; close #ConnectionDetail](issues/47-dates-and-connection-detail.md) | task | done | 37 |
+| 48 | [Overlay file headers: GENERATED or HAND-CURATED](issues/48-overlay-headers.md) | task | needs-triage | — |
 <!-- ticket-table:end -->
