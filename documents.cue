@@ -93,6 +93,37 @@ documents: {
 		notes:  "$158M investigation report. What were the findings?"
 	}
 
+	// Ticket 51 (promotion review, batch 2): registered by hand on the
+	// maintainer's decision of 2026-12-10, to back the identity of two
+	// promoted people. Each ID was found in, and its text read from, the
+	// internal kabasshouse OCR copy of the DOJ release (ADR-013, Gemini
+	// text, not tesseract-community). No dataset text is committed;
+	// descriptions are our own one-line summaries (ADR-010).
+
+	"EFTA01453014": {
+		description: "Emails between David Mitchell (Mitchell Holdings), Paul Morris and Epstein about AdFin"
+		doc_type:    "email"
+		mentions: {
+			david_mitchell: true
+			paul_morris:    true
+			epstein:        true
+		}
+		source: "DOJ EFTA Release Feb 2026"
+		date:   "2014-03"
+	}
+
+	"EFTA01811747": {
+		description: "Email from Stephen Hanson's office (B.R. Guest) to Lesley Groff about a visit to Epstein"
+		doc_type:    "email"
+		mentions: {
+			steve_hanson: true
+			lesley_groff: true
+			epstein:      true
+		}
+		source: "DOJ EFTA Release Feb 2026"
+		date:   "2010-05"
+	}
+
 	// ═══════════════════════════════════════════════════════════
 	// DB-SDNY (Deutsche Bank SDNY Production)
 	// ═══════════════════════════════════════════════════════════

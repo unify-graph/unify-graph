@@ -63,6 +63,9 @@ documents: {
 			mary_erdoes:         true
 			paul_morris:         true
 			stewart_oldfield:    true
+			// Ticket 51: entities promoted 2026-12-10, exact name matches
+			debra_black:  true
+			paul_barrett: true
 		}
 	}
 
@@ -95,9 +98,9 @@ documents: {
 	// p.42 fn.142/144, p.43 fn.146-147: JPMC bankers and Epstein on Black business.
 	"EFTA00370319": _sfcStub & {doc_type: "email", description: "Email cited in the Senate Finance report (2026-08-04), p.42 fn.142: JPMC banker to Epstein's office about Black's family office, 2014", mentions: {jp_morgan: true, leon_black: true, epstein: true}}
 	"EFTA00679926": _sfcStub & {doc_type: "email", description: "Email cited in the Senate Finance report (2026-08-04), p.42 fn.144: JPMC banker to Epstein about a credit line for Black, 2015", mentions: {jp_morgan: true, leon_black: true, epstein: true}}
-	"EFTA00633809": _sfcStub & {doc_type: "email", description: "Email cited in the Senate Finance report (2026-08-04), p.43 fn.146: Epstein and a JPMC banker about Black, 2014", mentions: {jp_morgan: true, leon_black: true, epstein: true}}
-	"EFTA02387413": _sfcStub & {doc_type: "email", description: "Email cited in the Senate Finance report (2026-08-04), p.43 fn.146: Epstein and a JPMC banker about Black, 2014", mentions: {jp_morgan: true, leon_black: true, epstein: true}}
-	"EFTA01922351": _sfcStub & {doc_type: "email", description: "Email cited in the Senate Finance report (2026-08-04), p.43 fn.147: Epstein to the head of Black's family office", mentions: {leon_black: true, epstein: true}}
+	"EFTA00633809": _sfcStub & {doc_type: "email", description: "Email cited in the Senate Finance report (2026-08-04), p.43 fn.146: Epstein and a JPMC banker about Black, 2014", mentions: {jp_morgan: true, leon_black: true, epstein: true, paul_barrett: true}}
+	"EFTA02387413": _sfcStub & {doc_type: "email", description: "Email cited in the Senate Finance report (2026-08-04), p.43 fn.146: Epstein and a JPMC banker about Black, 2014", mentions: {jp_morgan: true, leon_black: true, epstein: true, paul_barrett: true}}
+	"EFTA01922351": _sfcStub & {doc_type: "email", description: "Email cited in the Senate Finance report (2026-08-04), p.43 fn.147: Epstein to the head of Black's family office", mentions: {leon_black: true, epstein: true, paul_barrett: true}}
 	// p.46 fn.167, p.50 fn.177: Deutsche Bank compliance on Indyke's cash withdrawals.
 	"EFTA01352785": _sfcStub & {doc_type: "email", description: "Email cited in the Senate Finance report (2026-08-04), p.46 fn.167: Deutsche Bank compliance on Indyke's withdrawals, 2017", mentions: {deutsche_bank: true, darren_indyke: true}}
 	"EFTA01352796": _sfcStub & {description: "EFTA document cited in the Senate Finance report (2026-08-04), p.50 fn.177: Deutsche Bank compliance meeting on Indyke's withdrawals, 2017", mentions: {deutsche_bank: true, darren_indyke: true}}
