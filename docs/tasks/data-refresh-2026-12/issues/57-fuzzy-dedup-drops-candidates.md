@@ -1,8 +1,7 @@
 # 57 — Fuzzy dedup drops pending candidates without review
 
 Type: task
-Status: claimed
-Claimed-by: mth-peaceful-walrus (2026-12-10; was ready-for-agent)
+Status: ready-for-agent
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
