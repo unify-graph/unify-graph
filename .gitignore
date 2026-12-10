@@ -50,6 +50,7 @@ __pycache__/
 
 # Private correspondence drafts: keep outside the repo (a private directory outside the repo)
 *outreach-draft*.md
+docs/**/*outreach*
 
 # Ticket screenshots and other review artefacts stay outside the repo
 docs/tasks/**/*-screenshots/

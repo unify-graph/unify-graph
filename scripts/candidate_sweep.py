@@ -14,6 +14,7 @@ Corroboration (ADR-011; each an extraction, value = document ID):
   doc:house_oversight  registered HOC-* documents, text in .cache/oversight/text/
   doc:senate_finance   SFC-wyden-report-2026-08-04, .cache/senate-finance/report.txt
   duggan_usa           DugganUSA name search for the top 100 pending candidates
+                       (--duggan-top N; 0 = every pending candidate)
                        by Exposed doc count; EFTA IDs only (ADR-010). Cache in
                        .cache/duggan-names/ (scripts/_duggan_client.py).
   A document counts only if it is a registered #Document and its own text
@@ -493,8 +494,8 @@ def corroborate_docs(groups, docs, stats):
                 stats.inc(f"extraction.{src}")
 
 
-def duggan_targets(groups, existing, hash_of_key):
-    """Top DUGGAN_TOP pending candidates (sweep or human) by Exposed doc count."""
+def duggan_targets(groups, existing, hash_of_key, top=DUGGAN_TOP):
+    """Top `top` pending candidates (sweep or human) by Exposed doc count; 0 = all."""
     pool = []
     for key, g in groups.items():
         if g["protected"] or SRC_EXPOSED not in g["extractions"]:
@@ -503,7 +504,8 @@ def duggan_targets(groups, existing, hash_of_key):
         if cur is not None and cur["status"] != "pending":
             continue
         pool.append((-(g.get("doc_count") or 0), key))
-    return [k for _, k in sorted(pool)[:DUGGAN_TOP]]
+    ranked = [k for _, k in sorted(pool)]
+    return ranked[:top] if top else ranked
 
 
 def corroborate_duggan(groups, targets, client, stats):
@@ -766,6 +768,8 @@ def main():
     ap.add_argument("--date", help="sweep date for last_seen (default: today, UTC)")
     ap.add_argument("--duggan", action="store_true",
                     help="query DugganUSA for uncached names (needs a key; see _duggan_client.py)")
+    ap.add_argument("--duggan-top", type=int, default=DUGGAN_TOP, metavar="N",
+                    help=f"corroborate the top N pending candidates by doc count (default {DUGGAN_TOP}; 0 = all)")
     ap.add_argument("--refresh-registry", action="store_true",
                     help="re-download the rhowardstone registry into .cache/rhowardstone/")
     args = ap.parse_args()
@@ -796,7 +800,7 @@ def main():
     stats.update(dstats)
     corroborate_docs(groups, docs, stats)
     client = _duggan_client.Client(online=args.duggan)
-    corroborate_duggan(groups, duggan_targets(groups, existing, hash_of_key), client, stats)
+    corroborate_duggan(groups, duggan_targets(groups, existing, hash_of_key, args.duggan_top), client, stats)
 
     ents = [{"id": k, **v} for k, v in entities.items()]
     ematcher = _match.Matcher(ents, _match.entity_names, ident=lambda e: e["id"])

@@ -38,7 +38,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - **`epstein_exposed_sweep.py`: works, 82/135 matched** (79 exact, 3 fuzzy). Writes the overlay to stdout, so redirect to a temp file, diff, then replace `epstein_exposed_ids.cue`. 1,846 persons in the API.
   - Most of the 53 unmatched are orgs/places (the API lists persons only).
   - Unmatched *people*, probably under other names: prince_andrew ("Andrew Mountbatten-Windsor"), virginia_giuffre, ken_starr, pam_bondi, eva_dubin, steve_cohen, philippe_laffont, alberto_gonzales, bart_stephens.
-  - High-volume API persons not in the graph (input for 03): [withheld candidate] (39,857 docs), Paul Morris (30,205), Stewart Oldfield (28,153), Larry Visoski (27,747 docs, 158 flights), Bella Klein (26,158), Vahe Stepanian (17,415), Brice Gordon (14,917), Merwin de la Cruz (14,481), [withheld candidate] (14,232), Tazia Smith (12,065).
+  - High-volume API persons not in the graph (input for 03): [withheld candidate] (39,857 docs), Paul Morris (30,205), Stewart Oldfield (28,153), Larry Visoski (27,747 docs, 158 flights), Bella Klein (26,158), [withheld candidate] (17,415), [withheld candidate] (14,917), [withheld candidate] (14,481), [withheld candidate] (14,232), [withheld candidate] (12,065).
 - **Entity count is 135**, not 132. Ticket texts and `.kb` descriptions still say 132.
 - **OpenSanctions:** the old ES 8.14.3 setup no longer works with yente 5.x. Rebuilt as `deploy/yente/compose.yml` (ES 9.4.10, yente 5.5.0, civic manifest). Use `just yente-up` → `just yente-ready` → `just opensanctions`. The first index of the `default` collection takes ~15–30 min. A red/yellow cluster during indexing is normal on a single node.
 

@@ -32,11 +32,11 @@
 //
 // Names in the report that are not graph entities (Comments only, ADR-006;
 // no candidates raised): bankers Jamie Dimon, Mary Erdoes, Stephen Cutler,
-// John Duffy, Mary Casey, Paul Morris, Justin Nelson, Paul Barrett, David
+// John Duffy, Mary Casey, Paul Morris, Justin Nelson, [withheld candidate], David
 // Brigstocke, Jeff Matusow, Jane Heller, Karen Weiss, Stewart Oldfield, Chip
 // Packard, Patrick McHugh; Harry Beller (Epstein accountant, p.15, p.51-54);
 // Eileen Alexanderson (Black family office, p.13); Black-side account holders
-// Debra Black, [withheld candidate], Black Family Partners, Narrows Holding,
+// [withheld candidate], [withheld candidate], Black Family Partners, Narrows Holding,
 // Elysium Management (p.10); Epstein entities Southern Financial (p.49), Air
 // Ghislaine (p.21), HBRK Associates (p.52); BNY Mellon / Pershing (p.60).
 package creeps
@@ -169,6 +169,24 @@ entities: {
 	brunel: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
 	// p.16 (as Alex Acosta): 2008 non-prosecution agreement
 	acosta: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+
+	// Ticket 18: entities promoted 2026-12-09 from the review queue. Some of
+	// them appear in the "not graph entities" list in the header above,
+	// which predates their promotion.
+	// p.26, p.49: JPMC then Deutsche Bank banker for Epstein
+	paul_morris: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.49, p.51: Deutsche Bank relationship manager for Epstein
+	stewart_oldfield: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.5, p.15, p.51-54: Epstein's accountant, power of attorney at JPMC
+	harry_beller: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.23-24, p.32: JPMC executive overseeing Epstein's accounts
+	mary_erdoes: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.16: JPMC CEO
+	jamie_dimon: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.23-24: JPMC executive
+	john_duffy: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.13: head of Black's family office, correspondence with Epstein
+	eileen_alexanderson: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
 }
 
 flows: {

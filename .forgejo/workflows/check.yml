@@ -1,6 +1,6 @@
 name: Check
 
-# Same steps as `just check`: vet, kb-vet, build, check-counts, docs-test.
+# Same steps as `just check`: vet, kb-vet, build, check-counts, docs-test, schema-test, hooks-test, claim-test, upstream-check.
 on:
   push:
   pull_request:
@@ -29,8 +29,16 @@ jobs:
           curl -sSfL "https://github.com/cue-lang/cue/releases/download/${tag}/cue_${tag}_linux_amd64.tar.gz" | tar xz -C "$HOME/.local/bin" cue
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
+      # The installer sends $GITHUB_TOKEN to api.github.com if it's set. On
+      # Forgejo that's the Forgejo job token, and GitHub rejects it with a 401.
       - name: Install just
-        run: curl -sSf https://just.systems/install.sh | bash -s -- --to "$HOME/.local/bin"
+        run: curl -sSf https://just.systems/install.sh | env -u GITHUB_TOKEN bash -s -- --to "$HOME/.local/bin"
+
+      # hooks-test runs a real publish-github rewrite; git-filter-repo is one Python file.
+      - name: Install git-filter-repo
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/newren/git-filter-repo/v2.47.0/git-filter-repo -o "$HOME/.local/bin/git-filter-repo"
+          chmod +x "$HOME/.local/bin/git-filter-repo"
 
       - name: Python venv for build.sh analysis
         run: |
@@ -50,3 +58,7 @@ jobs:
       - run: just build
       - run: just check-counts
       - run: just docs-test
+      - run: just schema-test
+      - run: just hooks-test
+      - run: just claim-test
+      - run: just upstream-check

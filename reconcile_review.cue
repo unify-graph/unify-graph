@@ -40,6 +40,23 @@ _unknownReviewKeys: [
 	for src, m in reconcile_review for id, _ in m if entities[id] == _|_ {"\(src).\(id)"},
 ] & []
 
+// external_ids field each review section governs.
+_reviewField: {wikidata: "wikidata", opensanctions: "opensanctions", littlesis: "littlesis", sec: "sec_cik"}
+
+// The overlays must carry every confirmed ID and no rejected one, so a hand
+// edit or a stale overlay fails cue vet instead of contradicting a review.
+// (Replaces the guarantee the deleted hand file sec_ids_reviewed.cue gave.)
+_confirmedNotInOverlay: [
+	for src, m in reconcile_review for id, d in m if d.confirmed != _|_
+	let got = *entities[id].external_ids[_reviewField[src]] | ""
+	if got != d.confirmed {"\(src).\(id): overlay has \"\(got)\", review confirms \(d.confirmed)"},
+] & []
+_rejectedInOverlay: [
+	for src, m in reconcile_review for id, d in m if d.rejected != _|_
+	let got = *entities[id].external_ids[_reviewField[src]] | ""
+	if d.rejected[got] != _|_ {"\(src).\(id): overlay has rejected \(got)"},
+] & []
+
 _noWikidata: "No valid Wikidata item found in the 2026-02-06 review."
 
 reconcile_review: wikidata: {
