@@ -49,6 +49,12 @@ check-headers:
 check-headers-test:
     cd scripts && {{mx}} python3 -m unittest test_check_headers
 
+# documents_mirror.cue is current with the registered EFTA documents: fails on a registered ID
+# that the cached doj-rescan manifest has but the mirror lacks, or a stale entry; skips with a
+# note when the manifest isn't cached (CI). Never fetches (ticket 55)
+check-mirror:
+    {{mx}} python3 -I scripts/doj_rescan_mirror.py --check
+
 # Each .kb source's script and overlays exist and the overlay headers name that script (ticket 49)
 check-sources:
     {{mx}} python3 -I scripts/check_sources.py
@@ -137,8 +143,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, cache-test, privacy-test, upstream-check, privacy-check, check-sources, check-sources-test
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test cache-test privacy-test upstream-check privacy-check check-sources check-sources-test
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, cache-test, privacy-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror
+check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test cache-test privacy-test upstream-check privacy-check check-sources check-sources-test check-mirror
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged
