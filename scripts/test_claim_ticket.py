@@ -139,6 +139,36 @@ class ClaimTest(unittest.TestCase):
         self.assertIn("07", r.stdout)
         self.assertIn("session-a", r.stdout)
 
+    def add_readme(self, body):
+        work = self.tmp / "work"
+        git(self.tmp, "clone", "-q", str(self.remote), str(work))
+        (work / "docs/tasks/feat/README.md").write_text(body)
+        git(work, "add", "-A")
+        git(work, "commit", "-q", "-m", "readme")
+        git(work, "push", "-q", "origin", "main")
+
+    def test_claim_and_release_refresh_ticket_table(self):
+        # Ticket 44: the claim commit carries the refreshed table, so main
+        # never holds a stale one.
+        sys.path.insert(0, str(SCRIPT.parent))
+        import ticket_table as tt
+        self.add_readme(f"# Feat\n\n{tt.BEGIN}\n{tt.END}\n")
+        self.assertEqual(self.run_claim("claim", "07", "--by", "session-a").returncode, 0)
+        readme = git(self.remote, "show", "main:docs/tasks/feat/README.md")
+        self.assertIn("| 07 | [Something](issues/07-open.md) | task | claimed | — |", readme)
+        self.assertIn("| 08 | [Something](issues/08-done.md) | task | done | — |", readme)
+        self.assertEqual(git(self.remote, "show", "--name-only", "--format=", "main").splitlines(),
+                         ["docs/tasks/feat/README.md", f"{ISSUES}/07-open.md"])
+        self.assertEqual(self.run_claim("release", "07", "--by", "session-a").returncode, 0)
+        readme = git(self.remote, "show", "main:docs/tasks/feat/README.md")
+        self.assertIn("| 07 | [Something](issues/07-open.md) | task | ready-for-agent | — |", readme)
+
+    def test_readme_without_table_is_left_alone(self):
+        self.add_readme("# Feat\n\nNo table.\n")
+        self.assertEqual(self.run_claim("claim", "07", "--by", "session-a").returncode, 0)
+        self.assertEqual(git(self.remote, "show", "--name-only", "--format=", "main"),
+                         f"{ISSUES}/07-open.md")
+
 
 if __name__ == "__main__":
     unittest.main()
