@@ -1,8 +1,10 @@
 name: Build & Deploy
 
+# Manual only since 2026-12-09: the GitHub repo is private on the free plan,
+# so GitHub Pages is gone and deploy-pages would fail on every publish
+# (`just publish-github`). Where the site is published next is open in
+# TODO.md. Forgejo CI is .forgejo/workflows/check.yml, not this file.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
