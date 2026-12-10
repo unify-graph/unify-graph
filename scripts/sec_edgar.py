@@ -36,7 +36,12 @@ is only needed when a response is not cached. Wikidata gets a generic
 User-Agent.
 
 Responses are cached under .cache/sec/ (gitignored), keyed by query or CIK.
---offline uses only the cache (Wikidata P5531 included) and fails on a miss.
+--offline uses only the cache (Wikidata P5531 included) and never the network.
+A missing response is skipped with a warning (ticket 54): an uncached name is
+not searched, an uncached submissions record or Wikidata claim counts as
+unknown. Accepted and confirmed CIKs are kept as usual, but no new CIK is
+written for an entity whose evidence is incomplete. The header's
+retrieval date is then the newest cache file read, not today.
 --out-dir writes sec_ids.cue there instead (dry run).
 
 Usage: just sec [--out-dir DIR]
@@ -53,6 +58,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -87,6 +93,16 @@ NO_AUTO_TYPES = {"ShellCompany", "Foundation"}
 
 _last = [0.0]
 OFFLINE = [False]
+_read_mtimes = []        # mtimes of cache files read (offline retrieval date)
+_uncached_subs = set()   # CIKs whose submissions record was not cached (offline)
+
+
+class CacheMiss(Exception):
+    """--offline and no cached response."""
+
+
+def warn(msg):
+    print(f"warning: sec_edgar --offline: {msg}", file=sys.stderr)
 
 
 def ua():
@@ -104,9 +120,10 @@ def cache_name(kind, key):
 def sec_get(url, kind, key):
     path = cache_name(kind, key)
     if path.exists():
+        _read_mtimes.append(path.stat().st_mtime)
         return path.read_text(encoding="utf-8")
     if OFFLINE[0]:
-        sys.exit(f"sec_edgar: --offline and no cached {kind} response for {key!r}.")
+        raise CacheMiss(f"no cached {kind} response for {key!r}")
     wait = MIN_INTERVAL - (time.monotonic() - _last[0])
     if wait > 0:
         time.sleep(wait)
@@ -146,7 +163,12 @@ def clean(name):
 # ── EDGAR ────────────────────────────────────────────────────────
 
 def tickers():
-    data = json.loads(sec_get(TICKERS_URL, "tickers", "company_tickers"))
+    """EDGAR's ticker list, or None when --offline and it is not cached."""
+    try:
+        data = json.loads(sec_get(TICKERS_URL, "tickers", "company_tickers"))
+    except CacheMiss as miss:
+        warn(f"{miss}; matching on the name searches only")
+        return None
     return [{"cik": pad(r["cik_str"]), "name": r["title"], "via": "tickers"} for r in data.values()]
 
 
@@ -179,7 +201,14 @@ def browse(q):
 
 
 def submissions(cik):
-    body = sec_get(SUBMISSIONS_URL.format(cik=cik), "submissions", cik)
+    """The EDGAR submissions record, or None (404, or --offline and not cached)."""
+    try:
+        body = sec_get(SUBMISSIONS_URL.format(cik=cik), "submissions", cik)
+    except CacheMiss as miss:
+        if cik not in _uncached_subs:
+            _uncached_subs.add(cik)
+            warn(f"{miss}; its names are unknown")
+        return None
     if not body:
         return None
     d = json.loads(body)
@@ -192,58 +221,72 @@ def submissions(cik):
 
 # ── Wikidata ─────────────────────────────────────────────────────
 
+def _p5531(body, out):
+    """Set out[QID] to its non-deprecated P5531 CIKs (empty set: no CIK)."""
+    for q, ent in (json.loads(body).get("entities") or {}).items():
+        claims = (ent.get("claims") or {}).get("P5531") or []
+        out[q] = {pad(v) for c in claims if c.get("rank") != "deprecated"
+                  for v in [((c.get("mainsnak") or {}).get("datavalue") or {}).get("value")] if v}
+
+
 def wikidata_ciks(qids):
-    """P5531 values per QID, via wbgetentities (50 ids per call)."""
+    """(P5531 values per QID, QIDs whose claims are unknown). Online: one
+    wbgetentities call per 50 ids. Offline: every cached chunk, whatever its
+    number, since adding a QID shifts the chunk boundaries; read oldest
+    first, so a QID's newest cached claims win over a stale chunk's."""
     out, qids = {}, sorted(qids)
+    if OFFLINE[0]:
+        for path in sorted((CACHE / "wikidata").glob("p5531_*.json"), key=lambda p: p.stat().st_mtime):
+            _read_mtimes.append(path.stat().st_mtime)
+            _p5531(path.read_text(), out)
+        unknown = set(qids) - set(out)
+        if unknown:
+            warn(f"no cached Wikidata claims for {sorted(unknown)}; no EDGAR-only CIK is written for them")
+        return {q: v for q, v in out.items() if v}, unknown
     for i in range(0, len(qids), 50):
         chunk = qids[i:i + 50]
         path = CACHE / "wikidata" / f"p5531_{i // 50}.json"
-        if OFFLINE[0]:
-            body = path.read_text() if path.exists() else "{}"
-            missing = set(chunk) - set(json.loads(body).get("entities") or {})
-            if missing:
-                sys.exit(f"sec_edgar: --offline and no cached Wikidata claims for {sorted(missing)}.")
-        else:
-            url = WD_API + "?" + urllib.parse.urlencode({
-                "action": "wbgetentities", "ids": "|".join(chunk), "props": "claims", "format": "json"})
-            req = urllib.request.Request(url, headers={"User-Agent": WD_UA})
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                body = resp.read().decode()
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(body)
-        for q, ent in (json.loads(body).get("entities") or {}).items():
-            for c in (ent.get("claims") or {}).get("P5531") or []:
-                v = ((c.get("mainsnak") or {}).get("datavalue") or {}).get("value")
-                if v and c.get("rank") != "deprecated":
-                    out.setdefault(q, set()).add(pad(v))
-    return out
+        url = WD_API + "?" + urllib.parse.urlencode({
+            "action": "wbgetentities", "ids": "|".join(chunk), "props": "claims", "format": "json"})
+        req = urllib.request.Request(url, headers={"User-Agent": WD_UA})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            body = resp.read().decode()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body)
+        _p5531(body, out)
+    return {q: v for q, v in out.items() if v}, set()
 
 
 # ── main ─────────────────────────────────────────────────────────
 
 def label(cik, sub):
     if not sub:
-        return f"{cik} (no submissions record)"
+        return f"{cik} ({'submissions not cached' if cik in _uncached_subs else 'no submissions record'})"
     s = f"{cik} {sub['name']}"
     if sub["state"]:
         s += f" [{sub['city']}, {sub['state']}]"
     return s
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out-dir", type=Path, help="dry run: write sec_ids.cue here instead of the repo")
-    ap.add_argument("--offline", action="store_true",
-                    help="use only .cache/sec; no network, no User-Agent needed")
-    args = ap.parse_args()
-    OFFLINE[0] = args.offline
+@dataclass
+class Sweep:
+    org_ids: list    # Organization entity ids
+    final: dict      # entity -> CIK to write
+    comments: dict   # entity -> provenance lines
+    decided: list
+    human: list
+    none: list
+    stamp: str       # retrieval date for the header (UTC)
 
-    ents = cue_export("entities")
-    reviews = rc.load_review(SOURCE)
-    old = rc.accepted_ids(ents, FIELD)
+
+def sweep(ents, reviews, old):
+    """Final CIKs for the Organization entities in `ents` under the review
+    policy (reconcile_common.decide), plus the report lists."""
+    _read_mtimes.clear()
+    _uncached_subs.clear()
     orgs = {k: e for k, e in sorted(ents.items()) if "Organization" in (e.get("@type") or {})}
     qid = {k: (e.get("external_ids") or {}).get("wikidata") for k, e in orgs.items()}
-    wd = wikidata_ciks({q for q in qid.values() if q})
+    wd, wd_unknown = wikidata_ciks({q for q in qid.values() if q})
 
     base = tickers()
     found, human, none, decided = {}, [], [], []
@@ -260,10 +303,15 @@ def main():
             decided.append(f"{tag}: confirmed {label(c, submissions(c))}")
             continue
         names = [e["name"]] + list(e.get("aliases") or [])
-        recs, truncated = list(base), False
+        recs, truncated, skipped = list(base or []), False, []
         for n in names:
-            r1, c1 = efts(n)
-            r2, c2 = browse(n)
+            try:
+                r1, c1 = efts(n)
+                r2, c2 = browse(n)
+            except CacheMiss as miss:
+                warn(f"{miss}; {eid}: name {n!r} not searched")
+                skipped.append(n)
+                continue
             recs += r1 + r2
             truncated |= c2 >= BROWSE_COUNT
         recs = [x for x in recs if x["cik"] not in rejected]
@@ -276,6 +324,10 @@ def main():
 
         wciks = sorted(set(wd.get(qid[eid] or "", ())) - rejected)
         types = set(e.get("@type") or {})
+        # Offline gaps: EDGAR uniqueness, or Wikidata having no CIK, is unproven.
+        gaps = ([f"EDGAR search for {', '.join(map(repr, skipped))} not cached"] if skipped else []) \
+            + (["EDGAR ticker list not cached"] if base is None else []) \
+            + (["Wikidata claims not cached"] if qid[eid] in wd_unknown else [])
 
         if len(wciks) > 1:
             subs = [label(c, submissions(c)) for c in wciks]
@@ -293,13 +345,17 @@ def main():
             elif not agree:
                 human.append(f"{tag}: Wikidata {label(c, sub)} but the EDGAR record's names "
                              f"({'; '.join(sub_names) or 'none'}) do not carry the entity name")
+            elif gaps and old.get(eid) != c:
+                # The disagreement check above ran on an incomplete search.
+                human.append(f"{tag}: EDGAR + Wikidata agree on {label(c, sub)}; not written: "
+                             + "; ".join(gaps))
             else:
                 found[eid] = (c, f"EDGAR + Wikidata agree: {label(c, sub)}")
             continue
         # No Wikidata CIK.
         if exact:
             sub = submissions(exact)
-            why = []
+            why = list(gaps)
             if not qid[eid]:
                 why.append("no Wikidata QID to cross-check")
             if types & NO_AUTO_TYPES:
@@ -318,6 +374,8 @@ def main():
             ciks = sorted({r["cik"] for r in recs if clean(r["name"]) in want})
             human.append(f"{tag}: EDGAR tie between {len(ciks)} records: "
                          + "; ".join(label(c, submissions(c)) for c in ciks[:6]))
+        elif gaps:
+            human.append(f"{tag}: no EDGAR match, but the offline search is incomplete: " + "; ".join(gaps))
         else:
             none.append(tag)
 
@@ -339,34 +397,48 @@ def main():
             if auto_cik:
                 human.append(f"{eid}: kept {pick}, but the sweep now finds {auto_cik} ({why})")
 
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    # Offline nothing is retrieved: the data dates from the newest cache file read.
+    when = (datetime.fromtimestamp(max(_read_mtimes), timezone.utc) if OFFLINE[0] and _read_mtimes
+            else datetime.now(timezone.utc))
+    return Sweep(sorted(orgs), final, comments, decided, human, none, when.strftime("%Y-%m-%d"))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", type=Path, help="dry run: write sec_ids.cue here instead of the repo")
+    ap.add_argument("--offline", action="store_true",
+                    help="use only .cache/sec; no network, no User-Agent needed")
+    args = ap.parse_args()
+    OFFLINE[0] = args.offline
+
+    ents = cue_export("entities")
+    reviews = rc.load_review(SOURCE)
+    old = rc.accepted_ids(ents, FIELD)
+    res = sweep(ents, reviews, old)
     header = [
         "GENERATED by scripts/sec_edgar.py; do not edit by hand.",
         "Source: SRC-019 SEC EDGAR (https://www.sec.gov/edgar), cross-checked against Wikidata P5531.",
-        f"Retrieved {stamp}. CIKs on Organization entities only (ADR-006); review list in ticket 23.",
+        f"Retrieved {res.stamp}. CIKs on Organization entities only (ADR-006); review list in ticket 23.",
         "Review decisions live in reconcile_review.cue (reconcile_review.sec) and are copied here as comments.",
     ]
-    text = rc.render_overlay(FIELD, header, final, reviews, set(orgs) | set(final), comments)
+    text = rc.render_overlay(FIELD, header, res.final, reviews, set(res.org_ids) | set(res.final),
+                             res.comments)
 
-    print(f"## written ({len(final)})")
-    for eid in sorted(final):
-        print(f"- {eid}: {comments[eid][0]}")
-    print(f"\n## decided in reconcile_review.sec ({len(decided)})")
-    for d in decided:
-        print(f"- {d}")
-    print(f"\n## needs human ({len(human)})")
-    for h in human:
-        print(f"- {h}")
-    print(f"\n## no CIK found ({len(none)})")
-    for n in none:
-        print(f"- {n}")
+    print(f"## written ({len(res.final)})")
+    for eid in sorted(res.final):
+        print(f"- {eid}: {res.comments[eid][0]}")
+    for title, rows in ((f"decided in reconcile_review.{SOURCE}", res.decided),
+                        ("needs human", res.human), ("no CIK found", res.none)):
+        print(f"\n## {title} ({len(rows)})")
+        for row in rows:
+            print(f"- {row}")
     try:
-        path = rc.write_outputs(REPO / "sec_ids.cue", text, old=old, new=final, reviews=reviews,
+        path = rc.write_outputs(REPO / "sec_ids.cue", text, old=old, new=res.final, reviews=reviews,
                                 out_dir=args.out_dir)
     except rc.ReviewGuardError as err:
         print(f"\nERROR: {err}", file=sys.stderr)
         return 2
-    print(f"\nwrote {path} ({len(final)} ids)")
+    print(f"\nwrote {path} ({len(res.final)} ids)")
     return 0
 
 
