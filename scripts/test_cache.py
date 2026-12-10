@@ -184,5 +184,32 @@ class StatusTest(Tmp):
         self.assertIn("does not exist", self.lines[0])
 
 
+class Unlinked(unittest.TestCase):
+    """cache-status lists other worktrees whose .cache is a real directory (ticket 62)."""
+
+    def test_lists_real_dirs_only(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
+                       GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
+            g = lambda *a: subprocess.run(["git", *a], cwd=d / "main", env=env, check=True,
+                                          capture_output=True)
+            (d / "main").mkdir()
+            g("init", "-q")
+            g("commit", "-q", "--allow-empty", "-m", "x")
+            g("worktree", "add", "-q", "--detach", str(d / "wt1"))
+            g("worktree", "add", "-q", "--detach", str(d / "wt2"))
+            (d / "wt1/.cache/exposed").mkdir(parents=True)
+            (d / "wt1/.cache/exposed/a.csv").write_text("x")
+            (d / "root").mkdir()
+            (d / "wt2/.cache").symlink_to(d / "root")
+            rows = _cache.unlinked_worktrees(d / "main")
+            self.assertEqual([(r[0].name, r[1]) for r in rows], [("wt1", ["exposed"])])
+            lines = []
+            _cache._report_unlinked(d / "root", lines.append, d / "main")
+            self.assertIn("only copy of: exposed", lines[1])
+
+
 if __name__ == "__main__":
     unittest.main()

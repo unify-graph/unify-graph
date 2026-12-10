@@ -42,3 +42,7 @@ just kb-vet                # the salt check recomputes every hash
 Never `cat` or paste the file. It holds names that must not appear in logs, commits or tickets.
 
 Keep the state directory private: mode 700 for directories, 600 for files (`names-link` and `names-backup` set 700 on the directories they create). The old location `/mnt/s/repos/state/unify-graph` (a Windows drive, where modes cannot be restricted) was renamed `*.MOVED-DO-NOT-USE` on 2026-12-10.
+
+## Inspecting one record
+
+`just candidate <key or hash prefix>` prints a record's committed fields, its sources (document IDs, and for a slug or lead only whether it is the record's own), and how its name relates to the graph's entities, without printing a withheld name. `--history` repeats that for every names-file backup and for each commit that adds or removes the key. Use it instead of reading the names file by hand: a fixed-width text window can attribute a neighbouring record's fields to this one (ticket 62).
