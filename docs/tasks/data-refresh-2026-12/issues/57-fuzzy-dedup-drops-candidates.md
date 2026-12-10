@@ -1,7 +1,7 @@
 # 57 — Fuzzy dedup drops pending candidates without review
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -62,5 +62,28 @@ Wanted:
 
 Open follow-ups, not done here:
 - `nickname_of_entity` still drops without review.
-- A hashed pending record that a human marks `nominated_by: "human"` is rewritten by the sweep, so "keep apart" works only by promoting or rejecting.
+- A hashed pending record that a human marks `nominated_by: "human"` is rewritten by the sweep. The keep-apart path is now `kept_apart_from` (below).
 - ADR-004 rule 1 has no amendment note for the exact-versus-fuzzy split.
+
+**Maintainer decisions applied (2026-12-10).** Of the 10 flagged records:
+- **Rejected, 7.** They stay hashed, with reason "spelling variant of <entity id>" and no aliases added: `sha256:0c0ba082…`, `sha256:e6bbd9d8…`, `sha256:6694dc39…`, `sha256:7c613764…`, `sha256:ae783002…`, `sha256:b0849b2a…`, `sha256:e387bbe4…`.
+- **Kept apart, 1.** `sha256:84eeff82…` is a different person. Its flag is removed, and the new `kept_apart_from` field records the entity it was ruled out against: hashed in the committed record, plain id in the local file, recomputed by kb-vet. The sweep never re-flags the record against that entity, but still flags it against any other similar entity. It stays an ordinary pending candidate.
+- **Still flagged, 2.** The 2 plain records (Exposed public category) stay flagged. Each matches a different public person with a similar name, so neither is a spelling variant. `candidateDuplicates` now lists only these 2.
+- **Allowlisted, 3.** `sha256:ae783002…`, `sha256:e387bbe4…` and `sha256:e6bbd9d8…` are in `.kb/privacy-allowlist.cue`. `privacy_scan.py tree` reports 0 findings.
+
+**Local values on decided records.** The first sweep after the rejections removed 4 rejected records' `doc:doj_ocr` plain values from the local file. `doc:*` corroboration is searched for pending candidates only, so it came back empty for them, while their committed hashes were kept. `merge()` now keeps the earlier local extraction values on a decided hashed record. The names file was restored from the sweep's own pre-write backup, and the sweep was re-run.
+
+**Re-runs.** Two offline runs of `candidate_sweep.py --date 2026-12-09 --doj-ocr` both printed `unchanged` for `candidates.cue` and the names file. Pending: 1899. Records: 1938.
+
+**Tests.** New tests cover:
+- a keep-apart record stays unflagged and unchanged on re-run, seen and unseen;
+- a different similar entity still flags it;
+- plain keep-apart ids;
+- a rejected record keeps its local values;
+- two schema cases for `kept_apart_from`.
+
+Status `done`:
+- the records are back, and the reviewed ones are decided;
+- re-runs are no-ops;
+- the slug report was a false alarm;
+- the privacy scan and `just check` pass.

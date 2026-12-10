@@ -328,6 +328,19 @@ class KbPrivacy(unittest.TestCase):
         self.assertNotEqual(out.returncode, 0)
         self.assertIn("possible_duplicate_of", out.stderr)
 
+    def test_hashed_record_with_hashed_kept_apart_passes(self):
+        h = self.FAKE_HASH
+        out = self.vet(f'candidates: "{h}": {{key_hash: "{h}", kept_apart_from: ["sha256:{"e" * 64}"], '
+                       + self.REC + "}")
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_hashed_record_with_plain_kept_apart_fails(self):
+        h = self.FAKE_HASH
+        out = self.vet(f'candidates: "{h}": {{key_hash: "{h}", kept_apart_from: ["zz_entity"], '
+                       + self.REC + "}")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("kept_apart_from", out.stderr)
+
     def test_allowlist_plain_record_fails(self):
         out = self.vet('candidates: zz_probe: {name: "Zz Probe", public_basis: "human_verified", '
                        + self.REC + '}\nprivacyAllowlist: zz_probe: reason: "x"')
