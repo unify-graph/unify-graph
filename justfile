@@ -38,12 +38,16 @@ docs-test:
 hooks-test:
     cd scripts && {{mx}} python3 -m unittest test_pre_push
 
+# Schema negatives: bad entity data and bad .kb sources must fail vet (ticket 35)
+schema-test:
+    cd scripts && {{mx}} python3 -m unittest test_schema
+
 # Warn (never fail) when a local branch's upstream is origin (GitHub)
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, build, check-counts, docs-test, hooks-test, upstream-check
-check: vet kb-vet build check-counts docs-test hooks-test upstream-check
+# Everything CI runs: vet, kb-vet, build, check-counts, docs-test, schema-test, hooks-test, upstream-check
+check: vet kb-vet build check-counts docs-test schema-test hooks-test upstream-check
 
 # Fast checks for the pre-commit hook
 check-fast: vet kb-vet
