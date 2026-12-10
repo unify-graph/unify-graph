@@ -5,6 +5,8 @@ name: Check
 # withheld-name and env-value classes with a note and runs the other secret checks.
 on:
   push:
+    # Ticket claims and number reservations (ticket 53): an orphan branch with no code to check.
+    branches-ignore: [claims]
   pull_request:
   workflow_dispatch:
 

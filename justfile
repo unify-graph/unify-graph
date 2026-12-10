@@ -63,11 +63,11 @@ ticket-table *args:
 ticket-table-test:
     cd scripts && {{mx}} python3 -m unittest test_ticket_table
 
-# Claim a ticket on forgejo/main before starting it; release it if you stop (ticket 38)
+# Claim a ticket before starting it; release it if you stop. Claims live on forgejo/claims, not main (tickets 38, 53)
 claim ticket:
     {{mx}} python3 -I scripts/claim_ticket.py claim {{ticket}}
 
-# File a new ticket: reserves the next number on forgejo/main with a needs-triage stub (ticket 46)
+# File a new ticket: reserves the next number on forgejo/claims and writes a needs-triage stub into the working tree (tickets 46, 53)
 new-ticket slug *args:
     {{mx}} python3 -I scripts/claim_ticket.py new {{slug}} {{args}}
 
@@ -88,9 +88,13 @@ stack-test:
 stack branch *ARGS:
     {{mx}} python3 -I scripts/stack.py {{branch}} {{ARGS}}
 
-# List claimed tickets on forgejo/main
+# List claimed tickets (forgejo/claims, plus legacy Claimed-by lines on forgejo/main)
 claims:
     {{mx}} python3 -I scripts/claim_ticket.py status
+
+# Copy legacy Claimed-by lines on forgejo/main to forgejo/claims; dry run unless --apply (ticket 53)
+claims-migrate *args:
+    {{mx}} python3 -I scripts/claim_ticket.py migrate {{args}}
 
 # Schema negatives: bad entity data and bad .kb sources must fail vet (ticket 35)
 schema-test:

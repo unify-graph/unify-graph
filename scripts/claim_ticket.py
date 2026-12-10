@@ -1,29 +1,48 @@
 #!/usr/bin/env python3
-"""Claim a ticket on Forgejo before working on it (ticket 38).
+"""Claim a ticket on Forgejo before working on it (tickets 38, 46, 53).
 
 Two sessions picked up the same ticket twice on 2026-12-09 (17/24, then 35),
 because a ticket's `Status:` only changed when the work was done. A claim is a
-one-file commit pushed straight to the remote's main, so every session sees it
-on its next fetch, whatever branch or worktree it works in.
+small commit on the remote's `claims` branch, so every session sees it on its
+next fetch, whatever branch or worktree it works in. Claims used to be commits
+on main; every claim then broke the fast-forward of waiting work branches
+(ticket 53), so main now only moves when work lands.
 
-  claim_ticket.py claim NN [--by NAME]     ready-for-agent/-human -> claimed
-  claim_ticket.py release NN [--by NAME]   claimed -> the status it had before
-  claim_ticket.py status                   list claimed tickets on the remote
+  claim_ticket.py claim NN [--by NAME]     claim a ready-for-agent/-human ticket
+  claim_ticket.py release NN [--by NAME]   drop your claim
+  claim_ticket.py status                   list claimed tickets
   claim_ticket.py new SLUG [--title T] [--feature F]
-                                           reserve the next number: commit a
-                                           needs-triage stub NN-SLUG.md (ticket 46)
+                                           reserve the next number on the claims
+                                           branch and write a needs-triage stub
+                                           NN-SLUG.md into the working tree
+  claim_ticket.py migrate [--apply] [--strip-local]
+                                           copy the old `Claimed-by:` lines on
+                                           main to the claims branch (dry run
+                                           unless --apply)
 
-NN is the ticket number (`07`) or a path. The remote is read, never the local
-checkout, and the working tree and index are not touched: the commit is built
-with plumbing on top of the fetched tip and pushed as a fast-forward, retried
-if another push lands first. Claiming your own claim again is a no-op.
+NN is the ticket number (`07`) or a path. Tickets are read from the remote's
+main, never the local checkout. The claims branch is written with plumbing (a
+temporary index, commit-tree) on top of its fetched tip and pushed as a
+fast-forward, retried if another push lands first; the working tree and index
+are not touched (except that `new` writes the stub file). Claiming your own
+claim again is a no-op.
 
-If the feature README has a generated ticket table (ticket 44), the same
-commit refreshes it, so `just check` on the remote's main stays green.
+The claims branch is an orphan history with one file per record:
+  <feature>/claims/NN     Ticket: <path on main>
+                          Claimed-by: NAME (2026-12-10; was ready-for-agent)
+                          (or `Released-by: NAME (date)` -- see legacy below)
+  <feature>/reserved/NN   Slug: / Title: / Reserved-by: NAME (date)
 
-The claim line keeps the previous status so release can restore it:
-  Status: claimed
-  Claimed-by: NAME (2026-12-09; was ready-for-agent)
+A ticket's `Status:` on main is never changed by claiming; its work branch
+sets the final status (`done`) when it lands. `status` skips claims whose
+ticket is done/resolved/wontfix on main, so a landed ticket drops out of the
+list as it did before.
+
+Legacy claims: before ticket 53, a claim set `Status: claimed` plus a
+`Claimed-by:` line on main. Those still count as claims while the claims branch
+holds no record for the ticket, so nothing is lost before or during migration;
+once a record exists it wins. Releasing a legacy claim writes a `Released-by:`
+record, since main still carries the old line.
 """
 from __future__ import annotations
 
@@ -42,8 +61,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ticket_table  # noqa: E402
 
 CLAIMABLE = {"ready-for-agent", "ready-for-human"}
+TERMINAL = {"done", "resolved", "wontfix"}
 STATUS_RE = re.compile(r"^Status:[ \t]*(\S+)[ \t]*$", re.M)
 CLAIM_RE = re.compile(r"^Claimed-by:[ \t]*(.+?)[ \t]+\((\d{4}-\d{2}-\d{2}); was ([\w-]+)\)[ \t]*\n", re.M)
+RELEASED_RE = re.compile(r"^Released-by:[ \t]*(.+?)[ \t]+\((\d{4}-\d{2}-\d{2})\)[ \t]*$", re.M)
+TICKET_PATH_RE = re.compile(r"^docs/tasks/([^/]+)/issues/(\d+)-[^/]+\.md$")
 RETRIES = 5
 
 
@@ -59,9 +81,16 @@ def git(*args, env=None, inp=None):
     return r.stdout
 
 
-def fetch(remote, branch):
+def fetch(remote, branch, missing_ok=False):
+    """Fetch remote/branch and return its tip; None if missing_ok and it doesn't exist."""
+    if missing_ok and not git("ls-remote", remote, f"refs/heads/{branch}").strip():
+        return None
     git("fetch", "-q", remote, f"+refs/heads/{branch}:refs/remotes/{remote}/{branch}")
     return git("rev-parse", f"refs/remotes/{remote}/{branch}").strip()
+
+
+def tips(args):
+    return fetch(args.remote, args.branch), fetch(args.remote, args.claims_branch, missing_ok=True)
 
 
 def find_ticket(tip, ref):
@@ -85,49 +114,73 @@ def parse(text):
     return m.group(1), (c.group(1), c.group(2), c.group(3)) if c else None
 
 
-def claimed_text(text, by, today):
-    status, _ = parse(text)
-    m = STATUS_RE.search(text)
-    return (text[:m.start()] + f"Status: claimed\nClaimed-by: {by} ({today}; was {status})"
-            + text[m.end():])
-
-
 def released_text(text, previous):
+    """The ticket text with a legacy claim undone (migrate --strip-local)."""
     text = CLAIM_RE.sub("", text, count=1)
     return STATUS_RE.sub(f"Status: {previous}", text, count=1)
 
 
-def with_table(tip, path, text):
-    """{path: text}, plus the feature README with its table refreshed if it has one."""
-    files = {path: text}
-    feature = path.rsplit("/issues/", 1)[0]
-    readme_path = f"{feature}/README.md"
-    if not git("ls-tree", tip, "--", readme_path).strip():
-        return files
-    tickets = {}
-    for p in git("ls-tree", "--name-only", tip, "--", f"{feature}/issues/").splitlines():
-        name = p.rsplit("/", 1)[1]
-        if ticket_table.NAME_RE.match(name):
-            tickets[name] = git("show", f"{tip}:{p}")
-    tickets[path.rsplit("/", 1)[1]] = text  # the changed ticket, or a new one
-    readme = git("show", f"{tip}:{readme_path}")
-    new = ticket_table.update_readme(readme, tickets)
-    if new is not None and new != readme:
-        files[readme_path] = new
-    return files
+def record_key(path):
+    m = TICKET_PATH_RE.match(path)
+    if not m:
+        raise Refused(f"{path} is not docs/tasks/<feature>/issues/NN-<slug>.md")
+    return f"{m.group(1)}/claims/{m.group(2)}"
 
 
-def commit_files(tip, files, message):
+def ref_files(tip, prefix):
+    """{path: text} for the files under prefix on the claims branch."""
+    if tip is None:
+        return {}
+    return {p: git("show", f"{tip}:{p}")
+            for p in git("ls-tree", "-r", "--name-only", tip, "--", prefix or ".").splitlines()}
+
+
+def ref_text(tip, path):
+    if tip is None or not git("ls-tree", tip, "--", path).strip():
+        return None
+    return git("show", f"{tip}:{path}")
+
+
+class State:
+    """One ticket's claim state: main's text plus the claims-branch record."""
+
+    def __init__(self, path, text, record):
+        self.path = path
+        self.num = TICKET_PATH_RE.match(path).group(2)
+        self.status, self.legacy = parse(text)
+        self.record = record
+        # The status main would have without a legacy claim line.
+        self.base = self.legacy[2] if self.status == "claimed" and self.legacy else self.status
+        if record is not None:
+            c = CLAIM_RE.search(record)
+            self.claim = (c.group(1), c.group(2), c.group(3)) if c else None
+        else:
+            self.claim = self.legacy if self.status == "claimed" else None
+
+    @property
+    def unknown_claim(self):
+        """Old-style `Status: claimed` with no Claimed-by line and no record."""
+        return self.record is None and self.status == "claimed" and not self.legacy
+
+
+def state(main_tip, claims_tip, path):
+    key = record_key(path)
+    return State(path, git("show", f"{main_tip}:{path}"), ref_text(claims_tip, key))
+
+
+def commit_ref(tip, changes, message):
+    """Commit {path: text, or None to delete} on top of tip (None: a root commit)."""
     with tempfile.TemporaryDirectory() as d:
         env = {"GIT_INDEX_FILE": os.path.join(d, "index")}
-        git("read-tree", tip, env=env)
-        for path, text in files.items():
-            entry = git("ls-tree", tip, "--", path).split()
-            mode = entry[0] if entry else "100644"
-            blob = git("hash-object", "-w", "--stdin", inp=text).strip()
-            git("update-index", "--add", "--cacheinfo", f"{mode},{blob},{path}", env=env)
+        git("read-tree", *([tip] if tip else ["--empty"]), env=env)
+        for path, text in changes.items():
+            if text is None:
+                git("update-index", "--force-remove", "--", path, env=env)
+            else:
+                blob = git("hash-object", "-w", "--stdin", inp=text).strip()
+                git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=env)
         tree = git("write-tree", env=env).strip()
-    return git("commit-tree", tree, "-p", tip, "-m", message).strip()
+    return git("commit-tree", tree, *(["-p", tip] if tip else []), "-m", message).strip()
 
 
 def push(remote, branch, sha):
@@ -136,33 +189,40 @@ def push(remote, branch, sha):
     return r.returncode == 0
 
 
+def today():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
 def act(args):
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for _ in range(RETRIES):
-        tip = fetch(args.remote, args.branch)
-        path = find_ticket(tip, args.ticket)
-        text = git("show", f"{tip}:{path}")
-        status, claim = parse(text)
-        num = re.search(r"/(\d+)-[^/]+$", path).group(1)
+        main_tip, claims_tip = tips(args)
+        path = find_ticket(main_tip, args.ticket)
+        s = state(main_tip, claims_tip, path)
+        num, key = s.num, record_key(path)
         if args.cmd == "claim":
-            if status == "claimed":
-                if claim and claim[0] == args.by:
-                    print(f"ticket {num} already claimed by you ({claim[1]})")
+            if s.base not in CLAIMABLE and s.base != "claimed":
+                raise Refused(f"ticket {num} is {s.base}; only {', '.join(sorted(CLAIMABLE))} can be claimed")
+            if s.claim:
+                if s.claim[0] == args.by:
+                    print(f"ticket {num} already claimed by you ({s.claim[1]})")
                     return 0
-                who = f"{claim[0]} since {claim[1]}" if claim else "someone (no Claimed-by line)"
-                raise Refused(f"ticket {num} is claimed by {who}")
-            if status not in CLAIMABLE:
-                raise Refused(f"ticket {num} is {status}; only {', '.join(sorted(CLAIMABLE))} can be claimed")
-            new, msg = claimed_text(text, args.by, today), f"tasks: claim {num} ({args.by})"
+                raise Refused(f"ticket {num} is claimed by {s.claim[0]} since {s.claim[1]}")
+            if s.unknown_claim:
+                raise Refused(f"ticket {num} is claimed by someone (no Claimed-by line)")
+            change = f"Ticket: {path}\nClaimed-by: {args.by} ({today()}; was {s.base})\n"
+            msg = f"tasks: claim {num} ({args.by})"
         else:
-            if status != "claimed" or not claim:
-                raise Refused(f"ticket {num} is {status}, not claimed")
-            if claim[0] != args.by:
-                raise Refused(f"ticket {num} is claimed by {claim[0]}, not {args.by}")
-            new, msg = released_text(text, claim[2]), f"tasks: release {num} ({args.by})"
-        sha = commit_files(tip, with_table(tip, path, new), msg)
-        if push(args.remote, args.branch, sha):
-            print(f"{msg} -> {args.remote}/{args.branch} {sha[:7]}")
+            if not s.claim:
+                raise Refused(f"ticket {num} is {s.base}, not claimed")
+            if s.claim[0] != args.by:
+                raise Refused(f"ticket {num} is claimed by {s.claim[0]}, not {args.by}")
+            # Main still carries a legacy claim line: record the release, or it would count again.
+            change = (f"Ticket: {path}\nReleased-by: {args.by} ({today()})\n"
+                      if s.status == "claimed" and s.legacy else None)
+            msg = f"tasks: release {num} ({args.by})"
+        sha = commit_ref(claims_tip, {key: change}, msg)
+        if push(args.remote, args.claims_branch, sha):
+            print(f"{msg} -> {args.remote}/{args.claims_branch} {sha[:7]}")
             return 0
     raise Refused(f"could not push after {RETRIES} attempts; the remote kept moving")
 
@@ -189,59 +249,180 @@ def feature_dir(tip, wanted):
     return feats[0]
 
 
+def write_stub(path, text):
+    """Write the stub into the working tree and refresh its feature's table. Returns a note."""
+    r = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if r.returncode:
+        return "not in a git checkout; create it from the stub above"
+    root = Path(r.stdout.strip())
+    f = root / path
+    if f.exists():
+        return "a file already exists there in your working tree; left it alone"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text)
+    readme = f.parent.parent / "README.md"
+    if readme.is_file():
+        tickets = {p.name: p.read_text() for p in f.parent.glob("*.md")
+                   if ticket_table.NAME_RE.match(p.name)}
+        old = readme.read_text()
+        new = ticket_table.update_readme(old, tickets)
+        if new is not None and new != old:
+            readme.write_text(new)
+    return "stub written to your working tree; fill it in, triage it, and land it on a branch"
+
+
 def new(args):
-    """Reserve the next ticket number by committing a stub straight to the remote."""
+    """Reserve the next ticket number on the claims branch; the stub lands with a work branch."""
     slug = args.ticket
     if not SLUG_RE.match(slug):
         raise Refused(f"slug must be lowercase words joined by hyphens: {slug!r}")
     for _ in range(RETRIES):
-        tip = fetch(args.remote, args.branch)
-        feat = feature_dir(tip, args.feature)
+        main_tip, claims_tip = tips(args)
+        feat = feature_dir(main_tip, args.feature)
+        name = feat.rsplit("/", 1)[1]
         nums = [int(m.group(1)) for p in
-                git("ls-tree", "--name-only", tip, "--", f"{feat}/issues/").splitlines()
+                git("ls-tree", "--name-only", main_tip, "--", f"{feat}/issues/").splitlines()
                 if (m := re.search(r"/(\d+)-[^/]+\.md$", p))]
+        nums += [int(p.rsplit("/", 1)[1]) for p in ref_files(claims_tip, f"{name}/reserved/")
+                 if p.rsplit("/", 1)[1].isdigit()]
         num = f"{max(nums, default=0) + 1:02d}"
         path = f"{feat}/issues/{num}-{slug}.md"
+        title = args.title or slug
         msg = f"tasks: file {num} ({slug})"
-        sha = commit_files(tip, with_table(tip, path, stub(num, args.title or slug)), msg)
-        if push(args.remote, args.branch, sha):
-            print(f"{msg} -> {args.remote}/{args.branch} {sha[:7]}")
-            print(f"{path}: pull {args.remote}/{args.branch}, then fill it in and triage it")
+        record = f"Slug: {slug}\nTitle: {title}\nReserved-by: {args.by} ({today()})\n"
+        sha = commit_ref(claims_tip, {f"{name}/reserved/{num}": record}, msg)
+        if push(args.remote, args.claims_branch, sha):
+            print(f"{msg} -> {args.remote}/{args.claims_branch} {sha[:7]}")
+            print(f"{path}: {write_stub(path, stub(num, title))}")
             return 0
     raise Refused(f"could not push after {RETRIES} attempts; the remote kept moving")
 
 
+def ticket_paths(tip):
+    return [p for p in git("ls-tree", "-r", "--name-only", tip, "--", "docs/tasks").splitlines()
+            if TICKET_PATH_RE.match(p)]
+
+
 def status(args):
-    tip = fetch(args.remote, args.branch)
-    for path in git("ls-tree", "-r", "--name-only", tip, "--", "docs/tasks").splitlines():
-        if not re.search(r"/issues/\d+-[^/]+\.md$", path):
-            continue
-        text = git("show", f"{tip}:{path}")
+    main_tip, claims_tip = tips(args)
+    records = ref_files(claims_tip, "")
+    for path in ticket_paths(main_tip):
+        text = git("show", f"{main_tip}:{path}")
         if not STATUS_RE.search(text):
             continue
-        st, claim = parse(text)
-        if st == "claimed":
-            who = f"{claim[0]} since {claim[1]}" if claim else "unknown"
-            print(f"{path}: {who}")
+        s = State(path, text, records.get(record_key(path)))
+        if s.base in TERMINAL:
+            continue
+        if s.claim:
+            print(f"{path}: {s.claim[0]} since {s.claim[1]}")
+        elif s.unknown_claim:
+            print(f"{path}: unknown")
     return 0
 
 
-def main():
+def migrate(args):
+    """Copy legacy `Claimed-by:` lines on main to the claims branch. Dry run unless --apply.
+
+    A record already on the claims branch always wins (it is newer than the
+    legacy line), so a re-run copies nothing and nothing is ever overwritten.
+    """
+    for _ in range(RETRIES):
+        main_tip, claims_tip = tips(args)
+        records = ref_files(claims_tip, "")
+        changes, notes = {}, []
+        for path in ticket_paths(main_tip):
+            text = git("show", f"{main_tip}:{path}")
+            if not STATUS_RE.search(text):
+                continue
+            st, legacy = parse(text)
+            if st != "claimed":
+                continue
+            if not legacy:
+                notes.append(f"{path}: Status: claimed without a Claimed-by line; nothing to copy")
+                continue
+            key = record_key(path)
+            rec = records.get(key)
+            c = CLAIM_RE.search(rec) if rec else None
+            if rec is None:
+                changes[key] = f"Ticket: {path}\nClaimed-by: {legacy[0]} ({legacy[1]}; was {legacy[2]})\n"
+                notes.append(f"{path}: {'copy' if args.apply else 'would copy'} "
+                             f"{legacy[0]} since {legacy[1]}")
+            elif c and c.group(1) == legacy[0]:
+                notes.append(f"{path}: already on {args.claims_branch}")
+            elif c:
+                notes.append(f"{path}: main says {legacy[0]}, {args.claims_branch} says "
+                             f"{c.group(1)}; kept {args.claims_branch}")
+            else:
+                notes.append(f"{path}: released on {args.claims_branch}; not copied")
+        if not changes or not args.apply:
+            print("\n".join(notes + [f"migrate: {len(changes)} claim(s) to copy"
+                                      + ("; rerun with --apply to push them" if changes else "")]))
+            if args.strip_local:
+                strip_local(main_tip, records)
+            return 0
+        msg = f"tasks: migrate {len(changes)} claim(s) from {args.branch}"
+        sha = commit_ref(claims_tip, changes, msg)
+        if push(args.remote, args.claims_branch, sha):
+            print("\n".join(notes + [f"{msg} -> {args.remote}/{args.claims_branch} {sha[:7]}"]))
+            tip = fetch(args.remote, args.claims_branch)
+            missing = [k for k, v in changes.items() if ref_text(tip, k) != v]
+            if missing:
+                raise Refused(f"after push, records missing on {args.claims_branch}: {', '.join(missing)}")
+            if args.strip_local:
+                strip_local(main_tip, ref_files(tip, ""))
+            return 0
+    raise Refused(f"could not push after {RETRIES} attempts; the remote kept moving")
+
+
+def strip_local(main_tip, records):
+    """Undo legacy claim lines in the working tree for tickets the claims branch already covers.
+
+    Only touches files whose record is on the pushed claims branch, so a claim is
+    never dropped before it is copied; commit the result on a branch with
+    `just ticket-table --fix`.
+    """
+    root = Path(git("rev-parse", "--show-toplevel").strip())
+    for path in ticket_paths(main_tip):
+        key = record_key(path)
+        if key not in records:
+            continue
+        f = root / path
+        if not f.is_file():
+            continue
+        text = f.read_text()
+        st, legacy = parse(text)
+        if st == "claimed" and legacy:
+            f.write_text(released_text(text, legacy[2]))
+            print(f"{path}: legacy claim line removed from the working tree")
+
+
+def parse_args(argv=None):
     default_by = os.environ.get("CLAIM_AS") or f"{getpass.getuser()}@{socket.gethostname()}"
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["claim", "release", "status", "new"])
+    ap.add_argument("cmd", choices=["claim", "release", "status", "new", "migrate"])
     ap.add_argument("ticket", nargs="?", help="ticket number or path; for new, the slug")
     ap.add_argument("--title", help="new: the ticket title (default: the slug)")
     ap.add_argument("--feature", help="new: feature directory under docs/tasks/ (default: the only one)")
     ap.add_argument("--by", default=default_by, help="claimant label (default $CLAIM_AS or user@host)")
     ap.add_argument("--remote", default="forgejo")
-    ap.add_argument("--branch", default="main")
-    args = ap.parse_args()
+    ap.add_argument("--branch", default="main", help="branch the tickets are read from")
+    ap.add_argument("--claims-branch", default="claims", help="branch claims and reservations live on")
+    ap.add_argument("--apply", action="store_true", help="migrate: push (default: dry run)")
+    ap.add_argument("--strip-local", action="store_true",
+                    help="migrate: also undo the copied legacy claim lines in the working tree")
+    args = ap.parse_args(argv)
+    if args.cmd in ("claim", "release", "new") and not args.ticket:
+        ap.error("claim/release need a ticket number or path; new needs a slug")
+    return args
+
+
+def main(argv=None):
+    args = parse_args(argv)
     try:
         if args.cmd == "status":
             return status(args)
-        if not args.ticket:
-            ap.error("claim/release need a ticket number or path; new needs a slug")
+        if args.cmd == "migrate":
+            return migrate(args)
         if args.cmd == "new":
             return new(args)
         return act(args)
