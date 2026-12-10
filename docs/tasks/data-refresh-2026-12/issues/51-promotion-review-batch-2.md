@@ -1,7 +1,8 @@
 # 51 — Promotion review, batch 2
 
 Type: task
-Status: ready-for-human
+Status: claimed
+Claimed-by: mth-remote-session (2026-12-10; was ready-for-human)
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
