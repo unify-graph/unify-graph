@@ -38,6 +38,21 @@ docs-test:
 hooks-test:
     cd scripts && {{mx}} python3 -m unittest test_pre_push
 
+# Ticket claims on throwaway repos (ticket 38)
+claim-test:
+    cd scripts && {{mx}} python3 -m unittest test_claim_ticket
+
+# Claim a ticket on forgejo/main before starting it; release it if you stop (ticket 38)
+claim ticket:
+    {{mx}} python3 -I scripts/claim_ticket.py claim {{ticket}}
+
+release ticket:
+    {{mx}} python3 -I scripts/claim_ticket.py release {{ticket}}
+
+# List claimed tickets on forgejo/main
+claims:
+    {{mx}} python3 -I scripts/claim_ticket.py status
+
 # Schema negatives: bad entity data and bad .kb sources must fail vet (ticket 35)
 schema-test:
     cd scripts && {{mx}} python3 -m unittest test_schema
@@ -47,7 +62,7 @@ upstream-check:
     bash scripts/check_upstreams.sh
 
 # Everything CI runs: vet, kb-vet, build, check-counts, docs-test, schema-test, hooks-test, upstream-check
-check: vet kb-vet build check-counts docs-test schema-test hooks-test upstream-check
+check: vet kb-vet build check-counts docs-test schema-test hooks-test claim-test upstream-check
 
 # Fast checks for the pre-commit hook
 check-fast: vet kb-vet
