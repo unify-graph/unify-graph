@@ -35,3 +35,66 @@ Ticket 19 registered the Oversight transcripts, the majority report and the one 
 ## Comments
 
 **2026-12-09 decision (human):** option B (entity-named rows only, human-kept), gist pinned by sha256 as source of record, volume 009 only. Options and measurements: triage notes of the same date (not in the repo).
+
+### 2026-12-09 — implemented (agent); KEEP set awaiting human confirmation
+
+**The `KEEP` set below is the agent's proposal. A human must confirm or edit it (in `scripts/house_oversight_sweep.py`, then re-run the sweep and `python3 -I scripts/check_counts.py --fix`) before this branch merges.** Status stays `ready-for-agent` until then.
+
+- `scripts/house_oversight_sweep.py` reads the load file on every run while `KEEP` is non-empty, so a plain `--offline` run never drops kept rows. It reads `.cache/oversight/HOUSE_OVERSIGHT_009.csv` (gitignored) and exits if the file is missing or its sha256 is not the pinned one. `--load-file PATH` reads it from PATH and prints every matched row (Bates, entity, column, KEEP/drop) for review. Output with and without the flag is identical.
+- Provenance (ADR-001), in the header of `house_oversight_documents.cue`: gist URL, its only history revision `b7ec2e83…` (created 2025-11-13), the raw URL (blob `34a3b70e…`, the ID this ticket cited), retrieval date 2026-12-09 and sha256 `001bf8d9…`. These are what the GitHub gist API returned; the revision and the blob ID are different objects.
+- Matching: exact name/alias matches via `_match.py` (the sweep's `match_text`, no fuzzy) on Author, Email From/To/CC/BCC, Email Subject/Title, Document Title and Original Filename. Custodian/Source is ignored. In the party columns, address parts are dropped before matching and "Last, First" is also tried as "First Last"; title columns are never flipped.
+- Each kept row is a `#Document`: `doc_id` = Bates Begin, `bates_range` = Begin-End, `doc_type` `email` for msg/eml else `unknown`, `date` from Date Sent (emails) or Date Created, omitted when blank. Descriptions are generated from role, entity name, extension and year only.
+- Evidence: `email` for an email party, `documentary` for the author. Title/filename-only matches go into `mentions` with no citation. No kept row has an entity as an email party, so all 6 new citations are `documentary`.
+- Tests: `scripts/test_oversight_load_file.py` (synthetic fixtures), run by `just docs-test`. Seams: (a) rows + entities → (Bates, entity, column) hits: Custodian ignored, flip in party columns only, no match on an address; (b) kept rows → documents and evidence: doc_type, ISO date or none, bates_range, strengths; (c) a missing or mismatched CSV exits.
+
+**Rows matched: 39** (2,897 rows read). 22 name only Epstein. The triage's "about 17" counted rows naming an entity other than Epstein, which is 17 here. Descriptions below are ours; no subject, title, filename or address from the CSV is reproduced.
+
+| Bates | Entity | Column(s) | Ext, year | What it is (our words) | Proposal | Reason |
+|---|---|---|---|---|---|---|
+| 010715 | peggy_siegal | Filename | pdf, 2014 | newsletter by her | **keep** | her own publication in Epstein's files; mentions only |
+| 012103 | virginia_giuffre | Filename (alias) | pdf, 2011 | court filing concerning her | **keep** | substantive legal record; mentions only |
+| 013435 | epstein | Subject, Title | pdf, 2011 | saved news web page | drop | Epstein only (custodian of every row; ADR-002); news |
+| 015028 | epstein | Subject, Title | pdf, 2017 | news article | drop | Epstein only; news headline |
+| 015650 | dershowitz | Subject, Title | pdf, 2016 | filing in civil litigation | **keep** | names him as a party to a motion; mentions only |
+| 019352 | epstein | Filename | pdf, none | one part of a multi-part set | drop | Epstein only |
+| 019849 | peggy_siegal | Filename | docx, 2017 | newsletter by her (draft) | **keep** | as 010715; mentions only |
+| 019864 | peggy_siegal | Filename | pdf, 2017 | same newsletter (final) | **keep** | as 010715; mentions only |
+| 019871 | epstein | Email To | msg, 2018 | email to Epstein | drop | Epstein only |
+| 023096 | epstein | Filename | doc, 2012 | draft about Epstein | drop | Epstein only |
+| 023120 | lawrence_krauss | Author | docx, 2018 | document he authored | **keep** | author → `documentary` |
+| 023121 | lawrence_krauss | Author | docx, 2018 | document he authored | **keep** | author → `documentary` |
+| 023123 | lawrence_krauss | Author | docx, 2018 | document he authored | **keep** | author → `documentary` |
+| 023627 | epstein | Email To | msg, 2016 | email to Epstein | drop | Epstein only |
+| 024271 | blockchain_capital | Subject, Title, Filename | pdf, none | company presentation | **keep** | the company's own deck in Epstein's files; mentions only |
+| 025797 | tom_pritzker | Author | doc, 2012 | document he authored | **keep** | author → `documentary` |
+| 026582 | epstein | Filename | xlsx, 2013 | spreadsheet | drop | Epstein only |
+| 026583 | epstein | Filename | jpg, none | image | drop | Epstein only |
+| 026631 | epstein | Email To | msg, 2016 | email to Epstein | drop | Epstein only |
+| 026632 | epstein | Email To | msg, 2016 | email to Epstein | drop | Epstein only |
+| 026755 | epstein | Email To | msg, 2017 | email to Epstein | drop | Epstein only |
+| 026794 | deutsche_bank | Subject, Title | pdf, 2015 | slide template | drop | template name, not about the bank |
+| 026854 | darren_indyke | Author | pdf, none | document he authored | **keep** | author → `documentary` |
+| 028801 | epstein | Subject, Filename | msg, 2019 | news digest email | drop | Epstein only; news headline (also refers to `acosta` and `trump` in short forms the matcher does not use) |
+| 029452 | peter_thiel | Filename | pdf, none | saved news article | drop | news headline |
+| 029622 | epstein | Email To | msg, 2019 | email to Epstein | drop | Epstein only |
+| 030333 | prince_andrew | Filename | pdf, 2015 | news clipping | drop | news headline |
+| 030426 | epstein | Subject, Title, Filename | pdf, none | document about Epstein | drop | Epstein only |
+| 030600 | maxwell, prince_andrew | Subject, Filename | msg, 2015 | email forwarding a news story | drop (**close call**) | the names come from a forwarded headline, not the parties; a human may keep it as mentions only |
+| 031338 | epstein | Subject, Filename | msg, 2015 | news alert email | drop | Epstein only; news |
+| 031412 | epstein | Email From | msg, 2011 | email from Epstein | drop | Epstein only |
+| 031422 | epstein | Subject, Filename | msg, 2015 | news alert email | drop | Epstein only; news |
+| 031533 | ken_starr | Author ("Last, First") | docx, 2016 | document he authored | **keep** | author → `documentary` |
+| 031747 | epstein | Email To | msg, 2015 | email to Epstein | drop | Epstein only |
+| 032735 | trump | Filename | docx, 2018 | piece about him by someone outside the graph | drop (**close call**) | filename-only, content unknown; a human may keep it as mentions only |
+| 033205 | epstein | Email To | msg, 2016 | email to Epstein | drop | Epstein only |
+| 033242 | epstein | Email To | msg, 2017 | email to Epstein | drop | Epstein only |
+| 033274 | epstein | Email From | msg, 2018 | email from Epstein | drop | Epstein only |
+| 033428 | epstein | Email To | msg, 2019 | email to Epstein | drop | Epstein only |
+
+(Bates shown without the `HOUSE_OVERSIGHT_` prefix.)
+
+**Proposed KEEP: 12 rows.** Registered documents 453 → 465. 6 new citations, all `documentary`, on 4 entities: `lawrence_krauss` (3), `tom_pritzker`, `darren_indyke`, `ken_starr`.
+
+**Entities gaining a document (mentions): 8.** `peggy_siegal`, `virginia_giuffre`, `dershowitz`, `blockchain_capital`, `lawrence_krauss`, `tom_pritzker`, `darren_indyke`, `ken_starr`. None was undocumented: all 135 entities were already documented, so the documented figure is unchanged at 135/135.
+
+Checks: dangling evidence 0 (every key resolves; `cue export`), `python3 -I scripts/check_counts.py --fix` run (documents 453 → 465 in README and site), `just check` passes.

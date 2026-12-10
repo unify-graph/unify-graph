@@ -38,16 +38,29 @@ pypdf is needed; run with the cache venv and -I:
   .cache/venv/bin/python3 -I scripts/house_oversight_sweep.py [--offline] [--dry-run]
 
 --offline skips sitemap discovery and downloads (uses the cached PDFs).
+
+Estate load file (ticket 27): the rows of HOUSE_OVERSIGHT_009.csv listed in
+KEEP become #Documents (doc_id = Bates Begin). Their Author, Email
+From/To/CC/BCC, Email Subject/Title, Document Title and Original Filename are
+matched (exact, via _match.py; "Last, First" flipped in the party columns;
+Custodian ignored). Email parties get an "email" citation, authors a
+"documentary" one; title-only matches go into `mentions` only. The CSV is
+read on every run (KEEP is non-empty) from .cache/oversight/ and must match
+the pinned sha256. --load-file PATH reads it from PATH instead and prints
+every matched row, kept or dropped, for the human KEEP review. Nothing from
+the CSV but Bates IDs, dates, extensions and entity keys is written.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
 import subprocess
 import sys
 import urllib.request
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
@@ -123,6 +136,41 @@ BATES = {
         "date": "2025-09-08",
         "mentions": ["epstein"],
     },
+}
+
+# Estate load file (ticket 27). Source of record: a third-party gist that
+# reproduces volume 009's load file, pinned by sha256 (decided 2026-12-09; the
+# official Drive copy was not compared). Values are what the GitHub gist API
+# returned on 2026-12-09: `revision` is the gist's only history version,
+# `raw_url` holds the file's blob ID.
+LOAD_FILE = {
+    "name": "HOUSE_OVERSIGHT_009.csv",
+    "gist": "https://gist.github.com/segyges/aff315da48c09c779f6a754a3b18c57b",
+    "revision": "b7ec2e8356ca2ca11a3f766a7ea74ad8ebe4801b",
+    "gist_created": "2025-11-13",
+    "raw_url": ("https://gist.githubusercontent.com/segyges/aff315da48c09c779f6a754a3b18c57b/raw/"
+                "34a3b70ea23e87740403dee95d0de778c9f5d982/HOUSE_OVERSIGHT_009.csv"),
+    "sha256": "001bf8d91b8e571f15f203a2005faedb8efddc7c3e23cbc0086ba6228b9d4f64",
+    "cache": ".cache/oversight/HOUSE_OVERSIGHT_009.csv",
+}
+
+# Load-file rows registered as documents: a human keeps each one (ticket 27).
+# Run with --load-file to print every matched row. Rows naming only Epstein
+# (the custodian of every row), template titles and news clippings are left out.
+# PROPOSED by the agent on 2026-12-09; the human confirms before merge.
+KEEP = {
+    "HOUSE_OVERSIGHT_010715": "a newsletter by Peggy Siegal (title names her; mentions only)",
+    "HOUSE_OVERSIGHT_012103": "a court filing concerning Virginia Giuffre (mentions only)",
+    "HOUSE_OVERSIGHT_015650": "a filing in civil litigation naming Alan Dershowitz (mentions only)",
+    "HOUSE_OVERSIGHT_019849": "a later newsletter by Peggy Siegal, draft copy (mentions only)",
+    "HOUSE_OVERSIGHT_019864": "the same newsletter by Peggy Siegal, final copy (mentions only)",
+    "HOUSE_OVERSIGHT_023120": "a document authored by Lawrence Krauss",
+    "HOUSE_OVERSIGHT_023121": "a document authored by Lawrence Krauss",
+    "HOUSE_OVERSIGHT_023123": "a document authored by Lawrence Krauss",
+    "HOUSE_OVERSIGHT_024271": "a company presentation by Blockchain Capital (mentions only)",
+    "HOUSE_OVERSIGHT_025797": "a document authored by Tom Pritzker",
+    "HOUSE_OVERSIGHT_026854": "a document authored by Darren Indyke",
+    "HOUSE_OVERSIGHT_031533": "a document authored by Ken Starr",
 }
 
 EFTA_RE = re.compile(r"EFTA\d{8}")
@@ -257,6 +305,126 @@ def match_text(text, entities, name_toks, fuzzy=True):
     return exact, fz
 
 
+# ── estate load file (ticket 27) ─────────────────────────────────
+
+# Metadata columns matched against entity names. Custodian/Source is left out:
+# it is Epstein on every row. Party columns hold "Last, First" or
+# "Name <address>" values; title columns are free text and are never flipped.
+PARTY_COLUMNS = ["Author", "Email From", "Email To", "Email CC", "Email BCC"]
+TITLE_COLUMNS = ["Email Subject/Title", "Document Title", "Original Filename"]
+LOAD_FILE_COLUMNS = PARTY_COLUMNS + TITLE_COLUMNS
+ADDRESS = re.compile(r"<[^>]*>|\S+@\S+")
+LAST_FIRST = re.compile(r"^([^,]+),\s*([^,]+)$")
+LOAD_FILE_SOURCE = "House Oversight Committee, Epstein estate records (2025-11-12)"
+
+
+@dataclass(frozen=True)
+class LoadHit:
+    bates: str
+    entity: str
+    column: str
+
+
+def party_names(value):
+    """A party column's names, address parts dropped, each "Last, First" also
+    given as "First Last"."""
+    out = []
+    for part in re.split(r"[;\n]", ADDRESS.sub(" ", value)):
+        p = part.strip()
+        if not p:
+            continue
+        out.append(p)
+        m = LAST_FIRST.match(p)
+        if m:
+            out.append(f"{m.group(2)} {m.group(1)}")
+    return out
+
+
+def match_load_rows(rows, entities):
+    """Exact name/alias hits in each row's metadata columns, as LoadHits."""
+    name_toks = entity_tokens(entities)
+    found = []
+    for r in rows:
+        for col in LOAD_FILE_COLUMNS:
+            value = (r.get(col) or "").strip()
+            if not value:
+                continue
+            text = "\n".join(party_names(value)) if col in PARTY_COLUMNS else value
+            exact, _ = match_text(text, entities, name_toks, fuzzy=False)
+            found += [LoadHit(r["Bates Begin"], e, col) for e in sorted(exact)]
+    return found
+
+
+def read_load_file(path, sha256):
+    """The load file's rows, parsed as CSV data only. Exits when the file is
+    missing or is not the pinned copy."""
+    path = Path(path)
+    if not path.exists():
+        sys.exit(f"load file {path} not found. Fetch {LOAD_FILE['raw_url']} into "
+                 f"{LOAD_FILE['cache']} (sha256 {sha256}).")
+    got = hashlib.sha256(path.read_bytes()).hexdigest()
+    if got != sha256:
+        sys.exit(f"load file {path}: sha256 {got} is not the pinned {sha256}")
+    with path.open(encoding="utf-8", errors="replace", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+EMAIL_EXTENSIONS = {"msg", "eml"}
+MDY = re.compile(r"^(\d{2})/(\d{2})/(\d{4})$")
+
+
+def iso_date(mdy):
+    m = MDY.match(mdy.strip())
+    return f"{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else None
+
+
+def load_file_documents(rows, hits, keep, entities):
+    """(docs, evidence) for the kept rows. Every matched entity is in
+    `mentions`; only email parties (strength "email") and authors
+    ("documentary") get a citation. Descriptions are built from roles, entity
+    names, extension and year: never from the row's own text."""
+    by_row = {}
+    for x in hits:
+        by_row.setdefault(x.bates, {}).setdefault(x.entity, set()).add(x.column)
+    docs, evidence = {}, {}
+    for r in rows:
+        bid = r["Bates Begin"]
+        if bid not in keep or bid not in by_row:
+            continue
+        ext = (r.get("Document Extension") or "").strip().lower()
+        is_email = ext in EMAIL_EXTENSIONS
+        d = iso_date(r.get("Date Sent") or "") if is_email else None
+        d = d or iso_date(r.get("Date Created") or "")
+        ents = by_row[bid]
+        name = lambda e: entities[e]["name"]  # noqa: E731
+        party = sorted(e for e, c in ents.items() if c & set(PARTY_COLUMNS[1:]))
+        author = sorted(e for e, c in ents.items() if "Author" in c)
+        titled = sorted(e for e, c in ents.items() if not c & set(PARTY_COLUMNS))
+        roles = []
+        if party:
+            roles.append("with " + ", ".join(map(name, party)) + " as a party")
+        if author:
+            roles.append("authored by " + ", ".join(map(name, author)))
+        if titled:
+            roles.append("whose title or filename names " + ", ".join(map(name, titled)))
+        kind = "email" if is_email else f"file ({ext or 'no extension'})"
+        year = f" ({d[:4]})" if d else ""
+        docs[bid] = {
+            "description": f"Epstein estate {kind} {'; '.join(roles)}{year}",
+            "doc_type": "email" if is_email else "unknown",
+            "source": LOAD_FILE_SOURCE,
+            "bates_range": f"{bid}-{r['Bates End']}",
+            "mentions": set(ents),
+        }
+        if d:
+            docs[bid]["date"] = d
+        for e in party:
+            evidence.setdefault(e, {})[bid] = "email"
+        for e in author:
+            evidence.setdefault(e, {}).setdefault(bid, "documentary")
+    return docs, evidence
+
+
 def footnote_context(lines, i):
     """The footnote holding line i: back to its start, forward to the next."""
     lo = i
@@ -297,6 +465,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="no discovery, no downloads")
     ap.add_argument("--dry-run", action="store_true", help="print, do not write CUE")
+    ap.add_argument("--load-file", metavar="PATH", type=Path,
+                    help=f"estate load file to read (default {LOAD_FILE['cache']}); "
+                         "also prints every matched row for the KEEP review")
     args = ap.parse_args()
 
     if not args.offline:
@@ -310,7 +481,7 @@ def main():
     # here; IDs this file owns from a previous run are ours to rewrite.
     registry = load_registry()
     registered_elsewhere = owned_elsewhere(DOCS_OUT.name, registry)
-    ours = {doc_id(s, d) for s, _w, _k, d, _e, _u in ITEMS} | set(BATES)
+    ours = {doc_id(s, d) for s, _w, _k, d, _e, _u in ITEMS} | set(BATES) | set(KEEP)
     prev_owned = owned_by(DOCS_OUT.name, registry)
 
     docs = {}       # doc_id -> dict
@@ -352,6 +523,26 @@ def main():
             "doc_type": "unknown", "mentions": set(b["mentions"])}
         for e in b["mentions"]:
             evidence.setdefault(e, {})[bid] = "documentary"
+
+    # Estate load-file rows a human kept (ticket 27). Read whenever KEEP is
+    # non-empty, so a run without --load-file never drops them.
+    load_hits = []
+    if KEEP or args.load_file:
+        lpath = args.load_file or REPO / LOAD_FILE["cache"]
+        load_rows = read_load_file(lpath, LOAD_FILE["sha256"])
+        load_hits = match_load_rows(load_rows, entities)
+        ldocs, lev = load_file_documents(load_rows, load_hits, KEEP, entities)
+        lost = sorted(set(KEEP) - set(ldocs))
+        if lost:
+            sys.exit(f"KEEP rows no longer match an entity: {lost}")
+        docs.update(ldocs)
+        for e, cites in lev.items():
+            evidence.setdefault(e, {}).update(cites)
+        got = date.fromtimestamp(Path(lpath).stat().st_mtime).isoformat()
+        provenance.append(f"{LOAD_FILE['name']}  gist {LOAD_FILE['gist']} revision {LOAD_FILE['revision']} "
+                          f"(created {LOAD_FILE['gist_created']})")
+        provenance.append(f"  raw {LOAD_FILE['raw_url']}")
+        provenance.append(f"  retrieved {got}  sha256 {LOAD_FILE['sha256']}")
 
     # EFTA IDs cited in the report
     lines = report_text.splitlines()
@@ -408,6 +599,11 @@ def main():
     for row in fuzzy_report:
         print("  ", row)
     print("strength conflicts skipped:", skipped)
+    if args.load_file:
+        rows_hit = sorted({x.bates for x in load_hits})
+        print(f"load file: {len(rows_hit)} rows match an entity; {len(KEEP)} kept")
+        for x in sorted(load_hits, key=lambda x: (x.bates, x.entity, x.column)):
+            print(f"  {x.bates}  {x.entity:<20} {x.column:<20} {'KEEP' if x.bates in KEEP else 'drop'}")
     for line in provenance:
         print("  ", line)
 
@@ -422,7 +618,10 @@ def main():
         "// .cache/oversight/ (retrieval date = cached file mtime). Text is extracted there only.",
         *[f"//   {line}" for line in provenance],
         f"// Items: {len(ITEMS)} transcripts/report, {len(BATES)} Bates item, "
-        f"{n_new_efta} EFTA stubs (+{len(efta_ctx) - n_new_efta} registered elsewhere: mentions only).",
+        f"{n_new_efta} EFTA stubs (+{len(efta_ctx) - n_new_efta} registered elsewhere: mentions only), "
+        f"{len(KEEP)} estate load-file rows (KEEP).",
+        "// Load-file rows: metadata (author, email parties, titles) names an entity; a human kept",
+        "// each one. Only Bates IDs, dates, extensions and entity keys come from the load file.",
         "// mentions: exact name/alias matches (scripts/_match.py) plus each transcript's witness.",
         "package creeps",
         "",
@@ -452,7 +651,8 @@ def main():
         "// SRC-005 evidence citations (ADR-005/008): testimonial for transcripts,",
         "// documentary for the majority report, the non-appearance record, and the",
         "// EFTA/Bates documents the report cites (attached to entities named in that",
-        "// citation). Every key resolves to a registered #Document.",
+        "// citation). Estate load-file rows: \"email\" for an email party, \"documentary\"",
+        "// for the author. Every key resolves to a registered #Document.",
         "package creeps",
         "",
         "entities: {",
