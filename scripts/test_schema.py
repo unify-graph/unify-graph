@@ -234,6 +234,21 @@ class KbPrivacy(unittest.TestCase):
         self.assertNotEqual(out.returncode, 0)
         self.assertIn("candidates.zz_probe._basisPresent", out.stderr)
 
+    def test_plain_human_nomination_without_basis_passes(self):
+        # ADR-008 human nominations are exempt (ticket 39 kept the sweep-only rule).
+        out = self.vet('candidates: zz_probe: {name: "Zz Probe", '
+                       + self.REC.replace('"sweep"', '"human"') + "}")
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_allowlist_protected_record_fails(self):
+        h = self.FAKE_HASH
+        rec = (f'candidates: "{h}": {{key_hash: "{h}", status: "excluded", reason: "minor", '
+               'excluded_class: "minor", nominated_by: "sweep", extractions: {}, last_seen: "2026-12-09"}\n')
+        self.assertEqual(self.vet(rec).returncode, 0)
+        out = self.vet(rec + f'privacyAllowlist: "{h}": reason: "x"')
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_unprotected", out.stderr)
+
     def test_hashed_record_with_name_fails(self):
         h = self.FAKE_HASH
         out = self.vet(f'candidates: "{h}": {{key_hash: "{h}", name: "Zz Probe", ' + self.REC + "}")

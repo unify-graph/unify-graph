@@ -139,6 +139,19 @@ class PrivacyScan(unittest.TestCase):
         s.write("c2.md", f"{WITHHELD}\n")
         self.assert_fails(s.scan("tree", "--show-hashes"), f"c2.md:1: withheld name [{kh(WITHHELD)}]")
 
+    def test_name_split_by_other_whitespace_fails(self):
+        s = self.sandbox()
+        first, last = WITHHELD.split()
+        s.write("q.md", f"one\n{first}  {last}\nand {first}\n{last}\n")
+        self.assert_fails(s.scan("tree"), "q.md:2", "q.md:3")
+
+    def test_same_blob_under_two_paths_reports_both(self):
+        s = self.sandbox()
+        s.write("r1.md", f"{WITHHELD}\n")
+        s.write("r2.md", f"{WITHHELD}\n")
+        s.commit("two copies")
+        self.assert_fails(s.scan("rev", "HEAD"), "r1.md", "r2.md")
+
     def test_partial_word_and_other_case_pass(self):
         s = self.sandbox()
         s.write("d.md", f"{WITHHELD}son and {WITHHELD.upper()}\n")
@@ -174,9 +187,9 @@ class PrivacyScan(unittest.TestCase):
 
     def test_key_and_secret_assignments_fail(self):
         s = self.sandbox()
-        s.write("i.env", "X_API_" + "KEY=zz9\nY_" + "SECRET='qq8'\n")
+        s.write("i.env", "X_API_" + "KEY=zz9\nY_" + "SECRET='qq8'\nZ_" + "TOKEN=abc...def\n")
         out = s.scan("tree")
-        self.assert_fails(out, "i.env:1", "i.env:2")
+        self.assert_fails(out, "i.env:1", "i.env:2", "i.env:3")
 
     def test_assignment_placeholders_pass(self):
         s = self.sandbox()
