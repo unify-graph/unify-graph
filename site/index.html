@@ -203,7 +203,7 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
         <label class="undoc-toggle" title="Undocumented: no evidence citation resolves to a registered document (ADR-007)">
           <input type="checkbox" id="undoc-toggle" checked> <span id="undoc-toggle-text">Show undocumented</span>
         </label>
-        <span class="undoc-caveat">Counts and analysis use the full graph; the switch only hides entities.</span>
+        <span class="undoc-caveat" id="undoc-caveat"></span>
       </div>
       <div class="search-box">
         <input type="text" id="search" placeholder="Search entities..." aria-label="Search entities">
@@ -340,18 +340,19 @@ function undocLegendItem() {
 function undocNote() {
   return `<span class="undoc-note"><span class="undoc-swatch"></span>dashed/faded = ${undocLabel()}: no registered document yet</span>`;
 }
-// Ticket 31: the switch filters what is drawn, never the analysis.
+// ADR-007: the switch filters what is drawn, never the analysis.
 const UNDOC_CAVEAT = 'Counts and analysis use the full graph; the switch only hides entities.';
 function undocCaveat() { return `<span class="undoc-caveat-text">${UNDOC_CAVEAT}</span>`; }
 // With nothing undocumented the switch has no effect: disable it, keep its
 // state (and the #undocumented=hide hash) so it works again once there is one.
 function renderUndocToggle() {
-  const count = reportData.undocumented_entities?.count ?? undocCount();
+  const count = undocCount();
   const box = document.getElementById('undoc-toggle');
   box.checked = showUndocumented;
   box.disabled = count === 0;
   box.parentElement.classList.toggle('disabled', count === 0);
   document.getElementById('undoc-toggle-text').textContent = `Show undocumented (${count})`;
+  document.getElementById('undoc-caveat').textContent = UNDOC_CAVEAT;
 }
 // Keep the entity panel in step with the switch: a newly hidden selection
 // closes the panel; a visible one is re-rendered (its lists drop hidden entities).
@@ -375,7 +376,7 @@ function applyUndocGraph() {
 }
 function setShowUndocumented(v) {
   showUndocumented = v;
-  document.getElementById('undoc-toggle').checked = v;
+  renderUndocToggle();
   writeHashState();
   applyUndocGraph();
   refreshInspector();
@@ -797,11 +798,11 @@ function selectNode(d) {
           const cd = entity.connection_details?.[c];
           const confBadge = cd ? `<span class="badge" style="font-size:9px;margin-left:3px;color:${cd.confidence==='high'?'#4caf50':cd.confidence==='medium'?'#f0ad4e':'#f85149'}">${cd.confidence}</span>` : '';
           const relBadge = cd?.rel_type ? `<span class="badge" style="font-size:9px;margin-left:2px;color:#888">${cd.rel_type}</span>` : '';
-          return `<li class="${bidir ? 'bidir' : 'unidir-out'}" onclick="selectNode(graphData._nodeMap['${c}'])">${entitiesData[c]?.name || c} <span class="badge badge-cluster cluster-${target?.cluster}">${target?.cluster}</span>${confBadge}${relBadge}${cd?.notes ? `<div style="font-size:10px;color:#666;margin-top:1px">${esc(cd.notes)}</div>` : ''}</li>`;
+          return `<li class="${bidir ? 'bidir' : 'unidir-out'}" onclick="selectNode(graphData._nodeMap['${esc(c)}'])">${esc(entitiesData[c]?.name || c)} <span class="badge badge-cluster cluster-${target?.cluster}">${target?.cluster}</span>${confBadge}${relBadge}${cd?.notes ? `<div style="font-size:10px;color:#666;margin-top:1px">${esc(cd.notes)}</div>` : ''}</li>`;
         }).join('')}
         ${inbound.filter(listed).map(c => {
           const src = graphData._nodeMap[c];
-          return `<li class="unidir-in" onclick="selectNode(graphData._nodeMap['${c}'])">${entitiesData[c]?.name || c} <span class="badge badge-cluster cluster-${src?.cluster}">${src?.cluster}</span></li>`;
+          return `<li class="unidir-in" onclick="selectNode(graphData._nodeMap['${esc(c)}'])">${esc(entitiesData[c]?.name || c)} <span class="badge badge-cluster cluster-${src?.cluster}">${src?.cluster}</span></li>`;
         }).join('')}
       </ul>
 
@@ -1492,12 +1493,12 @@ function _renderChord(container) {
 function renderStructural() {
   const dashboard = document.getElementById('dashboard');
   const st = analysisData.structural;
-  const nodes = graphData.nodes.filter(n => shown(n.id));
+  const shownNodes = graphData.nodes.filter(n => shown(n.id));
 
   // Pre-sort data for each section
-  const byCC = [...nodes].filter(n => (n.connection_count + n.inbound_count) >= 2)
+  const byCC = [...shownNodes].filter(n => (n.connection_count + n.inbound_count) >= 2)
     .sort((a, b) => a.clustering_coeff - b.clustering_coeff);
-  const byPA = [...nodes].filter(n => (n.connection_count + n.inbound_count) >= 2)
+  const byPA = [...shownNodes].filter(n => (n.connection_count + n.inbound_count) >= 2)
     .sort((a, b) => b.power_asymmetry - a.power_asymmetry);
   const allOrphans = [...st.cascading_orphans].sort((a, b) => b.orphan_count - a.orphan_count);
   const orphans = allOrphans.filter(o => shown(o.entity));
@@ -1655,7 +1656,7 @@ function renderStructural() {
         <table><thead><tr>
           <th>Entity</th><th>Declared Cluster</th><th>Affinity</th><th>In-Cluster / Total</th><th>Bridges To</th>
         </tr></thead><tbody>
-          ${[...nodes].filter(n => n.connection_count >= 2).sort((a, b) => a.cluster_affinity - b.cluster_affinity).map(n => `
+          ${[...shownNodes].filter(n => n.connection_count >= 2).sort((a, b) => a.cluster_affinity - b.cluster_affinity).map(n => `
             <tr class="clickable ${undocRow(n.id)}" onclick="switchToGraphAndSelect('${esc(n.id)}')">
               <td><strong>${esc(n.name)}</strong></td>
               <td><span class="badge badge-cluster cluster-${esc(n.cluster)}">${esc(n.cluster)}</span></td>
