@@ -52,6 +52,6 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 43 | [CI status from the CLI](issues/43-ci-status.md) | task | done | — |
 | 44 | [Generated ticket table](issues/44-generated-ticket-table.md) | task | done | — |
 | 45 | [NetworkX figures in check](issues/45-networkx-figures-in-check.md) | task | claimed | — |
-| 46 | [Retro housekeeping](issues/46-retro-housekeeping.md) | task | ready-for-agent | — |
+| 46 | [Retro housekeeping](issues/46-retro-housekeeping.md) | task | claimed | — |
 | 47 | [Check dates as #Date; close #ConnectionDetail](issues/47-dates-and-connection-detail.md) | task | done | 37 |
 <!-- ticket-table:end -->
