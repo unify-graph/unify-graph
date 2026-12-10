@@ -51,7 +51,9 @@ Also add a check (in `just check` or the hook installer) that warns when any loc
   Other remotes are not checked.
 - `publish-github` keeps its filter-repo flags and its printed push command. It now sets `core.hooksPath` in the cleaned copy, so the manual push also goes through the hook.
 - `scripts/check_upstreams.sh` warns when a branch's upstream is on `origin`. It runs from `just install-hooks` and `just check`, and in CI.
-- `scripts/test_pre_push.py` (`just hooks-test`, part of `just check` and CI) runs 19 tests. They use throwaway repos and fake rules only. CI installs git-filter-repo, so the real-rewrite test does not skip there.
+- `scripts/test_pre_push.py` (`just hooks-test`, part of `just check` and CI) runs 20 tests. They use throwaway repos and fake rules only. CI installs git-filter-repo, so the real-rewrite test does not skip there.
 - Not done:
   - Author and committer names are not checked against the mailmap, only emails. Name leaks are caught only by replace rules.
   - GitHub remotes are still detected by `github` appearing in the URL.
+  - Rules are matched against a `git log -p` dump. An anchored rule (`^...`) cannot match blob content, because those lines carry a `+` or `-` prefix. The old check had the same gap.
+  - The real rules have not been run against the new matcher (Python `re` instead of `grep -E`). Run `just publish-github` once before merging to confirm the real history still passes. It only builds the copy and prints the push command.
