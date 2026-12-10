@@ -55,6 +55,14 @@ check-headers-test:
 check-mirror:
     {{mx}} python3 -I scripts/doj_rescan_mirror.py --check
 
+# site/data holds no propublica_enriched.json (SRC-024, internal only) and wikidata_enriched.json
+# no email/family keys or email-shaped strings (privacy, maintainer decision 2026-12-10)
+check-site-data:
+    {{mx}} python3 -I scripts/check_site_data.py
+
+check-site-data-test:
+    cd scripts && {{mx}} python3 -m unittest test_check_site_data
+
 # Each .kb source's script and overlays exist and the overlay headers name that script (ticket 49)
 check-sources:
     {{mx}} python3 -I scripts/check_sources.py
@@ -169,8 +177,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check check-sources check-sources-test check-mirror
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
+check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check check-sources check-sources-test check-mirror check-site-data check-site-data-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged

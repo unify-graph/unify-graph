@@ -5,6 +5,13 @@ Queries the ProPublica Nonprofit Explorer API to retrieve 990 filing
 data (EIN, revenue, assets, filings history) for foundations in the
 entity graph.
 
+Internal use only (SRC-024, maintainer decision 2026-12-10). The output,
+scripts/propublica_enriched.json, is gitignored and never copied to site/data:
+ProPublica's Data Terms of Use forbid redistributing the data in whole or in
+part on a stand-alone basis, and a committed file in a public repo would be
+that. The site links to each foundation's Nonprofit Explorer page by EIN
+instead. Rerun this script to regenerate the file locally.
+
 Usage:
   Local:  .venv/bin/python3 scripts/propublica_enrich.py
           python3 scripts/propublica_enrich.py

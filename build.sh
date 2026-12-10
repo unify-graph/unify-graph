@@ -38,8 +38,12 @@ else
   echo "Run: just setup (shared venv, ticket 59)"
 fi
 
-# Copy pre-computed enrichment data (not regenerated on every build)
-for f in scripts/wikidata_enriched.json scripts/propublica_enriched.json; do
+# Copy pre-computed enrichment data (not regenerated on every build).
+# scripts/propublica_enriched.json is internal only and never published:
+# ProPublica's Data Terms forbid stand-alone redistribution (SRC-024).
+# Remove any copy an older build left in site/data.
+rm -f site/data/propublica_enriched.json
+for f in scripts/wikidata_enriched.json; do
   if [ -f "$f" ]; then
     cp "$f" "site/data/$(basename "$f")"
     echo "Copied $f → site/data/"
