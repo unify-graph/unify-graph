@@ -26,6 +26,9 @@ git rev-parse -q --verify "$rev^{commit}" >/dev/null || { say "not a commit: $re
 fail=0
 n=$(git log --format=%h "$rev" -- 'docs/*outreach*' | wc -l)
 [ "$n" -eq 0 ] || { say "$n commits touch outreach drafts or notes"; fail=1; }
+# ProPublica data (SRC-024): internal only; its terms forbid redistribution (tickets 67, 80).
+n=$(git log --format=%h "$rev" -- scripts/propublica_enriched.json site/data/propublica_enriched.json | wc -l)
+[ "$n" -eq 0 ] || { say "$n commits touch ProPublica data (propublica_enriched.json)"; fail=1; }
 
 # Identities: every author/committer email must be a canonical (left-hand) mailmap email.
 # Comments (#...) are dropped first, so an email in a comment is not allowed.

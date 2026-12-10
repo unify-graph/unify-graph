@@ -86,4 +86,6 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 77 | [FEC campaign contributions as a source](issues/77-fec-contributions.md) | task | ready-for-agent | — |
 | 78 | [Publish an IRS Form 990 summary file](issues/78-irs-990.md) | task | ready-for-agent | 67 |
 | 79 | [_match.normalize glues words joined by an em/en dash](issues/79-match-normalize-unicode-dashes.md) | task | done | — |
+| 80 | [Publish rewrite strips ProPublica data from history](issues/80-publish-strips-propublica-history.md) | task | done | — |
+| 81 | [IRS 990 gaps: pre-2018 returns, missing batches, COUQ](issues/81-irs-990-gaps.md) | task | ready-for-human | — |
 <!-- ticket-table:end -->

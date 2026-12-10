@@ -264,6 +264,7 @@ publish-github ref="refs/remotes/forgejo/main":
     git fetch -q "$src" "+{{ref}}:refs/heads/main"
     git checkout -q main
     git filter-repo --force --quiet --invert-paths --path-glob 'docs/*outreach*' \
+        --path scripts/propublica_enriched.json --path site/data/propublica_enriched.json \
         --mailmap "$rules/mailmap" \
         --replace-text "$rules/replace-text.txt" \
         --replace-message "$rules/replace-message.txt"

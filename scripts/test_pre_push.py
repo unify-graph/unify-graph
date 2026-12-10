@@ -143,6 +143,13 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.git("commit", "-q", "--no-verify", "-m", "Drop draft")
         self.assertRefused(self.sb.push("main"), "2 commits touch outreach drafts")
 
+    def test_refuses_history_with_propublica_data(self):
+        self.sb.commit()
+        self.sb.commit(path="scripts/propublica_enriched.json", text="{}\n")
+        self.sb.git("rm", "-q", "scripts/propublica_enriched.json")
+        self.sb.git("commit", "-q", "--no-verify", "-m", "Drop it")
+        self.assertRefused(self.sb.push("main"), "2 commits touch ProPublica data")
+
     def test_refuses_draft_history_already_on_github(self):
         self.sb.commit(path="docs/outreach-notes.md", text="private\n")
         # Unscrubbed history reached GitHub once, behind the hook's back.
@@ -249,6 +256,7 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.commit(message=f"Start\n\nSession: {SECRET_MSG}")
         self.sb.commit(path="a private file", text="dear x\n")
         self.sb.commit(path="notes.txt", text=f"see {SECRET_TEXT}\n")
+        self.sb.commit(path="scripts/propublica_enriched.json", text="{}\n")
         self.sb.mark_forgejo("main")
         self.assertRefused(self.sb.push("main"), "refs/remotes/forgejo/*")
         # The rewrite `just publish-github` makes (same filter-repo flags), in a fresh clone.
@@ -258,6 +266,8 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.git("checkout", "-q", "main", cwd=out)
         r = self.sb.rules
         self.sb.git("filter-repo", "--force", "--quiet", "--invert-paths", "--path-glob", "docs/*outreach*",
+                    "--path", "scripts/propublica_enriched.json",
+                    "--path", "site/data/propublica_enriched.json",
                     "--mailmap", str(r / "mailmap"), "--replace-text", str(r / "replace-text.txt"),
                     "--replace-message", str(r / "replace-message.txt"), cwd=out)
         self.sb.git("config", "core.hooksPath", str(HOOKS), cwd=out)
