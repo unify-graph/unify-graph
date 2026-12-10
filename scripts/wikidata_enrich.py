@@ -2,7 +2,8 @@
 """Wikidata SPARQL enrichment for all entities with QIDs.
 
 Queries Wikidata for structured properties (employers, education,
-memberships, family, residences, external IDs) for each reconciled entity.
+memberships, residences, external IDs) for each reconciled entity.
+Family members are never fetched or written (see PERSON_PROPS).
 
 Uses the Wikidata Query Service SPARQL endpoint. Rate limited to ~1 req/sec.
 
@@ -28,12 +29,9 @@ PERSON_PROPS = {
     "P108": "employer",
     "P39":  "position_held",
     "P463": "member_of",
-    "P451": "partner",
-    "P26":  "spouse",
-    "P22":  "father",
-    "P25":  "mother",
-    "P40":  "child",
-    "P3373": "sibling",
+    # Family members (P451 partner, P26 spouse, P22 father, P25 mother,
+    # P40 child, P3373 sibling) are not published: privacy, maintainer
+    # decision 2026-12-10. Do not add them back.
     "P551": "residence",
     "P27":  "citizenship",
     "P106": "occupation",
