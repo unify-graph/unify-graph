@@ -1,8 +1,7 @@
 # 37 — Close #Document, #Flow and #Event
 
 Type: task
-Status: claimed
-Claimed-by: unify-graph-claude (2026-12-10; was ready-for-agent)
+Status: done
 Blocked by: 35
 
 Spec: [spec.md](../spec.md)
@@ -21,3 +20,12 @@ Ticket 35 closed `#Entity` and applied `#Network` to the real data (hidden `_net
 - The new negatives fail `cue vet`; the real data passes
 - Export diff before/after is empty
 - `just check` passes
+
+## Comments
+
+### 2026-12-10 — done
+
+- `#Document`, `#Flow` and `#Event` no longer end in `...` (vocab.cue). The check turned up only four undeclared document fields, now declared: `court` (string, 33 grand-jury documents), `year` (int, 33), `url` (string, 22: House Oversight and Senate Finance) and `notes` (string, 28: the hand-written `documents.cue` questions). Flows and events used only declared fields, so there were no data fixes to make.
+- Negatives in `scripts/test_schema.py` (fixtures are hand-written entries, not generator output): unknown field, misspelt field and wrong `doc_id`/`id` for each type, plus a misspelt `mirror` field. The real-data control passes.
+- Export of `./...` is identical before and after (key-sorted JSON compare). `just check` passes.
+- Left open: `#Document.date` and `#Flow.date` are plain strings, not `#Date`. `#ConnectionDetail` still ends in `...`. Neither was in scope.
