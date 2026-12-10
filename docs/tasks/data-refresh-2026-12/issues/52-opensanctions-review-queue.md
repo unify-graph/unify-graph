@@ -1,7 +1,8 @@
 # 52 — Review the OpenSanctions queue (10 candidates)
 
 Type: task
-Status: ready-for-human
+Status: claimed
+Claimed-by: mth-peaceful-walrus (2026-12-10; was ready-for-human)
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
