@@ -30,14 +30,13 @@ privacyAllowlist: {
 	"sha256:df5ec3c742627def41fcfe40c65bc0a42f065294693fdf5c07432afd432216d9": {reason: "court party in a public record (ADR-011), approved 2026-12-09"}
 	"sha256:f3b9235e467d469d1594c64a6e2c6033def3a2455b57d0765ce58b96e9e7d88d": {reason: "court party in a public record (ADR-011), approved 2026-12-09"}
 	// 23 public figures or role holders named in Wikidata or hand-curated records (2026-12-10).
+	// Two of them were promoted in ticket 51 (now plain records), so 21 remain.
 	"sha256:0082b9500d651cce6422afe7417fdbb60c4e440880aa5cacd9c1231c2c4ab58b": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:065b45d1ed05d6500a1ce37be3a879fc3664fd371222c8308973b756c0000854": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:0abec443a0ae980b454e920dcef24fe7f1a429373cbe64feb61c7d6cc0ed35ce": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:0b4b436d9a7281f128c7dc1fbf5dc397da29f45547888db4004c5d069b867df2": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:1c79aa076dd2df3993dd8dddec7a31f7b2c4ef73a5a4105006b54075791d8617": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
-	"sha256:1d5c99445cdc526b0ed19375f21bc326fc79770de8a36c8580cf0133753cb155": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:21ed9a2abdd103f2caa992c0a7fd497b1e9699fb279c0cce32a8f79f514ccf8d": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
-	"sha256:3a30436c697ad00f8f47dbe0234b347f6554cf8e70fedd25da463bcb0fe1aaef": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:43312dc1bd557f201a320fcc8b56dbace023372867de3275ad03b0dfa07ea36a": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:449d0c9dde9c64b7f2fc66212cd14efbf5f6659bf08fe14d8a74687b45573bbf": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
 	"sha256:517708861b83d245bf3efe15e84a033526cac5b809046d6ac2f87aad837d5434": {reason: "public figure or public role; named in Wikidata or in the hand-curated record; approved 2026-12-10"}
