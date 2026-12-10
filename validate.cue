@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Validation patterns — adapted from quicue.ca patterns/validation.cue
 // and patterns/graph.cue.
 //

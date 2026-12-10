@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Vocabulary for Epstein network analysis.
 //
 // Adapts quicue.ca's #Resource / #Action / #TypeRegistry patterns

@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Grand jury transcripts in the DOJ EFTA release (ADR-008, SRC-006).
 // Hand-curated; ticket 20 (docs/tasks/data-refresh-2026-12/issues/20-grand-jury-transcript-list.md).
 // Ticket 32 adds the DOJ Data Set 6 grand jury exhibits (presentations,
