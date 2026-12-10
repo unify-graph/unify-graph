@@ -101,6 +101,8 @@ SRC_DOJ_OCR = "doc:doj_ocr"         # extraction, EFTA IDs only (ADR-013, SRC-02
 PROTECTED = ("victim_not_self_identified", "minor")
 # Entity a pending candidate may duplicate (fuzzy name match), for review (ticket 57).
 DUP = "possible_duplicate_of"
+# Entities a reviewer decided the candidate is not (keep apart); never flagged again.
+APART = "kept_apart_from"
 DUGGAN_TOP = 100
 
 # Held document text -> (extraction source key, registered document ID).
@@ -634,7 +636,7 @@ def plain_record(g, today, basis):
          "public_basis": basis, "extractions": dict(g["extractions"]), "last_seen": today}
     if g["leads"]:
         r["leads"] = dict(g["leads"])
-    for f in ("doc_count", "flight_count", DUP):
+    for f in ("doc_count", "flight_count", DUP, APART):
         if f in g:
             r[f] = g[f]
     return r
@@ -647,6 +649,8 @@ def hashed_record(g, salt, today):
            "last_seen": today}
     if DUP in g:    # an entity id narrows the name: hashed like an extraction value
         rec[DUP] = sha(salt, DUP, g[DUP])
+    if APART in g:
+        rec[APART] = [sha(salt, APART, e) for e in g[APART]]
     return h, rec
 
 
@@ -654,7 +658,7 @@ def local_entry(g):
     e = {"name": g["name"], "key": g["key"], "extractions": dict(g["extractions"])}
     if g["leads"]:
         e["leads"] = dict(g["leads"])
-    for f in ("doc_count", "flight_count", DUP):
+    for f in ("doc_count", "flight_count", DUP, APART):
         if f in g:
             e[f] = g[f]
     return e
@@ -669,6 +673,13 @@ def merge(existing, groups, entities_matcher, local, today, stats):
     new_hashed = {}
     out = dict(existing)
 
+    def kept_apart(key):
+        """Keep-apart decisions on this key's record: plain ids, sorted."""
+        cur = out.get(key)
+        ids = (cur.get(APART) if cur is not None and "key_hash" not in cur
+               else (old_hashed.get(sha(salt, key)) or {}).get(APART))
+        return sorted(ids or [])
+
     def drop_plain_sweep(key):
         cur = out.get(key)
         if cur and cur["status"] == "pending" and cur["nominated_by"] == "sweep":
@@ -676,6 +687,10 @@ def merge(existing, groups, entities_matcher, local, today, stats):
             stats.inc("plain_pending_now_hashed")
 
     for key, g in sorted(groups.items()):
+        apart = kept_apart(key)
+        if apart:   # a reviewer's keep-apart decision survives the rewrite
+            g = {f: v for f, v in g.items() if not (f == DUP and v in apart)}
+            g[APART] = apart
         if g["protected"]:
             h, rec = protected_record(g, salt, today)
             local["protected"][h] = {"name": g["name"], "key": key}
@@ -737,6 +752,12 @@ def merge(existing, groups, entities_matcher, local, today, stats):
                 _, out[h] = hashed_record(g, salt, today)
                 stats.inc("hashed_seen" if hcur is not None else "hashed_new")
             new_hashed[h] = local_entry(g)
+            if out[h]["status"] != "pending":
+                # A decided record keeps its committed extraction hashes, so its
+                # local plain values stay too (doc:* is searched for pending
+                # candidates only and comes back empty here).
+                old = (old_hashed.get(h) or {}).get("extractions") or {}
+                new_hashed[h]["extractions"] = {**old, **new_hashed[h]["extractions"]}
             drop_plain_sweep(key)
             continue
 
@@ -786,6 +807,8 @@ def merge(existing, groups, entities_matcher, local, today, stats):
         if name is None or key in groups:
             continue
         verdict, eid = entity_dedup(entities_matcher, variants([name]))
+        if eid in kept_apart(key):
+            eid = None
         if verdict == "drop":
             del out[k]
             new_hashed.pop(k, None)
@@ -819,7 +842,7 @@ def flag_record(out, new_hashed, k, eid, salt):
 
 FIELD_ORDER = ("name", "status", "reason", "excluded_class", "nominated_by", "public_basis",
                "extractions", "leads", "key_hash", "doc_count", "flight_count",
-               "proposed_connection", "promoted_as", DUP, "last_seen")
+               "proposed_connection", "promoted_as", DUP, APART, "last_seen")
 
 
 def cue_val(v):

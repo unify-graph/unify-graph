@@ -146,6 +146,77 @@ class Rerun(unittest.TestCase):
         self.assertEqual(local2, local1)
 
 
+def keep_apart(out, local, h, eid):
+    """A reviewer's keep-apart decision on hashed record h, as written by hand:
+    flag removed, kept_apart_from set (hash committed, plain id locally)."""
+    out, local = copy.deepcopy(out), copy.deepcopy(local)
+    out[h].pop(cs.DUP, None)
+    local["hashed"][h].pop(cs.DUP, None)
+    out[h][cs.APART] = [cs.sha(SALT, cs.APART, eid)]
+    local["hashed"][h][cs.APART] = [eid]
+    return out, local
+
+
+class KeptApart(unittest.TestCase):
+    """A reviewer decided the candidate is not the entity it fuzzy-matches."""
+    H = cs.sha(SALT, "zelda_quixwall")
+
+    def decided(self):
+        out0, local0, _ = run([rec("Zelda Quixwall", "zelda-quixwall")])
+        return keep_apart(out0, local0, self.H, "zelda_quixwell")
+
+    def test_rerun_seen_keeps_it_unflagged(self):
+        out1, local1 = self.decided()
+        out, local, stats = run([rec("Zelda Quixwall", "zelda-quixwall")], existing=out1, local=local1)
+        self.assertNotIn(cs.DUP, out[self.H])
+        self.assertNotIn(cs.DUP, local["hashed"][self.H])
+        self.assertEqual(out[self.H][cs.APART], [cs.sha(SALT, cs.APART, "zelda_quixwell")])
+        self.assertEqual(local["hashed"][self.H][cs.APART], ["zelda_quixwell"])
+        self.assertEqual(out[self.H]["status"], "pending")
+        self.assertEqual((out, local), (out1, local1))
+
+    def test_rerun_unseen_keeps_it_unflagged(self):
+        out1, local1 = self.decided()
+        out, local, _ = run([], existing=out1, local=local1)
+        self.assertEqual((out, local), (out1, local1))
+
+    def test_a_different_similar_entity_still_flags(self):
+        out1, local1 = self.decided()
+        ents = {**ENTITIES, "zelda_quixwill": {"name": "Zelda Quixwill"}}
+        del ents["zelda_quixwell"]
+        out, local, _ = run([rec("Zelda Quixwall", "zelda-quixwall")], existing=out1, local=local1,
+                            entities=ents)
+        self.assertEqual(local["hashed"][self.H][cs.DUP], "zelda_quixwill")
+        self.assertEqual(local["hashed"][self.H][cs.APART], ["zelda_quixwell"])
+
+    def test_plain_record_keeps_plain_ids(self):
+        r = dict(rec("Zelda Quixwall", "zelda-quixwall"), category="celebrity")
+        out0, local0, _ = run([r])
+        out0["zelda_quixwall"].pop(cs.DUP)
+        out0["zelda_quixwall"][cs.APART] = ["zelda_quixwell"]
+        out, _, _ = run([r], existing=out0, local=local0)
+        self.assertNotIn(cs.DUP, out["zelda_quixwall"])
+        self.assertEqual(out["zelda_quixwall"][cs.APART], ["zelda_quixwell"])
+        self.assertIn('kept_apart_from: ["zelda_quixwell"]', cs.render_block(out))
+
+
+class RejectedSpellingVariant(unittest.TestCase):
+    """The maintainer rejects a flagged record as a spelling variant."""
+    H = cs.sha(SALT, "zelda_quixwall")
+
+    def test_rejected_record_keeps_its_local_values(self):
+        out0, local0, _ = run([rec("Zelda Quixwall", "zelda-quixwall")])
+        out0[self.H].update(status="rejected", reason="spelling variant of zelda_quixwell")
+        # doc:* corroboration is searched for pending candidates only, so a
+        # rejected record's group comes back without the earlier value.
+        local0["hashed"][self.H]["extractions"]["doc:doj_ocr"] = "EFTA00000001"
+        out0[self.H]["extractions"]["doc:doj_ocr"] = cs.sha(SALT, "doc:doj_ocr", "EFTA00000001")
+        out, local, stats = run([rec("Zelda Quixwall", "zelda-quixwall")], existing=out0, local=local0)
+        self.assertEqual(out[self.H]["status"], "rejected")
+        self.assertEqual(local["hashed"][self.H]["extractions"]["doc:doj_ocr"], "EFTA00000001")
+        self.assertEqual(stats.get("suppressed_seen"), 1)
+
+
 class Output(unittest.TestCase):
     def test_rendered_hashed_record_carries_only_the_hash(self):
         out, _, _ = run([rec("Zelda Quixwall", "zelda-quixwall")])
