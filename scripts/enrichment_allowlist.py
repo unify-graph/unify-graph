@@ -73,6 +73,37 @@ PROPUBLICA_FILING = {
     "expenses": ("totfuncexpns", "expenses for that year"),
 }
 
+# --- FEC (scripts/fec_sweep.py -> fec_documents.cue, published through
+# site/data/documents.json, SRC-026). One #Document per person x
+# election cycle. Only these document fields are written; the FEC row
+# values they carry are listed in FEC_ROW. ---
+# {document field: reason}
+FEC_DOCUMENT = {
+    "doc_id": "FEC-<cycle>-<entity id>",
+    "description": "cycle, contribution count, total, date span, top recipients (committee name, ID, amount; then an other-committees total), FEC filing and record IDs",
+    "doc_type": "always financial_record",
+    "source": "names the FEC bulk data set",
+    "date": "first transaction date, for timelines",
+    "year": "year of the first transaction",
+    "mentions": "the contributor entity and, if already an entity, the recipient candidate",
+}
+# {FEC bulk column: reason}: the only contribution columns that reach the published data.
+FEC_ROW = {
+    "TRANSACTION_DT": "date of the contribution",
+    "TRANSACTION_AMT": "amount (summed per recipient and cycle)",
+    "CMTE_ID": "recipient committee ID",
+    "CMTE_NM": "recipient committee name (committee master)",
+    "FILE_NUM": "FEC filing ID, so the record can be checked",
+    "SUB_ID": "FEC record ID of each contribution; older cycles have no FILE_NUM",
+}
+# Never published: the contributor's address and personal details. check_site_data
+# rejects these as keys under any FEC document and rejects ZIP- or street-shaped text in it.
+FEC_NEVER = frozenset({"street", "address", "city", "state", "zip", "zip_code", "employer",
+                       "occupation", "contributor_street_1", "contributor_street_2",
+                       "contributor_city", "contributor_state", "contributor_zip",
+                       "contributor_employer", "contributor_occupation", "image_num",
+                       "image_url", "pdf_url"})
+
 
 # --- IRS Form 990 summary (scripts/irs990_sweep.py -> scripts/irs990_summary.json,
 # copied to site/data/irs990_summary.json by build.sh, published; SRC-025,

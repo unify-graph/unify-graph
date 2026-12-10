@@ -46,7 +46,8 @@ no copied prose, descriptions, summaries, curated selections or annotations
 (ADR-010 in .kb/decisions.cue). Facts are not copyrightable.
 
 - Government and court records (US Department of Justice, Congress, the
-  courts, the FAA, the SEC) are US government works in the public domain.
+  courts, the FAA, the SEC, the FEC) are US government works in the public
+  domain.
 - IRS Form 990 returns (SRC-025) are public-disclosure records (IRC 6104).
   The IRS-compiled index and EO BMF files are US government works; return
   content is filer-authored, so only facts are taken: EINs, tax periods,
@@ -70,6 +71,10 @@ credits every published source with an attribution line in .kb/sources.cue.
 - SRC-001, 005, 016, 018, 019: US Department of Justice (Epstein Files
   Transparency Act data sets), US House Committee on Oversight, US Senate
   Committee on Finance, FAA aircraft registry, SEC EDGAR. Public domain.
+- SRC-026: Federal Election Commission (https://www.fec.gov). Contribution
+  dates, amounts, recipient committees, filing and record IDs; public domain.
+  Never contributor addresses. FEC contributor data may not be sold or used to
+  solicit contributions or for commercial purposes (52 U.S.C. 30111(a)(4)).
 - SRC-002: Epstein Document Archive (epsteininvestigation.org). Frozen IDs
   from a 2026-02-15 capture; its terms asked for attribution.
 - SRC-003: Epstein Exposed (https://epsteinexposed.com). Person IDs;

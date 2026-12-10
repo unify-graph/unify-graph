@@ -1,7 +1,7 @@
 # 77 — FEC campaign contributions as a source
 
 Type: task
-Status: ready-for-agent
+Status: ready-for-human
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -20,3 +20,20 @@ Federal Election Commission contribution records (public domain, free API) give 
 - Source registered; sweep cached and repeatable
 - Matches reviewed before they enter the graph; addresses never published
 - `just check` passes (incl. privacy and site-data checks)
+
+## Comments
+
+**2026-12-10.** First pass in; needs a human pass over the review list.
+
+- Access: FEC bulk files (`indivYY`, `cmYY`, `cnYY` per two-year cycle), no key. The OpenFEC API's `DEMO_KEY` allowed 10 requests, too few for a sweep, so it is not used and no key is needed. Cycles 1990-2020 (16 cycles, about 10 GB), cached in the shared cache `fec/<cycle>/` with each file's sha256 and Last-Modified; the surname-prefiltered rows are cached too, so `just fec --offline` re-runs in under a minute.
+- Source: SRC-026 (SRC-025 is the IRS Form 990 source) (`evidence`, `id_overlay`), public domain, attribution "Federal Election Commission (https://www.fec.gov)", added to all six attribution lists. The licence records the 52 U.S.C. 30111(a)(4) bar on soliciting or commercial use of contributor data.
+- Scope, kept small: 41 Person entities typed FinancialEnabler, Politician, GovernmentOfficial, Prosecutor, LegalProtection or CoreNetwork, minus those whose Wikidata citizenship excludes the United States.
+- Rules (in the `scripts/fec_sweep.py` docstring): exact first name and surname (aliases included; middle names must agree when both sides have one; Jr/Sr kept apart), plus an employer or occupation word from the entity's role or Wikidata employers. Connected organisations, city, place names (US states and large cities, also inside employer names), own-name words and generic words never corroborate.
+- Duplicates (maintainer decision), removed before rows are accepted or aggregated: one row per SUB_ID; memo rows skipped; rows to one committee with the same date and amount from more than one filing keep only the latest filing (59 superseded rows dropped across all name matches); an earmarked contribution passed through a conduit (ActBlue, WinRed) is counted once, at the final recipient (1,963 conduit rows dropped against the recipient's own row, 371 with no recipient row moved to the recipient). Rows without a filing ID (older cycles) cannot be matched to amendments this way and are all kept.
+- Counts: 41 entities checked, 39 with name matches, 13 auto-accepted (667 contributions after de-duplication), 26 left entirely to review, and 13 accepted entities with leftover uncorroborated rows also listed. Total 39 entities in `docs/sources/fec-review.tsv` (id, cycles, row counts, reason; no addresses, cities, employers or occupations). `just fec --offline --inspect <entity>` prints one entity's held-back rows to stdout for review; that output has employers and states, so keep it out of tracked files.
+- Aggregation (maintainer decision): one `financial_record` document per person and election cycle, 84 documents, cited on the person; the registry goes from 493 to 577 documents. Each holds the cycle, contribution count, total, first and last date, the top recipients by amount (committee name, ID and amount; up to 10, then an "other committees" total) and every underlying FEC filing ID (FILE_NUM) and record ID (SUB_ID; FILE_NUM is blank in older cycles; both are allowlisted), so each contribution stays traceable. Committee names come from that cycle's committee master, so a committee that later renamed itself shows the name in that file.
+- Candidate IDs: a name match alone wrote a namesake's ID for one politician in a dry run, so `fec_ids.cue` now writes an ID only when Wikidata P1839 confirms it. Result: 2 IDs written (`trump`, `bill_richardson`); 3 politicians in review.
+- Connections: 1 new `connection_details` entry (contribution to a candidate entity's principal committee), confidence `low`, with the FEC document as evidence.
+- Privacy: `enrichment_allowlist.py` lists the published FEC fields (`FEC_DOCUMENT`, `FEC_ROW`) and a never-list. `check_site_data.py` fails on unlisted keys in FEC documents, never-list keys and ZIP- or street-shaped text, and the sweep refuses to write if its own output trips those rules. Tests are in `test_check_site_data.py`. `just check` passes.
+- Verification against the OpenFEC API (`schedule_a`, `DEMO_KEY`, 3 person, committee and cycle totals, checked before the per-cycle aggregation; the de-duplication they test is unchanged): one matched exactly (same row, amount and filing, with the API's memo rows excluded). In the other two, the API lists the same contribution once per amended filing (4 and 2 versions, same date and amount); the aggregate counts it once, from the latest filing, as the amendment rule intends.
+- For review: large name-only groups (common names) need a person to decide, and some entities have no employer word in the graph at all, so all their rows went to review.

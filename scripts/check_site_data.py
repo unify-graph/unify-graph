@@ -19,6 +19,11 @@ Checks (maintainer decisions 2026-12-10):
     recipient is an entity ID in entities.json and every document_id is in
     documents.json, so no name outside the graph (such as a hashed candidate
     from a 990) can be published through it. Amounts are integers or null.
+
+  - FEC documents (doc IDs starting FEC-, SRC-026, ticket 77) in any JSON file
+    hold only the fields in enrichment_allowlist.FEC_DOCUMENT, no key from
+    FEC_NEVER at any depth, and no ZIP-shaped or street-address-shaped text
+    (contributor addresses are never published).
 Exit 1 with one line per problem; exit 0 when clean.
 """
 import json
@@ -147,6 +152,48 @@ def _irs990_problems(data_dir):
                     yield from amount(f"{gp}.amount", g.get("amount"))
 
 
+FEC_ZIP_RE = re.compile(r"\b\d{5}(?:-\d{4})?\b")
+FEC_STREET_RE = re.compile(r"(?<![$,.\d])\b\d+[A-Z]?\s+(?:[A-Za-z0-9.]+\s+){0,4}(?:st|street|ave|avenue|rd|road|blvd|"
+                           r"boulevard|dr|drive|ln|lane|pl|place|way|ct|court|ter|terrace|pkwy|"
+                           r"parkway|hwy|highway|suite|ste|apt|po box)\b", re.I)
+FEC_FILINGS = re.compile(r"FEC filing IDs:.*$", re.S)
+
+
+def _fec_docs(node):
+    """Yield (doc_id, body) for every FEC document anywhere in node."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if isinstance(k, str) and k.startswith("FEC-") and isinstance(v, dict):
+                yield k, v
+            elif isinstance(v, (dict, list)):
+                yield from _fec_docs(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _fec_docs(v)
+
+
+def fec_problems(path, data):
+    """Problems with the FEC documents in one parsed JSON file."""
+    for doc_id, body in _fec_docs(data):
+        # Field allowlist for document records only; derived views keyed by doc ID
+        # (analysis.json counts) still get the key and text checks below.
+        for k in (body if "doc_type" in body else ()):
+            if k not in allowlist.FEC_DOCUMENT:
+                yield f"{path}: {doc_id}.{k}: key {k!r} not allowlisted for FEC documents"
+        for p, key, text in _walk(body, f"$.{doc_id}"):
+            if key is not None:
+                if key.lower() in allowlist.FEC_NEVER:
+                    yield f"{path}: {p}.{key}: forbidden key {key!r} (contributor address or personal data)"
+                continue
+            if p.endswith((".mentions", ".doc_id")):
+                continue
+            # Filing IDs are digit runs too; only the text before them is checked for ZIPs.
+            if FEC_ZIP_RE.search(FEC_FILINGS.sub("", text)):
+                yield f"{path}: {p}: ZIP-shaped number in an FEC document (privacy)"
+            if FEC_STREET_RE.search(text):
+                yield f"{path}: {p}: street-address-shaped text in an FEC document (privacy)"
+
+
 def problems(data_dir):
     data_dir = pathlib.Path(data_dir)
     for name in FORBIDDEN_FILES:
@@ -156,6 +203,15 @@ def problems(data_dir):
         if f.is_file() and f.stat().st_size == 0:
             yield f"{f}: empty export (0 bytes)"
     yield from _irs990_problems(data_dir)
+
+    for f in sorted(data_dir.glob("*.json")):
+        if f.stat().st_size == 0:
+            continue  # reported above
+        try:
+            fdata = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue  # unreadable JSON is reported by the checks that own the file
+        yield from fec_problems(f, fdata)
     wd = data_dir / "wikidata_enriched.json"
     if not wd.exists():
         return

@@ -83,7 +83,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 74 | [Claim refuses a same-name claim from another worktree](issues/74-claim-same-name-guard.md) | task | done | — |
 | 75 | [JSON-LD context: apply verified schema.org mappings](issues/75-jsonld-context-verify.md) | task | ready-for-agent | — |
 | 76 | [Cite a registered document on each connection](issues/76-connection-evidence.md) | task | ready-for-human | — |
-| 77 | [FEC campaign contributions as a source](issues/77-fec-contributions.md) | task | ready-for-agent | — |
+| 77 | [FEC campaign contributions as a source](issues/77-fec-contributions.md) | task | ready-for-human | — |
 | 78 | [Publish an IRS Form 990 summary file](issues/78-irs-990.md) | task | done | 67 |
 | 79 | [_match.normalize glues words joined by an em/en dash](issues/79-match-normalize-unicode-dashes.md) | task | done | — |
 | 80 | [Publish rewrite strips ProPublica data from history](issues/80-publish-strips-propublica-history.md) | task | done | — |
