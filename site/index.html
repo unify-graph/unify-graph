@@ -13,8 +13,8 @@
 <meta name="twitter:description" content="Open investigation model. Gap analysis, sole connectors, evidence chains. Data-first, computation in CUE.">
 <link rel="canonical" href="https://unify-graph.github.io/unify-graph/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="https://d3js.org/d3.v7.min.js"></script>
-<script src="https://d3js.org/topojson.v3.min.js"></script>
+<script src="vendor/d3.v7.min.js"></script>
+<script src="vendor/topojson.v3.min.js"></script>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; background: #0a0a0f; color: #c8c8d0; font-size: 13px; overflow: hidden; height: 100vh; }
@@ -448,9 +448,21 @@ function readHashState() {
   const p = new URLSearchParams(location.hash.slice(1));
   showUndocumented = p.get('undocumented') !== 'hide';
 }
+// The view and the selected entity live in the hash so both can be linked:
+// #view=timeline, #entity=<id> (the graph view is the default and is omitted).
+const VIEWS = ['graph', 'dashboard', 'bridges', 'scatter', 'chord', 'structural', 'radial', 'evidence', 'map', 'timeline'];
+function applyHashNav() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const view = VIEWS.includes(p.get('view')) ? p.get('view') : 'graph';
+  const node = graphData._nodeMap[p.get('entity')];
+  if (view !== currentView) switchView(view);
+  if (node && view === 'graph' && (!selectedNode || selectedNode.id !== node.id)) selectNode(node);
+}
 function writeHashState() {
   const p = new URLSearchParams(location.hash.slice(1));
   if (showUndocumented) p.delete('undocumented'); else p.set('undocumented', 'hide');
+  if (currentView === 'graph') p.delete('view'); else p.set('view', currentView);
+  if (currentView === 'graph' && selectedNode) p.set('entity', selectedNode.id); else p.delete('entity');
   const h = p.toString();
   history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
 }
@@ -556,6 +568,7 @@ async function loadData() {
     renderGraph();
     applyUndocGraph();
     renderDashboard();
+    applyHashNav();
   } catch (err) {
     const loading = document.getElementById('loading');
     loading.innerHTML = `<div class="error-banner">
@@ -864,6 +877,7 @@ function filterByDomain(domain) {
 
 function selectNode(d) {
   selectedNode = d;
+  writeHashState();
 
   // Highlight in graph
   window._graphNode.classed('selected', n => n.id === d.id);
@@ -1873,7 +1887,7 @@ function renderStructural() {
         </div>
 
         <h3 style="color:#6ea8fe;margin-bottom:8px;font-size:13px">Top Brokers — Betweenness/Degree Ratio</h3>
-        <p style="color:#888;margin-bottom:8px;font-size:11px">High ratio = strategic positioning with minimal direct exposure. These entities punch above their weight — they control information flow with few connections.</p>
+        <p style="color:#888;margin-bottom:8px;font-size:11px">Betweenness divided by degree. With one dominant hub, an entity with two or three connections can top this list on the strength of a single shortest path, so read the order as indicative only.</p>
         <table><thead><tr>
           <th>Entity</th><th>Ratio</th><th>Betweenness</th><th>Degree</th><th style="width:120px">Bar</th>
         </tr></thead><tbody>
@@ -2314,7 +2328,7 @@ function renderMap() {
   const path = d3.geoPath().projection(projection);
 
   // Load world basemap
-  const worldUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json';
+  const worldUrl = 'vendor/land-110m.json';
   fetch(worldUrl).then(r => r.json()).then(world => {
     const land = topojson.feature(world, world.objects.land);
 
@@ -2641,6 +2655,7 @@ function switchView(view) {
     else if (view === 'map') renderMap();
     else if (view === 'timeline') renderTimeline();
   }
+  writeHashState();
 }
 
 document.querySelectorAll('nav button').forEach(btn => {
@@ -2679,6 +2694,7 @@ window.addEventListener('hashchange', () => {
   const before = showUndocumented;
   readHashState();
   if (showUndocumented !== before) setShowUndocumented(showUndocumented);
+  applyHashNav();
 });
 
 // About panel toggle

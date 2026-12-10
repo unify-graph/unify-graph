@@ -3,7 +3,9 @@
 
 Serves site/ on a free local port, opens index.html and compare.html in
 headless Chromium (Playwright, in the shared venv), selects one entity of each
-@type in the inspector, and fails on any page error or console error. Needs
+@type in the inspector, opens every view and checks that it drew something,
+checks that a view and an entity can be linked through the URL hash, and fails
+on any page error, console error, or request to another host. Needs
 `just build` first (site/data).
 
     just site-smoke
@@ -64,6 +66,10 @@ def _run(sync_playwright, srv) -> int:
             print(f"site-smoke: Chromium did not start ({first}); {hint}", file=sys.stderr)
             return 1
         page = browser.new_page()
+        # The site is self-contained: libraries are in site/vendor, and the only
+        # outside call (DugganUSA search) runs on a button press.
+        page.on("request", lambda r: r.url.startswith(("http://", "https://"))
+                and not r.url.startswith(base) and errors.append(f"outside request: {r.url}"))
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: m.type == "error" and errors.append(f"console: {m.text}"))
         page.goto(f"{base}/index.html")
@@ -93,10 +99,37 @@ def _run(sync_playwright, srv) -> int:
         }""")
         if ein:
             errors.append(ein)
+        # Every view opens and draws something.
+        views = page.evaluate("[...document.querySelectorAll('nav button[data-view]')].map(b => b.dataset.view)")
+        for v in views:
+            page.evaluate("v => document.querySelector(`nav button[data-view=${v}]`).click()", v)
+            page.wait_for_timeout(700)
+            drawn = page.evaluate("""v => {
+                const el = document.getElementById(v === 'graph' ? 'graph-container' : 'dashboard');
+                return el.querySelectorAll('circle, rect, path, tr').length;
+            }""", v)
+            if not drawn:
+                errors.append(f"view {v}: nothing drawn")
+            if v != "graph" and f"view={v}" not in page.evaluate("location.hash"):
+                errors.append(f"view {v}: not in the URL hash")
+        # A linked view and a linked entity open as linked.
+        eid = picked[0].split(":", 1)[1] if picked and not picked[0].startswith("ERROR") else ""
+        page.goto(f"{base}/index.html#view=timeline")
+        page.wait_for_function("typeof graphData !== 'undefined' && graphData && graphData.nodes", timeout=30000)
+        page.wait_for_timeout(700)
+        if page.evaluate("currentView") != "timeline":
+            errors.append("link to #view=timeline did not open the timeline")
+        if eid:
+            page.goto(f"{base}/compare.html")
+            page.goto(f"{base}/index.html#entity={eid}")
+            page.wait_for_function("typeof graphData !== 'undefined' && graphData && graphData.nodes", timeout=30000)
+            page.wait_for_timeout(700)
+            if page.evaluate("selectedNode && selectedNode.id") != eid:
+                errors.append(f"link to #entity={eid} did not select it")
         page.goto(f"{base}/compare.html")
         page.wait_for_timeout(2000)
         browser.close()
-    print(f"site-smoke: selected {len(picked) - len(bad)} entity types; {len(errors)} errors")
+    print(f"site-smoke: selected {len(picked) - len(bad)} entity types, opened {len(views)} views; {len(errors)} errors")
     for e in errors:
         print(f"  {e}", file=sys.stderr)
     return 1 if errors else 0
