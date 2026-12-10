@@ -36,3 +36,10 @@ Start after the change that removes `propublica_enriched.json` from the publishe
 - **SRC-024** is role `lead` (new `#SourceRole` value, GLOSSARY): `propublica_enrich.py` writes only the shared cache (`propublica/`); `irs990_sweep.py` prints, for a foundation with no IRS-confirmed EIN, what the IRS records show under the lead's EIN, and writes nothing from it.
 - Tests: `just irs990-test` (15, synthetic, no network), also in CI.
 
+**2026-12-10, follow-ups.**
+- A record that is plain on another basis now commits its `doc:irs_990` value hashed (`sha256(salt:doc:irs_990:<return ID>)`), so no committed record ties a named person to a 990 return (`hash_irs990_on_plain` in `candidate_sweep.py`).
+- `bill_clinton` gains the alias "William Jefferson Clinton" (his legal name, as on the returns): the officer connection clinton_foundation-bill_clinton is staged at confidence low, and the 990-raised hashed candidate for that name is dropped.
+- Terramar's note now gives what the IRS records show and calls the dissolution date unverified.
+- The site reads each foundation's EIN from `external_ids.ein` instead of a hard-coded list (which held a non-entity).
+- Candidate sweep re-run on 2026-12-10 for every record.
+

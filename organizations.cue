@@ -74,7 +74,7 @@ entities: {
 		role: "Maxwell's ocean conservation nonprofit"
 		connections: {maxwell: true, epstein: true}
 		evidence: {}
-		notes: "Dissolved after Maxwell's arrest."
+		notes: "Last e-filed IRS return: tax year 2018 (IRS990-455091884-201812, no final-return indicator); no longer on the IRS EO BMF (December 2026). When it dissolved is unverified; an earlier note dated it after Maxwell's 2020 arrest without a source."
 	}
 
 	harvard_university: {

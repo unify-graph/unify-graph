@@ -13,7 +13,8 @@ Candidate feeds (raise candidates):
           People named in registered IRS990-* returns (officers, directors,
           trustees, key employees; ticket 67). An EXTRACTION, source key
           doc:irs_990, value the smallest registered return ID. Never a public
-          basis: a 990-only candidate is always hashed. Without the cache,
+          basis: a 990-only candidate is always hashed, and on a record that
+          is plain on another basis the doc:irs_990 value is hashed. Without the cache,
           earlier doc:irs_990 values are kept.
 
 Corroboration (ADR-011; each an extraction, value = document ID):
@@ -458,6 +459,19 @@ def carry_irs990(groups, existing, local, hash_of_key, stats):
         if prev:
             groups[key]["extractions"].setdefault(SRC_IRS990, prev)
             stats.inc("irs990_carried")
+
+
+def hash_irs990_on_plain(records, salt, stats=None):
+    """A plain record (public on another basis) commits its doc:irs_990 value
+    hashed like a hashed record's (maintainer decision 2026-12-10: 990-named
+    people are hashed always), so the committed file never ties a named
+    person to a 990 return. Idempotent."""
+    for r in records.values():
+        v = (r.get("extractions") or {}).get(SRC_IRS990)
+        if "key_hash" not in r and v and not v.startswith("sha256:"):
+            r["extractions"][SRC_IRS990] = sha(salt, SRC_IRS990, v)
+            if stats is not None:
+                stats.inc("irs990_hashed_on_plain")
 
 
 def sweep(entities, recs, local_keys, stats):
@@ -1020,6 +1034,7 @@ def main():
     ents = [{"id": k, **v} for k, v in entities.items()]
     ematcher = _match.Matcher(ents, _match.entity_names, ident=lambda e: e["id"])
     records = merge(existing, groups, ematcher, local, today, stats)
+    hash_irs990_on_plain(records, local["salt"], stats)
     privacy_guard(records, local)
 
     pend = [r for r in records.values() if r["status"] == "pending"]
