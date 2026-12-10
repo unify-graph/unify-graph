@@ -30,6 +30,10 @@ import "quicue.ca/kg/ext@v0"
 	licence: string & !=""
 	// Credit line to show wherever the source's IDs are published.
 	attribution?: string & !=""
+	// false: nothing from the source reaches the published data (root .cue or
+	// site/data); it is internal only. scripts/check_sources.py then does not
+	// require its attribution in the published attribution lists (ticket 65).
+	published: *true | false
 
 	// Defunct sources only: when it stopped, the archived copies the frozen
 	// overlay was read from, and the date of that frozen data (ADR-005, ADR-008).
@@ -134,7 +138,7 @@ _sources: {
 			"https://web.archive.org/web/20260215114517id_/https://www.epsteininvestigation.org/api/download/emails",
 			"https://web.archive.org/web/20260529154920/https://epsteininvestigation.org/",
 		]
-		description: "Epstein Document Archive — retired May 2026, no successor dataset (ADR-008). The ID overlay (54 entities) is frozen and was read from the 2026-02-15 Wayback captures listed in snapshots. It is not re-ingested; a successor would be a new source ID."
+		description: "Epstein Document Archive — retired May 2026, no successor dataset (ADR-008). The ID overlay is frozen and was read from the 2026-02-15 Wayback captures listed in snapshots. It is not re-ingested; a successor would be a new source ID."
 	}
 
 	src003: {
@@ -148,7 +152,7 @@ _sources: {
 		overlays:    ["epstein_exposed_ids.cue"]
 		licence:     "Public Interest — Attribution Requested (API licence field; site terms updated 2026-02-17)"
 		attribution: "Epstein Exposed (https://epsteinexposed.com)"
-		description: "Epstein Exposed — API v2 (anonymous, 100 req/h) with anonymous CSV exports; 1,850 persons on 2026-12-09. The sweep reads the /api/v2/export/persons CSV (ADR-008, ticket 16; fetched 2026-12-09, 1,850 rows). 86 of 135 entities carry an ID."
+		description: "Epstein Exposed — API v2 (anonymous, 100 req/h) with anonymous CSV exports; 1,850 persons on 2026-12-09. The sweep reads the /api/v2/export/persons CSV (ADR-008, ticket 16; fetched 2026-12-09, 1,850 rows)."
 	}
 
 	src004: {
@@ -163,7 +167,7 @@ _sources: {
 		exempt_reason: "rhowardstone_ids.cue holds the v3.0-era IDs, merged once by scripts/rhowardstone_merge.py (754eb50) and frozen since v6 moved to CC BY-NC-SA; do not re-run the merge over it. Candidate leads come through scripts/candidate_sweep.py into .kb/candidates.cue"
 		licence:       "CC BY-NC-SA 4.0 (LICENSE file, checked 2026-12-09). Internal use; publish IDs only (ADR-009)"
 		attribution:   "Person slugs from Epstein-research-data by Rye Howard-Stone (https://github.com/rhowardstone/Epstein-research-data), now CC BY-NC-SA 4.0. unify-graph reuses identifiers only, matched against v3.0."
-		description:   "Structured forensic analysis of the 218GB DOJ release — 606 curated entities, 1,614-person registry (v6, 2026-11-22). Was public domain up to v3.0; now CC BY-NC-SA 4.0: attribution, non-commercial, share-alike. Internal use OK; publish IDs only (ADR-009): only bare IDs plus attribution are published, and the site stays CC BY 4.0. v6 is leads-only, not an extraction: published facts must rest on a non-NC extraction or a primary DOJ or court document. The v3.0-era IDs (82 of 135 entities) stay. Connections and annotations are not imported (ADR-008). A relicensing request to the maintainer is drafted privately, outside the repo."
+		description:   "Structured forensic analysis of the 218GB DOJ release — 606 curated entities, 1,614-person registry (v6, 2026-11-22). Was public domain up to v3.0; now CC BY-NC-SA 4.0: attribution, non-commercial, share-alike. Internal use OK; publish IDs only (ADR-009): only bare IDs plus attribution are published, and the site stays CC BY 4.0. v6 is leads-only, not an extraction: published facts must rest on a non-NC extraction or a primary DOJ or court document. The v3.0-era IDs stay. Connections and annotations are not imported (ADR-008)."
 	}
 
 	src005: {
@@ -203,8 +207,9 @@ _sources: {
 		script:      "scripts/duggan_sweep.py"
 		overlays:    ["documents_generated.cue"]
 		curated:     ["duggan_evidence.cue"]
+		attribution: "Citations found via DugganUSA (https://analytics.dugganusa.com)"
 		licence:     "no open licence; DRAFT terms only (analytics.dugganusa.com/terms, 'pending legal review', checked 2026-12-09). Published on a facts-only basis (ADR-010): EFTA IDs (DOJ identifiers), which DOJ document mentions which entity, and document-type labels; never DugganUSA text. Attribute."
-		description: "DugganUSA EFTA API — duggan_evidence.cue holds 313 EFTA citations across 121 of 135 entities (counted 2026-12-09). Already integrated."
+		description: "DugganUSA EFTA API — EFTA citations in duggan_evidence.cue and document stubs in documents_generated.cue. Already integrated."
 	}
 
 	src008: {
@@ -218,7 +223,7 @@ _sources: {
 		overlays:    ["opensanctions_ids.cue"]
 		licence:     "CC BY-NC 4.0 (opensanctions.org/licensing; dataset default 20261209125437-tfx via yente civic manifest; checked 2026-12-09). Internal use; publish IDs only (ADR-009)"
 		attribution: "OpenSanctions (https://www.opensanctions.org)"
-		description: "OpenSanctions via self-hosted yente — 59 of 135 entities matched, 5 awaiting review. Needs re-sweep post-Transparency Act. Data is non-commercial (civic manifest). Internal use OK; publish IDs only (ADR-009, 2026-12-09)."
+		description: "OpenSanctions via self-hosted yente; matches go through the review queue (reconcile_review.cue). Needs re-sweep post-Transparency Act. Data is non-commercial (civic manifest). Internal use OK; publish IDs only (ADR-009, 2026-12-09)."
 	}
 
 	src009: {
@@ -232,7 +237,7 @@ _sources: {
 		overlays:    ["littlesis_ids.cue"]
 		licence:     "CC BY-SA 4.0 (LittleSis Terms of Use and API meta, littlesis-rails@62d7fb0; checked 2026-12-09). Publish bare IDs only: LittleSis properties would make the published dataset a ShareAlike adaptation"
 		attribution: "LittleSis (https://littlesis.org)"
-		description: "LittleSis power network DB — 88 of 135 entities matched (sweep 2026-12-09; reviewed, see reconcile_review.littlesis)."
+		description: "LittleSis power network DB (sweep 2026-12-09; reviewed, see reconcile_review.littlesis)."
 	}
 
 	src010: {
@@ -246,7 +251,7 @@ _sources: {
 		overlays:    ["external_ids.cue"]
 		curated:     ["wikidata_bio.cue"]
 		licence:     "CC0 1.0 (Wikidata structured data)"
-		description: "Wikidata QIDs — 115 of 135 entities matched. Needs re-sweep for new QIDs post-Transparency Act."
+		description: "Wikidata QIDs on entities. Needs re-sweep for new QIDs post-Transparency Act."
 	}
 
 	src011: {
@@ -258,8 +263,9 @@ _sources: {
 		status:      "active"
 		script:      "scripts/courtlistener_sweep.py"
 		overlays:    ["courtlistener_ids.cue", "courtlistener_documents.cue", "courtlistener_evidence.cue"]
+		attribution: "Court records via CourtListener (Free Law Project, https://www.courtlistener.com)"
 		licence:     "public court records; CourtListener bulk data under Public Domain Mark 1.0 (help/api/bulk-data). API terms (ToS last modified 2026-07-29) name no data licence and bar FCRA-type eligibility uses (checked 2026-12-09)"
-		description: "CourtListener — re-swept 2026-12-09 (ticket 25, `just courtlistener`): 11 dockets incl. the 2026 cases (Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight; ADR-008), 17 key filings in courtlistener_documents.cue, docket IDs on 8 party entities, plus 6 legacy opinion clusters. API v4 needs a token (COURTLISTENER_TOKEN)."
+		description: "CourtListener — re-swept 2026-12-09 (ticket 25, `just courtlistener`): dockets incl. the 2026 cases (Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight; ADR-008), key filings in courtlistener_documents.cue, docket IDs on party entities, plus legacy opinion clusters. API v4 needs a token (COURTLISTENER_TOKEN)."
 	}
 
 	// Sources added 2026-12-09 (see docs/sources/README.md). Not yet
@@ -438,6 +444,7 @@ _sources: {
 		status:        "active"
 		script:        "scripts/propublica_enrich.py"
 		exempt:        "no-overlay"
+		published:     false
 		exempt_reason: "internal enrichment; not published. propublica_enrich.py writes the gitignored scripts/propublica_enriched.json (EIN plus 990 summary figures per foundation) for internal use; build.sh and CI never copy it to site/data, and it writes no root .cue overlay"
 		licence:       "ProPublica Data Terms of Use (projects.propublica.org/datastore/terms/, linked from the API page projects.propublica.org/nonprofits/api: 'Usage constitues agreement to our Data Terms of Use'; checked 2026-12-10). Not an open licence: cite ProPublica when publishing; no republishing the raw data in its entirety or distributing it (in whole or in part) on a stand-alone basis; no changes except to update or correct; no charging for access or selling ads against it; no sub-licensing or resale. Underlying figures are IRS Form 990 / EO BMF data. Excluded from the CC BY 4.0 grant (LICENSE-DATA). Maintainer decision 2026-12-10: internal use only, not published; the site links to each foundation's Nonprofit Explorer page by EIN"
 		attribution:   "Data from ProPublica Nonprofit Explorer (https://projects.propublica.org/nonprofits/), based on IRS Form 990 filings"

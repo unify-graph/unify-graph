@@ -60,5 +60,62 @@ class Sources(unittest.TestCase):
         self.assertEqual(p, ["out.cue: GENERATED root file that no .kb source lists in overlays"])
 
 
+class Attribution(unittest.TestCase):
+    """Each attribution list credits every published source that sets `attribution` (ticket 65)."""
+
+    SOURCES = {
+        "s1": {"id": "SRC-1", "attribution": "Example Feed (https://www.example.org/feed/)"},
+        "s2": {"id": "SRC-2", "attribution": "Old Archive (old-archive.net)"},
+        "s3": {"id": "SRC-3", "attribution": "Internal Only (https://internal.example)", "published": False},
+        "s4": {"id": "SRC-4"},
+    }
+
+    def setUp(self):
+        self.root = pathlib.Path(tempfile.mkdtemp())
+
+    def write(self, body, name="LIST.md"):
+        (self.root / name).write_text(
+            f"intro example.org old-archive.net\n<!-- attribution:start -->\n{body}\n<!-- attribution:end -->\n")
+        return [cs.Region(name)]
+
+    def check(self, regions):
+        return list(cs.attribution_problems(self.SOURCES, self.root, regions))
+
+    def test_list_crediting_every_published_source_ok(self):
+        regions = self.write('<a href="https://example.org/feed">Example</a>, the Old-Archive.net capture')
+        self.assertEqual(self.check(regions), [])
+
+    def test_missing_credit_fails(self):
+        # the intro mentions old-archive.net, but only the marked list counts
+        regions = self.write("Example Feed (https://www.example.org/feed/)")
+        self.assertEqual(self.check(regions), ["LIST.md: attribution list does not credit SRC-2 (old-archive.net)"])
+
+    def test_missing_markers_fail(self):
+        (self.root / "LIST.md").write_text("example.org/feed old-archive.net\n")
+        p = self.check([cs.Region("LIST.md")])
+        self.assertEqual(p, ["LIST.md: no attribution list (start marker not found)"])
+
+    def test_heading_bounded_region(self):
+        (self.root / "LICENSE").write_text(
+            "Attribution\n-----------\n\n- example.org/feed\n\nOther\n-----\n\nold-archive.net\n")
+        p = self.check([cs.Region("LICENSE", *cs.HEADING_BOUNDS)])
+        self.assertEqual(p, ["LICENSE: attribution list does not credit SRC-2 (old-archive.net)"])
+
+    def test_credit_inside_another_name_fails(self):
+        regions = self.write("Example Feed (https://www.example.org/feed/), new-old-archive.net")
+        self.assertEqual(self.check(regions), ["LIST.md: attribution list does not credit SRC-2 (old-archive.net)"])
+
+    def test_missing_end_marker_reported(self):
+        (self.root / "LIST.md").write_text("<!-- attribution:start -->\nexample.org/feed old-archive.net\n")
+        p = self.check([cs.Region("LIST.md")])
+        self.assertEqual(p, ["LIST.md: attribution list has a start but no end marker"])
+
+    def test_credit_token(self):
+        self.assertEqual(cs.credit_token("A by B (https://github.com/x/y), CC BY 4.0."), "github.com/x/y")
+        self.assertEqual(cs.credit_token("Old Archive (old-archive.net)"), "old-archive.net")
+        # a parenthesised licence is not a name: fall back to the whole line
+        self.assertEqual(cs.credit_token("Some Feed (CC BY 4.0)"), "Some Feed (CC BY 4.0)")
+
+
 if __name__ == "__main__":
     unittest.main()

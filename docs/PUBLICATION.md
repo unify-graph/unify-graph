@@ -93,6 +93,8 @@ decisions in [`.kb/decisions.cue`](../.kb/decisions.cue):
 Paste this list into the portal's attribution or "notes" field. Licence wording
 comes from [`.kb/sources.cue`](../.kb/sources.cue) (checked 2026-12-09).
 
+<!-- attribution:start (scripts/check_sources.py checks this table against .kb/sources.cue) -->
+
 | SRC | Source | What the published data takes from it | Licence basis |
 |---|---|---|---|
 | 001 | US DOJ, Epstein Files Transparency Act data sets | EFTA document IDs, document metadata | US government work (public domain) |
@@ -100,8 +102,8 @@ comes from [`.kb/sources.cue`](../.kb/sources.cue) (checked 2026-12-09).
 | 003 | Epstein Exposed (https://epsteinexposed.com) | Person IDs | "Public Interest, Attribution Requested" |
 | 004 | Epstein-research-data by Rye Howard-Stone (https://github.com/rhowardstone/Epstein-research-data) | Person slugs only, matched against v3.0 | Now CC BY-NC-SA 4.0; identifiers only (ADR-009) |
 | 005 | US House Committee on Oversight releases | Document records, mentions | US government work (public domain) |
-| 006, 011, 013, 014 | Court records; CourtListener (Free Law Project) | Docket and filing IDs, filing metadata | Public court records; CourtListener bulk data under Public Domain Mark 1.0 |
-| 007 | DugganUSA EFTA search (citations found via DugganUSA) | EFTA IDs, which DOJ document mentions which entity, document-type labels | No open licence; facts verifiable in the DOJ record only (ADR-010) |
+| 006, 011, 013, 014 | Court records; CourtListener (Free Law Project, https://www.courtlistener.com) | Docket and filing IDs, filing metadata | Public court records; CourtListener bulk data under Public Domain Mark 1.0 |
+| 007 | DugganUSA EFTA search (citations found via DugganUSA, https://analytics.dugganusa.com) | EFTA IDs, which DOJ document mentions which entity, document-type labels | No open licence; facts verifiable in the DOJ record only (ADR-010) |
 | 008 | OpenSanctions (https://www.opensanctions.org) | Entity IDs only | CC BY-NC 4.0; IDs only (ADR-009) |
 | 009 | LittleSis (https://littlesis.org) | Entity IDs only | CC BY-SA 4.0; IDs only |
 | 010 | Wikidata | QIDs and selected statements | CC0 1.0 |
@@ -111,14 +113,17 @@ comes from [`.kb/sources.cue`](../.kb/sources.cue) (checked 2026-12-09).
 | 022 | doj-rescan by Rye Howard-Stone (https://github.com/rhowardstone/doj-rescan) | SHA-256 hashes and scan dates of DOJ files | No licence declared; reproducible facts, attributed (ADR-010) |
 | 023 | epstein-data by kabasshouse (https://huggingface.co/datasets/kabasshouse/epstein-data) | EFTA IDs only | CC BY 4.0; IDs only (ADR-013) |
 
+<!-- attribution:end -->
+
 Not listed: sources that contribute nothing to the published files (SRC-012, 015,
 017, 020, 021 are evidence candidates or mirrors not yet used in an export).
-Re-check this table against `.kb/sources.cue` before each release.
+`just check-sources` fails when this table misses the credit of a published source
+with an `attribution` line in `.kb/sources.cue`; re-check the other columns by hand.
 
 ## Resources
 
-The public files are what the site's deploy builds (`.github/workflows/pages.yml`,
-mirroring `build.sh`). Base URL: `https://unify-graph.github.io/unify-graph/data/`.
+The public files are what the site's deploy builds (`.github/workflows/pages.yml`
+runs `build.sh`). Base URL: `https://unify-graph.github.io/unify-graph/data/`.
 Sizes are from a local build on 2026-12-10 and change with every refresh.
 
 | File | Format | Contents | Size |
@@ -140,6 +145,8 @@ Sizes are from a local build on 2026-12-10 and change with every refresh.
 
 The deploy workflows also run `scripts/ftm_export.py` (since ticket 71), so
 every file above is deployed and listed in the Dataset markup.
+
+Named in ticket 013 but never built:
 
 - The `external_ids.json` and `analysis_export.json` named in the original ticket
   do not exist. External IDs are inside `entities.json`.

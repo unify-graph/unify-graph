@@ -1,10 +1,11 @@
 name: Build & Deploy
 
-# Manual only since 2026-12-09: the GitHub repo is private on the free plan,
-# so GitHub Pages is gone and deploy-pages would fail on every publish
-# (`just publish-github`). Where the site is published next is open in
-# TODO.md. Forgejo CI is .forgejo/workflows/check.yml, not this file.
+# Builds the site with build.sh and deploys it to GitHub Pages on every push to
+# main, or by hand. This runs on the GitHub mirror only, whose main is updated
+# by `just publish-github`; Forgejo CI is .forgejo/workflows/check.yml.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -41,40 +42,22 @@ jobs:
         with:
           python-version: '3.12'
 
+      # build.sh runs the NetworkX, TOON and FtM exports only when .venv exists.
       - name: Install Python deps
-        run: pip install -r requirements.txt
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements.txt
 
       - name: Validate .kb knowledge base
         run: cd .kb && cue vet -c=false .
 
-      - name: Validate & Export
+      # Validate, export, NetworkX/TOON/FtM/GEXF/GraphML, copy enrichments
+      # (never propublica_enriched.json, SRC-024), then guard site/data.
+      - name: Build
         run: |
-          cue vet ./...
-          mkdir -p site/data
-          cue export -e graph ./... > site/data/graph.json
-          cue export -e analysis ./... > site/data/analysis.json
-          cue export -e insights ./... > site/data/insights.json
-          cue export -e report ./... > site/data/report.json
-          cue export -e entities ./... > site/data/entities.json
-          cue export -e flows ./... > site/data/flows.json
-          cue export -e documents ./... > site/data/documents.json
-
-      - name: Run NetworkX analysis
-        run: |
-          python3 scripts/analyze.py
-          python3 scripts/toon_export.py
-          python3 scripts/ftm_export.py
-
-      - name: Copy enrichment data
-        run: |
-          # propublica_enriched.json is internal only, never published (SRC-024)
-          for f in scripts/wikidata_enriched.json; do
-            if [ -f "$f" ]; then
-              cp "$f" "site/data/$(basename "$f")"
-              echo "Copied $f → site/data/"
-            fi
-          done
-          python3 scripts/check_site_data.py
+          ./build.sh
+          python3 -I scripts/check_site_data.py
+          python3 -I scripts/privacy_scan.py dir site/data
           # every deployed site/data file is in the Dataset markup (ticket 71)
           python3 -I scripts/dataset_markup.py
 
@@ -82,15 +65,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
-
-      - name: Deploy to Surge
-        if: env.SURGE_TOKEN != ''
-        env:
-          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
-          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
-        run: |
-          npm install -g surge
-          surge site/ unify-missing-links.surge.sh
 
   deploy-pages:
     needs: build

@@ -40,6 +40,15 @@ class SiteData(unittest.TestCase):
         self.assertEqual(len(p), 1)
         self.assertIn("propublica_enriched.json", p[0])
 
+    def test_empty_export_fails(self):
+        # graph.gexf once built as 0 bytes without failing the build (ticket 65)
+        (self.dir / "graph.gexf").write_bytes(b"")
+        (self.dir / "graph.json").write_text("{}")
+        p = self.run_check()
+        self.assertEqual(len(p), 1)
+        self.assertIn("graph.gexf", p[0])
+        self.assertIn("empty", p[0])
+
     def test_forbidden_keys_fail(self):
         for key in sorted(csd.FORBIDDEN_KEYS):
             with self.subTest(key=key):

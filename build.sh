@@ -5,6 +5,8 @@ cd "$(dirname "$0")"
 echo "Validating CUE model..."
 cue vet ./...
 
+mkdir -p site/data
+
 echo "Exporting graph data..."
 cue export -e graph ./... > site/data/graph.json
 
