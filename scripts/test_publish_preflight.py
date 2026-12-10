@@ -21,12 +21,21 @@ class Verdict(unittest.TestCase):
 
     def test_any_200_is_no_go(self):
         go, served, unknown = pp.verdict([(1, A), (2, B)], {A: 404, B: 200}.get)
-        self.assertEqual((go, served, unknown), (False, [2], []))
+        self.assertEqual((go, served, unknown), (False, [(2, B)], []))
 
     def test_unknown_status_is_no_go(self):
         go, _, unknown = pp.verdict([(1, A)], lambda s: 429)
         self.assertFalse(go)
-        self.assertEqual(unknown, [(1, 429)])
+        self.assertEqual(unknown, [(1, A, 429)])
+
+
+class Fingerprint(unittest.TestCase):
+    def test_stable_and_not_a_sha_prefix(self):
+        fp = pp.fingerprint(A)
+        self.assertRegex(fp, r"^fp:[0-9a-f]{10}$")
+        self.assertEqual(fp, pp.fingerprint(A))
+        self.assertNotEqual(fp, pp.fingerprint(B))
+        self.assertNotIn(fp[3:], A)
 
 
 class ListFile(unittest.TestCase):
@@ -66,6 +75,28 @@ class Main(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("NO-GO", text)
         self.assertNotIn(A, text)
+
+    def test_served_entry_named_by_fingerprint(self):
+        rc, text = self.run_main(f"# c\n{A}\n", 200, 200)
+        self.assertIn(pp.fingerprint(A) + " (line 2)", text)
+
+    def test_list_mode_needs_no_network(self):
+        with tempfile.TemporaryDirectory() as d:
+            (pathlib.Path(d) / "sensitive-shas.txt").write_text(f"{A}\n{B}\n")
+            out = io.StringIO()
+            with mock.patch.dict(os.environ, {"UNIFY_PUBLISH_RULES": d}), \
+                    mock.patch.object(pp, "anon_status", side_effect=AssertionError("network")), \
+                    contextlib.redirect_stdout(out):
+                self.assertEqual(pp.main(["--list"]), 0)
+        self.assertEqual(out.getvalue().splitlines(),
+                         [f"line 1: {pp.fingerprint(A)}", f"line 2: {pp.fingerprint(B)}"])
+        self.assertNotIn(A, out.getvalue())
+
+    def test_fp_of_reads_stdin(self):
+        out = io.StringIO()
+        with mock.patch("sys.stdin", io.StringIO(f"{A}\nnope\n")), contextlib.redirect_stdout(out):
+            self.assertEqual(pp.main(["--fp-of"]), 0)
+        self.assertEqual(out.getvalue().splitlines()[0], pp.fingerprint(A))
 
     def test_private_uses_owner_view(self):
         self.assertEqual(self.run_main(f"{A}\n", 404, 200)[0], 1)
