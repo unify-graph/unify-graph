@@ -147,8 +147,15 @@ import "list"
 	bates_range?: string // Bates number range
 	date?:        string
 
-	// Content summary
+	// Where the document comes from: the court that holds it (grand-jury
+	// records), its year, and a direct link to the origin copy.
+	court?: string
+	year?:  int
+	url?:   string
+
+	// Content summary, and open questions about the document
 	summary?: string
+	notes?:   string
 
 	// Optional: archived copy of the document (e.g., when the origin
 	// URL has been taken down)
@@ -158,8 +165,6 @@ import "list"
 		sha256?:              string
 		removed_from_origin?: bool
 	}
-
-	...
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -207,7 +212,6 @@ import "list"
 		"legal_fee" | "settlement" | *"unknown"
 
 	notes?: string
-	...
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -228,8 +232,6 @@ import "list"
 	event_type: "arrest" | "indictment" | "trial" | "plea_deal" |
 		"death" | "civil_suit" | "investigation" | "political" |
 		"financial" | "testimony" | *"other"
-
-	...
 }
 
 // ═══════════════════════════════════════════════════════════════

@@ -1,7 +1,7 @@
-"""Negative tests for the entity schema (ticket 35): cd scripts && python3 -m unittest test_schema
+"""Negative tests for the schema (tickets 35, 37): cd scripts && python3 -m unittest test_schema
 
-validate.cue unifies the real data with #Network, and #Entity is closed, so
-bad entity data must fail `cue vet`. Each test copies the package to a temp
+validate.cue unifies the real data with #Network, and #Entity, #Document,
+#Flow and #Event are closed, so bad data must fail `cue vet`. Each test copies the package to a temp
 dir, adds one small file with a planted mistake, and expects vet to fail with
 the matching error. A positive control checks the untouched copy passes.
 (Not named *_test.cue: the CUE loader skips those.)
@@ -76,6 +76,53 @@ class Schema(unittest.TestCase):
         # acosta has no death_date, so only #Date can reject this.
         self.assert_rejected('entities: acosta: death_date: "16 Jan 2069"',
                              "_network.entities.acosta.death_date: invalid value")
+
+    # Ticket 37: documents, flows and events. Keys are hand-written entries
+    # (documents.cue, flows.cue, temporal.cue), not generator output.
+    DOC = 'documents: "EFTA00027289"'
+    FLOW = "flows: black_to_epstein"
+    EVENT = "events: dalton_teaching"
+
+    def test_document_unknown_field(self):
+        self.assert_rejected(self.DOC + ': favourite_colour: "blue"',
+                             "_network.documents.EFTA00027289.favourite_colour: field not allowed")
+
+    def test_document_misspelt_field(self):
+        self.assert_rejected(self.DOC + ': summry: "x"',
+                             "_network.documents.EFTA00027289.summry: field not allowed")
+
+    def test_document_misspelt_mirror_field(self):
+        self.assert_rejected(self.DOC + ': mirror: shaa256: "x"',
+                             "_network.documents.EFTA00027289.mirror.shaa256: field not allowed")
+
+    def test_document_wrong_doc_id(self):
+        self.assert_rejected(self.DOC + ': doc_id: "EFTA00000000"',
+                             "_network.documents.EFTA00027289.doc_id: conflicting values")
+
+    def test_flow_unknown_field(self):
+        self.assert_rejected(self.FLOW + ': favourite_colour: "blue"',
+                             "_network.flows.black_to_epstein.favourite_colour: field not allowed")
+
+    def test_flow_misspelt_field(self):
+        self.assert_rejected(self.FLOW + ': ammount: "$1"',
+                             "_network.flows.black_to_epstein.ammount: field not allowed")
+
+    def test_flow_wrong_id(self):
+        self.assert_rejected(self.FLOW + ': id: "epstein_to_black"',
+                             "_network.flows.black_to_epstein.id: conflicting values")
+
+    def test_event_unknown_field(self):
+        self.assert_rejected(self.EVENT + ': favourite_colour: "blue"',
+                             "_network.events.dalton_teaching.favourite_colour: field not allowed")
+
+    def test_event_misspelt_field(self):
+        self.assert_rejected(self.EVENT + ": entites: {}",
+                             "_network.events.dalton_teaching.entites: field not allowed")
+
+    def test_event_wrong_id(self):
+        # temporal.cue writes `id` explicitly, so the conflict is with the key.
+        self.assert_rejected(self.EVENT + ': id: "dalton_hired"',
+                             "_network.events.dalton_teaching.id: conflicting values")
 
 
 class KbSource(unittest.TestCase):
