@@ -90,8 +90,8 @@ ticket-table-test:
     cd scripts && {{mx}} python3 -m unittest test_ticket_table
 
 # Claim a ticket before starting it; release it if you stop. Claims live on forgejo/claims, not main (tickets 38, 53)
-claim ticket:
-    {{mx}} python3 -I scripts/claim_ticket.py claim {{ticket}}
+claim ticket *args:
+    {{mx}} python3 -I scripts/claim_ticket.py claim {{ticket}} {{args}}
 
 # File a new ticket: reserves the next number on forgejo/claims and writes a needs-triage stub into the working tree (tickets 46, 53)
 [positional-arguments]

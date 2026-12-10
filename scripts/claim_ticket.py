@@ -25,7 +25,9 @@ main, never the local checkout. The claims branch is written with plumbing (a
 temporary index, commit-tree) on top of its fetched tip and pushed as a
 fast-forward, retried if another push lands first; the working tree and index
 are not touched (except that `new` writes the stub file). Claiming your own
-claim again is a no-op.
+claim again is refused unless --resume (ticket 74): two sessions sharing a
+name, or the default user@host, would otherwise both "hold" one ticket.
+Give every session a distinct CLAIM_AS.
 
 The claims branch is an orphan history with one file per record:
   <feature>/claims/NN     Ticket: <path on main>
@@ -228,8 +230,16 @@ def act(args):
                 raise Refused(f"ticket {num} is {s.base}; only {', '.join(sorted(CLAIMABLE))} can be claimed")
             if s.claim:
                 if s.claim[0] == args.by:
-                    print(f"ticket {num} already claimed by you ({s.claim[1]})")
-                    return 0
+                    # Ticket 74: two sessions sharing a name (or the default
+                    # user@host) both passed here as "you". Only an explicit
+                    # resume of your own earlier claim is a no-op.
+                    if args.resume:
+                        print(f"ticket {num} already claimed by you ({s.claim[1]}); resuming")
+                        return 0
+                    raise Refused(f"ticket {num} is already claimed under the name {args.by} since "
+                                  f"{s.claim[1]}. If another session uses that name, it holds the "
+                                  f"ticket: stop, or pick a distinct CLAIM_AS. If you are that "
+                                  f"session resuming its own work, pass --resume.")
                 raise Refused(f"ticket {num} is claimed by {s.claim[0]} since {s.claim[1]}")
             if s.unknown_claim:
                 raise Refused(f"ticket {num} is claimed by someone (no Claimed-by line)")
@@ -432,6 +442,8 @@ def parse_args(argv=None):
     ap.add_argument("--branch", default="main", help="branch the tickets are read from")
     ap.add_argument("--claims-branch", default="claims", help="branch claims and reservations live on")
     ap.add_argument("--apply", action="store_true", help="migrate: push (default: dry run)")
+    ap.add_argument("--resume", action="store_true",
+                    help="claim: accept a claim already held under your name (your own earlier claim)")
     ap.add_argument("--strip-local", action="store_true",
                     help="migrate: also undo the copied legacy claim lines in the working tree")
     args = ap.parse_args(argv)

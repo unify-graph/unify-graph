@@ -8,7 +8,7 @@ Schema.org. Field names only; no entity values.
 
 Schema.org terms here are from the published vocabulary as known on 2026-12-10,
 not re-fetched for this audit. Check each term on schema.org before acting on
-it, especially the ones marked *verify*.
+it. The three terms once marked *verify* were checked against schema.org's published vocabulary (schemaorg-current-https.jsonld) on 2026-12-10; ticket 75 applies the result.
 
 A draft community proposal based on this audit is kept in the private drafts
 folder. It is not in the repository.
@@ -104,8 +104,8 @@ folder. It is not in the repository.
 | `court` | none on CreativeWork; `spatialCoverage` / `publisher` is a stretch | keep local |
 | `bates_range` | none | keep local |
 | `url` | url | good |
-| `mirror.url`, `mirror.snapshot` | archivedAt (*verify*) | good |
-| `mirror.sha256` | `sha256` on MediaObject (*verify*) | fair; the document would need typing as MediaObject |
+| `mirror.url`, `mirror.snapshot` | archivedAt (verified 2026-12-10: domain CreativeWork, range URL/WebPage) | good |
+| `mirror.sha256` | `sha256` (verified 2026-12-10: domain MediaObject only). Put the mirror copy in `encoding` (CreativeWork → MediaObject) with `contentUrl` + `sha256`, rather than typing the document itself as MediaObject | good, via `encoding` |
 | `mirror.removed_from_origin` | none | keep local |
 
 ## Financial flows (`#Flow`)
@@ -113,7 +113,7 @@ folder. It is not in the repository.
 | unify field | Closest Schema.org | Fit |
 |---|---|---|
 | (class) | MoneyTransfer (an Action); DonateAction / PayAction for donations and payments | good |
-| `source` / `destination` | agent / recipient (*verify*: `recipient` is defined on PayAction, DonateAction and GiveAction; it may not apply to MoneyTransfer) | good |
+| `source` / `destination` | agent / recipient. Verified 2026-12-10: `recipient` is **not** on MoneyTransfer (its own properties are `amount` and `beneficiaryBank`; TransferAction adds `fromLocation`/`toLocation`, which take Places). Use DonateAction or PayAction (both have `recipient`) for flows whose type is a donation or payment, and MoneyTransfer with `agent` + `participant` only for untyped transfers | fair |
 | `amount`, `currency` | amount → MonetaryAmount (`value`, `minValue`, `currency`) | **blocked**: `amount` is display text ("$158M+"), so `value` cannot be numeric. A numeric field plus `minValue` for "+" amounts would fix it |
 | `date`, `period` | startTime / endTime | good |
 | `flow_type` | additionalType, or the Action subtype | fair |

@@ -37,7 +37,7 @@ datasets, is kept in the private drafts folder. Nothing was filed.
 
 Remaining human steps:
 
-1. Check the terms marked *verify* in `docs/SCHEMA-ORG.md` on schema.org.
+1. ~~Check the terms marked *verify* in `docs/SCHEMA-ORG.md` on schema.org.~~ Done 2026-12-10 against the published vocabulary; ticket 75 applies the result (`archivedAt` valid; `sha256` via `encoding` MediaObject; `recipient` not on MoneyTransfer, so use DonateAction/PayAction).
 2. Decide which recommended context changes to make (they touch `site/` and
    `exports.cue`), ideally before filing, so the proposal can point at a
    corrected context.

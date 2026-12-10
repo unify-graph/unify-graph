@@ -28,6 +28,10 @@ Publish unify-graph dataset on CKAN (Comprehensive Knowledge Archive Network) or
 ## Effort
 S (1-2 days: metadata creation, upload, documentation, citation setup)
 
+## Update (2026-12-10, later)
+
+Checklist items 8 and 9 in `docs/PUBLICATION.md` are done: `wikidata_enriched.json` is allowlist-only (ticket 72) and a name-free audit found no family members; `LICENSE` (MIT, code) and `LICENSE-DATA` (CC BY 4.0) exist. A first data release is tagged (`data-2026.12.10`). Recommended: close 013 (CKAN dropped) and track the Zenodo deposit separately, after a quiet period with no schema or promotion churn, since a DOI is permanent.
+
 ## Prep note (2026-12-10)
 
 Agent prep is done: [`docs/PUBLICATION.md`](../PUBLICATION.md) (metadata, licence
