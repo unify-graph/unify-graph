@@ -1,8 +1,7 @@
 # 47 — Check dates as #Date; close #ConnectionDetail
 
 Type: task
-Status: claimed
-Claimed-by: unify-graph-claude (2026-12-10; was ready-for-agent)
+Status: done
 Blocked by: 37
 
 Spec: [spec.md](../spec.md)
@@ -21,3 +20,13 @@ Follow-up to 37, which closed `#Document`, `#Flow` and `#Event` but left two gap
 - The new negatives fail `cue vet`; the real data passes
 - Export diff before/after is empty
 - `just check` passes
+
+## Comments
+
+### 2026-12-10 — done
+
+- `date` on `#Document`, `#Flow` and `#Event` is now `#Date`. `period` on `#Flow` and `#ConnectionDetail` is a new `#Period`: a year or a span of years (`2020`, `1995-1997`), the only forms in the data (6 flow periods, 22 connection-detail periods). The pattern doesn't check that a span's start precedes its end; `2004-2004` and the like pass.
+- `#ConnectionDetail` no longer ends in `...`; the 138 connection details use only declared fields.
+- No data fixes were needed. Export of `./...` is identical before and after (key-sorted JSON compare).
+- Negatives in `scripts/test_schema.py`: a bad date for each type, a bad period for flows and connection details, and an unknown and a misspelt connection-detail field. The period and event-date plants go on entries that set no value of their own (a plant on one that does conflicts with it before the pattern is checked).
+- Branched from `ticket/37-close-document-flow-event`; merge 37 first.
