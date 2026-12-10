@@ -221,6 +221,10 @@ publish-github ref="refs/remotes/forgejo/main":
 publish-preflight repo="":
     python3 -I scripts/publish_preflight.py {{ if repo != "" { "--repo " + repo } else { "" } }}
 
+# The sensitive-SHA list as line -> fingerprint, no network: find an entry before editing the list (ticket 66)
+publish-preflight-list:
+    python3 -I scripts/publish_preflight.py --list
+
 # publish_preflight verdict and list parsing, offline (ticket 61)
 preflight-test:
     cd scripts && {{mx}} python3 -m unittest test_publish_preflight
