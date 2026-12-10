@@ -200,5 +200,63 @@ class KbSource(unittest.TestCase):
         self.assertIn("_sources.zzprobe.licnce: field not allowed", out.stderr)
 
 
+class KbPrivacy(unittest.TestCase):
+    """.kb candidates and privacy allowlist (ticket 39): a plain sweep-raised
+    name needs public_basis (ADR-011), a hashed record carries no name, and an
+    allowlist entry must name a committed hashed record with a reason."""
+    REC = 'status: "pending", nominated_by: "sweep", extractions: {}, last_seen: "2026-12-09"'
+    FAKE_HASH = "sha256:" + "f" * 64
+
+    @classmethod
+    def setUpClass(cls):
+        cls.kb = Path(tempfile.mkdtemp(prefix="test_schema_kbp-")) / "kb"
+        shutil.copytree(REPO / ".kb", cls.kb, symlinks=True)
+        (cls.kb / "candidates.local.cue").unlink(missing_ok=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.kb.parent)
+
+    def vet(self, plant):
+        target = self.kb / PLANT
+        target.write_text("package kb\n\n" + plant + "\n")
+        self.addCleanup(target.unlink, missing_ok=True)
+        return subprocess.run(_docs._cue_cmd() + ["vet", "-c=false", "."], cwd=self.kb,
+                              capture_output=True, text=True)
+
+    def test_plain_sweep_name_with_basis_passes(self):
+        out = self.vet('candidates: zz_probe: {name: "Zz Probe", public_basis: "human_verified", '
+                       + self.REC + "}")
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_plain_sweep_name_without_basis_fails(self):
+        out = self.vet('candidates: zz_probe: {name: "Zz Probe", ' + self.REC + "}")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("candidates.zz_probe._basisPresent", out.stderr)
+
+    def test_hashed_record_with_name_fails(self):
+        h = self.FAKE_HASH
+        out = self.vet(f'candidates: "{h}": {{key_hash: "{h}", name: "Zz Probe", ' + self.REC + "}")
+        self.assertNotEqual(out.returncode, 0)
+
+    def test_allowlist_unknown_hash_fails(self):
+        out = self.vet(f'privacyAllowlist: "{self.FAKE_HASH}": reason: "x"')
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_privacyAllowlistCheck", out.stderr)
+
+    def test_allowlist_hashed_record_passes_and_needs_reason(self):
+        h = self.FAKE_HASH
+        rec = f'candidates: "{h}": {{key_hash: "{h}", ' + self.REC + "}\n"
+        out = self.vet(rec + f'privacyAllowlist: "{h}": reason: "fake approval"')
+        self.assertEqual(out.returncode, 0, out.stderr)
+        out = self.vet(rec + f'privacyAllowlist: "{h}": reason: ""')
+        self.assertNotEqual(out.returncode, 0)
+
+    def test_allowlist_plain_record_fails(self):
+        out = self.vet('candidates: zz_probe: {name: "Zz Probe", public_basis: "human_verified", '
+                       + self.REC + '}\nprivacyAllowlist: zz_probe: reason: "x"')
+        self.assertNotEqual(out.returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

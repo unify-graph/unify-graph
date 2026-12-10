@@ -91,15 +91,29 @@ match-test:
     {{mx}} python3 scripts/_match.py --selftest
     cd scripts && {{mx}} python3 -m unittest test_match
 
+# Privacy and secrets scan on throwaway repos, synthetic names and secrets only (ticket 39)
+privacy-test:
+    cd scripts && {{mx}} python3 -m unittest test_privacy_scan
+
+# Privacy and secrets scan of the working tree: withheld candidate names (needs the
+# gitignored .kb/candidates.local.cue; skipped with a note without it), @duck.com
+# addresses, token assignments, local .env values. Counts and file:line only (ticket 39)
+privacy-check:
+    python3 -I scripts/privacy_scan.py tree
+
+# Same scan over staged content (pre-commit, via check-fast)
+privacy-staged:
+    python3 -I scripts/privacy_scan.py staged
+
 # Warn (never fail) when a local branch's upstream is origin (GitHub)
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, doj-ocr-test, match-test, upstream-check
-check: vet kb-vet ticket-table build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test doj-ocr-test match-test upstream-check
+# Everything CI runs: vet, kb-vet, ticket-table, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, doj-ocr-test, match-test, privacy-test, upstream-check, privacy-check
+check: vet kb-vet ticket-table build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test doj-ocr-test match-test privacy-test upstream-check privacy-check
 
-# Fast checks for the pre-commit hook
-check-fast: vet kb-vet ticket-table
+# Fast checks for the pre-commit hook (CUE vet, ticket table, privacy scan of staged content)
+check-fast: vet kb-vet ticket-table privacy-staged
 
 # Use the tracked hooks in scripts/hooks (pre-commit runs check-fast; pre-push guards GitHub)
 install-hooks: upstream-check
