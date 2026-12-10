@@ -445,7 +445,7 @@ analysis: {
 
 	// Sole connectors — critical bridge entities
 	sole_connectors: {
-		description: "Entities that are the ONLY bridge between two cluster worlds. Removing them disconnects those communities."
+		description: "Entities that are the only one in their cluster with a recorded direct connection to another cluster. The clusters remain connected through other paths."
 		pairs: _soleConnectorPairs
 		count: len(_soleConnectorPairs)
 
