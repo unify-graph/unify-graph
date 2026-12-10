@@ -18,7 +18,11 @@ import "quicue.ca/kg/ext@v0"
 	// active, or defunct: the access point no longer works and any ID overlay
 	// stays frozen (ADR-005). A deferred source is still "active"; its
 	// description says it is deferred.
-	status: "active" | "defunct"
+	// Defaults to "active" (ticket 35): with no concrete status, the
+	// `if status == "defunct"` below can't resolve, and under kb-vet's
+	// -c=false the closedness check was skipped with it, so an unknown or
+	// misspelt field got through. Every source sets status explicitly.
+	status: *"active" | "defunct"
 	// Licence or terms as recorded on the checked date. "unverified" means
 	// nobody has checked the terms yet.
 	licence: string & !=""
