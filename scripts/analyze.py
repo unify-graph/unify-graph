@@ -293,6 +293,7 @@ def build_output(
 def compute_structural_signatures(
     undirected: nx.Graph, communities: List[frozenset],
     betweenness: Dict[str, float], coreness: Dict[str, int],
+    modularity_graph: nx.Graph | None = None,
 ) -> Dict[str, Any]:
     """
     Compute whole-graph structural metrics.
@@ -401,11 +402,13 @@ def compute_structural_signatures(
             for node in comm:
                 community_map[node] = idx
         partition = community_map
-        modularity = nx.algorithms.community.modularity(undirected, communities)
-        comm_sizes = sorted([len(c) for c in communities], reverse=True)
+        # `communities` partitions modularity_graph (the graph without the hub)
+        # when one is given; groups of one are not counted as communities.
+        modularity = nx.algorithms.community.modularity(modularity_graph or undirected, communities)
+        comm_sizes = sorted([len(c) for c in communities if len(c) >= 2], reverse=True)
         result["modularity"] = {
             "value": round(modularity, 4),
-            "num_communities": len(communities),
+            "num_communities": len(comm_sizes),
             "sizes": comm_sizes,
         }
     else:
@@ -477,9 +480,16 @@ def main():
     print("Computing k-core decomposition...", file=sys.stderr)
     coreness = compute_kcore(undirected)
 
-    print("Detecting communities...", file=sys.stderr)
-    communities = detect_communities(undirected)
-    print(f"Found {len(communities)} communities", file=sys.stderr)
+    # Communities are detected with the hub removed: with it in, it pulls a
+    # third of the graph into one group. An entity linked only to the hub is
+    # then on its own and belongs to no community (community -1), like the hub.
+    print("Detecting communities (hub removed)...", file=sys.stderr)
+    without_hub = undirected.copy()
+    without_hub.remove_node(hub)
+    partition = detect_communities(without_hub)
+    communities = [c for c in partition if len(c) >= 2]
+    unassigned = undirected.number_of_nodes() - sum(len(c) for c in communities)
+    print(f"Found {len(communities)} communities; {unassigned} entities in none", file=sys.stderr)
 
     print("Analyzing connected components...", file=sys.stderr)
     components_info = analyze_connected_components(undirected)
@@ -490,7 +500,7 @@ def main():
 
     print("Computing structural signatures...", file=sys.stderr)
     signatures = compute_structural_signatures(
-        undirected, communities, betweenness, coreness,
+        undirected, partition, betweenness, coreness, modularity_graph=without_hub,
     )
 
     print("Exporting graph interchange formats...", file=sys.stderr)
@@ -511,6 +521,8 @@ def main():
         no_hub,
     )
     output["structural_signatures"] = signatures
+    output["meta"]["communities_hub_removed"] = True
+    output["meta"]["community_unassigned"] = unassigned
 
     print(f"Writing results to {OUTPUT_FILE}...", file=sys.stderr)
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)

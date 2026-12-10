@@ -157,13 +157,18 @@ def load_nx_metrics(clusters, link_pairs):
         sys.exit(f"check_counts: {rel} is stale ({len(nx['nodes'])} nodes, "
                  f"{nx['meta']['edges']} edges; CUE has {len(clusters)}, {edges}); {stale}")
     members = {}
+    # Community -1 is "none": the hub and the entities linked only to it
+    # (communities are detected with the hub removed). They are not counted
+    # as mismatches.
     for node, attrs in nx["nodes"].items():
-        members.setdefault(attrs["community"], []).append(node)
+        if attrs["community"] >= 0:
+            members.setdefault(attrs["community"], []).append(node)
     # Counter keeps first-seen order and most_common sorts stably, so ties
     # resolve like the stable sort in site/index.html's updateLegend.
     top = {c: Counter(clusters[m] for m in ms).most_common(1)[0][0]
            for c, ms in members.items()}
-    mismatch = sum(clusters[n] != top[a["community"]] for n, a in nx["nodes"].items())
+    mismatch = sum(clusters[n] != top[a["community"]] for n, a in nx["nodes"].items()
+                   if a["community"] >= 0)
     c0 = Counter(clusters[m] for m in nx["communities"][0]["members"]) if nx["communities"] else Counter()
     return {
         "nx_communities": len(nx["communities"]),
