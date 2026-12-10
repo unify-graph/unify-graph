@@ -80,4 +80,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 71 | [Complete the site Dataset markup](issues/71-dataset-markup.md) | task | done | — |
 | 72 | [Enrichment scripts fetch only reviewed properties](issues/72-enrichment-allowlist.md) | task | done | — |
 | 73 | [Publish check for private wording in published docs](issues/73-public-wording-check.md) | task | done | — |
+| 79 | [_match.normalize glues words joined by an em/en dash](issues/79-match-normalize-unicode-dashes.md) | task | done | — |
 <!-- ticket-table:end -->
