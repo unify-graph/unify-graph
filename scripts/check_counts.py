@@ -20,6 +20,8 @@ found in the scanned files ends up in exactly one bucket:
 Metrics (all from CUE):
   entities              len(graph.nodes)
   connections           len(graph.links)
+  one_way               report.summary.unidirectional_connections:
+                        connections whose target lists no connection back
   clusters              manual clusters with at least one entity,
                         len(report.coverage.clusters). cluster_taxonomy also
                         defines empty ones (unclassified, intelligence), which
@@ -76,6 +78,7 @@ FILES = sorted((ROOT / "site").glob("*.html")) + [ROOT / "README.md"]
 CUE_EXPR = """{
   n_entities: len(graph.nodes)
   n_connections: len(graph.links)
+  n_one_way: report.summary.unidirectional_connections
   n_clusters: len(report.coverage.clusters)
   n_wikidata: len([for k, e in entities if e.external_ids.wikidata != _|_ {k}])
   n_sole: analysis.sole_connectors.count
@@ -111,6 +114,7 @@ def load_metrics():
     metrics = {
         "entities": d["n_entities"],
         "connections": d["n_connections"],
+        "one_way": d["n_one_way"],
         "clusters": d["n_clusters"],
         "wikidata": d["n_wikidata"],
         "sole_connector_pairs": d["n_sole"],
@@ -177,6 +181,7 @@ CHECK_RULES = [
     r"connect the remaining (?P<beyond_hop1>\d+)",
     r"(?P<documented>\d+)/(?P<entities>\d+) entities (?:are )?documented",
     r"(?P<duggan_docs>\d+) of (?:the )?(?P<documents>\d+) registered documents",
+    r"(?P<one_way>\d+) of the (?P<connections>\d+) connections are one-way",
 ]
 
 # NetworkX figures: checked when the nx_* metrics loaded (.venv present),

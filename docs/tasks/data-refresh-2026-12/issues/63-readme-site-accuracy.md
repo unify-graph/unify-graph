@@ -1,7 +1,7 @@
 # 63 — README and site copy accuracy pass
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)

@@ -11,6 +11,29 @@ This project does something CUE is suited for that document processing isn't: **
 
 The result: 164 entities modeled in depth, where the data model itself tells you what to investigate next.
 
+Site: <https://unify-graph.github.io/unify-graph/>
+
+## What the graph holds
+
+- **Entities.** 164 entities, 619 connections across 19 clusters. Most entities are people; the rest are organisations (banks, investment firms, shell companies, foundations, law firms), plus properties and an aircraft. Each has one manual cluster and one or more types (`Person`, `FinancialInstitution`, `Politician`, `FinancialEnabler`, …).
+- **Connections.** Each entity lists the entities it connects to, so a connection is directed. 109 of the 619 connections are one-way: the other entity doesn't list a connection back. A connection can carry `connection_details`: a confidence (`high`, `medium`, `low`, or `unassessed`), a relationship type, a period and its own evidence.
+- **Documents.** Evidence points at registered documents (`documents.cue` and the generated `documents_*.cue` files): DOJ EFTA files by EFTA ID, House Oversight items by Bates number, court filings by CourtListener docket, grand jury transcripts and exhibits, Senate Finance and other reports, an FAA registry record. The registry stores IDs, URLs and short citations, never full text. 282 of the 484 registered documents are stubs generated from DugganUSA citations: the DOJ file exists and mentions the entity, but nobody here has read it.
+- **Evidence.** An entity's `evidence` maps document IDs to a strength tag (`documentary`, `testimonial`, `court_filing`, `financial_record`, `flight_log`, `email`, `photograph`, …). A citation counts only if its document is registered (ADR-005).
+- **Documented.** An entity is *documented* when at least one evidence citation resolves to a registered document. CUE derives the flag; nobody sets it by hand (ADR-007). 164/164 entities are documented. Documented is not reviewed: see the DugganUSA stubs above.
+
+### How entities enter
+
+The graph has no size target (ADR-012). An entity enters only through the promotion rule (ADR-004, amended by ADR-007, ADR-011 and ADR-013):
+
+1. **Candidate feeds raise names.** Epstein Exposed's person export is the candidate feed that counts. rhowardstone's v6 registry also raises names, but it is non-commercial and counts only as a lead, never as an extraction (ADR-009). Names that match an existing entity or alias are dropped; near-matches are marked as possible duplicates for a reviewer to resolve. Candidates are kept in `.kb/candidates.cue`, outside the published graph, with their status (`pending`, `promoted`, `rejected`, `excluded`) and the reason. A rejected or excluded name stays suppressed until a new extraction turns up.
+2. **Two independent extractions.** A candidate needs at least two extractions by different parties; reading the same DOJ corpus is allowed. Besides Epstein Exposed, extractions come from the text of registered documents we hold (House Oversight transcripts and report, the Senate Finance report), a DugganUSA name search (EFTA IDs only), and the kabasshouse OCR of the DOJ release (ADR-013). The OCR corpus counts only for text kabasshouse produced itself, never for photo descriptions or for rhowardstone's OCR, and its recovered-redactions layer is never downloaded. Because the Exposed feed and the OCR corpus are the easiest extractions to get, the review queue lists candidates with any other extraction first and marks the rest `weak_only`.
+3. **A connection to the graph.** At least one connection to an existing entity. It enters at confidence `low` until a registered document backs it.
+4. **Human review.** A person approves each promotion, in batches of at most 20. Doc and flight counts only rank the queue.
+
+**Excluded classes** are never promoted: victims or alleged victims who have not publicly self-identified, minors, names redacted in the source, surname-only or unresolvable names, places or organisations with no connection to the graph, and people who appear only in a contact book or phone list.
+
+**Names are hashed by default** (ADR-011). A candidate's name is committed in plain text only when the source marks the person as a public figure or role holder, or a reviewer has verified that they identified themselves publicly. Every other candidate is committed only as a salted hash; the names stay in a local, uncommitted file that reviewers read.
+
 ## Why CUE?
 
 CUE is a configuration language with types, constraints, and unification — designed for infrastructure-as-code, not journalism. That's what makes it interesting here.
@@ -18,7 +41,8 @@ CUE is a configuration language with types, constraints, and unification — des
 Most network analyses start with raw data and compute metrics at query time or in the browser. This project defines a **typed schema** for entities, connections, evidence, and financial flows, then lets CUE's compiler do the analysis:
 
 - `cue vet` catches referential integrity errors — if you reference a connection that doesn't exist, it fails. That failure is a lead.
-- `cue export` unifies all data and pre-computes every metric (gap counts, bridge analysis, BFS hop distance, exposure cascades) into static JSON. The browser does zero computation.
+- `cue export` unifies all data and pre-computes the metrics (gap counts, bridge analysis, BFS hop distance, exposure cascades) into static JSON. The browser does almost no computation; NetworkX metrics come from a Python step in the build.
+- The schemas are closed: a misspelt or undeclared field on an entity, document, flow or event fails `cue vet`. New fields go into `vocab.cue` first.
 - Adding an entity means satisfying the schema — you must declare a cluster, connection set, and evidence map. Empty evidence maps are valid but flagged.
 - CUE unification merges data across files — `external_ids.cue` adds Wikidata QIDs as an additive overlay. If a QID targets an entity key that doesn't exist, `cue vet` fails. The type system validates external ID assignments at compile time.
 
@@ -26,13 +50,13 @@ Most network analyses start with raw data and compute metrics at query time or i
 *.cue files  →  cue vet  →  cue export  →  JSON  →  static D3 site
 ```
 
-**164 curated entities vs. 1.5M extracted nodes** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a document ID, every gap is classified and ranked. Both are useful. This is the depth side.
+**164 curated entities vs. 1.5M extracted nodes** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a registered document, every gap is classified and ranked. Both are useful. This is the depth side.
 
 ## What the model shows
 
 - **Fragility** — 51 cluster pairs depend on a single bridge entity. The graph looks dense but is actually hub-and-spoke. Example: Virginia Giuffre is the only link between the victim cluster and three others (core, allegations, legal). If her testimony is discredited, those connections disappear from the public record. See the [sole connectors view](https://unify-graph.github.io/unify-graph/) and [structural analysis](https://unify-graph.github.io/unify-graph/) for the full SPOF breakdown.
-- **Work queue** — 164/164 entities are documented: at least one evidence citation resolves to a registered document (ADR-007). Cited is weaker: a citation to a document ID that isn't registered doesn't count. Documented isn't reviewed either: 282 of the 484 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The site draws undocumented entities dashed and faded, lists them in the Gap Dashboard's Undocumented card, and can hide them with the "Show undocumented" switch. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows entities with many corpus mentions and few citations, the best candidates for document linking.
-- **Perspective bias** — most connections are one-way. We modeled "Epstein → Deutsche Bank" from investigation records, but Deutsche Bank doesn't connect back — because the model reflects who investigators connected to whom, not mutual relationships. The graph is the investigation's view, not the network's actual topology.
+- **Work queue** — 164/164 entities are documented: at least one evidence citation resolves to a registered document (ADR-007). Cited is weaker: a citation to a document ID that isn't registered doesn't count. Documented isn't reviewed either: 282 of the 484 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows entities with many corpus mentions and few citations, the best candidates for document linking.
+- **Perspective bias** — 109 of the 619 connections are one-way. A one-way connection records that one entity's file names the other, not that the relationship runs in one direction. The graph is the investigation's view, not the network's actual topology.
 
 ## Graph analysis: infrastructure patterns adapted
 
@@ -49,23 +73,28 @@ Key difference: infrastructure graphs are directed acyclic (`depends_on`). Socia
 
 ## Visualization
 
-Eight views, all rendering pre-computed JSON:
+Eleven views, all rendering pre-computed JSON:
 
-1. **Force Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, and investigative leads. Three color modes: manual clusters, algorithmic communities (greedy modularity), bottleneck heatmap.
+1. **Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, external IDs, investigative leads and a live DugganUSA search. Three color modes: manual clusters, algorithmic communities (greedy modularity), bottleneck heatmap. Domain filters (legal, financial, political, core).
 2. **Gap Dashboard** — sortable table of all entities with gap category filters
 3. **Sole Connectors** — entities that are the only bridge between two cluster worlds
 4. **Exposure Cascade** — if entity X cooperates, who's exposed at wave 1 (direct) and wave 2 (second-degree)
-5. **Evidence Gap Scatter** — corpus mentions vs. evidence citations; high-mention entities with zero evidence are work prioritization targets
-6. **Cluster Chord Diagram** — cross-cluster connection volume with SPOF highlighting
-7. **Structural Analysis** — clustering coefficient, power asymmetry, cluster density, bridge redundancy, cascading orphans, cluster affinity, bottleneck ranking
+5. **Evidence Gaps** — corpus mentions vs. evidence citations; high-mention entities with few citations are work prioritization targets
+6. **Cluster Map** — chord diagram of cross-cluster connection volume with SPOF highlighting
+7. **Structural** — clustering coefficient, power asymmetry, cluster density, bridge redundancy, cascading orphans, cluster affinity, bottleneck ranking, NetworkX structural signatures
 8. **BFS Reach** — radial layout showing hop distance from Epstein. 95% of entities are 1 hop away; edges reveal which intermediaries connect the remaining 8
+9. **Evidence Map** — documents linked to the entities they support; click a document to see which entities lose evidence if it's discredited
+10. **Geo Map** — entities with a recorded location, with their connections
+11. **Timeline** — entities with first and last appearance dates, against key events in the case
+
+The header's **Show undocumented** switch hides undocumented entities in every view that draws entities. Counts and analysis always use the full graph; the switch only changes what is drawn. While every entity is documented the switch is inactive.
 
 ### Reading the graph
 
 - **Node size** = total connection degree
-- **Node opacity** = evidence coverage (opaque = has evidence, ghost = unverified)
+- **Dashed, faded node** = undocumented (no registered document yet)
 - **Node ring** = gap severity (red = 3+ gaps, orange = 1-2 gaps)
-- **Edge style** = solid (bidirectional) / dashed (one-way claim)
+- **Edge style** = solid (both entities list the connection) / dashed (one-way)
 - **Color mode toggle** = Clusters (manual), Communities (NetworkX greedy modularity), Bottleneck (heatmap by composite score)
 
 ## How this compares
@@ -89,7 +118,7 @@ Documents → OCR → NLP/LLM → Entities → Graph
 
 They differ in scale (47 entities to 1.5M nodes), extraction method (regex to Claude AI), and visualization (2D force to 3D cloud). CUE can't compete at document processing — that's not what it's for.
 
-This project starts from a hand-curated model and adds what CUE *is* good at — referential integrity, type constraints, and pre-computed derived metrics:
+This project starts from a reviewed model and adds what CUE *is* good at — referential integrity, type constraints, and pre-computed derived metrics:
 
 ```
 Entities → Typed Schema → Constraint Violations → Structured leads
@@ -109,29 +138,32 @@ Entities → Typed Schema → Constraint Violations → Structured leads
 |---|---|---|---|---|---|---|---|---|
 | **Layer** | Search | Extract→Viz | Extract→Viz | Extract→Viz | Extract→Viz | Search | Archive | **Typed model** |
 | **Core question** | What's in the docs? | Who connects? | What relationships? | What clusters? | Sufficient for conviction? | What's in the corpus? | Where are the files? | **What's incomplete?** |
-| **Docs indexed** | 71k+ | 19,154 | House Oversight | 69k chunks | 14,674 | 51k+ | ~20k pages + DOJ + FBI | Consumes DugganUSA API |
+| **Docs indexed** | 71k+ | 19,154 | House Oversight | 69k chunks | 14,674 | 51k+ | ~20k pages + DOJ + FBI | **Registers documents by ID (DOJ EFTA, House Oversight, court dockets); stores no full text** |
 | **Entities** | — | 47 | 15k+ triples | 31 | 30+ | 86k | — | **164 (typed, curated)** |
-| **Entity method** | API search results | pdfplumber + regex | Claude AI + dedup | Ollama embeddings | OWL autonomous | NLP pipeline | OCR text | **Human-authored CUE schemas** |
+| **Entity method** | API search results | pdfplumber + regex | Claude AI + dedup | Ollama embeddings | OWL autonomous | NLP pipeline | OCR text | **Candidate feeds, two-source corroboration, human review into CUE** |
 | **Analysis** | Preset visualizations | Co-occurrence | Cluster filtering | Embedding clusters, RAG | Legal framework | Full-text search | — | **Sole connectors, exposure cascades, evidence chains, BFS, structural analysis, NetworkX (betweenness, PageRank, community detection, k-core)** |
 | **Completeness enforcement** | — | — | — | — | — | — | — | **CUE type constraints** |
-| **External ID reconciliation** | — | — | — | — | — | — | — | **115/164 Wikidata QIDs** |
+| **External ID reconciliation** | — | — | — | — | — | — | — | **115/164 Wikidata QIDs**, plus Epstein Exposed, LittleSis, OpenSanctions, CourtListener, FAA and SEC IDs |
 | **Tech** | Custom backend | Python + vis-network | React + Claude + SQLite | Python + Plotly + Ollama | Vanilla JS + D3 | React + Express + SQLite | CSV + GDrive | **CUE + Python/NetworkX + D3 (static, zero backend)** |
 
 ### Complementary, not competing
 
-This project consumes DugganUSA's API (via `scripts/discover.py`) to get corpus mention counts for each entity. Layer 1–3 projects tell you what's *in* the documents. This project adds typed modeling on top — enforcing completeness requirements that surface what's still incomplete. It depends on those layers, not replaces them.
+This project consumes DugganUSA's API (via `scripts/discover.py` and `scripts/duggan_sweep.py`) for corpus mention counts and document citations. Layer 1–3 projects tell you what's *in* the documents. This project adds typed modeling on top — enforcing completeness requirements that surface what's still incomplete. It depends on those layers, not replaces them.
 
 See the [full interactive comparison](https://unify-graph.github.io/unify-graph/compare.html) on the project site (source: [`site/compare.html`](site/compare.html)).
 
 ## Build & run
 
-Requires [CUE](https://cuelang.org/docs/install/) and Python 3 (for NetworkX analysis).
+Requires [CUE](https://cuelang.org/docs/install/), Python 3 (for NetworkX analysis) and [`just`](https://github.com/casey/just).
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # one-time setup
 ./build.sh                              # validate + export + NetworkX analysis
 python3 -m http.server -d site 8080     # serve locally
+just check                              # vet, .kb vet, build, published-figure check
 ```
+
+`scripts/check_counts.py` checks every figure quoted in this README and on the site against the CUE data; `--fix` rewrites stale ones.
 
 ## Refreshing enrichments
 
@@ -148,16 +180,18 @@ git diff epstein_exposed_ids.cue
 
 just wikidata                                     # → external_ids.cue, scripts/wikidata_qids.json, review queue
 .venv/bin/python3 scripts/littlesis_enrich.py     # → littlesis_ids.cue
-.venv/bin/python3 scripts/duggan_sweep.py         # → scripts/duggan_sweep_results.json
+.venv/bin/python3 scripts/duggan_sweep.py         # → duggan_evidence.cue, documents_generated.cue
 
 ./build.sh && git diff --stat
 ```
 
-`scripts/epstein_archive_sweep.py` reads a frozen Wayback capture from 2026-02-15. epsteininvestigation.org was retired in late May 2026 and its data didn't move anywhere (see `docs/epstein-primary-sources-2026-research.md`), so the overlay won't change unless graph entities do.
+`scripts/epstein_archive_sweep.py` reads a frozen Wayback capture from 2026-02-15. epsteininvestigation.org was retired in late May 2026 and its data didn't move anywhere, so the overlay won't change unless graph entities do.
+
+Other sweeps: `house_oversight_sweep.py`, `courtlistener_sweep.py` (needs an API token), `faa_registry.py`, `sec_edgar.py`, `doj_rescan_mirror.py`, and `candidate_sweep.py`, which writes `.kb/candidates.cue`. Each source's script and the files it writes are listed in `.kb/sources.cue`.
 
 ### OpenSanctions (self-hosted yente)
 
-`scripts/opensanctions_reconcile.py` matches entities against a local [yente](https://github.com/opensanctions/yente) instance. `deploy/yente/compose.yml` pins Elasticsearch 9.4.10 + yente 5.5.0 with the non-commercial `civic` manifest (no token). Ports bind to `127.0.0.1` only. Needs [`just`](https://github.com/casey/just), `podman-compose` and about 4 GB of RAM.
+`scripts/opensanctions_reconcile.py` matches entities against a local [yente](https://github.com/opensanctions/yente) instance. `deploy/yente/compose.yml` pins Elasticsearch 9.4.10 + yente 5.5.0 with the non-commercial `civic` manifest (no token). Ports bind to `127.0.0.1` only. Needs `podman-compose` and about 4 GB of RAM.
 
 ```bash
 just yente-up         # start Elasticsearch + yente; first start downloads and indexes the dataset (slow)
@@ -189,59 +223,92 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
 
 | Export | Contents |
 |--------|----------|
-| `graph` | D3-ready node-link format with gap flags, bridge analysis, reciprocity |
+| `graph` | D3-ready node-link format with gap flags, `documented`, bridge analysis, reciprocity |
 | `insights` | Top bridges, research priorities, multi-flag entities, cluster connectivity |
 | `analysis` | Hop distance (BFS), sole connectors, exposure cascades, evidence chains |
-| `report` | Gap analysis — dangling connections, missing evidence, orphans, type inconsistencies |
-| `networkx` | Betweenness, PageRank, eigenvector, community detection, k-core decomposition |
-| `graph.toon` | TOON compact format — 87% smaller than graph.json, for LLM context |
+| `report` | Gap analysis — dangling connections and evidence, missing evidence, undocumented entities, orphans, one-way connections, type inconsistencies, cluster isolation, flow evidence gaps |
+| `networkx` | Betweenness, PageRank, eigenvector, community detection, k-core decomposition, structural signatures |
+| `graph.toon` | TOON compact format — about 87% smaller than graph.json, for LLM context |
+| `entities.ftm.jsonl` | FollowTheMoney entities (people, companies, payments, documents) |
+| `graph.graphml` | GraphML for Gephi and similar tools |
 | `propublica_enriched` | ProPublica 990 filings for foundations (EIN, revenue, assets, tax filings) |
 | `wikidata_enriched` | Wikidata SPARQL data for matched entities (descriptions, properties) |
 | `entities` / `flows` / `documents` | Raw data |
 
-## Data sources
+## Data sources and licences
 
-- DOJ EFTA Release documents (OCR corpus, 71k+ documents)
-- [DugganUSA](https://analytics.dugganusa.com/epstein/) Epstein Files search API
-- [Wikidata](https://www.wikidata.org/) entity reconciliation (115/164 QIDs) + SPARQL enrichment
-- [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) IRS 990 filings for foundations
-- Public court filings and reporting
+Every source is registered in [`.kb/sources.cue`](.kb/sources.cue) with a role, a status and a licence, and described in [`docs/sources/README.md`](docs/sources/README.md). The roles are: *ID overlay* (identifiers on existing entities), *evidence* (citations to registered documents), *candidate feed* (may propose new entities), *mirror* (alternate copies and hashes of documents) and *extraction* (corroborates candidates only).
+
+The published graph is CC BY 4.0. It carries facts and identifiers, never a source's expression: no copied prose, descriptions, summaries or annotations (ADR-010). Facts are not copyrightable, and government and court records are public domain. Non-commercial sources are used internally for matching and review; only their bare IDs are published, with attribution (ADR-009).
+
+| Source | Role | What is published |
+|---|---|---|
+| DOJ EFTA data sets (incl. grand jury transcripts and exhibits) | evidence | Registered documents by EFTA ID. Public domain |
+| House Oversight Committee releases | evidence | Documents by Bates ID or URL, short citations. Public domain |
+| Senate Finance Committee (Wyden report) | evidence | Document citations. Public domain |
+| CourtListener (incl. Doe v. United States, Maxwell appeal) | evidence, ID overlay | Docket IDs and filing metadata. Court records; bulk data under the Public Domain Mark |
+| FAA aircraft registry | evidence, ID overlay | N-numbers on aircraft. Public domain |
+| SEC EDGAR | evidence, ID overlay | CIKs on organisations. Public domain |
+| [DugganUSA](https://analytics.dugganusa.com/epstein/) | evidence | EFTA IDs, which DOJ document mentions which entity, a document-type label. Facts only, never DugganUSA text: "citations found via DugganUSA" |
+| [Epstein Exposed](https://epsteinexposed.com) | ID overlay, candidate feed | Person IDs. Attribution requested |
+| [Epstein-research-data](https://github.com/rhowardstone/Epstein-research-data) (rhowardstone) | ID overlay, candidate feed | Bare IDs matched against v3.0. Now CC BY-NC-SA 4.0: v6 is an internal lead only |
+| [Wikidata](https://www.wikidata.org/) | ID overlay | QIDs (115/164 QIDs) and SPARQL enrichment. CC0 |
+| [LittleSis](https://littlesis.org) | ID overlay | Bare IDs only (CC BY-SA 4.0) |
+| [OpenSanctions](https://www.opensanctions.org) | ID overlay | Bare IDs only (CC BY-NC 4.0) |
+| Epstein Document Archive (epsteininvestigation.org) | ID overlay, defunct | Frozen IDs from a 2026-02-15 capture; the site retired in May 2026 |
+| [doj-rescan](https://github.com/rhowardstone/doj-rescan) (rhowardstone) | mirror | SHA-256 hashes and scan dates of DOJ files |
+| [kabasshouse/epstein-data](https://huggingface.co/datasets/kabasshouse/epstein-data) | extraction | Nothing beyond EFTA IDs; used internally to corroborate candidates |
+| [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) | enrichment | IRS 990 figures for foundations |
+
+Registered but not yet swept: Palm Beach County Clerk, DOJ OPR/OIG reports, USVI probate filings, MuckRock (no automated sweeps under its terms), and Internet Archive / DocumentCloud mirrors.
 
 ## Structure
 
 ```
-*.cue                  CUE source of truth
-  vocab.cue            Schemas (#Entity, #Document, #Flow, #Event)
-  validate.cue         10 validation checks, report export
+*.cue                  CUE source of truth (package creeps)
+  vocab.cue            Closed schemas (#Entity, #Document, #Flow, #Event, #ConnectionDetail)
+  validate.cue         Validation checks, derived `documented` flag, report export
   exports.cue          Graph/insights exports with CUE unification
   analysis.cue         BFS reachability, sole connectors, exposure cascades, structural analysis
-  external_ids.cue     Wikidata QIDs for 115/164 entities (additive overlay)
   people.cue           Person entities
   organizations.cue    Organization entities
   financial_*.cue      Financial institution entities
   properties.cue       Property entities
+  documents.cue        Hand-registered documents
+  documents_*.cue, *_documents.cue   Generated document registries (DugganUSA, House Oversight, grand jury, ...)
+  *_evidence.cue       Generated evidence overlays
+  *_ids.cue, external_ids.cue        Generated external ID overlays (Wikidata QIDs for 115/164 entities)
+  reconcile_review.cue Human decisions on Wikidata and OpenSanctions IDs
 
-scripts/               Analysis & enrichment
+.kb/                   Knowledge base (package kb, not published)
+  sources.cue          Source registry: role, status, licence, attribution
+  decisions.cue        ADRs
+  candidates.cue       Candidate record (names hashed by default)
+
+scripts/               Sweeps, analysis & checks
   analyze.py           NetworkX graph analysis (betweenness, PageRank, communities, k-core)
-  toon_export.py       TOON compact export for LLM context (25KB vs 198KB)
-  wikidata_reconcile.py  Batch Wikidata QID lookup, generates external_ids.cue
-  wikidata_enrich.py   Wikidata SPARQL enrichment (descriptions, properties)
-  propublica_enrich.py ProPublica 990 enrichment for foundations
-  discover.py          DugganUSA API corpus sweep
+  toon_export.py       TOON compact export for LLM context
+  ftm_export.py        FollowTheMoney export
+  candidate_sweep.py   Candidate feeds + corroboration → .kb/candidates.cue
+  check_counts.py      Published figures vs. the data
+  privacy_scan.py      Withheld-name and secrets scan
+  *_sweep.py, *_enrich.py, *_reconcile.py   Source sweeps
 
 site/                  Static visualization
-  index.html           D3 force graph + inspector + 8 views + 3 color modes
+  index.html           D3 graph + inspector + 11 views + 3 color modes
   compare.html         Comparison page vs other Epstein projects
   data/*.json          Pre-computed exports (generated by build.sh)
-  data/graph.toon      TOON compact format for LLM context windows
   data/context.jsonld  JSON-LD context for semantic web interoperability
 
+docs/                  Source catalog, research notes, tasks
+GLOSSARY.md            Domain terms
 build.sh               Validate + export + NetworkX pipeline
+justfile               Checks and sweep recipes
 requirements.txt       Python deps (networkx, numpy, scipy)
 ```
 
 ## Contributing
 
-Open data project. The CUE data model uses open structs (`...`) so new fields can be added without schema changes.
+To add evidence, documents or connections: edit the relevant `.cue` file and run `just check`. CUE will tell you if your additions break referential integrity — and that's the point. The schemas are closed, so a new field goes into `vocab.cue` first.
 
-To add entities, evidence, or connections: edit the relevant `.cue` file and run `./build.sh`. CUE will tell you if your additions break referential integrity — and that's the point.
+New entities go through the promotion rule above (ADR-004), not a direct edit. Decisions are recorded as ADRs in `.kb/decisions.cue`; terms are defined in `GLOSSARY.md`.
