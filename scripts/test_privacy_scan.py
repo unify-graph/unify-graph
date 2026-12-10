@@ -277,5 +277,47 @@ class PrivacyScan(unittest.TestCase):
         self.assert_fails(s.scan("rev", "HEAD"), "candidates.local.cue")
 
 
+    # ── dir (built site data, ticket 69) ──
+    def built(self, s, files):
+        """Synthetic build output outside the repo's tracked files: a gitignored site/data."""
+        s.write(".gitignore", "site/data/\n")
+        s.commit("ignore build output")
+        for rel, text in files.items():
+            s.write(f"site/data/{rel}", text)
+        return "site/data"
+
+    def test_dir_withheld_name_in_built_file_fails(self):
+        s = self.sandbox()
+        d = self.built(s, {"entities.json": f'[\n  {{"name": "{WITHHELD}"}}\n]\n'})
+        self.assertEqual(s.scan("tree").returncode, 0)            # gitignored: tree mode can't see it
+        self.assert_fails(s.scan("dir", d), "site/data/entities.json:2", "withheld name")
+
+    def test_dir_allowlisted_name_passes(self):
+        s = self.sandbox()
+        d = self.built(s, {"entities.json": f'{{"name": "{APPROVED}", "id": "{key(APPROVED)}"}}\n',
+                           "sub/graph.toon": f"{PLAIN} {MONONYM}\n"})
+        out = s.scan("dir", d)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("dir site/data (2 files): 0 findings", out.stderr)
+
+    def test_dir_secret_in_built_file_fails(self):
+        s = self.sandbox()
+        d = self.built(s, {"a/meta.json": f'{{"x": "{ENV_SECRET}"}}\n', "b.txt": f"mail {DUCK}\n"})
+        self.assert_fails(s.scan("dir", d), "site/data/a/meta.json:1: env value",
+                          "site/data/b.txt:1: duck.com")
+
+    def test_dir_without_local_names_file_skips_with_note_in_ci(self):
+        s = self.sandbox(local=False)
+        d = self.built(s, {"entities.json": f"{WITHHELD}\n"})
+        out = s.scan("dir", d, ci=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("names file absent", out.stderr)
+        self.assert_no_leak(out)
+
+    def test_dir_missing_directory_is_usage_error(self):
+        s = self.sandbox()
+        self.assertEqual(s.scan("dir", "site/data").returncode, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

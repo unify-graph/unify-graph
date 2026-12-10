@@ -7,6 +7,8 @@ Usage (inside the git repo to scan):
                                  working tree (just check)
   privacy_scan.py rev <rev>      every blob and commit message reachable from <rev>
                                  (scripts/publish_verify.sh)
+  privacy_scan.py dir <path>     every file under <path>, gitignored or not: built
+                                 output such as site/data (just privacy-site, ticket 69)
   --show-hashes                  add the key_hash to each withheld-name finding, so
                                  a reviewer can allowlist it; never prints the name
 
@@ -302,13 +304,35 @@ def scan_rev(sc, rev):
     return f"rev {rev} ({commits} commits, {len(blobs)} blobs)"
 
 
+def scan_dir(sc, root):
+    """Every regular file under `root` (symlinks not followed), git status ignored."""
+    base = Path(root)
+    if not base.is_dir():
+        print(f"privacy-scan: {root}: not a directory", file=sys.stderr)
+        sys.exit(2)
+    n = 0
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames.sort()
+        for name in sorted(filenames):
+            f = Path(dirpath) / name
+            where = f.as_posix()
+            sc.path(where)
+            if f.is_file() and not f.is_symlink():
+                n += 1
+                sc.text(where, f.read_bytes())
+    return f"dir {root} ({n} files)"
+
+
 def main(argv):
     show = "--show-hashes" in argv
     args = [a for a in argv if a != "--show-hashes"]
-    if not args or args[0] not in ("staged", "tree", "rev") or (args[0] == "rev") != (len(args) == 2) \
-            or len(args) > 2:
+    if not args or args[0] not in ("staged", "tree", "rev", "dir") \
+            or (args[0] in ("rev", "dir")) != (len(args) == 2) or len(args) > 2:
         print(__doc__, file=sys.stderr)
         return 2
+    if args[0] == "dir":        # no git needed: paths are relative to the current directory
+        sc = Scanner(show_hashes=show)
+        return sc.report(scan_dir(sc, args[1]))
     top = git("rev-parse", "--show-toplevel").decode().strip()
     os.chdir(top)
     sc = Scanner(show_hashes=show)

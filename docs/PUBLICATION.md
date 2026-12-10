@@ -198,9 +198,13 @@ How to build it:
    `build.sh` also writes `networkx.json`, `graph.toon` and `entities.ftm.jsonl`.
 2. `just names-link && just check`: must exit 0 (includes the build and the
    privacy scan).
-3. Zip `site/data/` into a directory outside the repository, write
+3. `just privacy-site`: scans the built `site/data/` itself (gitignored, so
+   `privacy-check` never sees it) for withheld names and secrets, with the same
+   allowlist. Must report 0 findings with the local names file linked. Run it
+   last, right before packaging, on the exact files you will zip.
+4. Zip `site/data/` into a directory outside the repository, write
    `SHA256SUMS`, and copy the other assets beside it.
-4. Review the zip (checklist below), then publish the GitHub repository through
+5. Review the zip (checklist below), then publish the GitHub repository through
    `just publish-github` as usual and create the release on the published tag.
    Never push the release commit to GitHub any other way.
 
@@ -248,8 +252,9 @@ Applies to every GitHub Release and, later, to the Zenodo deposit.
 4. **Never include** `.kb/candidates.cue`, `.kb/candidates.local.cue`, any local
    names file, `.cache/`, or anything from `scripts/` caches.
 5. **Run the privacy scan on the release snapshot.** `just check` (includes
-   `privacy-check`) on the release commit, with the local names file linked
-   (`just names-link`), must exit 0.
+   `privacy-check`, and `privacy-site` over the built `site/data/`) on the
+   release commit, with the local names file linked (`just names-link`), must
+   exit 0.
 6. **Confirm the licence boundary on the snapshot.** Spot-check
    `entities.json` and `documents.json`: OpenSanctions, LittleSis and
    rhowardstone appear only as bare IDs; no DugganUSA-authored text; document

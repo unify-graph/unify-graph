@@ -75,7 +75,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 66 | [Preflight names SHAs by fingerprint, not list line](issues/66-preflight-fingerprints.md) | task | done | — |
 | 67 | [IRS Form 990 as a primary source; ProPublica as internal lead](issues/67-irs-990-primary-source.md) | task | ready-for-agent | — |
 | 68 | [Retro 2: just land, just worktrees, GEXF export, edit-by-content note](issues/68-land-worktrees-gexf.md) | task | done | — |
-| 69 | [Privacy-scan the built site data](issues/69-site-data-privacy-scan.md) | task | ready-for-agent | — |
+| 69 | [Privacy-scan the built site data](issues/69-site-data-privacy-scan.md) | task | done | — |
 | 70 | [Privacy scan covers the published site data](issues/70-privacy-scan-site-data.md) | task | wontfix | — |
 | 71 | [Complete the site Dataset markup](issues/71-dataset-markup.md) | task | ready-for-agent | — |
 | 72 | [Enrichment scripts fetch only reviewed properties](issues/72-enrichment-allowlist.md) | task | ready-for-agent | — |

@@ -135,6 +135,11 @@ privacy-test:
 privacy-check:
     python3 -I scripts/privacy_scan.py tree
 
+# Same scan over the built site/data (gitignored build output, what the site and data
+# releases publish): withheld names, same allowlist, secrets. Run after `build` (ticket 69)
+privacy-site:
+    python3 -I scripts/privacy_scan.py dir site/data
+
 # Same scan over staged content (pre-commit, via check-fast)
 privacy-staged:
     python3 -I scripts/privacy_scan.py staged
@@ -190,8 +195,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check check-sources check-sources-test check-mirror check-site-data check-site-data-test
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
+check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged

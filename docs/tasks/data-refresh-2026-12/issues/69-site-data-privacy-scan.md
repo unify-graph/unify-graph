@@ -1,7 +1,7 @@
 # 69 — Privacy-scan the built site data
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -19,3 +19,15 @@ Spec: [spec.md](../spec.md)
 - A withheld name in a built `site/data` file fails `just check`; an allowlisted one passes
 - The release procedure runs it
 - `just check` passes
+
+## Comments
+
+2026-12-10: Done. `scripts/privacy_scan.py dir <path>` scans every file under a
+directory, gitignored or not, with the tree scan's classes and allowlist (counts
+and file:line only; CI skips the withheld-name class with a note, as before).
+`just privacy-site` runs it over `site/data` in `just check` after `build`, in
+the Forgejo workflow after the build step, and as step 3 of the release bundle
+procedure in `docs/PUBLICATION.md`. Tests on synthetic build output in
+`scripts/test_privacy_scan.py` (`test_dir_*`). Full local build (14 files):
+0 findings; with the allowlist emptied in a scratch copy of `.kb`, the same
+build gives 5 withheld-name findings, so the allowlist is what clears it.
