@@ -17,7 +17,7 @@ rhowardstone/doj-rescan hash manifest (2026-09-14) as SRC-022, and the new 2026 
 Oversight) under SRC-011 (ADR-008).
 
 Each registry entry also records its `role` (`id_overlay`, `evidence`, `candidate_feed`,
-`mirror`), `status` (`active` or `defunct`), `licence`, and an `attribution` line where
+`mirror`, `extraction`), `status` (`active` or `defunct`), `licence`, and an `attribution` line where
 one is owed (ADR-005, ADR-006, ADR-009). The licences of SRC-002, 007, 008, 009, 011, 020
 and 022 were checked on 2026-12-09; the citations are in
 [`docs/source-licences-2026-12-research.md`](../source-licences-2026-12-research.md).
@@ -37,6 +37,7 @@ and 022 were checked on 2026-12-09; the citations are in
 | 009 | LittleSis | littlesis.org API | JSON | API. **CC BY-SA 4.0**: publish bare IDs only, since properties would trigger ShareAlike | `scripts/littlesis_enrich.py`, `littlesis_ids.cue` |
 | 010 | Wikidata | SPARQL endpoint | JSON | API | `scripts/wikidata_*.py`, `wikidata_bio.cue` |
 | 011 | CourtListener | https://www.courtlistener.com/api/rest/v4/ | JSON | REST API (token). Court records are public domain; bulk data is under the **Public Domain Mark 1.0**. The ToS bar FCRA-type uses | `courtlistener_ids.cue` |
+| 023 | kabasshouse/epstein-data DOJ OCR (Hugging Face) | https://huggingface.co/datasets/kabasshouse/epstein-data (pinned commit `bd952b38`) | Parquet (zstd) | Bulk download of the 15 `data/documents` files, about 0.63 GB. **CC BY 4.0**; DataSet 9 rows are rhowardstone Tesseract text (may be NC). **Internal only; publish EFTA IDs only** (ADR-013). Role `extraction`: corroborates candidates (`doc:doj_ocr`), Gemini non-photo rows only. `recovered_redactions` is never fetched | `scripts/doj_ocr_fetch.py`, `scripts/candidate_sweep.py --doj-ocr` |
 
 The [research note](../epstein-primary-sources-2026-research.md) covers SRC-001, 002 and
 004 to 006, CourtListener dockets (011), and the FBI vault (vault.fbi.gov) and US Virgin

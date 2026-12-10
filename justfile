@@ -57,12 +57,16 @@ claims:
 schema-test:
     cd scripts && {{mx}} python3 -m unittest test_schema
 
+# DOJ OCR corroboration (ADR-013): parquet reader, cache pins, name scan; synthetic data only
+doj-ocr-test:
+    cd scripts && {{mx}} python3 -m unittest test_doj_ocr
+
 # Warn (never fail) when a local branch's upstream is origin (GitHub)
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, build, check-counts, docs-test, schema-test, hooks-test, upstream-check
-check: vet kb-vet build check-counts docs-test schema-test hooks-test claim-test upstream-check
+# Everything CI runs: vet, kb-vet, build, check-counts, docs-test, schema-test, hooks-test, claim-test, doj-ocr-test, upstream-check
+check: vet kb-vet build check-counts docs-test schema-test hooks-test claim-test doj-ocr-test upstream-check
 
 # Fast checks for the pre-commit hook
 check-fast: vet kb-vet
