@@ -1315,9 +1315,8 @@ function renderChordDiagram() {
     <h2 style="margin-bottom:4px;color:#6ea8fe">Cluster Connectivity Map</h2>
     <p style="margin-bottom:4px;color:#888">Chord thickness = number of cross-cluster connections. <span style="color:#f0ad4e">Orange dashed</span> = sole connector (SPOF — only one entity bridges these clusters).</p>
     <p style="margin-bottom:12px;color:#666;font-size:11px">${sc.count} cluster pairs depend on a single bridge entity. Hover for details.
-      ${undocCaveat()} Exception: this view draws clusters, not entities, ${showUndocumented
-        ? `and counts undocumented entities (${undocCount()}) in arcs and chords; hover an arc for its share.`
-        : `and leaves the ${undocCount()} undocumented entities out of arcs and chords (SPOF marks still come from the full graph).`}</p>
+      ${undocCaveat()} This view draws clusters, not entities, so the switch changes nothing here;
+      undocumented entities (${undocCount()}) are counted in arcs and chords. Hover an arc for its share.</p>
     <div id="chord-container" style="width:100%;height:calc(100vh - 180px);display:flex;align-items:center;justify-content:center;position:relative"></div>
   `;
 
@@ -1334,7 +1333,7 @@ function _renderChord(container) {
 
   // Build cluster list (only clusters with entities)
   const clusterCounts = {}, clusterUndoc = {};
-  graphData.nodes.filter(n => shown(n.id)).forEach(n => {
+  graphData.nodes.forEach(n => {
     clusterCounts[n.cluster] = (clusterCounts[n.cluster] || 0) + 1;
     if (isUndoc(n)) clusterUndoc[n.cluster] = (clusterUndoc[n.cluster] || 0) + 1;
   });
@@ -1348,7 +1347,6 @@ function _renderChord(container) {
   graphData.links.forEach(l => {
     const src = l.source.id || l.source;
     const tgt = l.target.id || l.target;
-    if (!shown(src) || !shown(tgt)) return;
     const srcCluster = graphData._nodeMap[src]?.cluster;
     const tgtCluster = graphData._nodeMap[tgt]?.cluster;
     if (srcCluster && tgtCluster && srcCluster !== tgtCluster) {
