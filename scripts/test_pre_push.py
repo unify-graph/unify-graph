@@ -1,0 +1,240 @@
+"""Tests for the GitHub push guard (ticket 33): cd scripts && python3 -m unittest test_pre_push
+
+Each test builds a throwaway repo in a temp dir with the tracked hooks
+(scripts/hooks), a bare remote whose path contains "github", a fake
+refs/remotes/forgejo/main, and a temp publish-rules dir with FAKE rules.
+The real rules are never read: UNIFY_PUBLISH_RULES points at the temp dir.
+"""
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+HOOKS = Path(__file__).resolve().parent / "hooks"
+UPSTREAMS = Path(__file__).resolve().parent / "check_upstreams.sh"
+
+PROJECT = "project@example.invalid"
+PRIVATE = "private@example.invalid"
+SECRET_TEXT = "fake-private-path-0xA1"
+SECRET_MSG = "fake-session-4242"
+
+FAKE_RULES = {
+    "mailmap": f"Project <{PROJECT}> <{PRIVATE}>\n",
+    "replace-text.txt": f"literal:{SECRET_TEXT}==>REDACTED\n",
+    "replace-message.txt": "regex:fake-session-[0-9]+==>\n",
+}
+
+
+class Sandbox:
+    """A source repo, a bare 'github' remote and a 'forgejo' remote, all local."""
+
+    def __init__(self, root):
+        self.root = Path(root)
+        self.repo = self.root / "src"
+        self.github = self.root / "github.git"
+        self.forgejo = self.root / "forgejo.git"
+        self.rules = self.root / "rules"
+        self.rules.mkdir()
+        for name, text in FAKE_RULES.items():
+            (self.rules / name).write_text(text)
+        self.env = {
+            "PATH": os.environ["PATH"],
+            "HOME": str(self.root),
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": os.devnull,
+            "UNIFY_PUBLISH_RULES": str(self.rules),
+        }
+        self.identity(PROJECT)
+        self.git("init", "-q", "--bare", str(self.github), cwd=self.root)
+        self.git("init", "-q", "--bare", str(self.forgejo), cwd=self.root)
+        self.git("init", "-q", "--initial-branch=main", str(self.repo), cwd=self.root)
+        self.git("config", "core.hooksPath", str(HOOKS))
+        self.git("remote", "add", "origin", str(self.github))
+        self.git("remote", "add", "forgejo", str(self.forgejo))
+
+    def identity(self, email):
+        for who in ("AUTHOR", "COMMITTER"):
+            self.env[f"GIT_{who}_NAME"] = "Project"
+            self.env[f"GIT_{who}_EMAIL"] = email
+
+    def git(self, *args, cwd=None, check=True):
+        return subprocess.run(["git", *args], cwd=cwd or self.repo, env=self.env,
+                              capture_output=True, text=True, check=check)
+
+    def commit(self, path="README.md", text="hello\n", message="Add file"):
+        f = self.repo / path
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text)
+        self.git("add", path)
+        self.git("commit", "-q", "--no-verify", "-m", message)  # skip the CUE pre-commit
+        return self.git("rev-parse", "HEAD").stdout.strip()
+
+    def mark_forgejo(self, ref="main"):
+        """Pretend the current HEAD is on Forgejo (raw, unscrubbed history)."""
+        self.git("update-ref", f"refs/remotes/forgejo/{ref}", "HEAD")
+
+    def push(self, *refspecs, remote="origin"):
+        return self.git("push", remote, *refspecs, check=False)
+
+
+class PrePushGitHub(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="unify-pre-push-")
+        self.sb = Sandbox(self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def assertRefused(self, result, because):
+        """Push refused, for the stated reason (so a test can't pass via another check)."""
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertIn("pre-push: refusing", result.stderr)
+        self.assertIn(because, result.stderr)
+        for s in (SECRET_TEXT, SECRET_MSG, PRIVATE):   # counts only, never the private strings
+            self.assertNotIn(s, result.stdout + result.stderr)
+
+    def assertAllowed(self, result):
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_refuses_non_main_ref(self):
+        self.sb.commit()
+        self.sb.git("branch", "feature")
+        self.assertRefused(self.sb.push("feature"), "only refs/heads/main")
+        self.assertRefused(self.sb.push("main:refs/heads/other"), "only refs/heads/main")
+        self.assertRefused(self.sb.push("main:refs/tags/v1"), "only refs/heads/main")
+
+    def test_allows_clean_main(self):
+        self.sb.commit()
+        self.assertAllowed(self.sb.push("main"))
+
+    def test_allows_branch_deletion(self):
+        self.sb.commit()
+        self.assertAllowed(self.sb.push("main"))
+        # A stray branch already on GitHub (created behind the hook's back).
+        self.sb.git("branch", "stray", "main", cwd=self.sb.github)
+        self.assertAllowed(self.sb.push(":refs/heads/stray"))
+        self.assertEqual(self.sb.git("branch", "--list", "stray", cwd=self.sb.github).stdout, "")
+
+    def test_refuses_history_with_outreach_draft(self):
+        self.sb.commit()
+        self.sb.commit(path="a private file", text="dear x\n")
+        self.sb.git("rm", "-q", "a private file")
+        self.sb.git("commit", "-q", "--no-verify", "-m", "Drop draft")
+        self.assertRefused(self.sb.push("main"), "2 commits touch outreach drafts")
+
+    def test_refuses_draft_history_already_on_github(self):
+        self.sb.commit(path="docs/outreach-notes.md", text="private\n")
+        # Unscrubbed history reached GitHub once, behind the hook's back.
+        self.sb.git("fetch", "-q", str(self.sb.repo), "main:main", cwd=self.sb.github)
+        self.sb.git("fetch", "-q", "origin")
+        self.sb.commit(path="b.txt")   # the new commit itself is clean
+        self.assertRefused(self.sb.push("main"), "1 commits touch outreach drafts")
+
+    def test_refuses_unmapped_identity(self):
+        self.sb.commit()
+        self.sb.identity(PRIVATE)
+        self.sb.commit(path="b.txt")
+        self.assertRefused(self.sb.push("main"), "1 identities not mapped")
+
+    def test_refuses_unmapped_committer_only(self):
+        self.sb.commit()
+        self.sb.env["GIT_COMMITTER_EMAIL"] = "stranger@example.invalid"
+        self.sb.commit(path="b.txt")
+        self.assertRefused(self.sb.push("main"), "1 identities not mapped")
+
+    def test_refuses_replace_text_match_in_old_content(self):
+        self.sb.commit(path="notes.txt", text=f"see {SECRET_TEXT}\n")
+        self.sb.commit(path="notes.txt", text="scrubbed later\n")
+        self.assertRefused(self.sb.push("main"), "replace-text.txt rule 1 matches 2 lines")
+
+    def test_refuses_replace_message_match(self):
+        self.sb.commit(message=f"Fix it\n\nSession: {SECRET_MSG}")
+        self.assertRefused(self.sb.push("main"), "replace-message.txt rule 1 matches 1 lines")
+
+    def test_refuses_when_rules_dir_missing(self):
+        self.sb.commit()
+        self.sb.env["UNIFY_PUBLISH_RULES"] = str(self.sb.root / "no-such-rules")
+        self.assertRefused(self.sb.push("main"), "missing rules file")
+
+    def test_refuses_when_a_rules_file_missing(self):
+        self.sb.commit()
+        (self.sb.rules / "replace-message.txt").unlink()
+        self.assertRefused(self.sb.push("main"), "missing rules file")
+
+    def test_refuses_commit_reachable_from_forgejo(self):
+        self.sb.commit()
+        self.sb.mark_forgejo("main")
+        self.assertRefused(self.sb.push("main"), "refs/remotes/forgejo/*")
+
+    def test_refuses_history_built_on_forgejo(self):
+        self.sb.commit()
+        self.sb.mark_forgejo("some/branch")
+        self.sb.commit(path="b.txt")   # main builds on raw Forgejo history
+        self.assertRefused(self.sb.push("main"), "refs/remotes/forgejo/*")
+
+    def test_non_github_remote_unchanged(self):
+        self.sb.identity(PRIVATE)
+        self.sb.commit(path="a private file", text=f"{SECRET_TEXT}\n")
+        self.sb.mark_forgejo("main")
+        self.sb.git("branch", "feature")
+        self.assertAllowed(self.sb.push("main", "feature", remote="forgejo"))
+
+    @unittest.skipUnless(shutil.which("git-filter-repo"), "git-filter-repo not installed")
+    def test_allows_publish_github_rewrite(self):
+        # Dirty Forgejo history, every kind of private content.
+        self.sb.identity(PRIVATE)
+        self.sb.commit(message=f"Start\n\nSession: {SECRET_MSG}")
+        self.sb.commit(path="a private file", text="dear x\n")
+        self.sb.commit(path="notes.txt", text=f"see {SECRET_TEXT}\n")
+        self.sb.mark_forgejo("main")
+        self.assertRefused(self.sb.push("main"), "refs/remotes/forgejo/*")
+        # The rewrite `just publish-github` makes (same filter-repo flags), in a fresh clone.
+        out = self.sb.root / "publish"
+        self.sb.git("init", "-q", "--initial-branch=unborn", str(out), cwd=self.sb.root)
+        self.sb.git("fetch", "-q", str(self.sb.repo), "+refs/remotes/forgejo/main:refs/heads/main", cwd=out)
+        self.sb.git("checkout", "-q", "main", cwd=out)
+        r = self.sb.rules
+        self.sb.git("filter-repo", "--force", "--quiet", "--invert-paths", "--path-glob", "docs/*outreach*",
+                    "--mailmap", str(r / "mailmap"), "--replace-text", str(r / "replace-text.txt"),
+                    "--replace-message", str(r / "replace-message.txt"), cwd=out)
+        self.sb.git("config", "core.hooksPath", str(HOOKS), cwd=out)
+        self.sb.git("remote", "add", "origin", str(self.sb.github), cwd=out)
+        self.assertAllowed(self.sb.git("push", "origin", "main", cwd=out, check=False))
+
+
+class UpstreamWarning(unittest.TestCase):
+    """scripts/check_upstreams.sh warns (never fails) when a branch tracks origin."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="unify-upstreams-")
+        self.sb = Sandbox(self.tmp)
+        self.sb.commit()
+        self.sb.git("push", "-q", "--no-verify", "forgejo", "main")
+        self.sb.git("fetch", "-q", "forgejo")
+        self.sb.git("branch", "-u", "forgejo/main", "main")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def run_check(self):
+        return subprocess.run(["bash", str(UPSTREAMS)], cwd=self.sb.repo, env=self.sb.env,
+                              capture_output=True, text=True)
+
+    def test_quiet_when_nothing_tracks_origin(self):
+        r = self.run_check()
+        self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
+
+    def test_warns_when_a_branch_tracks_origin(self):
+        self.sb.git("push", "-q", "--no-verify", "origin", "main:refs/heads/old")
+        self.sb.git("fetch", "-q", "origin")
+        self.sb.git("branch", "--track", "leaky", "origin/old")
+        r = self.run_check()
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("leaky", r.stderr)
+        self.assertNotIn("main", r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
