@@ -119,6 +119,45 @@ class Schema(unittest.TestCase):
         self.assert_rejected(self.EVENT + ": entites: {}",
                              "_network.events.dalton_teaching.entites: field not allowed")
 
+    # Ticket 47: dates as #Date, periods as #Period, closed #ConnectionDetail.
+    CONN = "entities: bill_clinton: connection_details: epstein"
+
+    def test_document_bad_date(self):
+        self.assert_rejected(self.DOC + ': date: "16 Jan 2069"',
+                             "_network.documents.EFTA00027289.date: invalid value")
+
+    def test_flow_bad_date(self):
+        self.assert_rejected(self.FLOW + ': date: "16 Jan 2069"',
+                             "_network.flows.black_to_epstein.date: invalid value")
+
+    # The period tests use entries that set no period of their own (a plant on
+    # one that does conflicts with that value before #Period is checked).
+    def test_flow_bad_period(self):
+        self.assert_rejected('flows: thiel_to_valar: period: "2000 to 2015"',
+                             "_network.flows.thiel_to_valar.period: invalid value")
+
+    def test_event_bad_date(self):
+        # A new probe event: dalton_teaching sets a date, and a plant there
+        # would conflict with it before #Date is checked.
+        self.assert_rejected('events: zz_probe: {date: "16 Jan 2069", description: "x", '
+                             'entities: {}, evidence: {}}',
+                             "_network.events.zz_probe.date: invalid value")
+
+    def test_connection_detail_unknown_field(self):
+        self.assert_rejected(self.CONN + ': favourite_colour: "blue"',
+                             "_network.entities.bill_clinton.connection_details.epstein"
+                             ".favourite_colour: field not allowed")
+
+    def test_connection_detail_misspelt_field(self):
+        self.assert_rejected(self.CONN + ': confidance: "high"',
+                             "_network.entities.bill_clinton.connection_details.epstein"
+                             ".confidance: field not allowed")
+
+    def test_connection_detail_bad_period(self):
+        self.assert_rejected('entities: bill_clinton: connection_details: maxwell: period: "early 2000s"',
+                             "_network.entities.bill_clinton.connection_details.maxwell"
+                             ".period: invalid value")
+
     def test_event_wrong_id(self):
         # temporal.cue writes `id` explicitly, so the conflict is with the key.
         self.assert_rejected(self.EVENT + ': id: "dalton_hired"',
