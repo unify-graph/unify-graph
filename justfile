@@ -38,6 +38,10 @@ docs-test:
 hooks-test:
     cd scripts && {{mx}} python3 -m unittest test_pre_push
 
+# Private wording check of the published tree, on throwaway repos with synthetic terms (ticket 73)
+private-terms-test:
+    cd scripts && {{mx}} python3 -m unittest test_private_terms
+
 # Ticket claims on throwaway repos (ticket 38)
 claim-test:
     cd scripts && {{mx}} python3 -m unittest test_claim_ticket
@@ -191,7 +195,7 @@ upstream-check:
     bash scripts/check_upstreams.sh
 
 # Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check check-sources check-sources-test check-mirror check-site-data check-site-data-test
+check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check check-sources check-sources-test check-mirror check-site-data check-site-data-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged
@@ -205,6 +209,7 @@ install-hooks: upstream-check
 # authors mapped to the project identity, private paths and session links
 # scrubbed. The rules live outside the repo, because they name what they hide:
 #   ${UNIFY_PUBLISH_RULES:-~/.config/unify-graph/publish}/{mailmap,replace-text.txt,replace-message.txt}
+# plus the optional private-terms.txt wordlist checked against the published tree (ticket 73).
 # Needs git-filter-repo (`pipx install git-filter-repo`). Pushing is left to a
 # human: the rewritten history needs --force on origin.
 publish-github ref="refs/remotes/forgejo/main":

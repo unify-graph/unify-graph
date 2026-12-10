@@ -4,7 +4,7 @@
 
 ## Publishing main
 
-Use `just publish-github` only. It rewrites a copy of `forgejo/main` with the private rules in `~/.config/unify-graph/publish/`, verifies the result with `scripts/publish_verify.sh` and the privacy scan, and prints the push command. A human runs the push. The pre-push hook refuses anything else sent to GitHub (ticket 33).
+Use `just publish-github` only. It rewrites a copy of `forgejo/main` with the private rules in `~/.config/unify-graph/publish/`, verifies the result with `scripts/publish_verify.sh` (the privacy scan, and the private wordlist `private-terms.txt` over the published tree when that file exists; see [`public-wording.md`](public-wording.md)), and prints the push command. A human runs the push. The pre-push hook refuses anything else sent to GitHub (ticket 33).
 
 ## Before a repository is made public, and to confirm one is still safe
 
