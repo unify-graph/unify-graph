@@ -35,13 +35,13 @@ docs-test:
 
 # GitHub push guard: pre-push hook + shared publish checks, on throwaway repos (ticket 33)
 hooks-test:
-    cd scripts && python3 -m unittest test_pre_push
+    cd scripts && {{mx}} python3 -m unittest test_pre_push
 
 # Warn (never fail) when a local branch's upstream is origin (GitHub)
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, build, check-counts, docs-test, hooks-test
+# Everything CI runs: vet, kb-vet, build, check-counts, docs-test, hooks-test, upstream-check
 check: vet kb-vet build check-counts docs-test hooks-test upstream-check
 
 # Fast checks for the pre-commit hook

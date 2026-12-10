@@ -19,10 +19,13 @@ PROJECT = "project@example.invalid"
 PRIVATE = "private@example.invalid"
 SECRET_TEXT = "fake-private-path-0xA1"
 SECRET_MSG = "fake-session-4242"
+SECRET_TOKEN = "fake-token-123"   # matched by a Python-only regex (\d)
+STRANGER = "stranger@example.invalid"
 
 FAKE_RULES = {
-    "mailmap": f"Project <{PROJECT}> <{PRIVATE}>\n",
-    "replace-text.txt": f"literal:{SECRET_TEXT}==>REDACTED\n",
+    # A comment naming an email must not make that email allowed.
+    "mailmap": f"# old address: <{STRANGER}>\nProject <{PROJECT}> <{PRIVATE}>\n",
+    "replace-text.txt": f"literal:{SECRET_TEXT}==>REDACTED\n" r"regex:fake-token-\d{3}==>X" "\n",
     "replace-message.txt": "regex:fake-session-[0-9]+==>\n",
 }
 
@@ -92,7 +95,7 @@ class PrePushGitHub(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stderr)
         self.assertIn("pre-push: refusing", result.stderr)
         self.assertIn(because, result.stderr)
-        for s in (SECRET_TEXT, SECRET_MSG, PRIVATE):   # counts only, never the private strings
+        for s in (SECRET_TEXT, SECRET_MSG, SECRET_TOKEN, PRIVATE, STRANGER):   # counts only, never the private strings
             self.assertNotIn(s, result.stdout + result.stderr)
 
     def assertAllowed(self, result):
@@ -140,18 +143,29 @@ class PrePushGitHub(unittest.TestCase):
 
     def test_refuses_unmapped_committer_only(self):
         self.sb.commit()
-        self.sb.env["GIT_COMMITTER_EMAIL"] = "stranger@example.invalid"
+        self.sb.env["GIT_COMMITTER_EMAIL"] = STRANGER
         self.sb.commit(path="b.txt")
         self.assertRefused(self.sb.push("main"), "1 identities not mapped")
 
     def test_refuses_replace_text_match_in_old_content(self):
         self.sb.commit(path="notes.txt", text=f"see {SECRET_TEXT}\n")
         self.sb.commit(path="notes.txt", text="scrubbed later\n")
-        self.assertRefused(self.sb.push("main"), "replace-text.txt rule 1 matches 2 lines")
+        self.assertRefused(self.sb.push("main"), "replace-text.txt rule 1 matches 2 times")
+
+    def test_refuses_python_regex_rule_match(self):
+        # filter-repo rules are Python regexes; \\d must not be read as a literal 'd'.
+        self.sb.commit(path="notes.txt", text=f"token {SECRET_TOKEN}\n")
+        self.assertRefused(self.sb.push("main"), "replace-text.txt rule 2 matches 1 times")
+
+    def test_refuses_invalid_regex_rule(self):
+        self.sb.commit()
+        with open(self.sb.rules / "replace-message.txt", "a") as f:
+            f.write("regex:([unclosed==>\n")
+        self.assertRefused(self.sb.push("main"), "replace-message.txt rule 2 is not a valid pattern")
 
     def test_refuses_replace_message_match(self):
         self.sb.commit(message=f"Fix it\n\nSession: {SECRET_MSG}")
-        self.assertRefused(self.sb.push("main"), "replace-message.txt rule 1 matches 1 lines")
+        self.assertRefused(self.sb.push("main"), "replace-message.txt rule 1 matches 1 times")
 
     def test_refuses_when_rules_dir_missing(self):
         self.sb.commit()
@@ -181,7 +195,9 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.git("branch", "feature")
         self.assertAllowed(self.sb.push("main", "feature", remote="forgejo"))
 
-    @unittest.skipUnless(shutil.which("git-filter-repo"), "git-filter-repo not installed")
+    # CI installs git-filter-repo, so there a missing one fails instead of skipping.
+    @unittest.skipUnless(shutil.which("git-filter-repo") or os.environ.get("CI"),
+                         "git-filter-repo not installed")
     def test_allows_publish_github_rewrite(self):
         # Dirty Forgejo history, every kind of private content.
         self.sb.identity(PRIVATE)
