@@ -42,6 +42,13 @@ hooks-test:
 claim-test:
     cd scripts && {{mx}} python3 -m unittest test_claim_ticket
 
+# Ticket tables in docs/tasks/*/README.md match the ticket files; pass --fix to regenerate (ticket 44)
+ticket-table *args:
+    {{mx}} python3 -I scripts/ticket_table.py {{args}}
+
+ticket-table-test:
+    cd scripts && {{mx}} python3 -m unittest test_ticket_table
+
 # Claim a ticket on forgejo/main before starting it; release it if you stop (ticket 38)
 claim ticket:
     {{mx}} python3 -I scripts/claim_ticket.py claim {{ticket}}
@@ -65,11 +72,11 @@ doj-ocr-test:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, build, check-counts, docs-test, schema-test, hooks-test, claim-test, doj-ocr-test, upstream-check
-check: vet kb-vet build check-counts docs-test schema-test hooks-test claim-test doj-ocr-test upstream-check
+# Everything CI runs: vet, kb-vet, ticket-table, build, check-counts, docs-test, schema-test, hooks-test, claim-test, ticket-table-test, doj-ocr-test, upstream-check
+check: vet kb-vet ticket-table build check-counts docs-test schema-test hooks-test claim-test ticket-table-test doj-ocr-test upstream-check
 
 # Fast checks for the pre-commit hook
-check-fast: vet kb-vet
+check-fast: vet kb-vet ticket-table
 
 # Use the tracked hooks in scripts/hooks (pre-commit runs check-fast; pre-push guards GitHub)
 install-hooks: upstream-check
