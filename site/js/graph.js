@@ -141,6 +141,7 @@ function renderGraph() {
   // Store references for highlighting
   window._graphLink = link;
   window._graphNode = node;
+  window._graphSim = sim;
 
   // Graph color mode controls
   document.querySelectorAll('#graph-controls button[data-color]').forEach(btn => {
@@ -170,7 +171,7 @@ function renderGraph() {
 
 function recolorNodes(mode) {
   currentColorMode = mode;
-  document.querySelectorAll('#graph-controls button').forEach(b =>
+  document.querySelectorAll('#graph-controls button[data-color]').forEach(b =>
     b.classList.toggle('active', b.dataset.color === mode));
 
   window._graphNode.select('circle')
@@ -234,6 +235,9 @@ function updateLegend(mode) {
   } else {
     renderLegend();
   }
+  if (linkEvidence) legend.insertAdjacentHTML('beforeend',
+    '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:14px;height:2px;background:#4caf50"></span>link cites a document</div>' +
+    '<div class="legend-item"><span style="display:inline-block;width:14px;height:2px;background:#f0ad4e;opacity:.5"></span>cites none</div>');
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -532,3 +536,48 @@ function renderDugganResults(container, data) {
 
   container.innerHTML = `<div style="color:#888;font-size:10px;margin-bottom:6px">${esc(Number(total).toLocaleString())} results</div>${items}`;
 }
+
+// ═══════════════════════════════════════════════════════════════
+// HUB AND LINK-EVIDENCE TOGGLES
+// ═══════════════════════════════════════════════════════════════
+
+let hubHidden = false, linkEvidence = false;
+
+// Hide the central entity and its links, and stop those links from pulling,
+// so the structure it otherwise covers can settle into its own layout.
+function setHubHidden(v) {
+  hubHidden = v;
+  const hub = networkxData?.meta?.hub;
+  if (!hub || !window._graphNode) return;
+  const touches = l => (l.source.id || l.source) === hub || (l.target.id || l.target) === hub;
+  window._graphNode.classed('hub-hidden', d => hubHidden && d.id === hub);
+  window._graphLink.classed('hub-hidden', l => hubHidden && touches(l));
+  const links = window._graphLink.data(), count = {};
+  links.forEach(l => { [l.source, l.target].forEach(n => { const id = n.id || n; count[id] = (count[id] || 0) + 1; }); });
+  window._graphSim.force('link').strength(l => hubHidden && touches(l)
+    ? 0 : 1 / Math.min(count[l.source.id || l.source], count[l.target.id || l.target]));
+  // Without the hub nothing pulls the graph together; lean on the centring forces.
+  window._graphSim.force('x').strength(hubHidden ? 0.14 : 0.03);
+  window._graphSim.force('y').strength(hubHidden ? 0.14 : 0.03);
+  window._graphSim.alpha(0.7).restart();
+  const b = document.getElementById('hub-toggle');
+  b.classList.toggle('active', hubHidden);
+  b.textContent = hubHidden ? 'Show hub' : 'Hide hub';
+}
+
+// Colour links by whether the pair cites a registered document.
+function setLinkEvidence(v) {
+  linkEvidence = v;
+  if (!window._graphLink) return;
+  const unevidenced = new Set((reportData?.unevidenced_connections?.details || [])
+    .map(d => [d.entity_a, d.entity_b].sort().join('|')));
+  const cited = l => !unevidenced.has([l.source.id || l.source, l.target.id || l.target].sort().join('|'));
+  window._graphLink
+    .attr('stroke', l => linkEvidence ? (cited(l) ? '#4caf50' : '#f0ad4e') : (l.bidirectional ? '#3a3a5a' : '#2a2a3a'))
+    .attr('stroke-opacity', l => linkEvidence ? (cited(l) ? 0.9 : 0.35) : null);
+  document.getElementById('link-evidence-toggle').classList.toggle('active', linkEvidence);
+  updateLegend(currentColorMode);
+}
+
+document.getElementById('hub-toggle').addEventListener('click', () => setHubHidden(!hubHidden));
+document.getElementById('link-evidence-toggle').addEventListener('click', () => setLinkEvidence(!linkEvidence));

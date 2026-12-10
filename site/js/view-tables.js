@@ -138,8 +138,8 @@ function switchToGraphAndSelect(id) {
 // BRIDGES VIEW
 // ═══════════════════════════════════════════════════════════════
 
-function renderBridges() {
-  const dashboard = document.getElementById('dashboard');
+function renderBridges(target) {
+  const dashboard = target || document.getElementById('dashboard');
   const sc = analysisData.sole_connectors;
   const byEntity = sc.by_entity.filter(e => shown(e.entity)).sort((a, b) => b.pair_count - a.pair_count);
 

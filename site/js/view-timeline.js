@@ -8,9 +8,10 @@
 
 function renderTimeline() {
   const dash = document.getElementById('dashboard');
-  dash.innerHTML = '<h2 style="margin-bottom:4px">Network Timeline</h2><p style="margin-bottom:12px">Entities with first and last appearance dates, against key events in the case. ' + undocNote() + '</p><div id="timeline-container" style="width:100%;overflow-x:auto;height:calc(100vh - 140px);overflow-y:auto"></div>';
+  dash.innerHTML = '<h2 style="margin-bottom:4px">Network Timeline</h2><p style="margin-bottom:12px">Entities with first and last appearance dates, against key events in the case. ' + undocNote() + '</p><div id="timeline-docs" style="margin-bottom:10px"></div><div id="timeline-container" style="width:100%;overflow-x:auto;height:calc(100vh - 140px);overflow-y:auto"></div>';
 
   const container = document.getElementById('timeline-container');
+  drawDocumentYears(document.getElementById('timeline-docs'));
   const width = Math.max(720, container.clientWidth || 900);   // narrower than this the bars vanish; the view scrolls sideways
 
   // Parse dates from entities
@@ -164,4 +165,35 @@ function renderTimeline() {
     .attr('x', marginLeft).attr('y', height - 5)
     .attr('fill', '#666').attr('font-size', '10px').attr('font-family', 'inherit')
     .text(`${temporal.length} entities with temporal data | ${knownEvents.length} key events | dashed, faded bar = undocumented`);
+}
+
+// Registered documents per year, for the documents that carry a date. Most
+// do not, and the caption says how many.
+function drawDocumentYears(el) {
+  const years = {};
+  let dated = 0, total = 0;
+  Object.values(docsData || {}).forEach(d => {
+    total++;
+    const y = +(d.year || String(d.date || '').slice(0, 4));
+    if (y > 1900) { years[y] = (years[y] || 0) + 1; dated++; }
+  });
+  const ys = Object.keys(years).map(Number);
+  if (!ys.length) return;
+  const y0 = Math.min(...ys), y1 = Math.max(...ys), max = Math.max(...Object.values(years));
+  const width = Math.max(720, el.clientWidth || 900), height = 86, left = 150, right = 20, base = height - 18;
+  const x = d3.scaleLinear().domain([y0, y1 + 1]).range([left, width - right]);
+  const bw = Math.max(2, (width - left - right) / (y1 - y0 + 1) - 1);
+  el.innerHTML = `<div style="color:#888;font-size:11px;margin-bottom:2px">Registered documents by year: <span style="color:#6ea8fe;font-weight:600">${dated}</span> of ${total} carry a date. The rest are not on this chart.</div><div style="overflow-x:auto"></div>`;
+  const svg = d3.select(el.lastChild).append('svg').attr('width', width).attr('height', height)
+    .attr('role', 'img').attr('aria-label', `Registered documents by year, ${y0} to ${y1}: ${dated} of ${total} documents carry a date.`);
+  svg.append('g').selectAll('rect').data(ys).join('rect')
+    .attr('x', y => x(y)).attr('width', bw)
+    .attr('y', y => base - Math.max(2, years[y] / max * (base - 6))).attr('height', y => Math.max(2, years[y] / max * (base - 6)))
+    .attr('fill', '#6ea8fe').attr('fill-opacity', 0.7)
+    .append('title').text(y => `${y}: ${years[y]} document${years[y] === 1 ? '' : 's'}`);
+  svg.append('g').selectAll('text').data(d3.range(Math.ceil(y0 / 5) * 5, y1 + 1, 5)).join('text')
+    .attr('x', y => x(y) + bw / 2).attr('y', height - 4).attr('text-anchor', 'middle')
+    .attr('fill', '#888').attr('font-size', '9px').attr('font-family', 'inherit').text(y => y);
+  svg.append('text').attr('x', left - 8).attr('y', base - 2).attr('text-anchor', 'end')
+    .attr('fill', '#888').attr('font-size', '10px').attr('font-family', 'inherit').text(`documents (max ${max})`);
 }

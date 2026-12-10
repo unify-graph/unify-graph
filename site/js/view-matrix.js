@@ -65,7 +65,23 @@ function renderMatrix() {
     </p>
     <div id="matrix-detail" style="min-height:22px;margin-bottom:6px;color:#888;font-size:12px">Point at a cell for the pair; click it to keep it here.</div>
     <div id="matrix-container" style="width:100%;overflow:auto"></div>
+    <h3 style="color:#f0ad4e;margin:20px 0 8px;font-size:13px">Linked pairs citing no registered document (${cells.length - withDoc})</h3>
+    <p style="color:#888;margin-bottom:8px;font-size:11px">The work queue for links: each of these is recorded with no document on the connection itself. Pairs between the best-connected entities first.</p>
+    <table><thead><tr><th>Entity</th><th>Entity</th><th>Same group</th></tr></thead><tbody id="matrix-uncited"></tbody></table>
+    <button class="dash-filter" id="matrix-more" style="margin-top:8px;display:none"></button>
   `;
+  const uncited = cells.filter(c => !c.evidenced)
+    .sort((x, y) => (graphData._nodeMap[y.a].degree + graphData._nodeMap[y.b].degree) - (graphData._nodeMap[x.a].degree + graphData._nodeMap[x.b].degree));
+  let uncitedShown = 60;
+  const drawUncited = () => {
+    document.getElementById('matrix-uncited').innerHTML = uncited.slice(0, uncitedShown).map(c =>
+      `<tr><td>${entityBadge(c.a)}</td><td>${entityBadge(c.b)}</td><td>${groupOf(graphData._nodeMap[c.a]) === groupOf(graphData._nodeMap[c.b]) ? 'yes' : ''}</td></tr>`).join('');
+    const more = document.getElementById('matrix-more');
+    more.style.display = uncitedShown < uncited.length ? '' : 'none';
+    more.textContent = `Show all ${uncited.length}`;
+  };
+  document.getElementById('matrix-more').addEventListener('click', () => { uncitedShown = uncited.length; drawUncited(); });
+  drawUncited();
   dashboard.querySelectorAll('[data-morder]').forEach(b => b.addEventListener('click', () => { matrixOrder = b.dataset.morder; renderMatrix(); }));
   const hubBox = document.getElementById('matrix-hub');
   if (hubBox) hubBox.addEventListener('change', () => { matrixHideHub = hubBox.checked; renderMatrix(); });

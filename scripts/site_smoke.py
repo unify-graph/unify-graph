@@ -143,6 +143,10 @@ def _run(sync_playwright, srv) -> int:
                 errors.append(f"link to #entity={eid} did not select it")
         page.goto(f"{base}/compare.html")
         page.wait_for_timeout(2000)
+        page.goto(f"{base}/methods.html")
+        page.wait_for_timeout(500)
+        if not page.evaluate("document.querySelectorAll('main h2').length"):
+            errors.append("methods.html: no sections")
         browser.close()
     print(f"site-smoke: selected {len(picked) - len(bad)} entity types, opened {len(views)} views; {len(errors)} errors")
     for e in errors:

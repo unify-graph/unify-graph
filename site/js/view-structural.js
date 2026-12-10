@@ -8,6 +8,10 @@
 // bridge redundancy, cascading orphans, cluster affinity.
 // ═══════════════════════════════════════════════════════════════
 
+// The tab to open; Sole Connectors and Reach used to be views of their own,
+// and links to #view=bridges and #view=radial land on their tabs.
+let structuralTab = 'bridges';
+
 function renderStructural() {
   const dashboard = document.getElementById('dashboard');
   const st = analysisData.structural;
@@ -59,7 +63,9 @@ function renderStructural() {
     </div>
 
     <div id="structural-tabs" style="display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap">
-      <button class="dash-filter active" data-stab="holes">Structural Holes</button>
+      <button class="dash-filter" data-stab="bridges">Sole Connectors</button>
+      <button class="dash-filter" data-stab="reach">Reach</button>
+      <button class="dash-filter" data-stab="holes">Structural Holes</button>
       <button class="dash-filter" data-stab="density">Cluster Density</button>
       <button class="dash-filter" data-stab="redundancy">Bridge Redundancy</button>
       <button class="dash-filter" data-stab="orphans">Dependants</button>
@@ -75,7 +81,12 @@ function renderStructural() {
   function showTab(tab) {
     dashboard.querySelectorAll('#structural-tabs .dash-filter').forEach(b => b.classList.toggle('active', b.dataset.stab === tab));
 
-    if (tab === 'holes') {
+    structuralTab = tab;
+    if (tab === 'bridges') {
+      renderBridges(content);
+    } else if (tab === 'reach') {
+      renderRadialBFS(content);
+    } else if (tab === 'holes') {
       content.innerHTML = `
         <p style="color:#888;margin-bottom:8px;font-size:11px">Clustering coefficient = % of your neighbor pairs that are also connected to each other. CC=0% with two or more neighbours is a <strong style="color:#f0ad4e">structural hole</strong>: none of the entity's neighbours are linked to each other. With two neighbours the value can only be 0% or 100%.</p>
         <table><thead><tr>
@@ -280,5 +291,5 @@ function renderStructural() {
     btn.addEventListener('click', () => showTab(btn.dataset.stab));
   });
 
-  showTab('holes');
+  showTab(structuralTab);
 }

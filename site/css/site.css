@@ -131,6 +131,7 @@ tr.clickable { cursor: pointer; }
 /* Undocumented entities (ADR-007) */
 .undoc-mark { stroke-dasharray: 3 2 !important; stroke-width: 1.5px; opacity: 0.45; }
 .undoc-hidden { display: none !important; }
+.hub-hidden { display: none !important; }
 tr.undoc-row td { opacity: 0.55; }
 tr.undoc-row td:first-child { border-left: 2px dashed #888; }
 .badge.undoc-badge { border: 1px dashed #888 !important; opacity: 0.6; }
