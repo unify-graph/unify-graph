@@ -4085,8 +4085,11 @@ candidates: {
 }
 // END GENERATED
 
-// Review queue (ADR-006): pending candidates ranked by number of extractions
-// (leads not counted), then doc_count, then key for a deterministic order;
+// Review queue (ADR-006): pending candidates ranked first by the number of
+// strong extractions (any source other than the Epstein Exposed feed and
+// doc:doj_ocr, whose full-name hits are weak for common names; ADR-013), then by
+// number of extractions (leads not counted), then doc_count, then key for a
+// deterministic order; `weak_only` marks candidates with no strong extraction;
 // at most 20. Export: cue export . -e candidateQueue
 // Hashed records take name and doc_count from the gitignored local file when
 // it is present; without it they show only their hash and rank last within
@@ -4103,6 +4106,8 @@ _queueSorted: list.Sort([for k, c in candidates if c.status == "pending" {
 	}
 	nominated_by: c.nominated_by
 	extractions:  len(c.extractions)
+	strong:       len([for src, _ in c.extractions if src != "epstein_exposed" && src != "doc:doj_ocr" {src}])
+	weak_only:    strong == 0
 	doc_count: [
 		if c.doc_count != _|_ {c.doc_count},
 		if L.doc_count != _|_ {L.doc_count},
@@ -4111,8 +4116,9 @@ _queueSorted: list.Sort([for k, c in candidates if c.status == "pending" {
 }], {
 	x: _
 	y: _
-	less: x.extractions > y.extractions ||
-		(x.extractions == y.extractions && (x.doc_count > y.doc_count ||
-			(x.doc_count == y.doc_count && x.key < y.key)))
+	less: x.strong > y.strong ||
+		(x.strong == y.strong && (x.extractions > y.extractions ||
+			(x.extractions == y.extractions && (x.doc_count > y.doc_count ||
+				(x.doc_count == y.doc_count && x.key < y.key)))))
 })
 candidateQueue: [for i, c in _queueSorted if i < _queueCap {c}]

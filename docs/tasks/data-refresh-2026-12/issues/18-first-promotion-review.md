@@ -1,7 +1,7 @@
 # 18 — First promotion review
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: 12, 17
 
 Spec: [spec.md](../spec.md)
@@ -88,3 +88,5 @@ NetworkX: 12 communities (was 11) and a 93/148 mismatch (was 87/135). Community 
 - Open: jamie_dimon has no HOC-staley evidence and harry_beller none from HOC-kahn, although both documents name them. This is the honorific tie in ticket 36, and its fix will add them. The 13 records keep `nominated_by: "sweep"`, because the sweep raised them; the reviewer's decision is recorded in status, reason and public_basis.
 
 **2026-12-09 (human, at merge):** dropped the two low links whose documents show no relationship (jamie_dimon–epstein, michael_wolff–bill_gates). Withheld candidate names found in older ticket files and the Senate Finance header were replaced with "[withheld candidate]" and added to the private publish scrub rules.
+
+**2026-12-09 (human):** leaving the 6 pending was the decision for them; every queue item is decided. Done.
