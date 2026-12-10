@@ -6,6 +6,8 @@
 # For a GitHub remote (URL contains "github") this hook refuses:
 #   - any ref other than refs/heads/main (deletions are allowed);
 #   - history that shares a commit with refs/remotes/forgejo/* (a rewrite never does);
+#   - a push to main that does not fast-forward GitHub's current main, unless
+#     UNIFY_ALLOW_REWRITE=1 is set after the maintainer's explicit approval (ticket 86);
 #   - history that fails scripts/publish_verify.sh, the checks publish-github runs,
 #     over everything reachable from the pushed commit (not only what GitHub lacks);
 #   - any push when the publish rules dir is missing.
@@ -25,7 +27,7 @@ refuse() {
   echo "pre-push: refusing $remote_ref to $remote: $1" >&2
   status=1
 }
-while read -r _local_ref local_sha remote_ref _remote_sha; do
+while read -r _local_ref local_sha remote_ref remote_sha; do
   [ "$local_sha" = "$zero" ] && continue   # deletion
   if [ "$remote_ref" != refs/heads/main ]; then
     refuse "only refs/heads/main may be pushed to GitHub."
@@ -45,6 +47,14 @@ while read -r _local_ref local_sha remote_ref _remote_sha; do
     esac
   else
     echo "pre-push: note: no refs/remotes/forgejo/* here; only the publish checks apply." >&2
+  fi
+  # Rewriting published history needs the maintainer's explicit OK (ticket 86).
+  # remote_sha is GitHub's current main; when it is not an ancestor of the pushed
+  # commit (or not even present here), the push drops published commits.
+  if [ "$remote_sha" != "$zero" ] && [ "${UNIFY_ALLOW_REWRITE:-}" != 1 ] \
+     && ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    refuse "it does not fast-forward the published main and would rewrite published history. That needs the maintainer's explicit approval; with it, push again with UNIFY_ALLOW_REWRITE=1 set."
+    continue
   fi
   # The full history being pushed, with the checks publish-github runs.
   if ! bash "$verify" "$local_sha"; then
