@@ -154,6 +154,10 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
 .undoc-panel-note { margin: 6px 0 10px; padding: 5px 8px; border: 1px dashed #888; border-radius: 3px; color: #c8c8d0; font-size: 11px; }
 .undoc-toggle { display: flex; align-items: center; gap: 4px; color: #888; font-size: 11px; cursor: pointer; white-space: nowrap; }
 .undoc-toggle input { accent-color: #6ea8fe; cursor: pointer; }
+.undoc-toggle.disabled, .undoc-toggle input:disabled { cursor: default; opacity: 0.6; }
+.undoc-switch { display: flex; flex-direction: column; gap: 2px; flex: 0 0 210px; }
+.undoc-caveat { color: #666; font-size: 10px; line-height: 1.2; }
+.undoc-caveat-text { color: #c8c8d0; }
 .error-banner { background: #2a1a1a; border: 1px solid #5a3a3a; color: #f85149; padding: 12px 16px; margin: 16px; border-radius: 4px; }
 </style>
 <script type="application/ld+json">
@@ -195,9 +199,12 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
     <h1>Epstein Network — CUE Investigation Model</h1>
     <div class="stats" id="stats"></div>
     <div style="display:flex;gap:8px;align-items:center">
-      <label class="undoc-toggle" title="Undocumented: no evidence citation resolves to a registered document (ADR-007)">
-        <input type="checkbox" id="undoc-toggle" checked> Show undocumented
-      </label>
+      <div class="undoc-switch">
+        <label class="undoc-toggle" title="Undocumented: no evidence citation resolves to a registered document (ADR-007)">
+          <input type="checkbox" id="undoc-toggle" checked> <span id="undoc-toggle-text">Show undocumented</span>
+        </label>
+        <span class="undoc-caveat">Counts and analysis use the full graph; the switch only hides entities.</span>
+      </div>
       <div class="search-box">
         <input type="text" id="search" placeholder="Search entities..." aria-label="Search entities">
       </div>
@@ -333,6 +340,33 @@ function undocLegendItem() {
 function undocNote() {
   return `<span class="undoc-note"><span class="undoc-swatch"></span>dashed/faded = ${undocLabel()}: no registered document yet</span>`;
 }
+// Ticket 31: the switch filters what is drawn, never the analysis.
+const UNDOC_CAVEAT = 'Counts and analysis use the full graph; the switch only hides entities.';
+function undocCaveat() { return `<span class="undoc-caveat-text">${UNDOC_CAVEAT}</span>`; }
+// With nothing undocumented the switch has no effect: disable it, keep its
+// state (and the #undocumented=hide hash) so it works again once there is one.
+function renderUndocToggle() {
+  const count = reportData.undocumented_entities?.count ?? undocCount();
+  const box = document.getElementById('undoc-toggle');
+  box.checked = showUndocumented;
+  box.disabled = count === 0;
+  box.parentElement.classList.toggle('disabled', count === 0);
+  document.getElementById('undoc-toggle-text').textContent = `Show undocumented (${count})`;
+}
+// Keep the entity panel in step with the switch: a newly hidden selection
+// closes the panel; a visible one is re-rendered (its lists drop hidden entities).
+function refreshInspector() {
+  if (!selectedNode) return;
+  if (shown(selectedNode.id)) { selectNode(selectedNode); return; }
+  selectedNode = null;
+  if (window._graphNode) {
+    window._graphNode.classed('selected', false);
+    window._graphLink.classed('highlighted', false);
+  }
+  const panel = document.getElementById('inspector');
+  panel.className = 'empty';
+  panel.textContent = 'Click a node to inspect';
+}
 function applyUndocGraph() {
   if (!window._graphNode) return;
   window._graphNode.classed('undoc-hidden', d => !shown(d.id));
@@ -344,6 +378,7 @@ function setShowUndocumented(v) {
   document.getElementById('undoc-toggle').checked = v;
   writeHashState();
   applyUndocGraph();
+  refreshInspector();
   filterByDomain(currentDomainFilter);  // also refreshes the graph legend
   if (currentView !== 'graph') switchView(currentView);
 }
@@ -383,7 +418,7 @@ async function loadData() {
 
     document.getElementById('loading').remove();
     readHashState();
-    document.getElementById('undoc-toggle').checked = showUndocumented;
+    renderUndocToggle();
     renderStats();
     renderDataCounts();
     renderLegend();
@@ -731,6 +766,8 @@ function selectNode(d) {
   const soleConn = analysisData.sole_connectors.by_entity.find(e => e.entity === d.id);
   const networkxNode = networkxData?.nodes?.[d.id];
   const extIds = entity.external_ids || {};
+  const listed = c => graphData._nodeMap[c] && shown(c);
+  const hiddenConns = [...connections, ...inbound].filter(c => graphData._nodeMap[c] && !shown(c)).length;
 
   panel.innerHTML = `
     <div class="entity-name">${esc(d.name)}</div>
@@ -752,9 +789,9 @@ function selectNode(d) {
       <div class="field"><span class="field-label">Power asymmetry</span><span class="field-value" style="color:${d.power_asymmetry > 20 ? '#4caf50' : d.power_asymmetry < -50 ? '#f85149' : '#c8c8d0'}">${d.power_asymmetry > 0 ? '+' : ''}${Math.round(d.power_asymmetry)} ${d.power_asymmetry > 20 ? '(authority)' : d.power_asymmetry < -50 ? '(claimer)' : ''}</span></div>
       <div class="field"><span class="field-label">Cluster affinity</span><span class="field-value" style="color:${d.cluster_affinity < 30 ? '#f0ad4e' : '#c8c8d0'}">${Math.round(d.cluster_affinity)}% in-cluster</span></div>
 
-      <div class="field" style="margin-top:8px"><span class="field-label">Connections</span><span class="field-value">${d.connection_count} out / ${d.inbound_count} in</span></div>
+      <div class="field" style="margin-top:8px"><span class="field-label">Connections</span><span class="field-value">${d.connection_count} out / ${d.inbound_count} in${hiddenConns ? ` <span class="undoc-note">(${hiddenConns} undocumented hidden)</span>` : ''}</span></div>
       <ul class="conn-list">
-        ${connections.filter(c => graphData._nodeMap[c]).map(c => {
+        ${connections.filter(listed).map(c => {
           const target = graphData._nodeMap[c];
           const bidir = target && Object.keys(entitiesData[c]?.connections || {}).includes(d.id);
           const cd = entity.connection_details?.[c];
@@ -762,7 +799,7 @@ function selectNode(d) {
           const relBadge = cd?.rel_type ? `<span class="badge" style="font-size:9px;margin-left:2px;color:#888">${cd.rel_type}</span>` : '';
           return `<li class="${bidir ? 'bidir' : 'unidir-out'}" onclick="selectNode(graphData._nodeMap['${c}'])">${entitiesData[c]?.name || c} <span class="badge badge-cluster cluster-${target?.cluster}">${target?.cluster}</span>${confBadge}${relBadge}${cd?.notes ? `<div style="font-size:10px;color:#666;margin-top:1px">${esc(cd.notes)}</div>` : ''}</li>`;
         }).join('')}
-        ${inbound.filter(c => graphData._nodeMap[c]).map(c => {
+        ${inbound.filter(listed).map(c => {
           const src = graphData._nodeMap[c];
           return `<li class="unidir-in" onclick="selectNode(graphData._nodeMap['${c}'])">${entitiesData[c]?.name || c} <span class="badge badge-cluster cluster-${src?.cluster}">${src?.cluster}</span></li>`;
         }).join('')}
@@ -1057,7 +1094,7 @@ function renderBridges() {
 
   dashboard.innerHTML = `
     <h2 style="margin-bottom:12px;color:#f0ad4e">Sole Connectors — ${sc.count} cluster pairs depend on a single entity</h2>
-    <p style="margin-bottom:16px;color:#888">These entities are the ONLY bridge between two cluster worlds. Removing them disconnects those communities. ${undocNote()}</p>
+    <p style="margin-bottom:16px;color:#888">These entities are the ONLY bridge between two cluster worlds. Removing them disconnects those communities. ${undocCaveat()} ${undocNote()}</p>
     <table>
       <thead><tr><th>Entity</th><th>Cluster</th><th>Bridge Pairs</th><th>#</th></tr></thead>
       <tbody>
@@ -1084,7 +1121,7 @@ function renderCascade() {
 
   dashboard.innerHTML = `
     <h2 style="margin-bottom:12px;color:#f85149">Exposure Cascades — If someone cooperates, who's at risk?</h2>
-    <p style="margin-bottom:16px;color:#888">Wave 1 = directly named in testimony. Wave 2 = second-degree exposure through wave 1 connections. ${undocNote()}</p>
+    <p style="margin-bottom:16px;color:#888">Wave 1 = directly named in testimony. Wave 2 = second-degree exposure through wave 1 connections. ${undocCaveat()} ${undocNote()}</p>
     ${Object.entries(ec).filter(([, c]) => shown(c.target)).map(([key, c]) => {
       const w1 = c.wave_1.filter(shown).sort(), w2 = c.wave_2.filter(shown).sort();
       const hidden = c.wave_1.length + c.wave_2.length - w1.length - w2.length;
@@ -1092,8 +1129,8 @@ function renderCascade() {
       <div style="margin-bottom:24px;padding:12px;background:#12121a;border:1px ${undocId(c.target) ? 'dashed #888' : 'solid #2a2a3a'};border-radius:4px">
         <h3 style="color:#e8e8f0;margin-bottom:8px">${esc(entitiesData[c.target]?.name || c.target)} cooperates</h3>
         <div class="field"><span class="field-label">Total exposed</span><span class="field-value" style="color:#f85149;font-weight:600">${c.total_exposed} entities${hidden ? ` <span class="undoc-note">(${hidden} undocumented hidden below)</span>` : ''}</span></div>
-        <div class="field"><span class="field-label">Wave 1 (direct)</span><span class="field-value">${w1.length}: ${w1.map(e => entityBadge(e)).join(' ')}</span></div>
-        <div class="field"><span class="field-label">Wave 2 (2nd deg)</span><span class="field-value">${w2.length}: ${w2.map(e => entityBadge(e)).join(' ')}</span></div>
+        <div class="field"><span class="field-label">Wave 1 (direct)</span><span class="field-value">${c.wave_1.length}: ${w1.map(e => entityBadge(e)).join(' ')}</span></div>
+        <div class="field"><span class="field-label">Wave 2 (2nd deg)</span><span class="field-value">${c.wave_2.length}: ${w2.map(e => entityBadge(e)).join(' ')}</span></div>
       </div>`;
     }).join('')}
   `;
@@ -1278,9 +1315,9 @@ function renderChordDiagram() {
     <h2 style="margin-bottom:4px;color:#6ea8fe">Cluster Connectivity Map</h2>
     <p style="margin-bottom:4px;color:#888">Chord thickness = number of cross-cluster connections. <span style="color:#f0ad4e">Orange dashed</span> = sole connector (SPOF — only one entity bridges these clusters).</p>
     <p style="margin-bottom:12px;color:#666;font-size:11px">${sc.count} cluster pairs depend on a single bridge entity. Hover for details.
-      This view draws clusters, not entities: ${showUndocumented
-        ? `undocumented entities (${undocCount()}) are counted in arcs and chords; hover an arc for its share.`
-        : `the ${undocCount()} undocumented entities are left out of arcs and chords (SPOF marks still come from the full graph).`}</p>
+      ${undocCaveat()} Exception: this view draws clusters, not entities, ${showUndocumented
+        ? `and counts undocumented entities (${undocCount()}) in arcs and chords; hover an arc for its share.`
+        : `and leaves the ${undocCount()} undocumented entities out of arcs and chords (SPOF marks still come from the full graph).`}</p>
     <div id="chord-container" style="width:100%;height:calc(100vh - 180px);display:flex;align-items:center;justify-content:center;position:relative"></div>
   `;
 
@@ -1464,7 +1501,8 @@ function renderStructural() {
     .sort((a, b) => a.clustering_coeff - b.clustering_coeff);
   const byPA = [...nodes].filter(n => (n.connection_count + n.inbound_count) >= 2)
     .sort((a, b) => b.power_asymmetry - a.power_asymmetry);
-  const orphans = st.cascading_orphans.filter(o => shown(o.entity)).sort((a, b) => b.orphan_count - a.orphan_count);
+  const allOrphans = [...st.cascading_orphans].sort((a, b) => b.orphan_count - a.orphan_count);
+  const orphans = allOrphans.filter(o => shown(o.entity));
   const densities = Object.entries(st.cluster_density)
     .sort((a, b) => b[1].density_pct - a[1].density_pct);
   const pairs = Object.entries(st.cluster_pair_bridges);
@@ -1475,12 +1513,12 @@ function renderStructural() {
   dashboard.innerHTML = `
     <h2 style="margin-bottom:4px;color:#6ea8fe">Structural Analysis — Pure Topology</h2>
     <p style="margin-bottom:12px;color:#888">All metrics derived from graph structure alone. No external data, no inference — just set operations over the adjacency matrix at CUE compile time.
-      Metrics are computed on the full graph; the switch only hides rows. ${undocNote()}</p>
+      ${undocCaveat()} ${undocNote()}</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:16px">
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
         <div style="color:#888;font-size:10px">STRUCTURAL HOLES</div>
-        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${nodes.filter(n => n.clustering_coeff === 0 && (n.connection_count + n.inbound_count) >= 2).length}</div>
+        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${graphData.nodes.filter(n => n.clustering_coeff === 0 && (n.connection_count + n.inbound_count) >= 2).length}</div>
         <div style="color:#666;font-size:10px">clustering coeff = 0%, degree 2+</div>
       </div>
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
@@ -1490,17 +1528,17 @@ function renderStructural() {
       </div>
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
         <div style="color:#888;font-size:10px">CASCADE RISK</div>
-        <div style="color:#f85149;font-size:20px;font-weight:600">${orphans.length > 0 ? orphans[0].orphan_count : 0}</div>
+        <div style="color:#f85149;font-size:20px;font-weight:600">${allOrphans.length > 0 ? allOrphans[0].orphan_count : 0}</div>
         <div style="color:#666;font-size:10px">max orphans if one entity removed</div>
       </div>
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
         <div style="color:#888;font-size:10px">LOW AFFINITY</div>
-        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${st.low_affinity.filter(a => shown(a.entity)).length}</div>
+        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${st.low_affinity.length}</div>
         <div style="color:#666;font-size:10px">entities &lt;30% in declared cluster</div>
       </div>
       <div style="background:#12121a;border:1px solid #2a2a3a;padding:10px;border-radius:4px">
         <div style="color:#888;font-size:10px">EVIDENCE FRAGILITY</div>
-        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${nodes.filter(n => n.evidence_fragility).length}</div>
+        <div style="color:#f0ad4e;font-size:20px;font-weight:600">${graphData.nodes.filter(n => n.evidence_fragility).length}</div>
         <div style="color:#666;font-size:10px">entities with exactly 1 evidence doc</div>
       </div>
     </div>
