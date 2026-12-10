@@ -12,7 +12,7 @@ Run `just setup` once in every new worktree (names-file link, shared cache link,
 
 ## Remotes
 
-`forgejo` is the primary remote and where branches go. `origin` is the public GitHub mirror that deploys Pages: push there only when asked, and publish main with `just publish-github`. Forgejo history still holds private outreach drafts, which the pre-push hook refuses to send to GitHub. Correspondence drafts live outside the repo.
+`forgejo` is the primary remote and where branches go. `origin` is the public GitHub mirror that deploys Pages: push there only when asked, and publish main with `just publish-github`. Before any visibility change, run `just publish-preflight`; see `docs/agents/github-publish.md`. Forgejo history still holds private outreach drafts, which the pre-push hook refuses to send to GitHub. Correspondence drafts live outside the repo.
 
 ## Sources
 
