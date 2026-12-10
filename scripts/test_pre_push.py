@@ -24,6 +24,7 @@ SECRET_TOKEN = "fake-token-123"   # matched by a Python-only regex (\d)
 STRANGER = "stranger@example.invalid"
 WITHHELD = "Zebulon Quarkfeather"   # fake hashed candidate for the privacy scan (ticket 39)
 WITHHELD_HASH = "sha256:" + "e" * 64
+PRIVATE_TERM = "Fakeword-Qx7"   # synthetic entry in the fake private-terms.txt (ticket 73)
 
 FAKE_RULES = {
     # A comment naming an email must not make that email allowed.
@@ -31,6 +32,7 @@ FAKE_RULES = {
     "replace-text.txt": f"literal:{SECRET_TEXT}==>REDACTED\n" r"regex:fake-token-\d{3}==>X" "\n",
     # An anchored rule: ^ is a line start, as in the old line-based check.
     "replace-message.txt": "regex:fake-session-[0-9]+==>\nregex:^Ref: fake-[0-9]+==>\n",
+    "private-terms.txt": f"# synthetic\n{PRIVATE_TERM.lower()}\n",
 }
 
 
@@ -109,7 +111,7 @@ class PrePushGitHub(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stderr)
         self.assertIn("pre-push: refusing", result.stderr)
         self.assertIn(because, result.stderr)
-        for s in (SECRET_TEXT, SECRET_MSG, SECRET_TOKEN, PRIVATE, STRANGER, WITHHELD):   # counts only, never the private strings
+        for s in (SECRET_TEXT, SECRET_MSG, SECRET_TOKEN, PRIVATE, STRANGER, WITHHELD, PRIVATE_TERM):   # counts only, never the private strings
             self.assertNotIn(s, result.stdout + result.stderr)
 
     def assertAllowed(self, result):
@@ -186,6 +188,25 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.commit(path="notes.txt", text=f"met {WITHHELD}\n")
         self.sb.commit(path="notes.txt", text="withheld later\n")
         self.assertRefused(self.sb.push("main"), "privacy-scan: rev")
+
+    def test_refuses_private_term_in_tip_tree(self):
+        self.sb.commit(path="docs/notes.md", text=f"intro\nsee {PRIVATE_TERM} here\n")
+        r = self.sb.push("main")
+        self.assertRefused(r, "private-terms: docs/notes.md:2")
+        self.assertIn("1 hits", r.stderr)
+
+    def test_private_term_removed_before_tip_is_allowed(self):
+        # Tip tree only (ticket 73); history is left to the replace rules.
+        self.sb.commit(path="docs/notes.md", text=f"{PRIVATE_TERM}\n")
+        self.sb.commit(path="docs/notes.md", text="reworded\n")
+        self.assertAllowed(self.sb.push("main"))
+
+    def test_allows_without_private_terms_file(self):
+        (self.sb.rules / "private-terms.txt").unlink()
+        self.sb.commit(path="docs/notes.md", text=f"{PRIVATE_TERM}\n")
+        r = self.sb.push("main")
+        self.assertAllowed(r)
+        self.assertIn("private wording check skipped", r.stderr)
 
     def test_refuses_replace_message_match(self):
         self.sb.commit(message=f"Fix it\n\nSession: {SECRET_MSG}")

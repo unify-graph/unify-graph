@@ -8,7 +8,8 @@
 # so the two cannot drift. Rules live outside the repo, because they name what
 # they hide:
 #   ${UNIFY_PUBLISH_RULES:-~/.config/unify-graph/publish}/{mailmap,replace-text.txt,replace-message.txt}
-# Also runs scripts/privacy_scan.py rev <rev> (ticket 39).
+# Also runs scripts/privacy_scan.py rev <rev> (ticket 39) and, when the rules dir
+# has private-terms.txt, scripts/private_terms.py over the tip tree (ticket 73).
 # Reports counts only, never the private strings. Exit 0 = safe, 1 = not safe
 # (or rules missing), 2 = usage error.
 set -euo pipefail
@@ -81,5 +82,12 @@ PY
 # note without the local names file), @duck.com addresses, token assignments,
 # values from the local .env files, a committed candidates.local.cue.
 python3 -I "$(dirname "${BASH_SOURCE[0]}")/privacy_scan.py" rev "$rev" || fail=1
+
+# Private wording (ticket 73): no file in the tree of <rev> may contain a term from
+# $rules/private-terms.txt (substring, or re: Python regex; case-insensitive).
+# Tip tree only: history is covered by the replace rules and the privacy scan above.
+# Reports file:line and a count, never the term or the line. Without the file it
+# prints a note and skips, so setups without a wordlist keep working.
+python3 -I "$(dirname "${BASH_SOURCE[0]}")/private_terms.py" "$rev" "$rules" || fail=1
 
 exit "$fail"
