@@ -169,8 +169,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, cache-test, sec-test, privacy-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test cache-test sec-test privacy-test upstream-check privacy-check check-sources check-sources-test check-mirror
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, cache-test, sec-test, privacy-test, preflight-test, upstream-check, privacy-check, check-sources, check-sources-test, check-mirror
+check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test cache-test sec-test privacy-test preflight-test upstream-check privacy-check check-sources check-sources-test check-mirror
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged
@@ -215,6 +215,15 @@ publish-github ref="refs/remotes/forgejo/main":
     echo "Cleaned copy: $out (main = $(git rev-parse --short main), $(git rev-list --count main) commits)"
     echo "Review it, then publish with:"
     echo "  git -C $out push --force origin main"
+
+# Go/no-go before a GitHub repo is (or stays) public: asks GitHub for each known-sensitive SHA
+# (private list next to the publish rules). Reports only; never changes visibility (ticket 61)
+publish-preflight repo="":
+    python3 -I scripts/publish_preflight.py {{ if repo != "" { "--repo " + repo } else { "" } }}
+
+# publish_preflight verdict and list parsing, offline (ticket 61)
+preflight-test:
+    cd scripts && {{mx}} python3 -m unittest test_publish_preflight
 
 # Start self-hosted OpenSanctions yente (ES 9 + yente, civic manifest)
 yente-up:
