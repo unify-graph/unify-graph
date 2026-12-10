@@ -33,14 +33,22 @@ check-counts:
 docs-test:
     cd scripts && {{mx}} python3 -m unittest test_docs
 
-# Everything CI runs: vet, kb-vet, build, check-counts, docs-test
-check: vet kb-vet build check-counts docs-test
+# GitHub push guard: pre-push hook + shared publish checks, on throwaway repos (ticket 33)
+hooks-test:
+    cd scripts && {{mx}} python3 -m unittest test_pre_push
+
+# Warn (never fail) when a local branch's upstream is origin (GitHub)
+upstream-check:
+    bash scripts/check_upstreams.sh
+
+# Everything CI runs: vet, kb-vet, build, check-counts, docs-test, hooks-test, upstream-check
+check: vet kb-vet build check-counts docs-test hooks-test upstream-check
 
 # Fast checks for the pre-commit hook
 check-fast: vet kb-vet
 
 # Use the tracked hooks in scripts/hooks (pre-commit runs check-fast; pre-push guards GitHub)
-install-hooks:
+install-hooks: upstream-check
     git config core.hooksPath scripts/hooks
 
 # Build the public GitHub copy of Forgejo main, then print the push command.
@@ -69,26 +77,12 @@ publish-github ref="refs/remotes/forgejo/main":
         --mailmap "$rules/mailmap" \
         --replace-text "$rules/replace-text.txt" \
         --replace-message "$rules/replace-message.txt"
-    # Verify; report counts only, never the private strings themselves.
-    fail=0
-    n=$(git log --all --format=%h -- 'docs/*outreach*' | wc -l)
-    [ "$n" -eq 0 ] || { echo "publish-github: $n commits still touch outreach drafts or notes" >&2; fail=1; }
-    allowed=$(grep -o '^[^<]*<[^>]*>' "$rules/mailmap" | grep -o '<[^>]*>' | tr -d '<>' | sort -u)
-    n=$(git log --format='%ae%n%ce' main | sort -u | { grep -v -x -F "$allowed" || true; } | wc -l)
-    [ "$n" -eq 0 ] || { echo "publish-github: $n identities not mapped to the project identity" >&2; fail=1; }
-    hist=$(git log -p --format='%an %ae %cn %ce%n%B' main)
-    i=0
-    while IFS= read -r rule; do
-        i=$((i+1)); [ -n "$rule" ] || continue
-        lhs="${rule%%==>*}"
-        case "$lhs" in
-            regex:*) pat="${lhs#regex:}"; pat="${pat//\\n/}"; n=$(printf '%s' "$hist" | grep -c -E -- "$pat" || true) ;;
-            literal:*) n=$(printf '%s' "$hist" | grep -c -F -- "${lhs#literal:}" || true) ;;
-            *) n=$(printf '%s' "$hist" | grep -c -F -- "$lhs" || true) ;;
-        esac
-        [ "$n" -eq 0 ] || { echo "publish-github: rule $i still matches $n lines" >&2; fail=1; }
-    done < <(cat "$rules/replace-text.txt" "$rules/replace-message.txt")
-    [ "$fail" -eq 0 ] || { echo "publish-github: not safe to publish; inspect $out" >&2; exit 1; }
+    # Verify with the checks the pre-push hook runs (scripts/publish_verify.sh);
+    # counts only, never the private strings themselves.
+    UNIFY_PUBLISH_RULES="$rules" bash "$src/scripts/publish_verify.sh" main \
+        || { echo "publish-github: not safe to publish; inspect $out" >&2; exit 1; }
+    # The push below then goes through the same guard.
+    git config core.hooksPath "$src/scripts/hooks"
     git remote add origin "$(git -C "$src" remote get-url origin)"
     echo "Cleaned copy: $out (main = $(git rev-parse --short main), $(git rev-list --count main) commits)"
     echo "Review it, then publish with:"
