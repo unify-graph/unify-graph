@@ -30,3 +30,5 @@ Publish preflight. GitHub may retain unreachable objects from earlier pushes (de
   - `unify-graph-archive-private`: NO-GO. All 6 SHAs are served, as expected, and it must stay private.
   - `unify-graph/unify-graph` (public): NO-GO on 1 of 6 (list line 3). That commit is part of the public `main` history, and its full history passes `publish_verify.sh` with 0 privacy findings across 342 commits and no outreach paths. The purge draft listed it as the old mirror's "former main", which is the scrubbed history the fresh repository was built from. So this is a false entry in the list, not a leak. Taking it off the list, which turns the check GO, is left to the maintainer.
 - **Tests.** `test_publish_preflight` runs offline and is wired into `just check` and CI as `preflight-test`.
+
+**2026-12-10, later:** the maintainer took the false entry (the public-history commit) off both the purge draft and `sensitive-shas.txt`, which now lists 5 SHAs. `just publish-preflight` reads GO for `unify-graph/unify-graph` (0 of 5 served) and NO-GO for `unify-graph-archive-private` (5 of 5 served, as the owner sees it).
