@@ -69,6 +69,10 @@ _Avoid_: tip, signal
 A name from a candidate feed that is not an existing entity or alias, awaiting review.
 _Avoid_: untracked entity, lead
 
+**Possible duplicate**:
+A pending candidate whose name fuzzy-matches an entity's name or alias (e.g. one letter apart), marked `possible_duplicate_of`. A reviewer either adds the name as an alias of that entity or keeps it apart as its own candidate (ticket 57). An exact or alias match is not a candidate at all.
+_Avoid_: near-duplicate, fuzzy match (for the record)
+
 **Promotion**:
 A candidate becoming an entity after passing the promotion rule and human review.
 _Avoid_: ingestion, import
