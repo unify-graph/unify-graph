@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal stdlib Parquet reader for flat files of optional columns.
+"""Minimal stdlib Parquet reader for flat files of OPTIONAL columns.
 
 Enough for the kabasshouse documents layer (ADR-013): BYTE_ARRAY (strings) and
 BOOLEAN columns, flat schema, max definition level 1, DATA_PAGE and
@@ -273,8 +273,8 @@ def iter_rows(path, columns: Sequence[str]) -> Iterator[tuple]:
     for c in columns:
         if c not in schema:
             raise KeyError(f"{path}: no column {c!r}")
-        if schema[c].get(3, 0) == 2:
-            raise NotImplementedError(f"repeated column {c!r}")
+        if schema[c].get(3, 0) != 1:   # 0 required (no def levels), 2 repeated
+            raise NotImplementedError(f"column {c!r} is not OPTIONAL")
         if schema[c].get(1) not in (0, 6):
             raise NotImplementedError(f"column {c!r} has physical type {schema[c].get(1)}")
     with open(path, "rb") as f:
@@ -286,5 +286,8 @@ def iter_rows(path, columns: Sequence[str]) -> Iterator[tuple]:
                 vals = _column_chunk(f, by_name[c], ptype)
                 if ptype == 6:
                     vals = [None if v is None else v.decode("utf-8", "replace") for v in vals]
+                if len(vals) != rg[3]:
+                    raise ValueError(f"{path}: column {c!r} has {len(vals)} values, "
+                                     f"row group has {rg[3]} rows")
                 cols.append(vals)
             yield from zip(*cols)

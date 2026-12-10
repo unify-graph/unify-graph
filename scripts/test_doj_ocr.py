@@ -95,7 +95,7 @@ def _rle_bits1(bits):
     return _varint((groups << 1) | 1) + bytes(packed)
 
 
-def write_parquet(path, columns, rows, dict_columns=(), codec=0, v2_columns=()):
+def write_parquet(path, columns, rows, dict_columns=(), codec=0, v2_columns=(), required=()):
     """columns: [(name, 'str'|'bool')]; rows: list of tuples (None = null).
     Columns in dict_columns use a dictionary page + RLE_DICTIONARY indices;
     columns in v2_columns use DATA_PAGE_V2. codec 0 = uncompressed, 6 = zstd (CLI)."""
@@ -167,7 +167,8 @@ def write_parquet(path, columns, rows, dict_columns=(), codec=0, v2_columns=()):
         chunks.append(_T.st({2: _T.i64(start), 3: _T.st(md)}))
     schema = [_T.st({4: _T.bin("schema"), 5: _T.i32(len(columns))})]
     for name, kind in columns:
-        schema.append(_T.st({1: _T.i32(0 if kind == "bool" else 6), 3: _T.i32(1), 4: _T.bin(name)}))
+        schema.append(_T.st({1: _T.i32(0 if kind == "bool" else 6),
+                             3: _T.i32(0 if name in required else 1), 4: _T.bin(name)}))
     meta = _enc_struct({1: _T.i32(1), 2: _T.lst(12, schema), 3: _T.i64(len(rows)),
                         4: _T.lst(12, [_T.st({1: _T.lst(12, chunks), 2: _T.i64(0),
                                               3: _T.i64(len(rows))})])})
@@ -211,6 +212,13 @@ class ParquetReaderTest(unittest.TestCase):
         write_parquet(p, COLS, self.ROWS, dict_columns=("ocr_source",), v2_columns=("full_text",), codec=6)
         self.assertEqual(list(_parquet.iter_rows(p, ["file_key", "full_text", "ocr_source", "is_photo"])),
                          self.ROWS)
+
+    def test_required_columns_are_refused_not_misread(self):
+        # REQUIRED columns carry no definition levels; this reader handles OPTIONAL only.
+        p = self.tmp / "a.parquet"
+        write_parquet(p, COLS, self.ROWS, required=("file_key",))
+        with self.assertRaises(NotImplementedError):
+            list(_parquet.iter_rows(p, ["file_key"]))
 
     def test_unknown_column_is_an_error(self):
         p = self.tmp / "a.parquet"
@@ -261,6 +269,15 @@ class ScanRowsTest(unittest.TestCase):
         got = self.scan(rows, {"a": toks("jane roe"), "b": toks("mary poe")})
         self.assertEqual(got.hits, {"a": "EFTA00000002"})
         self.assertEqual(got.lead_hits, {"a": "EFTA00000001", "b": "EFTA00000003"})
+
+    def test_unknown_ocr_sources_are_skipped_not_counted(self):
+        # ADR-013 allows kabasshouse's own OCR only: null, gemini-* or olmocr.
+        rows = [("EFTA00000001", "Jane Roe", "someone-else-ocr", False),
+                ("EFTA00000002", "Jane Roe", "olmocr", False),
+                ("EFTA00000003", "Jane Roe", "gemini-2.5-flash-lite;gemini-3.8-flash", False)]
+        got = self.scan(rows, {"k": toks("jane roe")})
+        self.assertEqual(got.hits, {"k": "EFTA00000002"})
+        self.assertEqual(got.stats["rows_unknown_ocr"], 1)
 
     def test_photo_rows_and_non_efta_keys_are_ignored(self):
         rows = [("EFTA00000001", "Photo of Jane Roe", None, True),
