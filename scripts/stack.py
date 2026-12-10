@@ -205,6 +205,12 @@ def merge(wt, ref, label, onto):
     print(f"stack: merged {label}")
 
 
+def has_setup_recipe(wt):
+    """True when the worktree's justfile defines a `setup` recipe."""
+    r = subprocess.run(["just", "--summary"], cwd=wt, capture_output=True, text=True)
+    return r.returncode == 0 and "setup" in r.stdout.split()
+
+
 def tracked_changes(wt):
     return git("status", "--porcelain", "--untracked-files=no", cwd=wt)
 
@@ -282,6 +288,13 @@ def stack(args):
             merge(wt, main, f"{REMOTE}/{MAIN}", args.onto)
         if need_branch:
             merge(wt, ref, label, args.onto)
+        # A fresh worktree has no names-file link, shared cache or venv, and the
+        # privacy scan fails locally without the names file (ticket 59). Link them
+        # first when the merged tree has `just setup`; links are untracked/ignored.
+        if args.check_cmd and has_setup_recipe(wt):
+            r = subprocess.run("just setup", cwd=wt, shell=True)
+            if r.returncode:
+                raise Refused(f"`just setup` failed (exit {r.returncode})")
         refresh_generated(wt, args.fix_cmd, label)
         print(f"stack: running `{args.check_cmd}` in {wt}")
         r = subprocess.run(args.check_cmd, cwd=wt, shell=True)
