@@ -8,6 +8,7 @@
 # so the two cannot drift. Rules live outside the repo, because they name what
 # they hide:
 #   ${UNIFY_PUBLISH_RULES:-~/.config/unify-graph/publish}/{mailmap,replace-text.txt,replace-message.txt}
+# Also runs scripts/privacy_scan.py rev <rev> (ticket 39).
 # Reports counts only, never the private strings. Exit 0 = safe, 1 = not safe
 # (or rules missing), 2 = usage error.
 set -euo pipefail
@@ -74,5 +75,11 @@ for name in ("replace-text.txt", "replace-message.txt"):
             bad = 1
 sys.exit(bad)
 PY
+
+# Privacy and secrets scan (ticket 39) over every blob and commit message:
+# withheld candidate names (resolved from this script's repo .kb; skipped with a
+# note without the local names file), @duck.com addresses, token assignments,
+# values from the local .env files, a committed candidates.local.cue.
+python3 -I "$(dirname "${BASH_SOURCE[0]}")/privacy_scan.py" rev "$rev" || fail=1
 
 exit "$fail"

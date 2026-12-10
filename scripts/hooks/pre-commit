@@ -1,5 +1,6 @@
 #!/bin/sh
-# Pre-commit: vet the CUE model and the .kb module (`just check-fast`).
+# Pre-commit: vet the CUE model and the .kb module, and scan staged content for
+# withheld names and secrets (`just check-fast`; ticket 39).
 # Enable with `just install-hooks`. Emergency bypass: git commit --no-verify
 # Full checks (build + count checks): just check
 if ! command -v just >/dev/null 2>&1; then

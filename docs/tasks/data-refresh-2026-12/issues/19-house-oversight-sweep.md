@@ -50,7 +50,7 @@ ADR-008, SRC-005. New `scripts/house_oversight_sweep.py`.
   - One-token names (HSBC, Barclays) were checked in context and are real mentions. A witness's own transcript often uses a form the graph does not have, such as "WILLIAM H. GATES, III" or "LESLIE H. WEXNER". Names that are mentioned only because a list was read out ("Bill Richardson?") still count as mentions.
 - Not overridden: `epstein` already cites `EFTA02731082` as `court_filing`, so that citation was skipped rather than restated as `documentary`.
 - **Witnesses not in the graph** (not raised as candidates, ADR-006): Ted Waitt, Tova Noel, Doug Band, Hillary Clinton. They are already human nominations under ADR-008.
-- **Names in EFTA citations that are not in the graph:** Matt Menchel, Reid Weingarten, Lisa Randall, Richard Axel, Fabrice Aidan.
+- **Names in EFTA citations that are not in the graph:** Matt Menchel, [withheld candidate], [withheld candidate], [withheld candidate], [withheld candidate].
 - **Fuzzy matches (not written).** These could become aliases:
   - "Kathy Ruemmler" → `kathryn_ruemmler`
   - "JPMorgan Chase" / "J.P. Morgan Chase" → `jp_morgan`

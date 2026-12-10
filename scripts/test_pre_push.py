@@ -5,6 +5,7 @@ Each test builds a throwaway repo in a temp dir with the tracked hooks
 refs/remotes/forgejo/main, and a temp publish-rules dir with FAKE rules.
 The real rules are never read: UNIFY_PUBLISH_RULES points at the temp dir.
 """
+import json
 import os
 import shutil
 import subprocess
@@ -21,6 +22,8 @@ SECRET_TEXT = "fake-private-path-0xA1"
 SECRET_MSG = "fake-session-4242"
 SECRET_TOKEN = "fake-token-123"   # matched by a Python-only regex (\d)
 STRANGER = "stranger@example.invalid"
+WITHHELD = "Zebulon Quarkfeather"   # fake hashed candidate for the privacy scan (ticket 39)
+WITHHELD_HASH = "sha256:" + "e" * 64
 
 FAKE_RULES = {
     # A comment naming an email must not make that email allowed.
@@ -49,7 +52,17 @@ class Sandbox:
             "GIT_CONFIG_NOSYSTEM": "1",
             "GIT_CONFIG_GLOBAL": os.devnull,
             "UNIFY_PUBLISH_RULES": str(self.rules),
+            # privacy_scan.py (run by publish_verify.sh) reads a fake .kb, never the real
+            # names; HOME is the temp dir, so the secrets dir is absent and that class skipped.
+            "UNIFY_PRIVACY_KB": str(self.root / "kb"),
         }
+        kb = self.root / "kb"
+        kb.mkdir()
+        (kb / "candidates.cue").write_text(
+            f'candidates: "{WITHHELD_HASH}": {{key_hash: "{WITHHELD_HASH}"}}\n')
+        (kb / "candidates.local.cue").write_text("package kb\n\n_candidatesLocal: " + json.dumps(
+            {"hashed": {WITHHELD_HASH: {"name": WITHHELD, "key": "zebulon_quarkfeather"}},
+             "protected": {}, "salt": "0" * 64}) + "\n")
         self.identity(PROJECT)
         self.git("init", "-q", "--bare", str(self.github), cwd=self.root)
         self.git("init", "-q", "--bare", str(self.forgejo), cwd=self.root)
@@ -96,7 +109,7 @@ class PrePushGitHub(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stderr)
         self.assertIn("pre-push: refusing", result.stderr)
         self.assertIn(because, result.stderr)
-        for s in (SECRET_TEXT, SECRET_MSG, SECRET_TOKEN, PRIVATE, STRANGER):   # counts only, never the private strings
+        for s in (SECRET_TEXT, SECRET_MSG, SECRET_TOKEN, PRIVATE, STRANGER, WITHHELD):   # counts only, never the private strings
             self.assertNotIn(s, result.stdout + result.stderr)
 
     def assertAllowed(self, result):
@@ -168,6 +181,11 @@ class PrePushGitHub(unittest.TestCase):
         with open(self.sb.rules / "replace-message.txt", "a") as f:
             f.write("regex:([unclosed==>\n")
         self.assertRefused(self.sb.push("main"), "replace-message.txt rule 3 is not a valid pattern")
+
+    def test_refuses_withheld_name_in_old_content(self):
+        self.sb.commit(path="notes.txt", text=f"met {WITHHELD}\n")
+        self.sb.commit(path="notes.txt", text="withheld later\n")
+        self.assertRefused(self.sb.push("main"), "privacy-scan: rev")
 
     def test_refuses_replace_message_match(self):
         self.sb.commit(message=f"Fix it\n\nSession: {SECRET_MSG}")
