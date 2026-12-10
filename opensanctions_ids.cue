@@ -2,7 +2,7 @@
 // External identifiers — OpenSanctions IDs for entity reconciliation.
 // Review decisions live in reconcile_review.cue and are copied here as comments.
 //
-// 59 entities matched; 0 candidates awaiting review (scripts/opensanctions_results.json)
+// 52 entities matched; 9 candidates awaiting review (scripts/opensanctions_results.json)
 package creeps
 
 entities: {
@@ -17,7 +17,9 @@ entities: {
 	// alfredo_rodriguez: NONE — No OpenSanctions record for Epstein's house manager (2026-12-10): FINRA and HHS/SAM namesakes only, nothing links any to him.
 	apollo: external_ids: opensanctions: "NK-Htg98qgx5Qu6kgScU6q7eE"
 	bank_of_america: external_ids: opensanctions: "NK-i53Uv3vspFpmuj98g27KDF"
-	barclays: external_ids: opensanctions: "NK-GdUbJjFjtSU2oouiUYGVsk"
+	// barclays: REJECTED NK-GdUbJjFjtSU2oouiUYGVsk — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns.
+	// barclays: Barclays PLC, chosen by identifiers, not name: its referent us-sec-cik-0000312069 is the graph's sec_cik, and its LEI 213800LBQA1Y9L22JB70 is on Wikidata Q245343 (P1278). Q245343 also lists G5GSEF7VJP5I7OUK5573, the LEI of Barclays Bank PLC (NK-5gNbpjFVDL7QAeVGFynbbo), the subsidiary; the group is kept. https://www.opensanctions.org/entities/NK-htJBAz4wCHTG2979QPsELY/
+	barclays: external_ids: opensanctions: "NK-htJBAz4wCHTG2979QPsELY"
 	bear_stearns: external_ids: opensanctions: "us-finra-bear-stearns-co-inc"
 	bill_barr: external_ids: opensanctions: "Q723917"
 	bill_clinton: external_ids: opensanctions: "Q1124"
@@ -38,16 +40,18 @@ entities: {
 	donald_barr: external_ids: opensanctions: "Q5294012"
 	ehud_barak: external_ids: opensanctions: "Q125731"
 	elon_musk: external_ids: opensanctions: "Q317521"
+	// epstein: REJECTED Q2904131 — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns. Also absent from OpenSanctions' own wikidata dataset export (20261209134022-eya).
 	// epstein: REJECTED us-finra-jeffrey-r-epstein — FINRA action against "JEFFREY R. EPSTEIN"; Jeffrey E. Epstein is Q2904131.
-	epstein: external_ids: opensanctions: "Q2904131"
-	financial_trust: external_ids: opensanctions: "NK-8FKqCmJHS2gW8FgLPbrwKi"
+	// epstein: NONE — No OpenSanctions record for this person as of 2026-12-10 (ticket 56); name search finds no candidate. Lift together with the QID rejection if the QID returns.
+	// financial_trust: REJECTED NK-8FKqCmJHS2gW8FgLPbrwKi — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns.
+	// financial_trust: NONE — No default entity (2026-12-10) carries its CIK 0001525605, LEI CKK88E24733DTGIKLS94 or QID Q65356059; the only name candidate, Village Bank and Trust Financial Corp (NK-V6d54bGjFnNEssFC3R2qCs), is a different bank. Lift if Epstein's Financial Trust Company appears.
 	geoffrey_berman: external_ids: opensanctions: "Q47037424"
 	george_mitchell: external_ids: opensanctions: "Q368920"
 	george_stephanopoulos: external_ids: opensanctions: "Q1655924"
 	goldman_sachs: external_ids: opensanctions: "NK-jvkaxY8JhY89uSjfafaL8Q"
 	// gordon_brown: REJECTED Q3110844 — Gord Brown, Canadian MP; Gordon Brown is Q10648.
 	gordon_brown: external_ids: opensanctions: "Q10648"
-	highbridge_capital: external_ids: opensanctions: "bic-HIGCUS31"
+	// highbridge_capital: REJECTED bic-HIGCUS31 — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns.
 	// honeycomb: REJECTED NK-Poq3A5s28W42jiYD6bPeQv — Honeycomb Portal LLC (FINRA/SEC); not Steve Cohen's Honeycomb fund.
 	howard_lutnick: external_ids: opensanctions: "Q16194176"
 	hsbc: external_ids: opensanctions: "ir-br-co-bdaa3b850fe8c125df7b305cc20dc75553cc3abc"
@@ -60,10 +64,11 @@ entities: {
 	// juan_alessi: REJECTED br-pep-92020a0707bd109a0f80cacbfa6711fe5275a4cc — Brazilian PEP "JUAN ALEX TESTONI"; not Epstein's house manager.
 	kathryn_ruemmler: external_ids: opensanctions: "Q6377116"
 	kushner: external_ids: opensanctions: "Q13628723"
-	l_brands: external_ids: opensanctions: "usgsa-s4mr3mf51"
+	// l_brands: REJECTED usgsa-s4mr3mf51 — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns.
+	// l_brands: NONE — No default entity (2026-12-10) carries its CIK 0000701985, LEI GR3KVMWVCR54YWQNXU90 or QID Q931354 (now Bath & Body Works); the only name candidate, L. Richardson Brands Company (NK-7PuTSAvptsqXgYKj5LxhPB, SAM exclusions), is a different company.
 	larry_summers: external_ids: opensanctions: "Q317953"
 	// leon_botstein: REJECTED Q16105285 — David Bornstein, Australian politician.
-	liquid_funding: external_ids: opensanctions: "icijol-82004676"
+	// liquid_funding: REJECTED icijol-82004676 — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns. An ICIJ Offshore Leaks enrichment entity (Paradise Papers/Appleby), last archived 2026-06-12: http://web.archive.org/web/20260612210625/https://www.opensanctions.org/entities/icijol-82004676/
 	// marie_villafana: REJECTED Q69898508 — Mari Carmen Maeztu, Spanish politician.
 	// martin_nowak: REJECTED pl-wanted-04d1be47a2547de9e2d61e1dfb2bc13b93a103ee — Polish wanted list, "NOWAK MARCIN" born 1987; not the Harvard professor.
 	melania_trump: external_ids: opensanctions: "Q432473"
@@ -71,8 +76,11 @@ entities: {
 	// michael_wolff: REJECTED Q1630670 — Michael Wolff, German philosopher born 1942.
 	// michael_wolff: REJECTED Q6828101 — Michael A. Wolff, American politician born 1945.
 	// michael_wolff: NONE — The journalist is Q6835425 (born 1953-08-27), not in OpenSanctions (404, 2026-12-10).
-	morgan_stanley: external_ids: opensanctions: "bic-MSSPBRS1"
-	naomi_campbell: external_ids: opensanctions: "Q199369"
+	// morgan_stanley: REJECTED bic-MSSPBRS1 — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns. Its BIC country code (BR) also marks a Brazilian unit, not the parent.
+	// morgan_stanley: Morgan Stanley, chosen by identifier, not name: its LEI IGJSJL3JD5P30I6NJZ34 (GLEIF referent lei-IGJSJL3JD5P30I6NJZ34) is on Wikidata Q334204 (P1278). The record carries CIK 0000751478 (EDGAR: MORGAN STANLEY INC/NY), not the graph's 0000895421; no default entity carries 0000895421. https://www.opensanctions.org/entities/NK-erui2AtZpSUo3YB6FYDiiS/
+	morgan_stanley: external_ids: opensanctions: "NK-erui2AtZpSUo3YB6FYDiiS"
+	// naomi_campbell: REJECTED Q199369 — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns. Also absent from OpenSanctions' own wikidata dataset export (20261209134022-eya). She was in only as a Wikidata relative/associate of a Russian PEP (archived 2024-04-26: http://web.archive.org/web/20240426130845/https://www.opensanctions.org/entities/Q199369/).
+	// naomi_campbell: NONE — No OpenSanctions record for this person as of 2026-12-10 (ticket 56); name search finds no candidate. Lift together with the QID rejection if the QID returns.
 	obama: external_ids: opensanctions: "Q76"
 	pam_bondi: external_ids: opensanctions: "Q7128915"
 	paul_cassell: external_ids: opensanctions: "Q7150777"
@@ -91,7 +99,8 @@ entities: {
 	sarah_ferguson: external_ids: opensanctions: "Q55720"
 	// sarah_kellen: REJECTED us-fed-excl-sarah-da-salvia-keller-33186-miami — HHS/SAM exclusion for "SARAH DA SALVIA KELLER"; different person.
 	// sergey_brin: REJECTED Q120855335 — "Birin Sergej Yurevich", Wagner PMC member born 1991; Sergey Brin is Q92764.
-	sergey_brin: external_ids: opensanctions: "Q92764"
+	// sergey_brin: REJECTED Q92764 — Dead in OpenSanctions as of 2026-12-10 (ticket 56): absent from the default collection (20261210065435-gnr, as id or referent) and from every default delta since 20261116; lift if it returns. Also absent from OpenSanctions' own wikidata dataset export (20261209134022-eya).
+	// sergey_brin: NONE — No OpenSanctions record for this person as of 2026-12-10 (ticket 56); name search finds no candidate. Lift together with the QID rejection if the QID returns.
 	southern_trust: external_ids: opensanctions: "us-finra-southern-trust-securities-inc"
 	// stephen_hawking: REJECTED Q7326327 — Richard Hawkins, Bishop of Crediton.
 	steve_bannon: external_ids: opensanctions: "Q16146870"
