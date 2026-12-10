@@ -290,6 +290,7 @@ _decisions: {
 			"""
 		rationale: "A full-text corpus covering nearly the whole DOJ release gives every pending candidate an offline, rate-limit-free check against primary documents, recording only DOJ's own identifiers. Restricting hits to kabasshouse's own Gemini text keeps the extraction independent of rhowardstone. Skipping photo descriptions and redaction recoveries keeps model guesses about identity out of corroboration."
 		consequences: [
+			"Maintainer decision 2026-12-09: doc:doj_ocr counts for rule 2, but the review queue ranks candidates with a strong extraction (any source other than the Exposed feed and doc:doj_ocr) first and marks the rest weak_only",
 			"#SourceRole gains \"extraction\": a source that only corroborates candidates; it cites no evidence, emits no #Document stubs and raises no candidates. No #DataSource value is needed, since nothing enters the graph",
 			"scripts/doj_ocr_fetch.py downloads the 15 documents parquet files plus LICENSE and PROVENANCE.md at the pinned commit and verifies their sha256",
 			"candidate_sweep.py gains --doj-ocr (off by default) and the doc:doj_ocr extraction",
