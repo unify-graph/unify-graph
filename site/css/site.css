@@ -169,3 +169,11 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
   .legend { max-width: calc(100% - 20px); }
   .field-label { min-width: 90px; }
 }
+
+/* Keyboard */
+:focus-visible { outline: 2px solid #6ea8fe; outline-offset: 1px; }
+#inspector:focus, #dashboard:focus { outline: none; }
+tr:focus-visible { background: #1a1a2a; }
+.skip-link { position: absolute; left: -9999px; top: 4px; z-index: 300; background: #12121a; color: #e8e8f0; padding: 6px 10px; border: 1px solid #6ea8fe; border-radius: 3px; }
+.skip-link:focus { left: 8px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: 0.01ms !important; } }

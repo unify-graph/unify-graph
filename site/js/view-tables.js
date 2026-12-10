@@ -129,6 +129,9 @@ function switchToGraphAndSelect(id) {
   switchView('graph');
   const node = graphData._nodeMap[id];
   if (node) selectNode(node);
+  // Land on the details: for keyboard users, and on narrow screens where the
+  // inspector sits below the graph.
+  if (node) document.getElementById('inspector').focus();
 }
 
 // ═══════════════════════════════════════════════════════════════

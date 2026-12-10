@@ -162,6 +162,7 @@
 </head>
 <body>
 <div id="loading"><div class="spinner"></div><div class="load-text">Loading entities...</div></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="app">
   <header>
     <h1>Epstein Network — CUE Investigation Model</h1>
@@ -176,7 +177,7 @@
       <div class="search-box">
         <input type="text" id="search" placeholder="Search entities..." aria-label="Search entities">
       </div>
-      <button id="about-btn" style="background:none;border:1px solid #2a2a3a;color:#888;padding:3px 8px;cursor:pointer;font-family:inherit;font-size:11px;border-radius:3px" title="About this project">?</button>
+      <button id="about-btn" aria-label="About this site and its sources" style="background:none;border:1px solid #2a2a3a;color:#888;padding:3px 8px;cursor:pointer;font-family:inherit;font-size:11px;border-radius:3px" title="About this project">?</button>
     </div>
   </header>
   <div id="about-panel" style="display:none;padding:12px 16px;background:#12121a;border-bottom:1px solid #2a2a3a;font-size:12px;line-height:1.6;color:#999">
@@ -225,7 +226,7 @@
     <br><br>
     <span style="color:#888">CUE files are the source of truth. <a href="https://github.com/unify-graph/unify-graph">Source on GitHub</a> · <a href="https://cuelang.org">cuelang.org</a></span>
   </div>
-  <nav>
+  <nav aria-label="Views">
     <button class="active" data-view="graph">Graph</button>
     <button data-view="dashboard">Gap Dashboard</button>
     <button data-view="bridges">Sole Connectors</button>
@@ -238,8 +239,8 @@
     <button data-view="timeline">Timeline</button>
     <a href="compare.html" style="background:#1a1a2a;border:1px solid #2a2a3a;color:#888;padding:4px 12px;text-decoration:none;font-size:11px;border-radius:3px;display:inline-flex;align-items:center;margin-left:auto">How This Compares</a>
   </nav>
-  <div class="main graph-mode" id="main">
-    <div id="graph-container">
+  <div class="main graph-mode" id="main" role="main">
+    <div id="graph-container" role="group" aria-label="Network graph. Every entity is also listed in the Gap Dashboard table, and the search box selects the first match with Enter.">
       <div class="graph-controls" id="graph-controls">
         <button class="active" data-color="clusters">Clusters</button>
         <button data-color="communities">Communities</button>
@@ -253,8 +254,8 @@
       </div>
       <div class="legend" id="legend"></div>
     </div>
-    <div id="inspector" class="empty">Click a node to inspect</div>
-    <div id="dashboard"></div>
+    <div id="inspector" class="empty" role="region" aria-label="Entity details" tabindex="-1">Click a node to inspect</div>
+    <div id="dashboard" role="region" aria-label="View content" tabindex="-1"></div>
   </div>
 </div>
 
@@ -268,6 +269,7 @@
 <script src="js/view-evidence.js"></script>
 <script src="js/view-map.js"></script>
 <script src="js/view-timeline.js"></script>
+<script src="js/a11y.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
