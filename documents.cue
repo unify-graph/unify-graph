@@ -71,7 +71,7 @@ documents: {
 	}
 
 	"EFTA02731082": {
-		description: "Geoffrey Berman co-conspirators memo"
+		description: "SDNY memorandum (Geoffrey Berman)"
 		doc_type:    "court_filing"
 		mentions: {
 			geoffrey_berman: true
