@@ -55,8 +55,11 @@ def download(url: str, dest: pathlib.Path) -> None:
     part.replace(dest)
 
 
+def _utc(ts: float) -> str:
+    return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def fetch(cache: pathlib.Path, check_only=False) -> int:
-    cache.mkdir(parents=True, exist_ok=True)
     mpath = cache / _doj_ocr.MANIFEST
     try:
         manifest = json.loads(mpath.read_text())
@@ -69,29 +72,26 @@ def fetch(cache: pathlib.Path, check_only=False) -> int:
     for rel, want in sorted(_doj_ocr.PINS.items()):
         url = _doj_ocr.url_for(rel)     # refuses recovered_redactions
         dest = cache / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        ok = dest.is_file() and _doj_ocr.sha256_file(dest) == want
-        if not ok and not check_only:
-            for attempt in (1, 2):
-                if dest.exists():
-                    dest.unlink()
+        got = _doj_ocr.sha256_file(dest) if dest.is_file() else None
+        if got != want and not check_only:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            for _ in (1, 2):            # a corrupt resume starts the file over once
+                dest.unlink(missing_ok=True)
                 print(f"fetch {rel}", file=sys.stderr)
                 download(url, dest)
-                if _doj_ocr.sha256_file(dest) == want:
-                    ok = True
+                got = _doj_ocr.sha256_file(dest)
+                if got == want:
                     break
-                # A corrupt resume: start the file over once.
-                dest.unlink()
-            if ok:
-                files[rel] = {"url": url, "sha256": want, "size": dest.stat().st_size,
-                              "retrieved_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
-        if ok and rel not in files:
-            files[rel] = {"url": url, "sha256": want, "size": dest.stat().st_size,
-                          "retrieved_at": None}
+            if got != want:
+                dest.unlink(missing_ok=True)
+        ok = got == want
+        if ok and not check_only and (files.get(rel) or {}).get("sha256") != got:
+            # sha256 as computed here; retrieval time is the file's mtime.
+            files[rel] = {"url": url, "sha256": got, "size": dest.stat().st_size,
+                          "retrieved_at": _utc(dest.stat().st_mtime)}
+            mpath.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
         print(f"{'ok ' if ok else 'BAD'} {rel}", file=sys.stderr)
         bad += not ok
-    if not check_only:
-        mpath.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     total = sum((cache / r).stat().st_size for r in _doj_ocr.PINS if (cache / r).is_file())
     print(f"{len(_doj_ocr.PINS) - bad}/{len(_doj_ocr.PINS)} files verified, {total / 1e9:.2f} GB "
           f"in {cache}", file=sys.stderr)

@@ -107,6 +107,12 @@ EFTA_RE = re.compile(r"^EFTA\d{8}$")
 # Rows imported from rhowardstone (Tesseract): a lead, not kabasshouse's
 # extraction (ADR-009, ADR-013).
 LEAD_OCR = "tesseract-community"
+
+
+def own_ocr(src) -> bool:
+    """kabasshouse's own OCR (ADR-013): null (Gemini), gemini-* labels, olmocr."""
+    return src is None or src == "olmocr" or all(
+        part.startswith("gemini-") for part in src.split(";"))
 COLUMNS = ["file_key", "full_text", "ocr_source", "is_photo"]
 WORKERS = 6
 
@@ -135,12 +141,13 @@ def _bigram_index(names):
     return idx
 
 
-def scan_rows(rows: Iterable[tuple], names: Dict[str, List[List[str]]], _idx=None) -> ScanResult:
+def scan_rows(rows: Iterable[tuple], names: Dict[str, List[List[str]]]) -> ScanResult:
     """Search rows (file_key, full_text, ocr_source, is_photo) for each key's
     full names (normalised token lists). Exact token match after
     _match.doc_tokens, with the Jr/Sr guard; one value per key, the smallest
-    EFTA ID. Photo rows and rows not keyed by an EFTA ID are skipped."""
-    idx = _idx if _idx is not None else _bigram_index(names)
+    EFTA ID. Photo rows, rows not keyed by an EFTA ID and rows from an OCR
+    source ADR-013 does not name are skipped; Tesseract rows go to lead_hits."""
+    idx = _bigram_index(names)
     bigrams = set(idx)
     res = ScanResult()
     st = res.stats
@@ -156,6 +163,9 @@ def scan_rows(rows: Iterable[tuple], names: Dict[str, List[List[str]]], _idx=Non
             st["rows_no_text"] += 1
             continue
         lead = src == LEAD_OCR
+        if not lead and not own_ocr(src):
+            st["rows_unknown_ocr"] += 1
+            continue
         st["rows_lead" if lead else "rows_searched"] += 1
         target = res.lead_hits if lead else res.hits
         toks = _match.doc_tokens(text)
@@ -170,7 +180,7 @@ def scan_rows(rows: Iterable[tuple], names: Dict[str, List[List[str]]], _idx=Non
                 left = []
                 for k, t in cands:
                     if _match.name_at(toks, i, t):
-                        target[k] = fk      # found in this row; stop looking for k
+                        target[k] = fk      # this name found; k's other names may still match here
                     else:
                         left.append((k, t))
                 cands = left

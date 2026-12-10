@@ -294,7 +294,7 @@ _decisions: {
 			"scripts/doj_ocr_fetch.py downloads the 15 documents parquet files plus LICENSE and PROVENANCE.md at the pinned commit and verifies their sha256",
 			"candidate_sweep.py gains --doj-ocr (off by default) and the doc:doj_ocr extraction",
 			"Reading the parquet needs the zstd command-line tool; Python stays stdlib-only",
-			"The first write of doc:doj_ocr to candidates.cue waits for ticket 18's candidates.cue changes to merge",
+			"The first write of doc:doj_ocr to candidates.cue is its own commit, after ticket 18's candidates.cue changes merged",
 		]
 		related: {"ADR-004": true, "ADR-009": true, "ADR-010": true, "ADR-011": true, "ADR-012": true}
 		appliesTo: [{"@id": "https://github.com/unify-graph/unify-graph"}]
