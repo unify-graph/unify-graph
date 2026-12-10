@@ -1200,4 +1200,211 @@ entities: {
 		evidence: {}
 		notes: "Trump's first AG. Fired Apr 2 2026 after sustained pressure over DOJ's incomplete compliance with Epstein Files Transparency Act. Claimed in Feb 2025 Fox News interview that an Epstein client list was 'sitting on my desk' — DOJ later said no such list existed."
 	}
+
+	// ── Ticket 18: first promotion review (2026-12-09) ─────────────────
+	// Promoted from .kb/candidates.cue by human review under ADR-004 as
+	// amended by ADR-007/011 (public_basis "human_verified"). Each link is in
+	// connection_details with the registered document that states it:
+	// "medium" where the document states the relationship, "low" otherwise.
+	// Page numbers are the transcript or report pages. Reverse links on the
+	// existing entities are at the end of this block.
+
+	paul_morris: {
+		name:    "Paul Morris"
+		"@type": {Person: true}
+		cluster: "banking"
+		role:    "Private banker for Epstein's accounts at JPMorgan, then at Deutsche Bank"
+		connections: {epstein: true, jp_morgan: true, deutsche_bank: true}
+		connection_details: {
+			epstein:       {confidence: "medium", rel_type: "client", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.113: lead banker for Epstein's accounts"}
+			jp_morgan:     {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.26: JPMC banker; in 2010 ranked Epstein among his largest clients"}
+			deutsche_bank: {confidence: "medium", rel_type: "employer", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.102: moved from JPMorgan to Deutsche Bank and brought Epstein's accounts over; SFC p.49: relationship manager at Deutsche Bank"}
+		}
+		evidence: {}
+	}
+
+	stewart_oldfield: {
+		name:    "Stewart Oldfield"
+		"@type": {Person: true}
+		cluster: "banking"
+		role:    "Deutsche Bank relationship manager for Epstein from 2016"
+		connections: {deutsche_bank: true, epstein: true}
+		connection_details: {
+			deutsche_bank: {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.49: Epstein's relationship manager at Deutsche Bank by 2016"}
+			epstein:       {confidence: "medium", rel_type: "client", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.49, p.51: Epstein's relationship manager"}
+		}
+		evidence: {}
+	}
+
+	harry_beller: {
+		name:    "Harry Beller"
+		"@type": {Person: true}
+		cluster: "financial"
+		role:    "Accountant in Epstein's office; held power of attorney over his JPMC accounts"
+		connections: {epstein: true, richard_kahn: true, darren_indyke: true, jp_morgan: true}
+		connection_details: {
+			epstein:       {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.53: power of attorney over Epstein's JPMC accounts"}
+			richard_kahn:  {confidence: "medium", rel_type: "professional", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.32: HBRK Associates (Harry Beller, Richard Kahn)"}
+			darren_indyke: {confidence: "medium", rel_type: "professional", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.5: named with Indyke and Kahn as moving cash on Epstein's behalf"}
+			jp_morgan:     {confidence: "medium", rel_type: "financial", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.15: among the Epstein associates with JPMC accounts"}
+		}
+		evidence: {}
+	}
+
+	mary_erdoes: {
+		name:    "Mary Erdoes"
+		"@type": {Person: true}
+		cluster: "banking"
+		role:    "JPMorgan executive who monitored decisions on Epstein's accounts"
+		connections: {jp_morgan: true, epstein: true, jes_staley: true, leon_black: true}
+		connection_details: {
+			jp_morgan:  {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.23: high-profile JPMC executive"}
+			epstein:    {confidence: "medium", rel_type: "professional", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.32: emails show regular contact with Epstein"}
+			jes_staley: {confidence: "medium", rel_type: "professional", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.124: Staley expects he discussed Epstein's accounts with her"}
+			leon_black: {confidence: "low", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.24: approved continued work with Epstein on projects for third-party clients, Black among them"}
+		}
+		evidence: {}
+	}
+
+	jamie_dimon: {
+		name:    "Jamie Dimon"
+		"@type": {Person: true}
+		cluster: "banking"
+		role:    "JPMorgan Chase CEO"
+		connections: {jp_morgan: true, jes_staley: true, epstein: true}
+		connection_details: {
+			jp_morgan:  {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.16: CEO of JPMC"}
+			jes_staley: {confidence: "medium", rel_type: "professional", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.111: Staley ultimately reported to Dimon"}
+			epstein:    {confidence: "low", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.64: Staley says he spoke to Dimon about Epstein in 2006 and 2008; a conversation about Epstein, not a relationship with him"}
+		}
+		evidence: {}
+	}
+
+	john_duffy: {
+		name:    "John Duffy"
+		"@type": {Person: true}
+		cluster: "banking"
+		role:    "JPMorgan executive"
+		connections: {jp_morgan: true, jes_staley: true, epstein: true}
+		connection_details: {
+			jp_morgan:  {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.24: JPMC executive"}
+			jes_staley: {confidence: "low", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.122: both named in an internal JPMC note on Epstein's accounts"}
+			epstein:    {confidence: "low", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.24: emailed about Epstein after the bank exited him"}
+		}
+		evidence: {}
+	}
+
+	larry_visoski: {
+		name:    "Larry Visoski"
+		"@type": {Person: true}
+		cluster: "staff"
+		role:    "Epstein's pilot"
+		connections: {epstein: true}
+		connection_details: {
+			epstein: {confidence: "medium", rel_type: "employer", evidence: {"HOC-groff-2026-06-09": "testimonial"}, notes: "HOC-groff p.199: Groff identifies him as Epstein's pilot"}
+		}
+		evidence: {}
+	}
+
+	bella_klein: {
+		name:    "Bella Klein"
+		"@type": {Person: true}
+		cluster: "staff"
+		role:    "Worked in the accounting office at Epstein's townhouse"
+		connections: {epstein: true, richard_kahn: true}
+		connection_details: {
+			epstein:      {confidence: "medium", rel_type: "employer", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.29, p.32: worked in the accounting room of Epstein's office"}
+			richard_kahn: {confidence: "medium", rel_type: "professional", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.32: Kahn describes working with her in the accounting room"}
+		}
+		evidence: {}
+	}
+
+	cecile_de_jongh: {
+		name:    "Cecile de Jongh"
+		"@type": {Person: true}
+		cluster: "staff"
+		role:    "Office manager of Epstein's St. Thomas office"
+		connections: {epstein: true, richard_kahn: true}
+		connection_details: {
+			epstein:      {confidence: "medium", rel_type: "employer", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.156: ran Epstein's Saint Thomas office"}
+			richard_kahn: {confidence: "low", rel_type: "social", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.156: dinner during a visit"}
+		}
+		evidence: {}
+	}
+
+	eileen_alexanderson: {
+		name:    "Eileen Alexanderson"
+		"@type": {Person: true}
+		cluster: "financial"
+		role:    "Head of Leon Black's family office"
+		connections: {leon_black: true, epstein: true}
+		connection_details: {
+			leon_black: {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.13: head of Black's family office"}
+			epstein:    {confidence: "medium", rel_type: "professional", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.13: wrote to Epstein about a loan"}
+		}
+		evidence: {}
+	}
+
+	faith_kates: {
+		name:    "Faith Kates"
+		"@type": {Person: true}
+		cluster: "unclassified"
+		role:    "Next Modeling; a business acquaintance of Epstein per one witness"
+		connections: {epstein: true}
+		connection_details: {
+			epstein: {confidence: "medium", rel_type: "professional", evidence: {"HOC-groff-2026-06-09": "testimonial"}, notes: "HOC-groff p.33, p.105: Groff understood Epstein to have a business relationship with her (Next Modeling); one witness only"}
+		}
+		evidence: {}
+	}
+
+	michael_wolff: {
+		name:    "Michael Wolff"
+		"@type": {Person: true}
+		cluster: "media"
+		role:    "Journalist"
+		connections: {epstein: true, bill_gates: true}
+		connection_details: {
+			epstein:    {confidence: "medium", rel_type: "social", evidence: {"HOC-groff-2026-06-09": "testimonial"}, notes: "HOC-groff p.205: Groff says they were friends; HOC-band p.77 calls him the journalist"}
+			bill_gates: {confidence: "low", evidence: {"HOC-gates-2026-06-10": "testimonial"}, notes: "HOC-gates p.111: Wolff is the source of an allegation put to Gates, not a party to a relationship"}
+		}
+		evidence: {}
+	}
+
+	sultan_ahmed_bin_sulayem: {
+		name:    "Sultan Ahmed bin Sulayem"
+		"@type": {Person: true}
+		cluster: "unclassified"
+		role:    "Emirati businessman"
+		connections: {epstein: true, jp_morgan: true}
+		connection_details: {
+			epstein:   {confidence: "medium", rel_type: "social", evidence: {"HOC-groff-2026-06-09": "testimonial"}, notes: "HOC-groff p.204: Groff knew they knew each other; the majority report p.125 names him as an email recipient"}
+			jp_morgan: {confidence: "medium", rel_type: "client", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.86: among the people Epstein referred to the bank"}
+		}
+		evidence: {}
+	}
+
+	// Reverse links, so each promoted entity has inbound connections
+	// (validate.cue _orphanEntities). Details stay on the promoted side.
+	epstein: connections: {
+		paul_morris:              true
+		stewart_oldfield:         true
+		harry_beller:             true
+		mary_erdoes:              true
+		jamie_dimon:              true
+		john_duffy:               true
+		larry_visoski:            true
+		bella_klein:              true
+		cecile_de_jongh:          true
+		eileen_alexanderson:      true
+		faith_kates:              true
+		michael_wolff:            true
+		sultan_ahmed_bin_sulayem: true
+	}
+	jp_morgan: connections: {paul_morris: true, harry_beller: true, mary_erdoes: true, jamie_dimon: true, john_duffy: true, sultan_ahmed_bin_sulayem: true}
+	deutsche_bank: connections: {paul_morris: true, stewart_oldfield: true}
+	richard_kahn: connections: {harry_beller: true, bella_klein: true, cecile_de_jongh: true}
+	darren_indyke: connections: {harry_beller: true}
+	jes_staley: connections: {mary_erdoes: true, jamie_dimon: true, john_duffy: true}
+	leon_black: connections: {mary_erdoes: true, eileen_alexanderson: true}
+	bill_gates: connections: {michael_wolff: true}
 }

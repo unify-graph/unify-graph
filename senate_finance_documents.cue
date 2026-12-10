@@ -54,6 +54,14 @@ documents: {
 			richard_kahn:       true
 			southern_trust:     true
 			trump:              true
+			// Ticket 18: entities promoted 2026-12-09, exact name matches
+			eileen_alexanderson: true
+			harry_beller:        true
+			jamie_dimon:         true
+			john_duffy:          true
+			mary_erdoes:         true
+			paul_morris:         true
+			stewart_oldfield:    true
 		}
 	}
 
