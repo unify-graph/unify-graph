@@ -8,7 +8,9 @@ import "quicue.ca/kg/ext@v0"
 // result closed, so a misspelt field is still rejected. (v0.18: the `...` after the
 // embed opens ext.#SourceFile; #Source itself is a definition and stays closed.) Don't edit the vendored
 // kg types; add fields here.
-#SourceRole: "id_overlay" | "evidence" | "candidate_feed" | "mirror"
+// extraction (ADR-013): corroborates candidates only (ADR-004 rule 2). It cites
+// no evidence, emits no #Document stubs and raises no candidates.
+#SourceRole: "id_overlay" | "evidence" | "candidate_feed" | "mirror" | "extraction"
 
 #Source: {
 	ext.#SourceFile...
@@ -304,5 +306,19 @@ _sources: {
 		attribution:  "doj-rescan by Rye Howard-Stone (https://github.com/rhowardstone/doj-rescan)"
 		record_count: 1393164
 		description:  "rhowardstone/doj-rescan SHA-256 manifest of justice.gov Epstein files, release hashes-2026-09-14 (asset doj-rescan-hashes-2026-09-14.csv.gz, 67 MB). 8 columns: efta, dataset, status, content_length, actual_bytes, sha256, content_type, last_modified. 1,393,164 rows, 1,388,257 with a SHA-256, 4,901 HTTP 404 at scan time, 6 other (too large or HTTP 502). Baseline for DOJ change detection (ADR-008, ticket 21). Adds no citations or IDs."
+	}
+
+	src023: {
+		id:           "SRC-023"
+		file:         "https://huggingface.co/datasets/kabasshouse/epstein-data/tree/bd952b385b138bcf2d3405c5eac6baef05c8110b/data/documents"
+		format:       "parquet"
+		origin:       "kabasshouse-doj-ocr"
+		role:         ["extraction"]
+		status:       "active"
+		licence:      "CC BY 4.0 (LICENSE file at the pinned commit, checked 2026-12-09). DataSet 9 rows are rhowardstone Tesseract text, which may carry CC BY-NC-SA (SRC-004). Internal use; only EFTA IDs (DOJ identifiers) are committed or published (ADR-010, ADR-013)"
+		attribution:  "DOJ OCR text from epstein-data by kabasshouse (https://huggingface.co/datasets/kabasshouse/epstein-data), CC BY 4.0. unify-graph records only EFTA IDs found through it."
+		extracted_at: "2026-12-09"
+		record_count: 1424673
+		description:  "Hugging Face dataset kabasshouse/epstein-data, pinned to commit bd952b385b138bcf2d3405c5eac6baef05c8110b. Only the documents layer is used: 15 parquet files (about 0.63 GB), one row per DOJ EFTA file, file_key = EFTA ID. 856k rows are Gemini 2.5 Flash Lite OCR by kabasshouse; 531,279 DataSet 9 rows are Tesseract text imported from rhowardstone. Corroboration only (ADR-013): a candidate's full name in a Gemini, non-photo row gives the doc:doj_ocr extraction, recorded as the smallest EFTA ID. The recovered_redactions layer is never downloaded. Fetched by scripts/doj_ocr_fetch.py into the gitignored .cache/doj-ocr/, sha256-pinned per file."
 	}
 }
