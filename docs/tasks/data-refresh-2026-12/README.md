@@ -72,4 +72,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 63 | [README and site copy accuracy pass](issues/63-readme-site-accuracy.md) | task | done | — |
 | 64 | [claim and claims fail silently on a detached checkout](issues/64-claims-detached-head.md) | task | wontfix | — |
 | 65 | [README and source-doc follow-ups](issues/65-readme-followups.md) | task | ready-for-agent | — |
+| 67 | [IRS Form 990 as a primary source; ProPublica as internal lead](issues/67-irs-990-primary-source.md) | task | ready-for-agent | — |
 <!-- ticket-table:end -->
