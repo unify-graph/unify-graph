@@ -17,7 +17,7 @@ documents: {
 		year: 2018
 		url: "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_5.zip"
 		notes: "IRS object ID 201923119349303287, file 201923119349303287_public.xml in the batch ZIP at url."
-		mentions: {clinton_foundation: true}
+		mentions: {chelsea_clinton: true, clinton_foundation: true}
 	}
 	"IRS990-311580204-202012": {
 		description: "IRS Form 990 return, EIN 311580204, tax period 2020-01-01 to 2020-12-31: total revenue $28,953,184; total expenses $39,537,235; total assets at end of year $328,318,812; grants paid $4,160,430"
@@ -27,7 +27,7 @@ documents: {
 		year: 2020
 		url: "https://apps.irs.gov/pub/epostcard/990/xml/2021/2021_TEOS_XML_01A.zip"
 		notes: "IRS object ID 202113149349302191, file 202113149349302191_public.xml in the batch ZIP at url."
-		mentions: {clinton_foundation: true}
+		mentions: {chelsea_clinton: true, clinton_foundation: true}
 	}
 	"IRS990-311580204-202212": {
 		description: "IRS Form 990 return, EIN 311580204, tax period 2022-01-01 to 2022-12-31: total revenue $32,598,951; total expenses $49,335,460; total assets at end of year $306,402,788; grants paid $1,184,233"
@@ -37,7 +37,7 @@ documents: {
 		year: 2022
 		url: "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_11A.zip"
 		notes: "IRS object ID 202303179349309090, file 202303179349309090_public.xml in the batch ZIP at url."
-		mentions: {clinton_foundation: true}
+		mentions: {chelsea_clinton: true, clinton_foundation: true}
 	}
 	"IRS990-311580204-202312": {
 		description: "IRS Form 990 return, EIN 311580204, tax period 2023-01-01 to 2023-12-31: total revenue $30,509,666; total expenses $57,597,174; total assets at end of year $304,045,623; grants paid $2,806,493"
@@ -47,7 +47,7 @@ documents: {
 		year: 2023
 		url: "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_11A.zip"
 		notes: "IRS object ID 202413209349302126, file 202413209349302126_public.xml in the batch ZIP at url."
-		mentions: {clinton_foundation: true}
+		mentions: {chelsea_clinton: true, clinton_foundation: true}
 	}
 	"IRS990-311580204-202412": {
 		description: "IRS Form 990 return, EIN 311580204, tax period 2024-01-01 to 2024-12-31: total revenue $48,558,213; total expenses $54,299,364; total assets at end of year $317,117,567; grants paid $2,758,969"
@@ -57,7 +57,7 @@ documents: {
 		year: 2024
 		url: "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11C.zip"
 		notes: "IRS object ID 202523169349303907, file 202523169349303907_public.xml in the batch ZIP at url."
-		mentions: {clinton_foundation: true}
+		mentions: {chelsea_clinton: true, clinton_foundation: true}
 	}
 	"IRS990-455091884-201812": {
 		description: "IRS Form 990-EZ return, EIN 455091884, tax period 2018-01-01 to 2018-12-31: total revenue $24,979; total expenses $26,172; total assets at end of year $10,252"
@@ -77,7 +77,7 @@ documents: {
 		year: 2018
 		url: "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_2.zip"
 		notes: "IRS object ID 201903199349102115, file 201903199349102115_public.xml in the batch ZIP at url."
-		mentions: {gratitude_america: true, richard_kahn: true}
+		mentions: {darren_indyke: true, gratitude_america: true, richard_kahn: true}
 	}
 	"IRS990-660789697-202012": {
 		description: "IRS Form 990-PF return, EIN 660789697, tax period 2020-01-01 to 2020-12-31: total revenue $0; total expenses $8,400; total assets at end of year $8,175,884; grants paid $0"
@@ -87,7 +87,7 @@ documents: {
 		year: 2020
 		url: "https://apps.irs.gov/pub/epostcard/990/xml/2021/2021_TEOS_XML_01A.zip"
 		notes: "IRS object ID 202133199349105953, file 202133199349105953_public.xml in the batch ZIP at url."
-		mentions: {gratitude_america: true, richard_kahn: true}
+		mentions: {darren_indyke: true, gratitude_america: true, richard_kahn: true}
 	}
 	"IRS990-660789697-202212": {
 		description: "IRS Form 990-PF return, EIN 660789697, tax period 2022-01-01 to 2022-12-31: total revenue $0; total expenses $0; total assets at end of year $8,175,884; grants paid $0"
@@ -97,7 +97,7 @@ documents: {
 		year: 2022
 		url: "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_11A.zip"
 		notes: "IRS object ID 202303199349105910, file 202303199349105910_public.xml in the batch ZIP at url."
-		mentions: {gratitude_america: true, richard_kahn: true}
+		mentions: {darren_indyke: true, gratitude_america: true, richard_kahn: true}
 	}
 }
 
@@ -105,12 +105,17 @@ entities: {
 	clinton_foundation: {
 		evidence: {"IRS990-311580204-201812": "financial_record", "IRS990-311580204-202012": "financial_record", "IRS990-311580204-202212": "financial_record", "IRS990-311580204-202312": "financial_record", "IRS990-311580204-202412": "financial_record"}
 		external_ids: ein: "311580204"
+		connections: {chelsea_clinton: true}
+		connection_details: {
+			chelsea_clinton: {confidence: "low", rel_type: "professional", evidence: {"IRS990-311580204-201812": "financial_record", "IRS990-311580204-202012": "financial_record", "IRS990-311580204-202212": "financial_record", "IRS990-311580204-202312": "financial_record", "IRS990-311580204-202412": "financial_record"}, notes: "Listed as an officer, director, trustee or key employee on IRS Form 990-series returns"}
+		}
 	}
 	gratitude_america: {
 		evidence: {"IRS990-660789697-201812": "financial_record", "IRS990-660789697-202012": "financial_record", "IRS990-660789697-202212": "financial_record"}
 		external_ids: ein: "660789697"
-		connections: {richard_kahn: true}
+		connections: {darren_indyke: true, richard_kahn: true}
 		connection_details: {
+			darren_indyke: {confidence: "low", rel_type: "professional", evidence: {"IRS990-660789697-201812": "financial_record", "IRS990-660789697-202012": "financial_record", "IRS990-660789697-202212": "financial_record"}, notes: "Listed as an officer, director, trustee or key employee on IRS Form 990-series returns"}
 			richard_kahn: {confidence: "low", rel_type: "professional", evidence: {"IRS990-660789697-201812": "financial_record", "IRS990-660789697-202012": "financial_record", "IRS990-660789697-202212": "financial_record"}, notes: "Listed as an officer, director, trustee or key employee on IRS Form 990-series returns"}
 		}
 	}

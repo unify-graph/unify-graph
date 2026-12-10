@@ -51,6 +51,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _cache  # noqa: E402
 import _irs990  # noqa: E402
 import _match  # noqa: E402
+import candidate_sweep as cs  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 OVERLAY = "irs990_documents.cue"
@@ -133,9 +134,13 @@ def matcher(entities, kind):
     return _match.Matcher(ents, _match.entity_names, ident=lambda e: e["id"])
 
 
-def exact(m, name):
-    """Entity id for an exact or alias match, else (None, 'fuzzy'|'tie'|None)."""
-    hit, competing = m.match_one([name])
+def exact(m, name, person=False):
+    """Entity id for an exact or alias match, else (None, 'fuzzy'|'tie'|None).
+    A person's name is tidied and tried with and without middle initials,
+    as candidate_sweep's dedup does, so a 990 name that dedup drops as an
+    existing entity is connected here instead (never neither)."""
+    names = cs.variants([cs.display_name(cs.clean(name))]) if person else [name]
+    hit, competing = m.match_one(names or [name])
     if hit and hit.method in ("exact", "alias"):
         return hit.record["id"], None
     if hit:
@@ -189,7 +194,7 @@ def build(entities, filings, today):
 
         for person in p["people"]:
             stats["people"] += 1
-            pid, why = exact(people, person["name"])
+            pid, why = exact(people, person["name"], person=True)
             if pid is None:
                 stats["people_fuzzy_or_tie"] += int(why is not None)
                 continue
