@@ -428,4 +428,19 @@ _sources: {
 		record_count:  1424673
 		description:   "Hugging Face dataset kabasshouse/epstein-data, pinned to commit bd952b385b138bcf2d3405c5eac6baef05c8110b. Only the documents layer is used: 15 parquet files (about 0.63 GB), one row per DOJ EFTA file, file_key = EFTA ID. 856k rows are Gemini 2.5 Flash Lite OCR by kabasshouse; 531,279 DataSet 9 rows are Tesseract text imported from rhowardstone. Corroboration only (ADR-013): a candidate's full name in a Gemini, non-photo row gives the doc:doj_ocr extraction, recorded as the smallest EFTA ID. The recovered_redactions layer is never downloaded. Fetched by scripts/doj_ocr_fetch.py into the gitignored .cache/doj-ocr/, sha256-pinned per file."
 	}
+
+	src024: {
+		id:            "SRC-024"
+		file:          "https://projects.propublica.org/nonprofits/api/v2/organizations/{ein}.json"
+		format:        "json"
+		origin:        "propublica-nonprofit-explorer"
+		role:          ["id_overlay"]
+		status:        "active"
+		script:        "scripts/propublica_enrich.py"
+		exempt:        "no-overlay"
+		exempt_reason: "propublica_enrich.py writes scripts/propublica_enriched.json (EIN plus 990 summary figures per foundation), which build.sh and CI copy to site/data; it writes no root .cue overlay"
+		licence:       "ProPublica Data Terms of Use (projects.propublica.org/datastore/terms/, linked from the API page projects.propublica.org/nonprofits/api: 'Usage constitues agreement to our Data Terms of Use'; checked 2026-12-10). Not an open licence: cite ProPublica when publishing; no republishing the raw data in its entirety or distributing it (in whole or in part) on a stand-alone basis; no changes except to update or correct; no charging for access or selling ads against it; no sub-licensing or resale. Underlying figures are IRS Form 990 / EO BMF data. Excluded from the CC BY 4.0 grant (LICENSE-DATA); whether to keep publishing propublica_enriched.json awaits a maintainer decision"
+		attribution:   "Data from ProPublica Nonprofit Explorer (https://projects.propublica.org/nonprofits/), based on IRS Form 990 filings"
+		description:   "ProPublica Nonprofit Explorer API v2 — EINs plus 990 summary figures (revenue, assets, expenses, filing history) for 4 foundations (Clinton Foundation, Gratitude America, Terramar, Wexner Foundation). Anonymous, no key. Published as site/data/propublica_enriched.json and shown in the site inspector; no root .cue holds it."
+	}
 }
