@@ -1,6 +1,6 @@
 name: Check
 
-# Same steps as `just check`: vet, kb-vet, build, check-counts, docs-test.
+# Same steps as `just check`: vet, kb-vet, build, check-counts, docs-test, hooks-test, upstream-check.
 on:
   push:
   pull_request:
@@ -34,6 +34,12 @@ jobs:
       - name: Install just
         run: curl -sSf https://just.systems/install.sh | env -u GITHUB_TOKEN bash -s -- --to "$HOME/.local/bin"
 
+      # hooks-test runs a real publish-github rewrite; git-filter-repo is one Python file.
+      - name: Install git-filter-repo
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/newren/git-filter-repo/v2.47.0/git-filter-repo -o "$HOME/.local/bin/git-filter-repo"
+          chmod +x "$HOME/.local/bin/git-filter-repo"
+
       - name: Python venv for build.sh analysis
         run: |
           if python3 -m venv .venv 2>/dev/null; then
@@ -52,3 +58,5 @@ jobs:
       - run: just build
       - run: just check-counts
       - run: just docs-test
+      - run: just hooks-test
+      - run: just upstream-check
