@@ -1271,11 +1271,10 @@ entities: {
 		"@type": {Person: true}
 		cluster: "banking"
 		role:    "JPMorgan Chase CEO"
-		connections: {jp_morgan: true, jes_staley: true, epstein: true}
+		connections: {jp_morgan: true, jes_staley: true}
 		connection_details: {
 			jp_morgan:  {confidence: "medium", rel_type: "employer", evidence: {"SFC-wyden-report-2026-08-04": "documentary"}, notes: "SFC p.16: CEO of JPMC"}
 			jes_staley: {confidence: "medium", rel_type: "professional", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.111: Staley ultimately reported to Dimon"}
-			epstein:    {confidence: "low", evidence: {"HOC-staley-2026-07-24": "testimonial"}, notes: "HOC-staley p.64: Staley says he spoke to Dimon about Epstein in 2006 and 2008; a conversation about Epstein, not a relationship with him"}
 		}
 		evidence: {}
 	}
@@ -1362,10 +1361,9 @@ entities: {
 		"@type": {Person: true}
 		cluster: "media"
 		role:    "Journalist"
-		connections: {epstein: true, bill_gates: true}
+		connections: {epstein: true}
 		connection_details: {
 			epstein:    {confidence: "medium", rel_type: "social", evidence: {"HOC-groff-2026-06-09": "testimonial", "HOC-band-2026-06-30": "testimonial"}, notes: "HOC-groff p.205: Groff says they were friends; HOC-band p.77 calls him the journalist"}
-			bill_gates: {confidence: "low", evidence: {"HOC-gates-2026-06-10": "testimonial"}, notes: "HOC-gates p.111: Wolff is the source of an allegation put to Gates, not a party to a relationship"}
 		}
 		evidence: {}
 	}
@@ -1390,7 +1388,6 @@ entities: {
 		stewart_oldfield:         true
 		harry_beller:             true
 		mary_erdoes:              true
-		jamie_dimon:              true
 		john_duffy:               true
 		larry_visoski:            true
 		bella_klein:              true
@@ -1406,5 +1403,4 @@ entities: {
 	darren_indyke: connections: {harry_beller: true}
 	jes_staley: connections: {mary_erdoes: true, jamie_dimon: true, john_duffy: true}
 	leon_black: connections: {mary_erdoes: true, eileen_alexanderson: true}
-	bill_gates: connections: {michael_wolff: true}
 }

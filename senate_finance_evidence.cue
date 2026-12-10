@@ -32,11 +32,11 @@
 //
 // Names in the report that are not graph entities (Comments only, ADR-006;
 // no candidates raised): bankers Jamie Dimon, Mary Erdoes, Stephen Cutler,
-// John Duffy, Mary Casey, Paul Morris, Justin Nelson, Paul Barrett, David
+// John Duffy, Mary Casey, Paul Morris, Justin Nelson, [withheld candidate], David
 // Brigstocke, Jeff Matusow, Jane Heller, Karen Weiss, Stewart Oldfield, Chip
 // Packard, Patrick McHugh; Harry Beller (Epstein accountant, p.15, p.51-54);
 // Eileen Alexanderson (Black family office, p.13); Black-side account holders
-// Debra Black, [withheld candidate], Black Family Partners, Narrows Holding,
+// [withheld candidate], [withheld candidate], Black Family Partners, Narrows Holding,
 // Elysium Management (p.10); Epstein entities Southern Financial (p.49), Air
 // Ghislaine (p.21), HBRK Associates (p.52); BNY Mellon / Pershing (p.60).
 package creeps
