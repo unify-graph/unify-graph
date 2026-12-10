@@ -67,7 +67,7 @@ DESCRIPTIONS = {
     "entities.json": "Full entity records: types, cluster, connections, evidence, external IDs, dates, role",
     "documents.json": "Registered documents: ID, type, date, source, entities mentioned, mirror hashes",
     "flows.json": "Financial flows between entities: amount, currency, type, evidence",
-    "analysis.json": "Hop distance, sole connectors, exposure cascades, evidence chains, structural measures",
+    "analysis.json": "Hop distance, sole connectors, evidence chains, structural measures",
     "insights.json": "Derived findings: top bridges, research priorities, cluster connectivity",
     "report.json": "Gap report: dangling references, missing evidence, undocumented entities, one-way connections",
     "networkx.json": "NetworkX measures: betweenness, PageRank, eigenvector, k-core, communities",

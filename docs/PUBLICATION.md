@@ -134,7 +134,7 @@ Sizes are from a local build on 2026-12-10 and change with every refresh.
 | `entities.json` | JSON | Full entity records: types, cluster, connections, evidence, external IDs, dates, role | ~227 KB |
 | `documents.json` | JSON | Registered documents: ID, type, date, source, which entities each mentions, mirror hashes | ~229 KB |
 | `flows.json` | JSON | Financial flows between entities: amount (as text), currency, type, evidence | ~9 KB |
-| `analysis.json` | JSON | Hop distance, sole connectors, exposure cascades, evidence chains, structural measures | ~217 KB |
+| `analysis.json` | JSON | Hop distance, sole connectors, evidence chains, structural measures | ~217 KB |
 | `insights.json` | JSON | Derived findings: top bridges, research priorities, cluster connectivity | ~79 KB |
 | `report.json` | JSON | Gap report: dangling references, missing evidence, undocumented entities, one-way connections | ~56 KB |
 | `networkx.json` | JSON | NetworkX measures (betweenness, PageRank, eigenvector, k-core, communities) | ~52 KB (needs `.venv`) |
