@@ -49,6 +49,13 @@ check-headers:
 check-headers-test:
     cd scripts && {{mx}} python3 -m unittest test_check_headers
 
+# Each .kb source's script and overlays exist and the overlay headers name that script (ticket 49)
+check-sources:
+    {{mx}} python3 -I scripts/check_sources.py
+
+check-sources-test:
+    cd scripts && {{mx}} python3 -m unittest test_check_sources
+
 # Ticket tables in docs/tasks/*/README.md match the ticket files; pass --fix to regenerate (ticket 44)
 ticket-table *args:
     {{mx}} python3 -I scripts/ticket_table.py {{args}}
@@ -130,8 +137,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, cache-test, privacy-test, upstream-check, privacy-check
-check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test cache-test privacy-test upstream-check privacy-check
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, cache-test, privacy-test, upstream-check, privacy-check, check-sources, check-sources-test
+check: vet kb-vet ticket-table check-headers build check-counts docs-test schema-test hooks-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test cache-test privacy-test upstream-check privacy-check check-sources check-sources-test
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content)
 check-fast: vet kb-vet ticket-table check-headers privacy-staged
