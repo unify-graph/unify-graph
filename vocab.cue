@@ -127,6 +127,9 @@ import "list"
 // ISO 8601 date at year, month or day precision: 1955, 1955-10, 1955-10-28
 #Date: =~"^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
 
+// A year or a span of years: 2020, 1995-1997
+#Period: =~"^[0-9]{4}(-[0-9]{4})?$"
+
 // ═══════════════════════════════════════════════════════════════
 // DOCUMENT — evidence items (EFTA releases, court filings, etc.)
 // ═══════════════════════════════════════════════════════════════
@@ -145,7 +148,7 @@ import "list"
 	// Source metadata
 	source?:      string // e.g., "DOJ EFTA Release Feb 2026"
 	bates_range?: string // Bates number range
-	date?:        string
+	date?:        #Date
 
 	// Where the document comes from: the court that holds it (grand-jury
 	// records), its year, and a direct link to the origin copy.
@@ -183,10 +186,9 @@ import "list"
 	evidence?: {[string]: true | #EvidenceStrength}
 
 	// When was this connection active?
-	period?: string
+	period?: #Period
 
 	notes?: string
-	...
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -204,8 +206,8 @@ import "list"
 	evidence: {[string]: true | #EvidenceStrength}
 
 	// Temporal
-	date?:   string
-	period?: string // "2000-2015", etc.
+	date?:   #Date
+	period?: #Period
 
 	// Classification
 	flow_type: "investment" | "payment" | "donation" | "transfer" |
@@ -220,7 +222,7 @@ import "list"
 
 #Event: {
 	id:          string
-	date:        string // ISO date, "YYYY", or "YYYY-MM"
+	date:        #Date
 	description: string
 
 	// Entities involved (struct-as-set) — MUST resolve
