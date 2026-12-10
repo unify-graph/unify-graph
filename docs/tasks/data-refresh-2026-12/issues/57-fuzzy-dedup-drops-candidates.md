@@ -52,3 +52,15 @@ Wanted:
 **Slug mix-up: false alarm.** The report came from a lookup window that ran past the record into the next one. `sha256:6694dc39…` has never had an `epstein_exposed` extraction in any backup. `sha256:7c613764…`'s slug is the Exposed row filed under its own name: Exposed has two rows here, one per spelling. No data or merge bug, so no code change.
 
 **Waiting on a maintainer.** `privacy_scan.py tree` reports 4 withheld-name findings for 3 of the newly surfaced hashed records: `sha256:ae783002…` (2), `sha256:e387bbe4…` and `sha256:e6bbd9d8…`. Their names already appear in plain text in older tracked files, as misspellings or variant spellings of public entities. Clearing them takes a human decision (allowlist entries, or another resolution), so this branch does not touch them. Every other `just check` step passes. CI skips this check because it has no local names file.
+
+**Review fixes (same day).**
+- `kb-vet` now also fails when a committed hashed pointer has no plain id in the local file.
+- A test now re-runs a record flagged in the final pass.
+- `GLOSSARY.md` defines *possible duplicate*.
+- `docs/agents/local-names-file.md` notes that the local file holds the plain ids.
+- The `candidates.cue` header notes that a pointer hash links the records flagged against one entity to each other.
+
+Open follow-ups, not done here:
+- `nickname_of_entity` still drops without review.
+- A hashed pending record that a human marks `nominated_by: "human"` is rewritten by the sweep, so "keep apart" works only by promoting or rejecting.
+- ADR-004 rule 1 has no amendment note for the exact-versus-fuzzy split.

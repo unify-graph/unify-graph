@@ -60,7 +60,9 @@
 // file. A reviewer resolves it: the same person → add the name as an alias
 // of the entity (the next sweep then drops the record); a different person
 // → promote or reject it as usual. The sweep never sets the field on human,
-// promoted, rejected or excluded records.
+// promoted, rejected or excluded records. The pointer hash is the same for
+// every hashed record flagged against one entity, so it links those records
+// to each other (never to a name).
 //
 // The salt (64 lowercase hex chars, from 32 random bytes, e.g.
 // `python3 -c 'import secrets; print(secrets.token_hex(32))'`), the names,
@@ -213,6 +215,11 @@ _candidatesLocalCheck: {
 			if p.possible_duplicate_of != _|_ {
 				possible_duplicate_of: candidates[h].possible_duplicate_of &
 					("sha256:" + hex.Encode(sha256.Sum256(_candidatesLocal.salt+":possible_duplicate_of:"+p.possible_duplicate_of)))
+			}
+
+			// A committed pointer needs its plain id locally, or nobody can review it.
+			if candidates[h].possible_duplicate_of != _|_ {
+				_dupLocal: true & (p.possible_duplicate_of != _|_)
 			}
 		}
 	}
