@@ -66,6 +66,15 @@ def on_main(num, remote, cwd=None):
     return any(re.search(rf"/issues/{num}-[^/]+\.md$", n) for n in names)
 
 
+def main_slug(num, remote, cwd=None):
+    """The slug of ticket NN's file on the remote's main, or None."""
+    for n in git("ls-tree", "-r", "--name-only", f"{remote}/main", "--", "docs/tasks", cwd=cwd).splitlines():
+        m = re.search(rf"/issues/{num}-([^/]+)\.md$", n)
+        if m:
+            return m.group(1)
+    return None
+
+
 def reservation(num, remote, cwd=None):
     """(feature dir under docs/tasks, {Slug, Title, Reserved-by}) or None."""
     git("fetch", "-q", remote, "claims", cwd=cwd, check=False)
@@ -125,7 +134,7 @@ def main(argv=None, run=subprocess.run, cwd=None):
         holder = reserved[1].get("Reserved-by", "").split(" (")[0]
         if holder != by:
             sys.exit(f"start: ticket {num} is reserved by {holder}, not {by}")
-    slug = a.slug or (reserved[1]["Slug"] if reserved else "work")
+    slug = a.slug or (reserved[1]["Slug"] if reserved else main_slug(num, a.remote, cwd=root) or "work")
     branch = f"ticket/{num}-{slug}"
     git("worktree", "add", "-q", "-b", branch, str(wt), f"{a.remote}/main", cwd=root)
     git("worktree", "lock", "--reason", f"ticket {int(num)} ({by})", str(wt), cwd=root)
