@@ -227,7 +227,7 @@ What a GitHub Release would hold (tag `data-YYYY.MM.DD`):
 | `SHA256SUMS` | `sha256sum` of each file in the zip |
 | `CITATION.cff` | repository root, with `version` and `date-released` set |
 | `ATTRIBUTION.md` | the [Attribution](#attribution) section of this file |
-| `LICENSE` | CC BY 4.0 text, once the licence file exists (checklist item 9) |
+| `LICENSE-DATA` | the data licence (checklist item 9) |
 
 How to build it:
 
@@ -306,10 +306,15 @@ Applies to every GitHub Release and, later, to the Zenodo deposit.
    redistribution). It is gitignored and build.sh no longer copies it, so it
    must not appear in the snapshot; `just check` (check-site-data) fails if it
    does.
-8. **Review `wikidata_enriched.json`** for relational statements about family
-   members before archiving it permanently.
-9. **Decide the repository licence.** There is no `LICENSE` file. The data
-   licence (CC BY 4.0) is stated only on the site. A deposit should ship a
-   licence file; decide separately how the code is licensed.
+8. **`wikidata_enriched.json` reviewed (2026-12-10).** Enrichment fetches only
+   the allowlisted properties in `scripts/enrichment_allowlist.py` (ticket 72);
+   family properties, residence, date of birth, cause of death, burial place
+   and Find a Grave IDs are excluded, and `check_site_data` fails the build if
+   one appears. A name-free audit of the person-valued organisation properties
+   (`founded_by`, `owned_by`, `ceo`) found no family members. Two co-founders
+   share a surname with a graph person by coincidence (Blockstream, Palantir);
+   they are namesakes, not relatives. Re-run the audit if the allowlist grows.
+9. **Licences decided.** `LICENSE` (MIT) covers the code and `LICENSE-DATA` the
+   data. A deposit ships `LICENSE-DATA`; a code archive ships `LICENSE`.
 10. **Add the DOI** (only after the Zenodo step) to `CITATION.cff`, the README
     and the site's Dataset markup, in one follow-up change.

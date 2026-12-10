@@ -116,10 +116,10 @@ class ClaimTest(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("session-a", r.stderr)
 
-    def test_same_claimant_is_idempotent(self):
+    def test_same_claimant_resume_is_idempotent(self):
         self.assertEqual(self.run_claim("claim", "07", "--by", "session-a").returncode, 0)
         before = git(self.remote, "rev-parse", "claims")
-        r = self.run_claim("claim", "07", "--by", "session-a")
+        r = self.run_claim("claim", "07", "--by", "session-a", "--resume")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(git(self.remote, "rev-parse", "claims"), before)
         self.assertMainUnchanged()
@@ -133,6 +133,17 @@ class ClaimTest(unittest.TestCase):
         r = self.run_claim("claim", "09", "--by", "session-a")
         self.assertEqual(r.returncode, 1)
         self.assertIn("needs-triage", r.stderr)
+
+    def test_same_name_reclaim_refused_unless_resume(self):
+        # ticket 74: two sessions under one name must not both hold a ticket
+        self.assertEqual(self.run_claim("claim", "07", "--by", "a").returncode, 0)
+        r = self.run_claim("claim", "07", "--by", "a")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("already claimed under the name a", r.stderr)
+        self.assertIn("--resume", r.stderr)
+        r = self.run_claim("claim", "07", "--by", "a", "--resume")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("resuming", r.stdout)
 
     def test_unknown_ticket_is_refused(self):
         r = self.run_claim("claim", "42", "--by", "session-a")
@@ -381,7 +392,8 @@ class ClaimTest(unittest.TestCase):
         r = self.run_claim("claim", "07", "--by", "session-b")
         self.assertEqual(r.returncode, 1)
         self.assertIn("claimed by old-a since 2026-12-01", r.stderr)
-        self.assertEqual(self.run_claim("claim", "07", "--by", "old-a").returncode, 0)  # no-op
+        self.assertEqual(self.run_claim("claim", "07", "--by", "old-a").returncode, 1)  # ticket 74
+        self.assertEqual(self.run_claim("claim", "07", "--by", "old-a", "--resume").returncode, 0)
         self.assertEqual(git(self.remote, "branch", "--list", "claims"), "")
         r = self.run_claim("status")
         self.assertIn(f"{ISSUES}/07-open.md: old-a since 2026-12-01", r.stdout)
