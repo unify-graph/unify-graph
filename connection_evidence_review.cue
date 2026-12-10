@@ -127,14 +127,13 @@ connection_evidence_review: {
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 	]
 	bill_clinton: chelsea_clinton: [
+		{doc_id: "IRS990-311580204-201812", doc_type: "financial_record", decision: "pending"},
+		{doc_id: "IRS990-311580204-202012", doc_type: "financial_record", decision: "pending"},
+		{doc_id: "IRS990-311580204-202212", doc_type: "financial_record", decision: "pending"},
+		{doc_id: "IRS990-311580204-202312", doc_type: "financial_record", decision: "pending"},
+		{doc_id: "IRS990-311580204-202412", doc_type: "financial_record", decision: "pending"},
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
-	]
-	bill_clinton: clinton_foundation: [
-		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 	]
 	bill_clinton: epstein: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
@@ -377,9 +376,6 @@ connection_evidence_review: {
 		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
 	]
-	chelsea_clinton: clinton_foundation: [
-		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
-	]
 	chelsea_clinton: epstein: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
 	]
@@ -419,6 +415,9 @@ connection_evidence_review: {
 		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
 	]
 	darren_indyke: richard_kahn: [
+		{doc_id: "IRS990-660789697-201812", doc_type: "financial_record", decision: "pending"},
+		{doc_id: "IRS990-660789697-202012", doc_type: "financial_record", decision: "pending"},
+		{doc_id: "IRS990-660789697-202212", doc_type: "financial_record", decision: "pending"},
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
@@ -1557,10 +1556,6 @@ connection_evidence_review: {
 		{doc_id: "giuffre_v_maxwell_sdny", doc_type: "court_filing", decision: "pending"},
 	]
 	maxwell: steven_pinker: []
-	maxwell: terramar: [
-		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
-	]
 	maxwell: trump: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-barr-2025-08-18", doc_type: "deposition", decision: "pending"},
