@@ -1,7 +1,7 @@
 # 27 — Oversight estate load file
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: 19
 
 Spec: [spec.md](../spec.md)
@@ -10,7 +10,7 @@ Spec: [spec.md](../spec.md)
 
 Ticket 19 registered the Oversight transcripts, the majority report and the one Bates range the report cites (`HOUSE_OVERSIGHT_000400`). This ticket adds estate-batch items **only where the load-file metadata names a graph entity** (ADR-002; decided 2026-12-09). It does not register every Bates number.
 
-- Input: `HOUSE_OVERSIGHT_009.csv` (2,897 rows, Bates 010477–033600). Source of record: the third-party gist (rev 34a3b70…), pinned by the file's sha256 `001bf8d91b8e571f15f203a2005faedb8efddc7c3e23cbc0086ba6228b9d4f64`; the official Drive copy was not compared (decided 2026-12-09). Record its URL, retrieval date and sha256 in the generated header (ADR-001). Cache it under gitignored `.cache/oversight/`.
+- Input: `HOUSE_OVERSIGHT_009.csv` (2,897 rows, Bates 010477–033600). Source of record: the third-party gist (blob 34a3b70… in the raw URL; gist revision b7ec2e8356ca…), pinned by the file's sha256 `001bf8d91b8e571f15f203a2005faedb8efddc7c3e23cbc0086ba6228b9d4f64`; the official Drive copy was not compared (decided 2026-12-09). Record its URL, retrieval date and sha256 in the generated header (ADR-001). Cache it under gitignored `.cache/oversight/`.
 - Extend `scripts/house_oversight_sweep.py` with a `--load-file PATH` mode:
   - match entity names and aliases via `_match.py` against Author, Email From/To/CC/BCC, Email Subject/Title, Document Title and Original Filename;
   - ignore Custodian/Source, which is Epstein on every row;
@@ -111,3 +111,5 @@ Checks: dangling evidence 0 (every key resolves; `cue export`), `python3 -I scri
 - The retrieval date is the cached file's mtime, the same convention as the PDFs. With `--load-file PATH`, it is that copy's mtime.
 - The sweep needs the cached CSV on every run while `KEEP` is non-empty. This is deliberate, so that a plain run never drops kept rows.
 - The KEEP reasons and this table describe each row by category (newsletter, court filing, presentation). A human should confirm that this is acceptably far from the filenames.
+
+**2026-12-09 KEEP set confirmed (human):** the 12 proposed rows (6 authored, 6 title/filename hits that describe the file itself). The two close calls (030600, 032735) stay dropped.
