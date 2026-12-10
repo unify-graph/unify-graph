@@ -205,5 +205,88 @@ class Allowlist(unittest.TestCase):
                 self.assertTrue(reason.strip())
 
 
+FEC_DOC = {"doc_id": "FEC-2000-C00000001-someone", "doc_type": "financial_record",
+           "description": "FEC individual contributions, 1999-2000 cycle: 2 contributions totalling "
+                          "$2,000.00 from Some One to SOME COMMITTEE (C00000001), 1999-06-18 to "
+                          "1999-08-16. FEC filing IDs: 12345, 1234567",
+           "source": "FEC bulk data: contributions by individuals", "date": "1999-06-18",
+           "year": 1999, "mentions": {"someone": True}}
+
+
+class FecDocuments(unittest.TestCase):
+    """FEC documents never carry contributor addresses (ticket 77)."""
+
+    def setUp(self):
+        self.dir = pathlib.Path(tempfile.mkdtemp())
+
+    def check(self, doc):
+        (self.dir / "documents.json").write_text(json.dumps({doc["doc_id"]: doc}))
+        return list(csd.problems(self.dir))
+
+    def test_clean_document_ok(self):
+        # filing IDs are digit runs; a 5-digit one after "FEC filing IDs:" is not a ZIP
+        self.assertEqual(self.check(dict(FEC_DOC)), [])
+
+    def test_unlisted_key_fails(self):
+        p = self.check(dict(FEC_DOC, notes="x"))
+        self.assertEqual(len(p), 1)
+        self.assertIn("'notes'", p[0])
+
+    def test_address_keys_fail(self):
+        for key in ("zip_code", "city", "employer", "contributor_street_1"):
+            with self.subTest(key=key):
+                p = self.check(dict(FEC_DOC, mentions={"someone": True, key: "x"}))
+                self.assertTrue(any(repr(key) in x and "forbidden" in x for x in p), p)
+
+    def test_zip_in_text_fails(self):
+        p = self.check(dict(FEC_DOC, description="from Some One (10021) to SOME COMMITTEE"))
+        self.assertEqual(len(p), 1)
+        self.assertIn("ZIP", p[0])
+
+    def test_street_in_text_fails(self):
+        p = self.check(dict(FEC_DOC, source="9 East 71st Street"))
+        self.assertTrue(any("street" in x for x in p), p)
+
+    def test_sweep_writes_only_allowlisted_fields(self):
+        import fec_sweep
+        row = {"CMTE_ID": "C00000001", "TRANSACTION_DT": "06181999", "TRANSACTION_AMT": "1000",
+               "FILE_NUM": "12345", "ZIP_CODE": "100210000", "CITY": "SOMEWHERE",
+               "EMPLOYER": "SOME EMPLOYER", "OCCUPATION": "SOME JOB", "SUB_ID": "1", "cycle": 2000}
+        docs, evidence, _ = fec_sweep.build({"someone": [row]}, {"someone": {"name": "Some One"}},
+                                            {2000: {"C00000001": {"CMTE_NM": "SOME COMMITTEE"}}}, {})
+        (doc_id, body), = docs.items()
+        self.assertLessEqual(set(body) | {"doc_id"}, set(allowlist.FEC_DOCUMENT))
+        text = json.dumps(body)
+        for leak in ("10021", "SOMEWHERE", "SOME EMPLOYER", "SOME JOB"):
+            self.assertNotIn(leak, text)
+        self.assertEqual(self.check(dict(body, doc_id=doc_id)), [])
+        self.assertEqual(evidence, {"someone": {doc_id}})
+
+    def test_sweep_dedupe_rules(self):
+        import collections
+        import fec_sweep
+
+        def row(sub, cmte, file_num, dt="05052017", amt="2700", tp="15", other="", memo=""):
+            return {"SUB_ID": sub, "CMTE_ID": cmte, "FILE_NUM": file_num, "TRANSACTION_DT": dt,
+                    "TRANSACTION_AMT": amt, "TRANSACTION_TP": tp, "OTHER_ID": other, "MEMO_TEXT": memo}
+        rows = [row("1", "C1", "100"), row("2", "C1", "200"),            # one contribution, amended once
+                row("3", "C1", "200", amt="2700"),                        # same filing: a second row (P and G)
+                row("4", "CONDUIT", "300", dt="08212019", amt="5600", tp="24T", other="C2"),
+                row("5", "C2", "400", dt="08212019", amt="5600", tp="15E"),  # recipient's own row
+                row("6", "CONDUIT", "300", dt="09012019", amt="100", tp="24T", other="C3")]  # no recipient row
+        stats = collections.Counter()
+        out = fec_sweep.dedupe(rows, stats)
+        self.assertEqual(sorted(r["SUB_ID"] for r in out), ["2", "3", "5", "6"])
+        self.assertEqual(next(r for r in out if r["SUB_ID"] == "6")["CMTE_ID"], "C3")
+        self.assertEqual(stats["superseded by an amended filing"], 1)
+        self.assertEqual(stats["conduit pass-through counted at the final recipient"], 1)
+        self.assertEqual(stats["conduit pass-through moved to the final recipient"], 1)
+
+    def test_fec_entries_have_reasons(self):
+        for reason in list(allowlist.FEC_DOCUMENT.values()) + list(allowlist.FEC_ROW.values()):
+            self.assertTrue(reason.strip())
+        self.assertFalse(set(allowlist.FEC_DOCUMENT) & allowlist.FEC_NEVER)
+
+
 if __name__ == "__main__":
     unittest.main()

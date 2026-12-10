@@ -107,6 +107,7 @@ import "list"
 		faa?:             string // FAA registry N-number, e.g., "N908JE"
 		sec_cik?:         string // SEC EDGAR Central Index Key
 		ein?:             string // IRS employer identification number (SRC-025)
+		fec_candidate?:   string // FEC candidate ID, e.g., "P80001571"
 	}
 
 	// Optional: data provenance — which sources contributed to this entity
