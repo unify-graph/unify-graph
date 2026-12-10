@@ -15,6 +15,22 @@ import "list"
 // Build the set of all defined entity IDs for reference checking.
 // ═══════════════════════════════════════════════════════════════
 
+// ═══════════════════════════════════════════════════════════════
+// 0. SCHEMA (ticket 35)
+// The real data unified with #Network, so cue vet ./... checks every entity
+// file and overlay against the closed #Entity: a wrong `id`, an unknown
+// @type, or an unknown or misspelt field fails. Hidden, so exports are
+// unchanged: #Network fills `id`/`doc_id` from the key, and most entries
+// leave them out. Negative tests: scripts/test_schema.py (just schema-test).
+// ═══════════════════════════════════════════════════════════════
+
+_network: #Network & {
+	"entities":  entities
+	"documents": documents
+	"flows":     flows
+	"events":    events
+}
+
 _entityNames: {for name, _ in entities {(name): true}}
 _documentIDs: {for id, _ in documents {(id): true}}
 
