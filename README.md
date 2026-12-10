@@ -25,7 +25,7 @@ Site: <https://unify-graph.github.io/unify-graph/>
 
 The graph has no size target (ADR-012). An entity enters only through the promotion rule (ADR-004, amended by ADR-007, ADR-011 and ADR-013):
 
-1. **Candidate feeds raise names.** Epstein Exposed's person export is the candidate feed that counts. rhowardstone's v6 registry also raises names, but it is non-commercial and counts only as a lead, never as an extraction (ADR-009). Names that match an existing entity or alias are dropped; near-matches are marked as possible duplicates for a reviewer to resolve. Candidates are kept in `.kb/candidates.cue`, outside the published graph, with their status (`pending`, `promoted`, `rejected`, `excluded`) and the reason. A rejected or excluded name stays suppressed until a new extraction turns up.
+1. **Candidate feeds raise names.** Epstein Exposed's person export is the candidate feed that counts. rhowardstone's v6 registry also raises names, but it is non-commercial and counts only as a lead, never as an extraction (ADR-009). Names that match an existing entity or alias are dropped; near-matches are marked as possible duplicates for a reviewer to resolve. Candidates are kept in `.kb/candidates.cue`, outside the published graph, with their status (`pending`, `promoted`, `rejected`, `excluded`) and the reason. A rejected or excluded name stays suppressed until a new extraction turns up; a name excluded to protect a victim or minor is never re-raised.
 2. **Two independent extractions.** A candidate needs at least two extractions by different parties; reading the same DOJ corpus is allowed. Besides Epstein Exposed, extractions come from the text of registered documents we hold (House Oversight transcripts and report, the Senate Finance report), a DugganUSA name search (EFTA IDs only), and the kabasshouse OCR of the DOJ release (ADR-013). The OCR corpus counts only for text kabasshouse produced itself, never for photo descriptions or for rhowardstone's OCR, and its recovered-redactions layer is never downloaded. Because the Exposed feed and the OCR corpus are the easiest extractions to get, the review queue lists candidates with any other extraction first and marks the rest `weak_only`.
 3. **A connection to the graph.** At least one connection to an existing entity. It enters at confidence `low` until a registered document backs it.
 4. **Human review.** A person approves each promotion, in batches of at most 20. Doc and flight counts only rank the queue.
@@ -237,7 +237,7 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
 
 ## Data sources and licences
 
-Every source is registered in [`.kb/sources.cue`](.kb/sources.cue) with a role, a status and a licence, and described in [`docs/sources/README.md`](docs/sources/README.md). The roles are: *ID overlay* (identifiers on existing entities), *evidence* (citations to registered documents), *candidate feed* (may propose new entities), *mirror* (alternate copies and hashes of documents) and *extraction* (corroborates candidates only).
+Sources are registered in [`.kb/sources.cue`](.kb/sources.cue) with a role, a status and a licence, and described in [`docs/sources/README.md`](docs/sources/README.md). The roles are: *ID overlay* (identifiers on existing entities), *evidence* (citations to registered documents), *candidate feed* (may propose new entities), *mirror* (alternate copies and hashes of documents) and *extraction* (corroborates candidates only).
 
 The published graph is CC BY 4.0. It carries facts and identifiers, never a source's expression: no copied prose, descriptions, summaries or annotations (ADR-010). Facts are not copyrightable, and government and court records are public domain. Non-commercial sources are used internally for matching and review; only their bare IDs are published, with attribution (ADR-009).
 
@@ -255,10 +255,10 @@ The published graph is CC BY 4.0. It carries facts and identifiers, never a sour
 | [Wikidata](https://www.wikidata.org/) | ID overlay | QIDs (115/164 QIDs) and SPARQL enrichment. CC0 |
 | [LittleSis](https://littlesis.org) | ID overlay | Bare IDs only (CC BY-SA 4.0) |
 | [OpenSanctions](https://www.opensanctions.org) | ID overlay | Bare IDs only (CC BY-NC 4.0) |
-| Epstein Document Archive (epsteininvestigation.org) | ID overlay, defunct | Frozen IDs from a 2026-02-15 capture; the site retired in May 2026 |
+| Epstein Document Archive (epsteininvestigation.org) | ID overlay (source defunct) | Frozen IDs from a 2026-02-15 capture; the site retired in May 2026 |
 | [doj-rescan](https://github.com/rhowardstone/doj-rescan) (rhowardstone) | mirror | SHA-256 hashes and scan dates of DOJ files |
 | [kabasshouse/epstein-data](https://huggingface.co/datasets/kabasshouse/epstein-data) | extraction | Nothing beyond EFTA IDs; used internally to corroborate candidates |
-| [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) | enrichment | IRS 990 figures for foundations |
+| [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) | not yet registered | IRS 990 figures for foundations (`propublica_enriched.json`) |
 
 Registered but not yet swept: Palm Beach County Clerk, DOJ OPR/OIG reports, USVI probate filings, MuckRock (no automated sweeps under its terms), and Internet Archive / DocumentCloud mirrors.
 
