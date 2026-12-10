@@ -60,6 +60,6 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 51 | [Promotion review, batch 2](issues/51-promotion-review-batch-2.md) | task | claimed | — |
 | 52 | [Review the OpenSanctions queue (10 candidates)](issues/52-opensanctions-review-queue.md) | task | claimed | — |
 | 53 | [Move ticket claims off main](issues/53-claims-branch.md) | task | ready-for-agent | — |
-| 54 | [sec_edgar --offline fails on uncached names](issues/54-sec-offline-cache.md) | task | ready-for-agent | — |
+| 54 | [sec_edgar --offline fails on uncached names](issues/54-sec-offline-cache.md) | task | claimed | — |
 | 55 | [Refresh doj-rescan mirror for newly registered EFTA documents](issues/55-doj-mirror-refresh.md) | task | ready-for-agent | — |
 <!-- ticket-table:end -->
