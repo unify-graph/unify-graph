@@ -32,6 +32,6 @@ Add `just stack <branch> [onto]` that does exactly that, in a temporary worktree
 
 Dry runs against real branches: `data/2026-12-batch1` and `ticket/18-promotions` report "already in forgejo/main". `chore/cue-v0.18.0` reports a refusal listing 15 conflicted files.
 
-A full run on a local mirror merged `data/2026-12-batch8`. The full `just check` refused it on its stale ticket table (this was before table regeneration was added). With a reduced check, the run pushed it. The temp worktree has no `.venv`, so `build.sh` skips the NetworkX outputs there.
+A full run on a local mirror merged `data/2026-12-batch8`. The full `just check` refused it on its stale ticket table (this was before table regeneration was added). With a reduced check, the run pushed it. Rerun with the default fix and check commands, it regenerated that table, passed the full `just check` and pushed to the mirror. The temp worktree has no `.venv`, so `build.sh` skips the NetworkX outputs there.
 
 The ticket table row for 41 in `../README.md` is left for the integration merge to regenerate.
