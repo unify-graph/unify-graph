@@ -143,6 +143,17 @@ def _run(sync_playwright, srv) -> int:
                 errors.append(f"link to #entity={eid} did not select it")
         page.goto(f"{base}/compare.html")
         page.wait_for_timeout(2000)
+        # Entity pages: built, one per entity, every one noindex.
+        pages = sorted((SITE / "entity").glob("*.html")) if (SITE / "entity").is_dir() else []
+        if len(pages) < 2:
+            errors.append("entity pages missing; build.sh writes them")
+        elif any('<meta name="robots" content="noindex">' not in p.read_text(encoding="utf-8") for p in pages):
+            errors.append("an entity page is not noindex")
+        else:
+            page.goto(f"{base}/entity/{pages[0].name}")
+            page.wait_for_timeout(300)
+            if not page.evaluate("!!document.querySelector('main h1')"):
+                errors.append(f"entity/{pages[0].name}: no heading")
         page.goto(f"{base}/methods.html")
         page.wait_for_timeout(500)
         if not page.evaluate("document.querySelectorAll('main h2').length"):
