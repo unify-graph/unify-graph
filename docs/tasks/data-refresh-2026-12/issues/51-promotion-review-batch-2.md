@@ -35,10 +35,10 @@ An agent prepared the review sheet (names, quotes, document IDs), kept outside t
 |---|---|---|
 | `paul_barrett` | banking | epstein, jp_morgan (medium, SFC + EFTA02387413); leon_black (low, SFC + EFTA01922351) |
 | `debra_black` | family | leon_black (medium, HOC-black); southern_trust (medium, EFTA00027019); bank_of_america (low, SFC) |
-| `vahe_stepanian` | banking | deutsche_bank (medium, EFTA01344990); epstein (low, EFTA01344990); paul_morris (staged) |
+| `vahe_stepanian` | banking | deutsche_bank (medium, EFTA01344990); epstein (low, EFTA01344990 + SFC); paul_morris (staged) |
 | `brice_gordon` | staff | richard_kahn (low, EFTA02234771); epstein (staged) |
 | `merwin_de_la_cruz` | staff | east_71st (low, HOC-kahn, first name only); epstein (staged) |
-| `tazia_smith` | banking | deutsche_bank (medium, EFTA01344990); epstein (low, EFTA01344990); paul_morris (staged) |
+| `tazia_smith` | banking | deutsche_bank (medium, EFTA01344990); epstein (low, EFTA01344990 + SFC); paul_morris (staged) |
 | `david_mitchell` | financial | epstein (medium, HOC-kahn + EFTA01453014); howard_lutnick (low, HOC-lutnick) |
 | `steve_hanson` | unclassified | epstein (medium, EFTA01266268 + EFTA01811747) |
 | `richard_barnett` | staff | epstein (medium, EFTA02731082 + EFTA01326054); maxwell (medium, EFTA02731082); east_71st (low, EFTA01326054, inferred) |
@@ -53,7 +53,9 @@ An agent prepared the review sheet (names, quotes, document IDs), kept outside t
 Notes on these links:
 - Vahe Stepanian and Tazia Smith: the sheet backed their `epstein` link with unregistered rows. It is backed instead by the registered Deutsche Bank deck (EFTA01344990), which names both on the coverage team and which SFC p.49 fn.174 identifies as being about Epstein.
 - Ariane de Rothschild: the sheet backed `rothschild_geneva` with EFTA00027019, which does not name her. The majority report p.78, which states her role, is used instead.
-- Richard Barnett: EFTA02731082 is cited by ID only; notes and role do not draw on its text. His role comes from EFTA01326054. That memo's description in `documents.cue` is "co-conspirators memo", which a reader could misread as naming him as one. A reviewer may want a neutral description.
+- Richard Barnett: EFTA02731082 is cited by ID only, and his role comes from EFTA01326054. The `maxwell` link is `medium` on EFTA02731082 alone, as the sheet proposed. That document's existing description in `documents.cue` may need neutral wording now that it is cited for a staff member.
+- Vahe Stepanian and Tazia Smith: their `epstein` links also cite SFC, since the report is what identifies the deck's client.
+- Roles use only registered documents, so no profession is given where none of them states one.
 
 Exposed slugs come from the overlay sweep (16 new, all exact name matches). `house_oversight_sweep.py --offline` was re-run, and its export diff only adds 30 mentions and citations, all for 11 of the new entities. Paul Barrett picks up HOC-staley, the questioner error from batch 1, as a mention. No link cites it. Senate Finance is hand-curated, so these were added by hand:
 - `paul_barrett` and `debra_black` in the report's `mentions`.
@@ -90,3 +92,13 @@ NetworkX: 14 communities (was 12) and a 98/164 mismatch (was 90/148). Community 
 **Follow-ups.**
 - Four staged links can be raised to documented ones once a document is registered: vahe_stepanian–paul_morris, tazia_smith–paul_morris, brice_gordon–epstein and merwin_de_la_cruz–epstein.
 - The private publish scrub rules still list six of the promoted names. They must come out before the next `just publish-github`, or the scrub will rewrite the promoted entities.
+
+**Code review** (two-axis review of the branch, standards and spec):
+- Fixed: two Richard Barnett notes described what EFTA02731082 says. They now give only its ID.
+- Fixed: the Stepanian and Smith `epstein` links now cite SFC, which identifies the deck's client.
+- Fixed: four roles stated a profession or a staff role that no registered document gives. They now say only what the documents state.
+- Kept, for the human to decide:
+  - richard_barnett–maxwell stays `medium` on EFTA02731082 alone, as the sheet proposed.
+  - The two pending records the sweep's dedup dropped stay dropped. Restoring them would leave `candidates.cue` short of a fixed point.
+  - The four staged links stay in place.
+  - Paul Barrett's generated HOC-staley evidence is the batch-1 questioner error. Fixing it needs a sweep override, since the file is generated.

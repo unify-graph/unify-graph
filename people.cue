@@ -1450,7 +1450,7 @@ entities: {
 		connections: {deutsche_bank: true, epstein: true, paul_morris: true}
 		connection_details: {
 			deutsche_bank: {confidence: "medium", rel_type: "employer", evidence: {"EFTA01344990": "documentary"}, notes: "EFTA01344990: named on the coverage team in a Deutsche Bank client deck"}
-			epstein:       {confidence: "low", rel_type: "professional", evidence: {"EFTA01344990": "documentary"}, notes: "EFTA01344990: on the bank's coverage team for the client; the deck does not name the client, SFC p.49 fn.174 identifies it as Epstein"}
+			epstein:       {confidence: "low", rel_type: "professional", evidence: {"EFTA01344990": "documentary", "SFC-wyden-report-2026-08-04": "documentary"}, notes: "EFTA01344990: on the bank's coverage team for the client; the deck does not name the client, SFC p.49 fn.174 identifies it as Epstein"}
 			paul_morris:   {confidence: "low", notes: "Staged (ADR-005): no registered document states this link yet"}
 		}
 		evidence: {"EFTA01344990": "documentary"}
@@ -1460,7 +1460,7 @@ entities: {
 		name:        "Brice Gordon"
 		"@type":     {Person: true}
 		cluster:     "staff"
-		role:        "Member of Epstein's staff; took instructions from Richard Kahn"
+		role:        "Took instructions from Richard Kahn about the islands (2018)"
 		connections: {richard_kahn: true, epstein: true}
 		connection_details: {
 			richard_kahn: {confidence: "low", rel_type: "professional", evidence: {"EFTA02234771": "email"}, notes: "EFTA02234771: 2018 email in which Kahn asks him and a colleague to show visitors around the islands"}
@@ -1473,7 +1473,7 @@ entities: {
 		name:        "Merwin de la Cruz"
 		"@type":     {Person: true}
 		cluster:     "staff"
-		role:        "House manager at 9 East 71st Street"
+		role:        "Property manager at 9 East 71st Street (HOC-kahn, first name only)"
 		connections: {east_71st: true, epstein: true}
 		connection_details: {
 			east_71st: {confidence: "low", rel_type: "professional", evidence: {"HOC-kahn-2026-03-11": "testimonial"}, notes: "HOC-kahn p.148: Kahn calls 'Merwin' (first name only) the property manager for 9 East 71st Street"}
@@ -1490,7 +1490,7 @@ entities: {
 		connections: {deutsche_bank: true, epstein: true, paul_morris: true}
 		connection_details: {
 			deutsche_bank: {confidence: "medium", rel_type: "employer", evidence: {"EFTA01344990": "documentary"}, notes: "EFTA01344990: named on the coverage team in a Deutsche Bank client deck"}
-			epstein:       {confidence: "low", rel_type: "professional", evidence: {"EFTA01344990": "documentary"}, notes: "EFTA01344990: on the bank's coverage team for the client; the deck does not name the client, SFC p.49 fn.174 identifies it as Epstein"}
+			epstein:       {confidence: "low", rel_type: "professional", evidence: {"EFTA01344990": "documentary", "SFC-wyden-report-2026-08-04": "documentary"}, notes: "EFTA01344990: on the bank's coverage team for the client; the deck does not name the client, SFC p.49 fn.174 identifies it as Epstein"}
 			paul_morris:   {confidence: "low", notes: "Staged (ADR-005): no registered document states this link yet"}
 		}
 		evidence: {"EFTA01344990": "documentary"}
@@ -1528,8 +1528,8 @@ entities: {
 		role:        "Butler at Epstein's New York residence"
 		connections: {epstein: true, maxwell: true, east_71st: true}
 		connection_details: {
-			epstein:   {confidence: "medium", rel_type: "employer", evidence: {"EFTA02731082": "court_filing", "EFTA01326054": "documentary"}, notes: "EFTA01326054: listed as Epstein's butler in New York; EFTA02731082 also states the employment"}
-			maxwell:   {confidence: "medium", rel_type: "professional", evidence: {"EFTA02731082": "court_filing"}, notes: "EFTA02731082 states a working relationship with Maxwell"}
+			epstein:   {confidence: "medium", rel_type: "employer", evidence: {"EFTA02731082": "court_filing", "EFTA01326054": "documentary"}, notes: "EFTA01326054: listed as Epstein's butler in New York; also EFTA02731082"}
+			maxwell:   {confidence: "medium", rel_type: "professional", evidence: {"EFTA02731082": "court_filing"}, notes: "EFTA02731082"}
 			east_71st: {confidence: "low", rel_type: "professional", evidence: {"EFTA01326054": "documentary"}, notes: "Inferred: EFTA01326054 lists him as butler in New York and gives the New York residence as 9 East 71st Street"}
 		}
 		evidence: {"EFTA01326054": "documentary"}
@@ -1582,7 +1582,7 @@ entities: {
 		name:        "Noam Chomsky"
 		"@type":     {Person: true}
 		cluster:     "academia"
-		role:        "Linguist; described by Lesley Groff as a friend of Epstein's"
+		role:        "Described by Lesley Groff as a friend of Epstein's"
 		connections: {epstein: true}
 		connection_details: {
 			epstein: {confidence: "medium", rel_type: "social", evidence: {"HOC-groff-2026-06-09": "testimonial", "EFTA02225716": "email"}, notes: "HOC-groff p.205: Groff calls him a friend of Epstein's; EFTA02225716: 2017 email arranging a meeting with Epstein"}
@@ -1619,7 +1619,7 @@ entities: {
 		name:        "Deepak Chopra"
 		"@type":     {Person: true}
 		cluster:     "unclassified"
-		role:        "Author; named by Leon Black among Epstein's contacts"
+		role:        "Named by Leon Black among Epstein's contacts"
 		connections: {epstein: true}
 		connection_details: {
 			epstein: {confidence: "medium", rel_type: "social", evidence: {"HOC-black-2026-06-26": "testimonial"}, notes: "HOC-black p.11: Black names him among Epstein's network of relationships; one witness only"}
