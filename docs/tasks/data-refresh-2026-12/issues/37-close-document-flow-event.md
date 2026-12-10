@@ -1,7 +1,8 @@
 # 37 — Close #Document, #Flow and #Event
 
 Type: task
-Status: ready-for-agent
+Status: claimed
+Claimed-by: unify-graph-claude (2026-12-10; was ready-for-agent)
 Blocked by: 35
 
 Spec: [spec.md](../spec.md)
