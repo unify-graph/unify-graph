@@ -1,0 +1,118 @@
+"""Negative tests for the entity schema (ticket 35): cd scripts && python3 -m unittest test_schema
+
+validate.cue unifies the real data with #Network, and #Entity is closed, so
+bad entity data must fail `cue vet`. Each test copies the package to a temp
+dir, adds one small file with a planted mistake, and expects vet to fail with
+the matching error. A positive control checks the untouched copy passes.
+(Not named *_test.cue: the CUE loader skips those.)
+"""
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _docs  # noqa: E402
+
+REPO = _docs.REPO_ROOT
+PLANT = "zz_schema_negative.cue"
+
+
+class Schema(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.repo = Path(tempfile.mkdtemp(prefix="test_schema-"))
+        for p in REPO.glob("*.cue"):
+            shutil.copy2(p, cls.repo / p.name)
+        shutil.copytree(REPO / "cue.mod", cls.repo / "cue.mod", symlinks=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.repo)
+
+    def vet(self, plant=None):
+        target = self.repo / PLANT
+        if plant is None:
+            target.unlink(missing_ok=True)
+        else:
+            target.write_text("package creeps\n\n" + plant + "\n")
+            self.addCleanup(target.unlink, missing_ok=True)
+        return subprocess.run(_docs._cue_cmd() + ["vet", "./..."], cwd=self.repo,
+                              capture_output=True, text=True)
+
+    def assert_rejected(self, plant, *expect):
+        out = self.vet(plant)
+        self.assertNotEqual(out.returncode, 0, f"cue vet accepted: {plant}")
+        for e in expect:
+            self.assertIn(e, out.stderr)
+
+    def test_real_data_passes(self):
+        out = self.vet()
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_wrong_id(self):
+        self.assert_rejected('entities: acosta: id: "alex_acosta"',
+                             "_network.entities.acosta.id: conflicting values")
+
+    def test_unknown_type(self):
+        self.assert_rejected('entities: acosta: "@type": Wizard: true',
+                             '_network.entities.acosta."@type".Wizard: field not allowed')
+
+    def test_unknown_field(self):
+        self.assert_rejected('entities: acosta: favourite_colour: "blue"',
+                             "_network.entities.acosta.favourite_colour: field not allowed")
+
+    def test_misspelt_field(self):
+        self.assert_rejected('entities: acosta: nationalty: "United States"',
+                             "_network.entities.acosta.nationalty: field not allowed")
+
+    def test_misspelt_overlay_key(self):
+        self.assert_rejected('entities: acosta: external_ids: wikidat: "Q7273452"',
+                             "_network.entities.acosta.external_ids.wikidat: field not allowed")
+
+    def test_bad_date(self):
+        # acosta has no death_date, so only #Date can reject this.
+        self.assert_rejected('entities: acosta: death_date: "16 Jan 2069"',
+                             "_network.entities.acosta.death_date: invalid value")
+
+
+class KbSource(unittest.TestCase):
+    """.kb #Source: an unknown field must fail kb-vet (-c=false) even when the
+    source leaves out `status` (the gap the CUE v0.18 review found)."""
+    BASE = 'id: "SRC-999", file: "x", format: "json", origin: "x", role: ["evidence"], licence: "x"'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.kb = Path(tempfile.mkdtemp(prefix="test_schema_kb-")) / "kb"
+        shutil.copytree(REPO / ".kb", cls.kb, symlinks=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.kb.parent)
+
+    def vet(self, fields):
+        target = self.kb / PLANT
+        target.write_text("package kb\n\n_sources: zzprobe: {" + fields + "}\n")
+        self.addCleanup(target.unlink, missing_ok=True)
+        return subprocess.run(_docs._cue_cmd() + ["vet", "-c=false", "."], cwd=self.kb,
+                              capture_output=True, text=True)
+
+    def test_valid_source_passes(self):
+        out = self.vet(self.BASE + ', status: "active"')
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_unknown_field_without_status(self):
+        out = self.vet(self.BASE + ", bogus_field: 1")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_sources.zzprobe.bogus_field: field not allowed", out.stderr)
+
+    def test_misspelt_field_with_status(self):
+        out = self.vet(self.BASE + ', status: "active", licnce: "y"')
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_sources.zzprobe.licnce: field not allowed", out.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
