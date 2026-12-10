@@ -71,4 +71,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 62 | [Retro tooling: candidate inspector, unlinked cache report, sweep privacy note](issues/62-retro-tooling-candidate-cache.md) | task | done | — |
 | 63 | [README and site copy accuracy pass](issues/63-readme-site-accuracy.md) | task | done | — |
 | 64 | [claim and claims fail silently on a detached checkout](issues/64-claims-detached-head.md) | task | wontfix | — |
+| 65 | [README and source-doc follow-ups](issues/65-readme-followups.md) | task | ready-for-agent | — |
 <!-- ticket-table:end -->
