@@ -6,8 +6,9 @@ holds a key not listed here. Adding a property means editing this file, so the
 change shows up as a reviewable diff. Every entry carries a one-line reason.
 
 Never add: family members (Wikidata P451 partner, P26 spouse, P22 father,
-P25 mother, P40 child, P3373 sibling) or email (P968). Privacy, maintainer
-decision 2026-12-10; check_site_data.FORBIDDEN_KEYS also rejects them.
+P25 mother, P40 child, P3373 sibling) or email (P968), residence (P551), date of birth (P569), cause of death
+(P509), place of burial (P119) or Find a Grave IDs (P535). Privacy, maintainer
+decisions 2026-12-10; check_site_data.FORBIDDEN_KEYS also rejects them.
 """
 
 # --- Wikidata (scripts/wikidata_enrich.py -> scripts/wikidata_enriched.json,
@@ -20,13 +21,9 @@ WIKIDATA = {
         "P108": ("employer", "institutional ties between people and organisations"),
         "P39": ("position_held", "public offices that make a person notable"),
         "P463": ("member_of", "memberships that link people to organisations"),
-        "P551": ("residence", "places that overlap with properties in the graph"),
         "P27": ("citizenship", "nationality shown on the entity card"),
         "P106": ("occupation", "identifies the person's public role"),
         "P1399": ("convicted_of", "criminal convictions on the public record"),
-        "P509": ("cause_of_death", "context for deceased persons in the graph"),
-        "P119": ("place_of_burial", "disambiguates deceased persons"),
-        "P569": ("date_of_birth", "disambiguates people with the same name"),
         "P570": ("date_of_death", "marks deceased persons"),
         "P742": ("pseudonym", "aliases for matching names across sources"),
     },
@@ -48,7 +45,6 @@ WIKIDATA = {
         "P227": ("gnd", "German National Library identifier for cross-referencing"),
         "P345": ("imdb", "IMDb identifier for cross-referencing"),
         "P646": ("freebase", "Freebase identifier for cross-referencing"),
-        "P535": ("find_a_grave", "Find a Grave identifier for deceased persons"),
         "P1566": ("geonames", "GeoNames identifier for places"),
         "P213": ("isni", "ISNI identifier for cross-referencing"),
     },

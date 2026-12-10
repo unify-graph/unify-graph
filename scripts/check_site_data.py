@@ -25,7 +25,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import enrichment_allowlist as allowlist  # noqa: E402
 
 FORBIDDEN_FILES = ("propublica_enriched.json",)
-FORBIDDEN_KEYS = frozenset({"email", "father", "mother", "spouse", "child", "sibling", "partner"})
+FORBIDDEN_KEYS = frozenset({"email", "father", "mother", "spouse", "child", "sibling", "partner",
+                            "residence", "date_of_birth", "cause_of_death", "place_of_burial", "find_a_grave"})
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 
 

@@ -54,16 +54,6 @@
         "Phi Beta Kappa Society",
         "French-American Foundation"
       ],
-      "residence": [
-        "President William Jefferson Clinton Birthplace Home National Historic Site",
-        "Chappaqua",
-        "Clinton House",
-        "Bill Clinton Boyhood Home",
-        "Boyhood Home of Bill Clinton"
-      ],
-      "date_of_birth": [
-        "1946-08-19T00:00:00Z"
-      ],
       "freebase": [
         "/m/0157m"
       ]
@@ -111,12 +101,6 @@
         "Chinese Academy of Engineering",
         "National Academy of Engineering"
       ],
-      "residence": [
-        "Bill Gates's house"
-      ],
-      "date_of_birth": [
-        "1955-10-28T00:00:00Z"
-      ],
       "freebase": [
         "/m/017nt"
       ]
@@ -157,9 +141,6 @@
       ],
       "loc_authority": [
         "n99046122"
-      ],
-      "date_of_birth": [
-        "1955-08-04T00:00:00Z"
       ],
       "freebase": [
         "/m/049006"
@@ -262,13 +243,6 @@
       "member_of": [
         "Delta Tau Delta"
       ],
-      "residence": [
-        "Santa Fe",
-        "Coyoacán"
-      ],
-      "date_of_birth": [
-        "1947-11-15T00:00:00Z"
-      ],
       "date_of_death": [
         "2023-09-01T00:00:00Z"
       ],
@@ -307,9 +281,6 @@
       "imdb": [
         "nm0711840"
       ],
-      "date_of_birth": [
-        "1969-03-28T00:00:00Z"
-      ],
       "freebase": [
         "/m/0162c8"
       ]
@@ -331,12 +302,6 @@
       ],
       "employer": [
         "Blockstream"
-      ],
-      "residence": [
-        "Sliema"
-      ],
-      "date_of_birth": [
-        "1970-07-01T00:00:00Z"
       ],
       "freebase": [
         "/m/02q93bn"
@@ -481,9 +446,6 @@
       "loc_authority": [
         "no92015764"
       ],
-      "date_of_birth": [
-        "1950-05-23T00:00:00Z"
-      ],
       "freebase": [
         "/m/027mccx"
       ]
@@ -549,12 +511,6 @@
       "imdb": [
         "nm0682302"
       ],
-      "residence": [
-        "San Juan"
-      ],
-      "date_of_birth": [
-        "1980-11-14T00:00:00Z"
-      ],
       "freebase": [
         "/m/0f0vkm"
       ]
@@ -611,9 +567,6 @@
       "imdb": [
         "nm2680998"
       ],
-      "date_of_birth": [
-        "1974-01-01T00:00:00Z"
-      ],
       "freebase": [
         "/m/0bbp_y"
       ]
@@ -647,9 +600,6 @@
       ],
       "loc_authority": [
         "no2019055716"
-      ],
-      "date_of_birth": [
-        "1969-01-16T00:00:00Z"
       ],
       "freebase": [
         "/m/03mb1hj"
@@ -708,15 +658,6 @@
       "imdb": [
         "nm4257803"
       ],
-      "cause_of_death": [
-        "hanging to death"
-      ],
-      "residence": [
-        "United States"
-      ],
-      "date_of_birth": [
-        "1946-09-18T00:00:00Z"
-      ],
       "date_of_death": [
         "2022-02-19T00:00:00Z"
       ]
@@ -728,9 +669,6 @@
       "occupation": [
         "businessperson",
         "banker"
-      ],
-      "date_of_birth": [
-        "1960-06-17T00:00:00Z"
       ]
     }
   },
@@ -890,9 +828,6 @@
       "imdb": [
         "nm1383992"
       ],
-      "date_of_birth": [
-        "1942-02-12T00:00:00Z"
-      ],
       "freebase": [
         "/m/016hk4"
       ]
@@ -934,12 +869,6 @@
       ],
       "imdb": [
         "nm0004518"
-      ],
-      "residence": [
-        "Las Vegas"
-      ],
-      "date_of_birth": [
-        "1956-09-16T00:00:00Z"
       ],
       "freebase": [
         "/m/01ppv3"
@@ -983,9 +912,6 @@
       ],
       "imdb": [
         "nm0220641"
-      ],
-      "date_of_birth": [
-        "1938-09-01T00:00:00Z"
       ],
       "freebase": [
         "/m/097qj4"
@@ -1098,12 +1024,6 @@
       "imdb": [
         "nm0166911"
       ],
-      "residence": [
-        "Flatiron District"
-      ],
-      "date_of_birth": [
-        "1980-02-27T00:00:00Z"
-      ],
       "freebase": [
         "/m/01chwz"
       ]
@@ -1176,15 +1096,6 @@
         "PayPal Mafia",
         "Network of the Department of Government Efficiency"
       ],
-      "residence": [
-        "Saskatchewan",
-        "Bel Air",
-        "Kingston",
-        "Boca Chica"
-      ],
-      "date_of_birth": [
-        "1971-06-28T00:00:00Z"
-      ],
       "freebase": [
         "/m/03nzf1"
       ]
@@ -1230,9 +1141,6 @@
       ],
       "member_of": [
         "American Academy of Arts and Sciences"
-      ],
-      "date_of_birth": [
-        "1933-08-20T00:00:00Z"
       ],
       "freebase": [
         "/m/02c643"
@@ -1392,9 +1300,6 @@
       "member_of": [
         "Phi Beta Kappa Society"
       ],
-      "date_of_birth": [
-        "1961-02-10T00:00:00Z"
-      ],
       "freebase": [
         "/m/027j7l"
       ]
@@ -1462,9 +1367,6 @@
         "Jeffrey Epstein VI Foundation",
         "Towers Financial Corporation"
       ],
-      "place_of_burial": [
-        "Palm Beach Gardens"
-      ],
       "isni": [
         "0000000502663104"
       ],
@@ -1484,22 +1386,6 @@
         "Trilateral Commission",
         "Council on Foreign Relations",
         "Institute of International Education"
-      ],
-      "cause_of_death": [
-        "hanging to death"
-      ],
-      "find_a_grave": [
-        "201992988"
-      ],
-      "residence": [
-        "Palm Beach",
-        "Sea Gate",
-        "Little Saint James",
-        "Herbert N. Straus House",
-        "Rancho de San Rafael"
-      ],
-      "date_of_birth": [
-        "1953-01-20T00:00:00Z"
       ],
       "date_of_death": [
         "2019-08-10T00:00:00Z"
@@ -1565,9 +1451,6 @@
         "Dalton School",
         "Hackley School"
       ],
-      "place_of_burial": [
-        "Flushing"
-      ],
       "isni": [
         "0000000110812238"
       ],
@@ -1579,12 +1462,6 @@
       ],
       "loc_authority": [
         "n50017484"
-      ],
-      "find_a_grave": [
-        "205908802"
-      ],
-      "date_of_birth": [
-        "1921-08-08T00:00:00Z"
       ],
       "date_of_death": [
         "2004-02-05T00:00:00Z"
@@ -1606,9 +1483,6 @@
       "occupation": [
         "investor",
         "financier"
-      ],
-      "date_of_birth": [
-        "1957-04-13T00:00:00Z"
       ],
       "freebase": [
         "/m/0dlkym0"
@@ -1639,9 +1513,6 @@
       ],
       "loc_authority": [
         "n2022030962"
-      ],
-      "date_of_birth": [
-        "1959-09-12T00:00:00Z"
       ]
     }
   },
@@ -1684,9 +1555,6 @@
       ],
       "imdb": [
         "nm1491467"
-      ],
-      "date_of_birth": [
-        "1961-01-01T00:00:00Z"
       ]
     }
   },
@@ -1745,13 +1613,6 @@
       ],
       "imdb": [
         "nm1757623"
-      ],
-      "residence": [
-        "10 Downing Street",
-        "North Queensferry"
-      ],
-      "date_of_birth": [
-        "1951-02-20T00:00:00Z"
       ],
       "freebase": [
         "/m/03f77"
@@ -1902,12 +1763,6 @@
       "imdb": [
         "nm0000228"
       ],
-      "residence": [
-        "Baltimore"
-      ],
-      "date_of_birth": [
-        "1959-07-26T00:00:00Z"
-      ],
       "freebase": [
         "/m/048lv"
       ]
@@ -1952,9 +1807,6 @@
       ],
       "imdb": [
         "nm2202811"
-      ],
-      "date_of_birth": [
-        "1960-12-14T00:00:00Z"
       ],
       "freebase": [
         "/m/06r04p"
@@ -2128,9 +1980,6 @@
       "imdb": [
         "nm0183698"
       ],
-      "date_of_birth": [
-        "1957-01-07T00:00:00Z"
-      ],
       "freebase": [
         "/m/01w_10"
       ]
@@ -2182,12 +2031,6 @@
         "American Academy of Arts and Sciences",
         "National Academy of Engineering",
         "Phi Beta Kappa Society"
-      ],
-      "residence": [
-        "Medina"
-      ],
-      "date_of_birth": [
-        "1964-01-12T00:00:00Z"
       ],
       "freebase": [
         "/m/011z69"
@@ -2242,9 +2085,6 @@
         "American Academy of Arts and Sciences",
         "Econometric Society"
       ],
-      "date_of_birth": [
-        "1954-11-30T00:00:00Z"
-      ],
       "freebase": [
         "/m/01d7lz"
       ]
@@ -2289,9 +2129,6 @@
       "imdb": [
         "nm2765568"
       ],
-      "date_of_birth": [
-        "1954-05-27T00:00:00Z"
-      ],
       "freebase": [
         "/m/03kvq4"
       ]
@@ -2333,9 +2170,6 @@
       "imdb": [
         "nm0005544"
       ],
-      "date_of_birth": [
-        "1952-03-19T00:00:00Z"
-      ],
       "freebase": [
         "/m/05hj_k"
       ],
@@ -2372,9 +2206,6 @@
       "employer": [
         "Baylor University"
       ],
-      "place_of_burial": [
-        "Texas State Cemetery"
-      ],
       "isni": [
         "0000000114973370"
       ],
@@ -2389,12 +2220,6 @@
       ],
       "imdb": [
         "nm1518142"
-      ],
-      "find_a_grave": [
-        "243519615"
-      ],
-      "date_of_birth": [
-        "1946-07-21T00:00:00Z"
       ],
       "date_of_death": [
         "2022-09-13T00:00:00Z"
@@ -2478,12 +2303,6 @@
       "member_of": [
         "American Academy of Arts and Sciences"
       ],
-      "residence": [
-        "Tokyo"
-      ],
-      "date_of_birth": [
-        "1966-06-19T00:00:00Z"
-      ],
       "freebase": [
         "/m/02x2x0"
       ]
@@ -2492,16 +2311,6 @@
   "howard_lutnick": {
     "qid": "Q16194176",
     "properties": {
-      "residence": [
-        "Washington, D.C.",
-        "Miami Beach",
-        "Bridgehampton",
-        "Jericho",
-        "The Pierre"
-      ],
-      "date_of_birth": [
-        "1961-07-14T00:00:00Z"
-      ],
       "freebase": [
         "/m/0w64tvz"
       ],
@@ -2581,9 +2390,6 @@
       "employer": [
         "Barclays"
       ],
-      "date_of_birth": [
-        "1956-12-27T00:00:00Z"
-      ],
       "freebase": [
         "/m/0c3vz13"
       ]
@@ -2628,13 +2434,6 @@
         "Kappa Beta Phi",
         "Sigma Alpha Epsilon"
       ],
-      "residence": [
-        "Miami Beach",
-        "Upper East Side"
-      ],
-      "date_of_birth": [
-        "1964-12-29T00:00:00Z"
-      ],
       "freebase": [
         "/m/0kbh77t"
       ]
@@ -2660,9 +2459,6 @@
       "employer": [
         "Goldman Sachs",
         "Latham & Watkins"
-      ],
-      "date_of_birth": [
-        "1971-04-19T00:00:00Z"
       ],
       "freebase": [
         "/m/0gvs5b7"
@@ -2706,9 +2502,6 @@
       ],
       "imdb": [
         "nm4138582"
-      ],
-      "date_of_birth": [
-        "1981-01-10T00:00:00Z"
       ],
       "freebase": [
         "/m/0fv_sp"
@@ -2779,12 +2572,6 @@
         "American Philosophical Society",
         "Congressional Black Caucus"
       ],
-      "residence": [
-        "Kalorama"
-      ],
-      "date_of_birth": [
-        "1961-08-04T00:00:00Z"
-      ],
       "freebase": [
         "/m/02mjmr"
       ]
@@ -2821,9 +2608,6 @@
       ],
       "member_of": [
         "Austrian Academy of Sciences"
-      ],
-      "date_of_birth": [
-        "1965-04-07T00:00:00Z"
       ],
       "freebase": [
         "/m/025rw_3"
@@ -2863,9 +2647,6 @@
       ],
       "imdb": [
         "nm0001984"
-      ],
-      "date_of_birth": [
-        "1970-05-22T00:00:00Z"
       ],
       "freebase": [
         "/m/01pcrw"
@@ -2920,15 +2701,6 @@
         "League for Programming Freedom",
         "Association for the Advancement of Artificial Intelligence",
         "Harvard Society of Fellows"
-      ],
-      "cause_of_death": [
-        "cerebral hemorrhage"
-      ],
-      "find_a_grave": [
-        "157467592"
-      ],
-      "date_of_birth": [
-        "1927-08-09T00:00:00Z"
       ],
       "date_of_death": [
         "2016-01-24T00:00:00Z"
@@ -3034,13 +2806,6 @@
       "imdb": [
         "nm1514936"
       ],
-      "residence": [
-        "New York City",
-        "Sevnica"
-      ],
-      "date_of_birth": [
-        "1970-04-26T00:00:00Z"
-      ],
       "freebase": [
         "/m/04hfnv"
       ]
@@ -3075,12 +2840,6 @@
       ],
       "member_of": [
         "Phi Beta Kappa Society"
-      ],
-      "residence": [
-        "Encino"
-      ],
-      "date_of_birth": [
-        "1946-07-04T00:00:00Z"
       ],
       "freebase": [
         "/m/057b4"
@@ -3216,9 +2975,6 @@
       "member_of": [
         "American Academy of Arts and Sciences"
       ],
-      "date_of_birth": [
-        "1946-12-14T00:00:00Z"
-      ],
       "freebase": [
         "/m/02b88j"
       ]
@@ -3259,12 +3015,6 @@
       "imdb": [
         "nm10830056"
       ],
-      "residence": [
-        "Federal Prison Camp, Bryan"
-      ],
-      "date_of_birth": [
-        "1961-12-25T00:00:00Z"
-      ],
       "freebase": [
         "/m/0gw_xk8"
       ],
@@ -3302,12 +3052,6 @@
       "employer": [
         "Drexel Burnham Lambert",
         "Apollo Global Management"
-      ],
-      "residence": [
-        "New York City"
-      ],
-      "date_of_birth": [
-        "1951-07-31T00:00:00Z"
       ],
       "freebase": [
         "/m/03m5jfv"
@@ -3365,12 +3109,6 @@
       "imdb": [
         "nm0958440"
       ],
-      "residence": [
-        "Upper East Side"
-      ],
-      "date_of_birth": [
-        "1937-06-04T00:00:00Z"
-      ],
       "freebase": [
         "/m/0362r9"
       ]
@@ -3397,16 +3135,6 @@
         "Karin Models",
         "MC2 Model Management"
       ],
-      "residence": [
-        "United States",
-        "New York City",
-        "Manchester",
-        "Palm Beach"
-      ],
-      "date_of_birth": [
-        "1985-02-01T00:00:00Z",
-        "1985-02-21T00:00:00Z"
-      ],
       "freebase": [
         "/m/0_xbjdl"
       ]
@@ -3421,9 +3149,6 @@
       "occupation": [
         "businessperson",
         "artist"
-      ],
-      "date_of_birth": [
-        "1955-01-01T00:00:00Z"
       ]
     }
   },
@@ -3452,9 +3177,6 @@
       ],
       "imdb": [
         "nm14430558"
-      ],
-      "residence": [
-        "New Canaan"
       ]
     }
   },
@@ -3487,9 +3209,6 @@
         "Perimeter Institute for Theoretical Physics",
         "Faculty of Mathematics, University of Cambridge"
       ],
-      "place_of_burial": [
-        "Westminster Abbey"
-      ],
       "isni": [
         "0000000121034996"
       ],
@@ -3513,18 +3232,6 @@
         "Pontifical Academy of Sciences",
         "Royal Society of Arts",
         "Starmus Festival"
-      ],
-      "cause_of_death": [
-        "amyotrophic lateral sclerosis"
-      ],
-      "find_a_grave": [
-        "188025042"
-      ],
-      "residence": [
-        "England"
-      ],
-      "date_of_birth": [
-        "1942-01-08T00:00:00Z"
       ],
       "date_of_death": [
         "2018-03-14T00:00:00Z"
@@ -3565,12 +3272,6 @@
       ],
       "imdb": [
         "nm0272601"
-      ],
-      "residence": [
-        "Royal Lodge"
-      ],
-      "date_of_birth": [
-        "1959-10-15T00:00:00Z"
       ],
       "freebase": [
         "/m/0xnjb"
@@ -3621,12 +3322,6 @@
         "American Academy of Arts and Sciences",
         "National Academy of Engineering"
       ],
-      "residence": [
-        "Los Altos"
-      ],
-      "date_of_birth": [
-        "1973-08-21T00:00:00Z"
-      ],
       "freebase": [
         "/m/0gjq6"
       ]
@@ -3666,9 +3361,6 @@
       ],
       "loc_authority": [
         "n2005037741"
-      ],
-      "date_of_birth": [
-        "1960-08-02T00:00:00Z"
       ],
       "freebase": [
         "/m/052nm8"
@@ -3720,12 +3412,6 @@
         "The Scout Association",
         "Worshipful Company of Shipwrights"
       ],
-      "residence": [
-        "Marsh Farm"
-      ],
-      "date_of_birth": [
-        "1960-02-19T00:00:00Z"
-      ],
       "freebase": [
         "/m/0xnh2"
       ]
@@ -3759,12 +3445,6 @@
       ],
       "imdb": [
         "nm0105232"
-      ],
-      "residence": [
-        "Necker Island"
-      ],
-      "date_of_birth": [
-        "1950-07-18T00:00:00Z"
       ],
       "freebase": [
         "/m/0n839"
@@ -3808,9 +3488,6 @@
       ],
       "member_of": [
         "American Academy of Arts and Sciences"
-      ],
-      "date_of_birth": [
-        "1967-08-05T00:00:00Z"
       ],
       "freebase": [
         "/m/09nj7f"
@@ -3868,12 +3545,6 @@
         "American Psychological Association",
         "intellectual dark web"
       ],
-      "residence": [
-        "Boston"
-      ],
-      "date_of_birth": [
-        "1954-09-18T00:00:00Z"
-      ],
       "freebase": [
         "/m/0c2ng"
       ]
@@ -3922,9 +3593,6 @@
       "imdb": [
         "nm1128320"
       ],
-      "date_of_birth": [
-        "1953-10-21T00:00:00Z"
-      ],
       "freebase": [
         "/m/01fs4v"
       ]
@@ -3951,9 +3619,6 @@
         "publisher",
         "spy"
       ],
-      "place_of_burial": [
-        "Mount of Olives Jewish Cemetery"
-      ],
       "isni": [
         "0000000108598121"
       ],
@@ -3968,15 +3633,6 @@
       ],
       "imdb": [
         "nm0561806"
-      ],
-      "cause_of_death": [
-        "drowning"
-      ],
-      "find_a_grave": [
-        "7471219"
-      ],
-      "date_of_birth": [
-        "1923-06-10T00:00:00Z"
       ],
       "date_of_death": [
         "1991-11-05T00:00:00Z"
@@ -4007,12 +3663,6 @@
       ],
       "loc_authority": [
         "no2018025206"
-      ],
-      "residence": [
-        "Greenwich"
-      ],
-      "date_of_birth": [
-        "1956-06-11T00:00:00Z"
       ],
       "freebase": [
         "/m/06bqw0"
@@ -4068,14 +3718,6 @@
         "Q6421870",
         "Steering Committee of the Bilderberg Meetings"
       ],
-      "residence": [
-        "Cleveland",
-        "South-West Africa",
-        "Foster City"
-      ],
-      "date_of_birth": [
-        "1967-10-11T00:00:00Z"
-      ],
       "freebase": [
         "/m/02w8m6"
       ]
@@ -4109,9 +3751,6 @@
         "official",
         "soldier"
       ],
-      "place_of_burial": [
-        "Druid Ridge Cemetery"
-      ],
       "isni": [
         "0000000080290511"
       ],
@@ -4126,15 +3765,6 @@
       ],
       "imdb": [
         "nm1694507"
-      ],
-      "cause_of_death": [
-        "Parkinson's disease"
-      ],
-      "find_a_grave": [
-        "295143960"
-      ],
-      "date_of_birth": [
-        "1944-08-07T00:00:00Z"
       ],
       "date_of_death": [
         "2026-03-20T00:00:00Z"
@@ -4171,9 +3801,6 @@
       ],
       "loc_authority": [
         "n2003096719"
-      ],
-      "date_of_birth": [
-        "1959-01-01T00:00:00Z"
       ],
       "freebase": [
         "/m/05p496m"
@@ -4244,9 +3871,6 @@
         "Council for National Policy",
         "Committee on the Present Danger"
       ],
-      "date_of_birth": [
-        "1953-11-27T00:00:00Z"
-      ],
       "freebase": [
         "/m/0bqscsg"
       ],
@@ -4289,12 +3913,6 @@
       ],
       "imdb": [
         "nm0796879"
-      ],
-      "residence": [
-        "Englewood Cliffs"
-      ],
-      "date_of_birth": [
-        "1947-07-17T00:00:00Z"
       ]
     }
   },
@@ -4308,11 +3926,7 @@
   },
   "philippe_laffont": {
     "qid": "Q116972965",
-    "properties": {
-      "date_of_birth": [
-        "1968-01-01T00:00:00Z"
-      ]
-    }
+    "properties": {}
   },
   "tony_blair": {
     "qid": "Q9545",
@@ -4371,9 +3985,6 @@
       "member_of": [
         "Order of the Garter"
       ],
-      "date_of_birth": [
-        "1953-05-06T00:00:00Z"
-      ],
       "freebase": [
         "/m/0948xk"
       ]
@@ -4431,12 +4042,6 @@
       "member_of": [
         "The World's Billionaires",
         "SAG-AFTRA"
-      ],
-      "residence": [
-        "White House"
-      ],
-      "date_of_birth": [
-        "1946-06-14T00:00:00Z"
       ],
       "freebase": [
         "/m/0cqt90"
@@ -4504,9 +4109,6 @@
         "Académie des beaux-arts",
         "American Academy of Arts and Sciences",
         "Writers Guild of America, East"
-      ],
-      "date_of_birth": [
-        "1935-11-30T00:00:00Z"
       ],
       "freebase": [
         "/m/081lh"
@@ -4681,12 +4283,6 @@
         "American Academy of Arts and Sciences",
         "Sigma Alpha Mu"
       ],
-      "residence": [
-        "New Albany"
-      ],
-      "date_of_birth": [
-        "1937-09-08T00:00:00Z"
-      ],
       "freebase": [
         "/m/01hwr1"
       ]
@@ -4717,9 +4313,6 @@
       "member_of": [
         "Council on Foreign Relations",
         "Aspen Strategy Group"
-      ],
-      "date_of_birth": [
-        "1950-06-06T00:00:00Z"
       ],
       "freebase": [
         "/m/04shwf"
@@ -4760,21 +4353,6 @@
       ],
       "imdb": [
         "nm10947513"
-      ],
-      "find_a_grave": [
-        "282035181"
-      ],
-      "residence": [
-        "Colorado",
-        "Miami",
-        "Cairns",
-        "Glenning Valley",
-        "Loxahatchee",
-        "Ocean Reef",
-        "Neergabby"
-      ],
-      "date_of_birth": [
-        "1983-08-09T00:00:00Z"
       ],
       "date_of_death": [
         "2025-04-25T00:00:00Z"
