@@ -64,4 +64,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 55 | [Refresh doj-rescan mirror for newly registered EFTA documents](issues/55-doj-mirror-refresh.md) | task | done | — |
 | 56 | [OpenSanctions accepted IDs that 404 publicly](issues/56-opensanctions-dead-accepted-ids.md) | task | done | — |
 | 57 | [Fuzzy dedup drops pending candidates without review](issues/57-fuzzy-dedup-drops-candidates.md) | task | claimed | — |
+| 58 | [OpenSanctions review queue for the ticket 51 entities](issues/58-opensanctions-queue-51.md) | task | ready-for-agent | — |
 <!-- ticket-table:end -->
