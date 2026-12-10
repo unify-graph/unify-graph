@@ -30,7 +30,7 @@ Most network analyses start with raw data and compute metrics at query time or i
 
 ## What the model shows
 
-- **Fragility** — 53 cluster pairs depend on a single bridge entity. The graph looks dense but is actually hub-and-spoke. Example: Virginia Giuffre is the only link between the victim cluster and three others (core, allegations, legal). If her testimony is discredited, those connections disappear from the public record. See the [sole connectors view](https://unify-graph.github.io/unify-graph/) and [structural analysis](https://unify-graph.github.io/unify-graph/) for the full SPOF breakdown.
+- **Fragility** — 51 cluster pairs depend on a single bridge entity. The graph looks dense but is actually hub-and-spoke. Example: Virginia Giuffre is the only link between the victim cluster and three others (core, allegations, legal). If her testimony is discredited, those connections disappear from the public record. See the [sole connectors view](https://unify-graph.github.io/unify-graph/) and [structural analysis](https://unify-graph.github.io/unify-graph/) for the full SPOF breakdown.
 - **Work queue** — 148/148 entities are documented: at least one evidence citation resolves to a registered document (ADR-007). Cited is weaker: a citation to a document ID that isn't registered doesn't count. Documented isn't reviewed either: 282 of the 465 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The site draws undocumented entities dashed and faded, lists them in the Gap Dashboard's Undocumented card, and can hide them with the "Show undocumented" switch. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows entities with many corpus mentions and few citations, the best candidates for document linking.
 - **Perspective bias** — most connections are one-way. We modeled "Epstein → Deutsche Bank" from investigation records, but Deutsche Bank doesn't connect back — because the model reflects who investigators connected to whom, not mutual relationships. The graph is the investigation's view, not the network's actual topology.
 
@@ -58,7 +58,7 @@ Eight views, all rendering pre-computed JSON:
 5. **Evidence Gap Scatter** — corpus mentions vs. evidence citations; high-mention entities with zero evidence are work prioritization targets
 6. **Cluster Chord Diagram** — cross-cluster connection volume with SPOF highlighting
 7. **Structural Analysis** — clustering coefficient, power asymmetry, cluster density, bridge redundancy, cascading orphans, cluster affinity, bottleneck ranking
-8. **BFS Reach** — radial layout showing hop distance from Epstein. 95% of entities are 1 hop away; edges reveal which intermediaries connect the remaining 6
+8. **BFS Reach** — radial layout showing hop distance from Epstein. 95% of entities are 1 hop away; edges reveal which intermediaries connect the remaining 7
 
 ### Reading the graph
 

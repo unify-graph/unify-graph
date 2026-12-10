@@ -53,6 +53,6 @@ ADR-006/008, SRC-016. Senate Finance Committee (Wyden) material, including the "
 6. **Names not in the graph** (no candidates raised, ADR-006):
    - Bankers: Dimon, Erdoes, Cutler, Duffy, Casey, Paul Morris, Nelson, Barrett, Brigstocke, Matusow, Heller, Weiss, Oldfield, Packard and McHugh.
    - Harry Beller and Eileen Alexanderson.
-   - On Black's side: Debra Black, [withheld candidate], Black Family Partners, Narrows Holding and Elysium Management.
+   - On Black's side: [withheld candidate], [withheld candidate], Black Family Partners, Narrows Holding and Elysium Management.
    - Epstein entities: Southern Financial, Air Ghislaine and HBRK Associates.
    - BNY Mellon/Pershing.

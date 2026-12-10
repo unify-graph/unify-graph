@@ -51,7 +51,7 @@ ADR-008: move `scripts/epstein_exposed_sweep.py` from the undocumented v1 API to
 
 **Notes:**
 - The export has a second record, `a-marie-villapania` ("A. Marie Villapania", AUSA, 0 docs). It looks like an OCR variant of `marie-villafana` (558 docs), which we keep. It is not matched, since there is no fuzzy match at 0.85. This is a possible source duplicate for ticket 17's dedup.
-- One slug has an uppercase letter: `withheld-slug` ("[withheld candidate]", black-book attorney). The slug check allows uppercase so that ticket 17 sees every row.
+- One slug has an uppercase letter: one slug of a withheld candidate (ADR-011). The slug check allows uppercase so that ticket 17 sees every row.
 - The top untracked persons match ticket 01's list ([withheld candidate] 39,857 docs, Paul Morris, Stewart Oldfield, Larry Visoski, …).
 - Docs updated: README refresh section, `.kb/sources.cue` SRC-003 (CSV URL, format csv, 86 of 135), `.kb/protocols.cue` PROTO-002 (was v1 pagination) and `docs/sources/README.md` row 003.
 - Checks: `just check` passes (0 mismatches; the 8 warnings were already there), and `python3 scripts/_match.py --selftest` passes (12 tests).
