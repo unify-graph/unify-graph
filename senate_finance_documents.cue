@@ -1,3 +1,4 @@
+// HAND-CURATED
 // SRC-016 Senate Finance Committee (Ranking Member Wyden), ADR-006/008. Ticket 24.
 // Hand-curated 2026-12-09. Not generated: no sweep script (one report).
 //

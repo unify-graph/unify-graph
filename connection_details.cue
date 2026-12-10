@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Connection enrichment: LittleSis cross-reference + DugganUSA co-occurrence.
 // LittleSis: 50 pairs (31 validated, 19 new). Co-occurrence: 23 new pairs.
 package creeps

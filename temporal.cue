@@ -1,3 +1,4 @@
+// HAND-CURATED
 // Temporal data — first/last appearance dates for entities.
 // CUE unification merges these into the main entity definitions.
 // Dates are ISO strings: "YYYY", "YYYY-MM", or "YYYY-MM-DD".

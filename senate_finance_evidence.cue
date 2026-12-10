@@ -1,3 +1,4 @@
+// HAND-CURATED
 // SRC-016 Senate Finance evidence citations (ADR-005/006/008). Ticket 24.
 // Hand-curated 2026-12-09 from "Looking the Other Way" (2026-08-04),
 // registered as SFC-wyden-report-2026-08-04 in senate_finance_documents.cue.
