@@ -43,6 +43,8 @@ while read -r _local_ref local_sha remote_ref _remote_sha; do
       *) refuse "could not compare its history with refs/remotes/forgejo/*."
          continue ;;
     esac
+  else
+    echo "pre-push: note: no refs/remotes/forgejo/* here; only the publish checks apply." >&2
   fi
   # The full history being pushed, with the checks publish-github runs.
   if ! bash "$verify" "$local_sha"; then

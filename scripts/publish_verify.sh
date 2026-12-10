@@ -26,7 +26,8 @@ n=$(git log --format=%h "$rev" -- 'docs/*outreach*' | wc -l)
 [ "$n" -eq 0 ] || { say "$n commits touch outreach drafts or notes"; fail=1; }
 
 # Identities: every author/committer email must be a canonical (left-hand) mailmap email.
-allowed=$(grep -o '^[^<]*<[^>]*>' "$rules/mailmap" | grep -o '<[^>]*>' | tr -d '<>' | sort -u || true)
+# Comments (#...) are dropped first, so an email in a comment is not allowed.
+allowed=$(sed 's/#.*//' "$rules/mailmap" | grep -o '^[^<]*<[^>]*>' | grep -o '<[^>]*>' | tr -d '<>' | sort -u || true)
 if [ -z "$allowed" ]; then
     say "mailmap names no project identity"; fail=1
 else
@@ -40,18 +41,38 @@ hist=$(mktemp -t unify-graph-verify-XXXXXX)
 trap 'rm -f "$hist"' EXIT
 git log -p --cc --no-color --no-ext-diff --no-textconv \
     --format='%an %ae %cn %ce%n%B' "$rev" >"$hist"
-for file in replace-text.txt replace-message.txt; do
-    i=0
-    while IFS= read -r rule || [ -n "$rule" ]; do
-        i=$((i+1)); [ -n "$rule" ] || continue
-        lhs="${rule%%==>*}"
-        case "$lhs" in
-            regex:*) pat="${lhs#regex:}"; pat="${pat//\\n/}"; n=$(grep -a -c -E -- "$pat" "$hist" || true) ;;
-            literal:*) n=$(grep -a -c -F -- "${lhs#literal:}" "$hist" || true) ;;
-            *) n=$(grep -a -c -F -- "$lhs" "$hist" || true) ;;
-        esac
-        [ "$n" -eq 0 ] || { say "$file rule $i matches $n lines"; fail=1; }
-    done <"$rules/$file"
-done
+# Matched the way git-filter-repo reads them: literal:/glob:/regex: (Python re)
+# over the whole text, so multi-line patterns and \d-style escapes behave as in
+# the rewrite. An invalid regex counts as a failure, never as "no match".
+python3 -I - "$hist" "$rules" <<'PY' || fail=1
+import fnmatch, re, sys
+hist = open(sys.argv[1], "rb").read()
+bad = 0
+for name in ("replace-text.txt", "replace-message.txt"):
+    with open(f"{sys.argv[2]}/{name}", "rb") as f:
+        lines = f.read().splitlines()
+    for i, line in enumerate(lines, 1):
+        if not line:
+            continue
+        lhs = line.split(b"==>", 1)[0]
+        try:
+            if lhs.startswith(b"regex:"):
+                pat = re.compile(lhs[6:])
+            elif lhs.startswith(b"glob:"):
+                g = fnmatch.translate(lhs[5:].decode("utf-8", "surrogateescape"))
+                g = g.removeprefix("(?s:").removesuffix(r")\Z")
+                pat = re.compile(g.encode("utf-8", "surrogateescape"), re.S)
+            else:
+                pat = re.compile(re.escape(lhs.removeprefix(b"literal:")))
+        except re.error:
+            print(f"publish-verify: {name} rule {i} is not a valid pattern", file=sys.stderr)
+            bad = 1
+            continue
+        n = sum(1 for _ in pat.finditer(hist))
+        if n:
+            print(f"publish-verify: {name} rule {i} matches {n} times", file=sys.stderr)
+            bad = 1
+sys.exit(bad)
+PY
 
 exit "$fail"

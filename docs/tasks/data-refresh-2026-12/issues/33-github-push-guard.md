@@ -31,3 +31,27 @@ Also add a check (in `just check` or the hook installer) that warns when any loc
 - A test (shell or `unittest`) shows the hook refusing: a non-main ref; a commit reachable from `forgejo/main`; a history with an outreach draft; an unmapped identity; a replace-rule match; a missing rules directory. It also shows the hook allowing a clean `publish-github` copy and a branch deletion.
 - `publish-github` and the hook share one verification script.
 - `just check` passes
+
+## Comments
+
+**2026-12-09, implementation on branch `ticket/33-github-push-guard-impl` (not merged).**
+
+- `scripts/publish_verify.sh <rev>` is the one verifier. `publish-github` and `scripts/hooks/pre-push` both call it. It checks everything reachable from `<rev>`:
+  - outreach draft paths;
+  - author and committer emails against the canonical `$rules/mailmap` emails (comments are ignored);
+  - every replace-text and replace-message rule, matched as git-filter-repo matches them (`literal:`, `glob:`, `regex:` as Python `re`, over the whole text). An invalid pattern fails the check.
+
+  It reports counts only. A missing rules file fails the check.
+- On GitHub remotes the hook:
+  - allows deletions;
+  - refuses any destination other than `refs/heads/main`;
+  - refuses history that shares any commit with `refs/remotes/forgejo/*`. This is stricter than "reachable": it also refuses history built on top of raw Forgejo commits. When no forgejo refs exist, as in the `publish-github` copy, it prints a note and relies on the verifier;
+  - runs the verifier over the full pushed history.
+
+  Other remotes are not checked.
+- `publish-github` keeps its filter-repo flags and its printed push command. It now sets `core.hooksPath` in the cleaned copy, so the manual push also goes through the hook.
+- `scripts/check_upstreams.sh` warns when a branch's upstream is on `origin`. It runs from `just install-hooks` and `just check`, and in CI.
+- `scripts/test_pre_push.py` (`just hooks-test`, part of `just check` and CI) runs 19 tests. They use throwaway repos and fake rules only. CI installs git-filter-repo, so the real-rewrite test does not skip there.
+- Not done:
+  - Author and committer names are not checked against the mailmap, only emails. Name leaks are caught only by replace rules.
+  - GitHub remotes are still detected by `github` appearing in the URL.
