@@ -143,8 +143,6 @@ DISCOVERY_QUERIES = [
     '"71st Street"',
     '"Palm Beach"',
     '"Naomi Campbell"',
-    '"[withheld candidate]"',
-    '"[withheld candidate]"',
     '"Jane Doe"',
     '"John Doe"',
     "recruiter",
