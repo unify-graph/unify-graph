@@ -2,16 +2,19 @@
 // External identifiers — OpenSanctions IDs for entity reconciliation.
 // Review decisions live in reconcile_review.cue and are copied here as comments.
 //
-// 59 entities matched; 10 candidates awaiting review (scripts/opensanctions_results.json)
+// 59 entities matched; 0 candidates awaiting review (scripts/opensanctions_results.json)
 package creeps
 
 entities: {
 	acosta: external_ids: opensanctions: "Q7273452"
 	// adam_back: REJECTED pl-wanted-af0f9dea2c49ac98b2706aace7c32bf6b1d53775 — Polish wanted list, "PEK ADAM" born 1980; not the British cryptographer.
+	// adam_back: NONE — Q348671 is not in OpenSanctions (opensanctions.org/entities/Q348671 404, 2026-12-10); "Adam R Black" (TX medical exclusions) is a different person.
 	// adriana_ross: REJECTED Q75448879 — Ross Adrian Knatchbull-Hugessen, born 1969.
+	// adriana_ross: NONE — No OpenSanctions record (2026-12-10): candidates are "Adrian Christopher Roos" (ZA legislator), "Aljosha Adrian Gross" and "ADRIANA ROSA ROSALES TIRADO", all different people.
 	// adriana_ross: Earlier run: za-pmg (South African parliament) match, also a different person.
 	alberto_gonzales: external_ids: opensanctions: "Q202350"
 	// alfredo_rodriguez: REJECTED us-finra-a064dfc6c866e561cc3ff801399fb8e46432740b — FINRA-barred "ALFRED RODRIGUEZ"; different name and person.
+	// alfredo_rodriguez: NONE — No OpenSanctions record for Epstein's house manager (2026-12-10): FINRA and HHS/SAM namesakes only, nothing links any to him.
 	apollo: external_ids: opensanctions: "NK-Htg98qgx5Qu6kgScU6q7eE"
 	bank_of_america: external_ids: opensanctions: "NK-i53Uv3vspFpmuj98g27KDF"
 	barclays: external_ids: opensanctions: "NK-GdUbJjFjtSU2oouiUYGVsk"
@@ -22,6 +25,7 @@ entities: {
 	bill_richardson: external_ids: opensanctions: "Q311782"
 	// boris_nikolic: REJECTED Q115276076 — yente merges the right Wikidata item with me-gov-39e3b23600bae5bff0ae1cee4c568b8ce17326fe, a Montenegrin tourism official, so the record shows a false PEP position.
 	// brad_edwards: REJECTED us-fed-excl-brad-edward-joseph-15241-pittsburgh — HHS/SAM exclusion for "Brad Edward Joseph", a Pittsburgh chiropractor; not the Florida attorney.
+	// brad_edwards: NONE — No OpenSanctions record for the Florida attorney (2026-12-10): candidates are Brady namesakes (HHS/SAM, Wikidata Q1253873).
 	brock_pierce: external_ids: opensanctions: "Q2925904"
 	// brunel: Earlier run: cz-person "Jean-Luc Tuzes" (score 0.71), not Jean-Luc Brunel.
 	cantor_fitzgerald: external_ids: opensanctions: "us-cftc-85e2bfed08ab771045c15991d1e026950867b224"
@@ -48,8 +52,10 @@ entities: {
 	howard_lutnick: external_ids: opensanctions: "Q16194176"
 	hsbc: external_ids: opensanctions: "ir-br-co-bdaa3b850fe8c125df7b305cc20dc75553cc3abc"
 	james_comey: external_ids: opensanctions: "Q167607"
+	// jamie_dimon: NONE — Not in OpenSanctions: Q922169 is absent from opensanctions.org (404, 2026-12-10), not just from the local index. "Jami R. Dion" (SAM/HHS) is a namesake.
 	// janusz_banasiak: REJECTED Q97665614 — Janusz Basiak, Polish politician born 1938.
 	jeff_bezos: external_ids: opensanctions: "Q312556"
+	// john_duffy: NONE — No OpenSanctions record for the JPMorgan executive (2026-12-10): "John L. Duffy" (HHS/SAM exclusions, born 1933), Michael Duffy (Q6829967) and Robert Duffy (Q2156924) are namesakes.
 	jp_morgan: external_ids: opensanctions: "us-fed-1962bd5f014ea107ee41cdc9e56e8c98ada6c0aa"
 	// juan_alessi: REJECTED br-pep-92020a0707bd109a0f80cacbfa6711fe5275a4cc — Brazilian PEP "JUAN ALEX TESTONI"; not Epstein's house manager.
 	kathryn_ruemmler: external_ids: opensanctions: "Q6377116"
@@ -62,11 +68,15 @@ entities: {
 	// martin_nowak: REJECTED pl-wanted-04d1be47a2547de9e2d61e1dfb2bc13b93a103ee — Polish wanted list, "NOWAK MARCIN" born 1987; not the Harvard professor.
 	melania_trump: external_ids: opensanctions: "Q432473"
 	michael_milken: external_ids: opensanctions: "Q918376"
+	// michael_wolff: REJECTED Q1630670 — Michael Wolff, German philosopher born 1942.
+	// michael_wolff: REJECTED Q6828101 — Michael A. Wolff, American politician born 1945.
+	// michael_wolff: NONE — The journalist is Q6835425 (born 1953-08-27), not in OpenSanctions (404, 2026-12-10).
 	morgan_stanley: external_ids: opensanctions: "bic-MSSPBRS1"
 	naomi_campbell: external_ids: opensanctions: "Q199369"
 	obama: external_ids: opensanctions: "Q76"
 	pam_bondi: external_ids: opensanctions: "Q7128915"
 	paul_cassell: external_ids: opensanctions: "Q7150777"
+	// paul_morris: NONE — No OpenSanctions record (2026-12-10): "Raymond Paul MORRIS" (SAM), "THOMAS PAUL MORRIS" (FINRA) and "Paul Morris Watson" are namesakes.
 	peter_mandelson: external_ids: opensanctions: "Q310046"
 	peter_thiel: external_ids: opensanctions: "Q705525"
 	// philippe_laffont: REJECTED Q65587193 — Frédéric Laffont, French politician.
@@ -86,6 +96,8 @@ entities: {
 	// stephen_hawking: REJECTED Q7326327 — Richard Hawkins, Bishop of Crediton.
 	steve_bannon: external_ids: opensanctions: "Q16146870"
 	// steve_cohen: REJECTED Q512330 — Steve Cohen, US congressman; Steven A. Cohen is Q590212.
+	// steve_cohen: NONE — Q590212 is not in OpenSanctions (opensanctions.org/entities/Q590212 404, 2026-12-10); "Steve Chen", OCC "Cohen, Steven" and "Stephen Cohen" are namesakes.
+	// sultan_ahmed_bin_sulayem: NONE — No OpenSanctions record (2026-12-10): Q840815 is Muhammad ibn Sulayem (born 1961), and the Al Qasimi candidates are different people.
 	tony_blair: external_ids: opensanctions: "Q9545"
 	// trump: REJECTED Q3713655 — Donald Trump Jr.; Donald Trump is Q22686.
 	trump: external_ids: opensanctions: "Q22686"
