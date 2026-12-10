@@ -1,8 +1,7 @@
 # 50 — Refresh drifted generator outputs (DOJ mirror, OpenSanctions, LittleSis, Epstein Archive)
 
 Type: task
-Status: claimed
-Claimed-by: unify-graph-claude (2026-12-10; was ready-for-agent)
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -23,3 +22,13 @@ Run each generator, review the diff, and commit per source with `check_counts.py
 - Each of the four overlays regenerated (or a reason recorded for keeping it frozen)
 - New OpenSanctions candidates reviewed in `reconcile_review.cue`
 - `just check` passes
+
+## Comments
+
+### 2026-12-10 — done
+
+- **DOJ rescan mirror:** regenerated. Registered EFTA IDs went from 289 to 410 and mirrored from 287 to 406; additions only. EFTA02756508 (cited in the House Oversight majority report) is `removed_from_origin`. Four IDs aren't in the manifest: EFTA00013505, EFTA00027289, EFTA00128289, EFTA02731862.
+- **LittleSis:** 8 new IDs for entities added since the last sweep. All are unique name matches under the script's rule (ratio 1.00; Cecile deJongh 0.97), and no existing ID changed. Six are corroborated by their LittleSis relationships: larry_visoski (Position: Jeffrey Epstein, JEGE LLC), mary_erdoes (JPMorgan), stewart_oldfield (Deutsche Bank), faith_kates (Next Model Management), cecile_de_jongh, and michael_wolff (Daily Mail). **Spot-check bella_klein (388884, one donation to Giuliani) and harry_beller (460213, no notable relationships):** exact names with little to confirm they're the same people. To drop either, add a `reconcile_review.littlesis` rejection and re-run.
+- **OpenSanctions:** overlay regenerated, with matches unchanged (59). Only the queue comment changed, from 5 to 10 awaiting review. The review itself is a human decision, now **ticket 52** (ready-for-human, with a first-read recommendation per entity).
+- **Epstein Archive:** kept frozen, not regenerated. SRC-002 is defunct, and its registry entry says the overlay "is frozen … It is not re-ingested" (ADR-005). A re-run against the same frozen snapshot would add larry_visoski and prince_andrew and relabel jp_morgan and wexner from `fuzzy` to `alias` (same IDs) after ticket 36's matcher changes. Thawing it is a decision for whoever owns ADR-005.
+- `check_counts.py --fix` found nothing to change. `just check` passes.
