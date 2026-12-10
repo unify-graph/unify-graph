@@ -81,8 +81,8 @@ internal only (`published: false`), so its credit is owed only where its data is
 - SRC-009: LittleSis (https://littlesis.org)
 - SRC-011: Court records via CourtListener (Free Law Project, https://www.courtlistener.com)
 - SRC-022: doj-rescan by Rye Howard-Stone (https://github.com/rhowardstone/doj-rescan)
-- SRC-025: IRS Form 990 Series Downloads, Internal Revenue Service (https://www.irs.gov/charities-non-profits/form-990-series-downloads). Public-disclosure records (IRC 6104), facts only.
 - SRC-023: DOJ OCR text from epstein-data by kabasshouse (https://huggingface.co/datasets/kabasshouse/epstein-data), CC BY 4.0. unify-graph records only EFTA IDs found through it.
+- SRC-025: IRS Form 990 Series Downloads, Internal Revenue Service (https://www.irs.gov/charities-non-profits/form-990-series-downloads). Public-disclosure records (IRC 6104), facts only.
 
 <!-- attribution:end -->
 

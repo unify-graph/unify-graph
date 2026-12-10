@@ -229,6 +229,9 @@ def xml_for(root, row, urls_by_year, offline, opener=_default_open):
         return path.read_bytes(), (src.read_text().strip() if src.exists() else None)
     # Offline, a return that the cached ZIP listings show is in no batch is
     # absent, not missing; locate raises Offline when a listing is uncached.
+    # With no batch URLs nothing could be searched, so that is missing too.
+    if offline and not any(urls_by_year.values()):
+        raise Offline(path.name)
     url, name = locate(root, row, urls_by_year, offline, opener)
     if url is None:
         return None, None

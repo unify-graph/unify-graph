@@ -178,6 +178,9 @@ class RemoteZipTest(unittest.TestCase):
         self.assertEqual(len(self.http.calls), n)
 
     def test_offline_missing_raises(self):
+        # no batch URLs: nothing searched, so missing rather than absent
+        with self.assertRaises(_irs990.Offline):
+            _irs990.xml_for(self.root, {"OBJECT_ID": "1", "INDEX_YEAR": 2020}, {}, True, self.http)
         # the batch listing is not cached
         with self.assertRaises(_irs990.Offline):
             _irs990.xml_for(self.root, {"OBJECT_ID": "1", "INDEX_YEAR": 2020},
