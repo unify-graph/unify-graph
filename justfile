@@ -44,7 +44,7 @@ install-hooks:
     git config core.hooksPath scripts/hooks
 
 # Build the public GitHub copy of Forgejo main, then print the push command.
-# All history is rewritten: private drafts (docs/*outreach-draft*.md) removed,
+# All history is rewritten: private outreach drafts and notes (docs/*outreach*) removed,
 # authors mapped to the project identity, private paths and session links
 # scrubbed. The rules live outside the repo, because they name what they hide:
 #   ${UNIFY_PUBLISH_RULES:-~/.config/unify-graph/publish}/{mailmap,replace-text.txt,replace-message.txt}
@@ -65,14 +65,14 @@ publish-github ref="refs/remotes/forgejo/main":
     cd "$out"
     git fetch -q "$src" "+{{ref}}:refs/heads/main"
     git checkout -q main
-    git filter-repo --force --quiet --invert-paths --path-glob 'docs/*outreach-draft*.md' \
+    git filter-repo --force --quiet --invert-paths --path-glob 'docs/*outreach*' \
         --mailmap "$rules/mailmap" \
         --replace-text "$rules/replace-text.txt" \
         --replace-message "$rules/replace-message.txt"
     # Verify; report counts only, never the private strings themselves.
     fail=0
-    n=$(git log --all --format=%h -- 'docs/*outreach-draft*.md' | wc -l)
-    [ "$n" -eq 0 ] || { echo "publish-github: $n commits still touch outreach drafts" >&2; fail=1; }
+    n=$(git log --all --format=%h -- 'docs/*outreach*' | wc -l)
+    [ "$n" -eq 0 ] || { echo "publish-github: $n commits still touch outreach drafts or notes" >&2; fail=1; }
     allowed=$(grep -o '^[^<]*<[^>]*>' "$rules/mailmap" | grep -o '<[^>]*>' | tr -d '<>' | sort -u)
     n=$(git log --format='%ae%n%ce' main | sort -u | { grep -v -x -F "$allowed" || true; } | wc -l)
     [ "$n" -eq 0 ] || { echo "publish-github: $n identities not mapped to the project identity" >&2; fail=1; }
