@@ -277,6 +277,35 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(sweep._body(a), sweep._body(b))
 
 
+class MatcherParityTest(unittest.TestCase):
+    """Ticket 83: a 990 officer name is connected by irs990_sweep exactly when
+    candidate dedup would drop it as an existing entity, so no name falls
+    through both (or lands in both)."""
+
+    ENTS = {"zelda_quixwell": {"name": "Zelda Quixwell", "@type": {"Person": True}},
+            "orrin_blatch": {"name": "Orrin Blatchford", "aliases": ["Orrin P. Blatchford Jr."],
+                             "@type": {"Person": True}},
+            "pell_a": {"name": "Pellam Vornsby", "@type": {"Person": True}},
+            "pell_b": {"name": "Pellam Vornsby", "@type": {"Person": True}}}
+    NAMES = ["ZELDA QUIXWELL", "ZELDA K QUIXWELL", "QUIXWELL, ZELDA", "ORRIN P BLATCHFORD JR",
+             "ORRIN BLATCHFORD", "PELLAM VORNSBY", "ZELDA QUIXWEL", "WENDRA HOLLISK", "DR ZELDA QUIXWELL"]
+
+    def test_parity(self):
+        people = sweep.matcher(self.ENTS, "Person")
+        ents = [{"id": k, **v} for k, v in self.ENTS.items()]
+        dedup = _match.Matcher(ents, _match.entity_names, ident=lambda e: e["id"])
+        for raw in self.NAMES:
+            name = cs.display_name(cs.clean(raw))
+            dropped = cs.entity_dedup(dedup, cs.variants([name]))[0] == "drop"
+            connected, _ = sweep.exact(people, raw, person=True)
+            # a tie in dedup's exact tier drops without an entity to connect: never both
+            if connected:
+                self.assertTrue(dropped, raw)
+            elif dropped:
+                hit, competing = dedup.match_one(cs.variants([name]))
+                self.assertTrue(competing, f"{raw}: dropped by dedup but not connected")
+
+
 class CandidateFeedTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

@@ -65,7 +65,7 @@ Each entry gains `role: [...("id_overlay"|"evidence"|"candidate_feed"|"mirror")]
 	flight_count?: int
 	proposed_connection?: {to: string, document?: string}
 	promoted_as?:  string           // entity id once promoted
-	last_seen:     string           // date of last sweep that saw it
+	last_seen:     string           // date of the last sweep that saw it and changed it (ticket 83)
 }
 ```
 

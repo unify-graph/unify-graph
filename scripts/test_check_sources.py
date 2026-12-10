@@ -119,3 +119,19 @@ class Attribution(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NeverPublishedTest(unittest.TestCase):
+    """Ticket 83: scripts/never_published.txt mirrors never_publish."""
+
+    def test_text_and_mismatch(self):
+
+        srcs = {"a": {"never_publish": ["site/data/x.json", "scripts/x.json"]}, "b": {}}
+        text = cs.never_published_text(srcs)
+        self.assertTrue(text.endswith("scripts/x.json\nsite/data/x.json\n"))
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "scripts").mkdir()
+            self.assertEqual(len(list(cs.never_published_problems(srcs, root))), 1)
+            (root / cs.NEVER_PUBLISHED).write_text(text)
+            self.assertEqual(list(cs.never_published_problems(srcs, root)), [])

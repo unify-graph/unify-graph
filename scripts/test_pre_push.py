@@ -11,7 +11,10 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+
 from pathlib import Path
+NEVER = [ln for ln in (Path(__file__).resolve().parent / "never_published.txt").read_text().splitlines()
+         if ln and not ln.startswith("#")]
 
 HOOKS = Path(__file__).resolve().parent / "hooks"
 UPSTREAMS = Path(__file__).resolve().parent / "check_upstreams.sh"
@@ -148,7 +151,7 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.commit(path="scripts/propublica_enriched.json", text="{}\n")
         self.sb.git("rm", "-q", "scripts/propublica_enriched.json")
         self.sb.git("commit", "-q", "--no-verify", "-m", "Drop it")
-        self.assertRefused(self.sb.push("main"), "2 commits touch ProPublica data")
+        self.assertRefused(self.sb.push("main"), "2 commits touch never-published paths")
 
     def test_refuses_draft_history_already_on_github(self):
         self.sb.commit(path="docs/outreach-notes.md", text="private\n")
@@ -266,8 +269,7 @@ class PrePushGitHub(unittest.TestCase):
         self.sb.git("checkout", "-q", "main", cwd=out)
         r = self.sb.rules
         self.sb.git("filter-repo", "--force", "--quiet", "--invert-paths", "--path-glob", "docs/*outreach*",
-                    "--path", "scripts/propublica_enriched.json",
-                    "--path", "site/data/propublica_enriched.json",
+                    *[a for p in NEVER for a in ("--path", p)],
                     "--mailmap", str(r / "mailmap"), "--replace-text", str(r / "replace-text.txt"),
                     "--replace-message", str(r / "replace-message.txt"), cwd=out)
         self.sb.git("config", "core.hooksPath", str(HOOKS), cwd=out)

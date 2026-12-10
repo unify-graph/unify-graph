@@ -140,7 +140,7 @@ import (
 	promoted_as?:           string                           // entity id once promoted
 	possible_duplicate_of?: string                           // entity id the name fuzzy-matches (ticket 57)
 	kept_apart_from?:       [...string]                      // entity ids a reviewer ruled out (ticket 57)
-	last_seen:              =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$" // date of last sweep that saw it
+	last_seen:              =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$" // date of the last sweep that saw it and changed it (ticket 83)
 
 	// reason is required unless pending. Hard conflict, so it fails even
 	// under `cue vet -c=false`.
@@ -269,8 +269,8 @@ candidates: [string]~(K,_): {
 // one record per line. Human nominations (ADR-008: Ted Waitt, Doug Band,
 // Hillary Clinton, Tova Noel, from House Oversight transcripts) and promoted
 // records live here too; the sweep fills extractions, leads and counts on
-// human nominations but never changes their status, and changes only
-// last_seen on promoted records. Review decisions are made by editing a
+// human nominations but never changes their status, and leaves promoted
+// records as they are. Review decisions are made by editing a
 // record in place (status, reason, excluded_class, nominated_by: "human";
 // to publish a hashed name, replace the record with a plain one carrying
 // public_basis: "human_verified"); the sweep keeps every non-pending and

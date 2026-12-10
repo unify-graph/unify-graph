@@ -26,9 +26,15 @@ git rev-parse -q --verify "$rev^{commit}" >/dev/null || { say "not a commit: $re
 fail=0
 n=$(git log --format=%h "$rev" -- 'docs/*outreach*' | wc -l)
 [ "$n" -eq 0 ] || { say "$n commits touch outreach drafts or notes"; fail=1; }
-# ProPublica data (SRC-024): internal only; its terms forbid redistribution (tickets 67, 80).
-n=$(git log --format=%h "$rev" -- scripts/propublica_enriched.json site/data/propublica_enriched.json | wc -l)
-[ "$n" -eq 0 ] || { say "$n commits touch ProPublica data (propublica_enriched.json)"; fail=1; }
+# Never-published paths (tickets 80, 83): scripts/never_published.txt, generated from
+# never_publish in .kb/sources.cue. Read from this script's own checkout.
+never="$(dirname "${BASH_SOURCE[0]}")/never_published.txt"
+[ -f "$never" ] || { say "missing $never"; exit 1; }
+mapfile -t paths < <(grep -v '^#' "$never" | grep -v '^$')
+if [ "${#paths[@]}" -gt 0 ]; then
+    n=$(git log --format=%h "$rev" -- "${paths[@]}" | wc -l)
+    [ "$n" -eq 0 ] || { say "$n commits touch never-published paths (scripts/never_published.txt)"; fail=1; }
+fi
 
 # Identities: every author/committer email must be a canonical (left-hand) mailmap email.
 # Comments (#...) are dropped first, so an email in a comment is not allowed.

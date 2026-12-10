@@ -474,6 +474,22 @@ def hash_irs990_on_plain(records, salt, stats=None):
                 stats.inc("irs990_hashed_on_plain")
 
 
+def keep_dates(records, existing, stats=None):
+    """A record whose fields are unchanged apart from last_seen keeps its old
+    date (ticket 83), so a sweep on a new day touches only records that
+    changed. last_seen is the date of the last sweep that saw the record and
+    changed it."""
+    for k, r in records.items():
+        old = existing.get(k)
+        if old is None or "last_seen" not in old or r.get("last_seen") == old["last_seen"]:
+            continue
+        if {f: v for f, v in r.items() if f != "last_seen"} == \
+                {f: v for f, v in old.items() if f != "last_seen"}:
+            r["last_seen"] = old["last_seen"]
+            if stats is not None:
+                stats.inc("last_seen_kept")
+
+
 def sweep(entities, recs, local_keys, stats):
     """Filter and merge source records into candidate groups."""
     ext_ids = {SRC_EXPOSED: set(), SRC_RHS: set()}
@@ -1035,6 +1051,7 @@ def main():
     ematcher = _match.Matcher(ents, _match.entity_names, ident=lambda e: e["id"])
     records = merge(existing, groups, ematcher, local, today, stats)
     hash_irs990_on_plain(records, local["salt"], stats)
+    keep_dates(records, existing, stats)
     privacy_guard(records, local)
 
     pend = [r for r in records.values() if r["status"] == "pending"]

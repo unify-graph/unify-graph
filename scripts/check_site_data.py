@@ -29,7 +29,17 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import enrichment_allowlist as allowlist  # noqa: E402
 
-FORBIDDEN_FILES = ("propublica_enriched.json",)
+NEVER_PUBLISHED = pathlib.Path(__file__).resolve().parent / "never_published.txt"
+
+
+def _forbidden_files():
+    """Basenames of the never-published paths under site/data (ticket 83)."""
+    lines = NEVER_PUBLISHED.read_text().splitlines() if NEVER_PUBLISHED.exists() else []
+    return tuple(sorted(p.rsplit("/", 1)[-1] for p in lines
+                        if p.startswith("site/data/") and not p.startswith("#")))
+
+
+FORBIDDEN_FILES = _forbidden_files() or ("propublica_enriched.json",)
 FORBIDDEN_KEYS = frozenset({"email", "father", "mother", "spouse", "child", "sibling", "partner",
                             "residence", "date_of_birth", "cause_of_death", "place_of_burial", "find_a_grave"})
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")

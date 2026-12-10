@@ -37,6 +37,11 @@ import "quicue.ca/kg/ext@v0"
 	// site/data); it is internal only. scripts/check_sources.py then does not
 	// require its attribution in the published attribution lists (ticket 65).
 	published: *true | false
+	// Repo paths that hold the source's internal data and must never be
+	// published, in any commit (ticket 83). scripts/never_published.txt is
+	// generated from these (check_sources.py --fix) and read by the publish
+	// rewrite, scripts/publish_verify.sh and scripts/check_site_data.py.
+	never_publish?: [...=~"^[\\w.-]+(/[\\w.-]+)*$"]
 
 	// Defunct sources only: when it stopped, the archived copies the frozen
 	// overlay was read from, and the date of that frozen data (ADR-005, ADR-008).
@@ -448,6 +453,7 @@ _sources: {
 		script:        "scripts/propublica_enrich.py"
 		exempt:        "no-overlay"
 		published:     false
+		never_publish: ["scripts/propublica_enriched.json", "site/data/propublica_enriched.json"]
 		exempt_reason: "lead only, internal (ticket 67). propublica_enrich.py writes $UNIFY_CACHE_DIR/propublica/propublica_enriched.json in the shared cache (EIN plus 990 summary figures per foundation); never site/data, a tracked file or a root .cue overlay"
 		licence:       "ProPublica Data Terms of Use (projects.propublica.org/datastore/terms/, linked from the API page projects.propublica.org/nonprofits/api: 'Usage constitues agreement to our Data Terms of Use'; checked 2026-12-10). Not an open licence: cite ProPublica when publishing; no republishing the raw data in its entirety or distributing it (in whole or in part) on a stand-alone basis; no changes except to update or correct; no charging for access or selling ads against it; no sub-licensing or resale. Underlying figures are IRS Form 990 / EO BMF data. Excluded from the CC BY 4.0 grant (LICENSE-DATA). Maintainer decision 2026-12-10: internal use only, not published; the site links to each foundation's Nonprofit Explorer page by EIN"
 		attribution:   "Data from ProPublica Nonprofit Explorer (https://projects.propublica.org/nonprofits/), based on IRS Form 990 filings"

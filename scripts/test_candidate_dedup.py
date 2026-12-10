@@ -240,3 +240,18 @@ class Output(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KeepDatesTest(unittest.TestCase):
+    """Ticket 83: an unchanged record keeps its last_seen."""
+
+    def test_unchanged_keeps_changed_moves(self):
+        existing = {"a": {"key": "a", "status": "pending", "extractions": {"x": "1"}, "last_seen": "2026-01-01"},
+                    "b": {"key": "b", "status": "pending", "extractions": {"x": "1"}, "last_seen": "2026-01-01"}}
+        records = copy.deepcopy(existing)
+        for r in records.values():
+            r["last_seen"] = "2026-02-02"
+        records["b"]["extractions"]["y"] = "2"
+        records["c"] = {"key": "c", "status": "pending", "extractions": {}, "last_seen": "2026-02-02"}
+        cs.keep_dates(records, existing)
+        self.assertEqual([records[k]["last_seen"] for k in "abc"], ["2026-01-01", "2026-02-02", "2026-02-02"])

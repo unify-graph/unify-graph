@@ -364,7 +364,10 @@ def status(repo=REPO, base=None, out=print, pins=None) -> int:
 # --- shared venv (`just setup`, ticket 59) ----------------------------------
 
 VENV = "venv"
-VENV_EXTRAS = ["pypdf"]     # house_oversight_sweep.py; not needed by CI's build
+# pypdf: house_oversight_sweep.py. playwright: site_smoke.py (ticket 83); its
+# Chromium needs `python -m playwright install --only-shell chromium` once and
+# the system's libnss3. Neither is needed by CI's build.
+VENV_EXTRAS = ["pypdf", "playwright==1.65.3"]
 
 
 def _venv_stamp(repo) -> str:

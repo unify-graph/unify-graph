@@ -89,4 +89,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 80 | [Publish rewrite strips ProPublica data from history](issues/80-publish-strips-propublica-history.md) | task | done | — |
 | 81 | [IRS 990 gaps: pre-2018 returns, missing batches, COUQ](issues/81-irs-990-gaps.md) | task | ready-for-human | — |
 | 82 | [Check tracked files for conflict markers and the site HTML for syntax errors](issues/82-html-conflict-check.md) | task | ready-for-agent | — |
+| 83 | [Retro follow-ups from ticket 67](issues/83-retro-67-followups.md) | task | done | — |
 <!-- ticket-table:end -->

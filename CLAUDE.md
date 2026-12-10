@@ -4,7 +4,7 @@
 
 ## Context budget
 
-Never read these whole: `discovery.json`, `discovery2.json` (raw discovery data, up to 1.1 MB), `graph.json`, `report.json`, `insights.json`, `analysis_export.json`, `scripts/*_results.json`. `site/data/*.json` is regenerated build output, some of it large. Inspect structure with `head -c 500`, or query the CUE directly with `mise exec -- cue export -e <expr> ./...`.
+Never read these whole: `discovery.json`, `discovery2.json` (raw discovery data, up to 1.1 MB), `graph.json`, `report.json`, `insights.json`, `analysis_export.json`, `scripts/*_results.json`. `site/data/*.json` is regenerated build output, some of it large. Look up candidates only with `just candidate <key or hash prefix>`: `.kb/candidates.cue` and `.kb/candidates.local.cue` hold candidate names, some withheld, and a grep or full read puts them in context. Inspect structure with `head -c 500`, or query the CUE directly with `mise exec -- cue export -e <expr> ./...`.
 
 ## Checks
 
@@ -22,7 +22,7 @@ External sources are registered in `.kb/sources.cue` (typed; `just kb-vet`) and 
 
 ### Issue tracker
 
-**Before proposing or starting work**, check `docs/tasks/*/issues/` for an existing ticket and its `Status:` line on `forgejo/main` (run `git fetch forgejo` first; `just claims` lists tickets in progress, from the `forgejo/claims` branch). Then run `just claim NN` before any work; if it refuses, someone else has it. Tickets are local markdown, one directory per feature and one file per ticket. See `docs/agents/issue-tracker.md`.
+**Before proposing or starting work**, check `docs/tasks/*/issues/` for an existing ticket and its `Status:` line on `forgejo/main` (run `git fetch forgejo` first; `just claims` lists tickets in progress, from the `forgejo/claims` branch). Then run `just start NN [slug]` before any work: it claims the ticket and makes a locked worktree; if it refuses, someone else has it. Tickets are local markdown, one directory per feature and one file per ticket. See `docs/agents/issue-tracker.md`.
 
 ### Local names file
 
