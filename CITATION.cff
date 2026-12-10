@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below. Attribute the upstream sources listed in docs/PUBLICATION.md."
+type: dataset
+title: "unify-graph: a curated investigation graph of public records on the Jeffrey Epstein network"
+authors:
+  - name: "unify-graph"
+    website: "https://github.com/unify-graph/unify-graph"
+license: CC-BY-4.0
+url: "https://unify-graph.github.io/unify-graph/"
+repository-code: "https://github.com/unify-graph/unify-graph"
+keywords:
+  - network analysis
+  - knowledge graph
+  - public records
+  - court records
+  - government documents
+  - JSON-LD
+  - CUE

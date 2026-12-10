@@ -27,3 +27,24 @@ Publish unify-graph dataset on CKAN (Comprehensive Knowledge Archive Network) or
 
 ## Effort
 S (1-2 days: metadata creation, upload, documentation, citation setup)
+
+## Prep note (2026-12-10)
+
+Agent prep is done: [`docs/PUBLICATION.md`](../PUBLICATION.md) (metadata, licence
+and attribution, resource list, Dataset markup check, release bundle, Zenodo
+plan, checklist) and [`CITATION.cff`](../../CITATION.cff). Nothing was submitted.
+
+Maintainer decision (2026-12-10): CKAN is dropped as the target (only if an
+institution offers to host a catalogue entry). Zenodo is planned, not done.
+
+Remaining human steps, in order:
+
+1. Resolve the checklist blockers in `docs/PUBLICATION.md`: register ProPublica
+   (or drop `propublica_enriched.json`), review `wikidata_enriched.json`, decide
+   and add a `LICENSE`.
+2. Google Dataset Search: nothing to submit. Optionally fill the Dataset markup
+   gaps listed in `docs/PUBLICATION.md` in a site change.
+3. Build and review the first release bundle, then create the GitHub Release on
+   a tag published through `just publish-github`.
+4. Later: archive a reviewed release on Zenodo and reserve the DOI only then
+   (permanent). Add the DOI to `CITATION.cff`, README and site markup.

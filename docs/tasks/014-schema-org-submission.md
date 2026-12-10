@@ -26,3 +26,21 @@ Submit unify-graph JSON-LD context and dataset schema to Schema.org community gr
 
 ## Effort
 S (1-2 days: audit, issue creation, documentation)
+
+## Prep note (2026-12-10)
+
+Agent prep is done: [`docs/SCHEMA-ORG.md`](../SCHEMA-ORG.md) audits the JSON-LD
+context and data model against Schema.org (structural problems, per-term
+mapping, terms with no match, recommended context changes). A draft community
+proposal, framed generically around investigation and network-analysis
+datasets, is kept in the private drafts folder. Nothing was filed.
+
+Remaining human steps:
+
+1. Check the terms marked *verify* in `docs/SCHEMA-ORG.md` on schema.org.
+2. Decide which recommended context changes to make (they touch `site/` and
+   `exports.cue`), ideally before filing, so the proposal can point at a
+   corrected context.
+3. Review the draft proposal, then file it yourself on the Schema.org GitHub
+   repository (or the W3C Schema.org community group), from your own account.
+4. Add the issue link to README and to the context metadata (steps 5-6 above).
