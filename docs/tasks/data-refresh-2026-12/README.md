@@ -56,4 +56,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 47 | [Check dates as #Date; close #ConnectionDetail](issues/47-dates-and-connection-detail.md) | task | done | 37 |
 | 48 | [Overlay file headers: GENERATED or HAND-CURATED](issues/48-overlay-headers.md) | task | done | — |
 | 49 | [.kb rule: each source names its script and overlay](issues/49-kb-source-script-overlay.md) | task | claimed | 48 |
+| 50 | [Refresh drifted generator outputs (DOJ mirror, OpenSanctions, LittleSis, Epstein Archive)](issues/50-refresh-drifted-overlays.md) | task | needs-triage | — |
 <!-- ticket-table:end -->
