@@ -10,6 +10,7 @@ entities: {
 	alfredo_rodriguez: external_ids: littlesis: "360804"
 	andrew_farkas: external_ids: littlesis: "70348"
 	bart_stephens: external_ids: littlesis: "319481"
+	bella_klein: external_ids: littlesis: "388884"
 	bill_barr: external_ids: littlesis: "1291"
 	bill_clinton: external_ids: littlesis: "28668"
 	bill_gates: external_ids: littlesis: "1526"
@@ -22,6 +23,7 @@ entities: {
 	brock_pierce: external_ids: littlesis: "280125"
 	brunel: external_ids: littlesis: "274823"
 	casey_wasserman: external_ids: littlesis: "44190"
+	cecile_de_jongh: external_ids: littlesis: "34443"
 	chelsea_clinton: external_ids: littlesis: "33299"
 	darren_indyke: external_ids: littlesis: "349261"
 	david_copperfield: external_ids: littlesis: "264124"
@@ -32,6 +34,7 @@ entities: {
 	epstein: external_ids: littlesis: "36043"
 	// eva_dubin: Eva Andersson-Dubin, former Miss Sweden, wife of Glenn Dubin.
 	eva_dubin: external_ids: littlesis: "37772"
+	faith_kates: external_ids: littlesis: "463278"
 	// geoffrey_berman: REJECTED 176027 — Geoffrey L Berman, Development Specialists
 	geoffrey_berman: external_ids: littlesis: "278532"
 	george_mitchell: external_ids: littlesis: "14137"
@@ -40,6 +43,7 @@ entities: {
 	// gordon_brown: REJECTED 434956 — Gordon Samuel Brown, Loomis CA
 	// gordon_brown: REJECTED 54358 — Gordon Brown, parliamentary candidate
 	gordon_brown: external_ids: littlesis: "37814"
+	harry_beller: external_ids: littlesis: "460213"
 	harvey_weinstein: external_ids: littlesis: "46257"
 	howard_lutnick: external_ids: littlesis: "51558"
 	jack_scarola: external_ids: littlesis: "113502"
@@ -57,6 +61,7 @@ entities: {
 	kevin_spacey: external_ids: littlesis: "159438"
 	kushner: external_ids: littlesis: "71297"
 	larry_summers: external_ids: littlesis: "14597"
+	larry_visoski: external_ids: littlesis: "359064"
 	laura_menninger: external_ids: littlesis: "263428"
 	lawrence_krauss: external_ids: littlesis: "68253"
 	leon_black: external_ids: littlesis: "8302"
@@ -67,9 +72,11 @@ entities: {
 	mark_epstein: external_ids: littlesis: "72862"
 	martin_nowak: external_ids: littlesis: "406307"
 	marvin_minsky: external_ids: littlesis: "95130"
+	mary_erdoes: external_ids: littlesis: "45830"
 	maxwell: external_ids: littlesis: "176895"
 	melania_trump: external_ids: littlesis: "116289"
 	michael_milken: external_ids: littlesis: "15156"
+	michael_wolff: external_ids: littlesis: "171449"
 	mort_zuckerman: external_ids: littlesis: "15120"
 	nadia_marcinkova: external_ids: littlesis: "357419"
 	naomi_campbell: external_ids: littlesis: "159534"
@@ -103,6 +110,7 @@ entities: {
 	// steve_cohen: Graph entity is Steven A. Cohen, Point72/SAC Capital (alias in people.cue).
 	steve_cohen: external_ids: littlesis: "14974"
 	steven_pinker: external_ids: littlesis: "94769"
+	stewart_oldfield: external_ids: littlesis: "462297"
 	tom_pritzker: external_ids: littlesis: "15174"
 	tony_blair: external_ids: littlesis: "116349"
 	// trump: REJECTED 102193 — Donald Trump Jr.
