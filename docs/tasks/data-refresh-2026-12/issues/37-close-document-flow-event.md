@@ -1,7 +1,7 @@
-# 36 — Close #Document, #Flow and #Event
+# 37 — Close #Document, #Flow and #Event
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: 35
 
 Spec: [spec.md](../spec.md)
