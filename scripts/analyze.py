@@ -230,19 +230,10 @@ def compute_structural_signatures(
     betweenness: Dict[str, float], coreness: Dict[str, int],
 ) -> Dict[str, Any]:
     """
-    Compute criminology-informed structural signatures.
+    Compute whole-graph structural metrics.
 
-    Compares the network's topology against known patterns from
-    trafficking, money laundering, intelligence, corruption, and
-    coercive control networks. Each metric includes the raw value
-    and a brief interpretation.
-
-    References:
-      - Graph and Network Theory for Criminal Networks (2103.02504)
-      - The geometry of suspicious money laundering (EPJ Data Sci 2022)
-      - Criminal organizations exhibit hysteresis (Sci Rep 2024)
-      - Not all madams have a central role (Trends Org Crime 2013)
-      - The Topology of Dark Networks (CACM)
+    Each entry holds measured values only. No network type or pattern is
+    inferred from them.
     """
     from scipy import stats
 
@@ -259,34 +250,12 @@ def compute_structural_signatures(
         "max": max(degrees),
         "min": min(degrees),
         "skewness": round(float(stats.skew(degrees)), 4),
-        "interpretation": (
-            "right-skewed (hub-dominated)"
-            if stats.skew(degrees) > 1.5
-            else "moderately skewed"
-            if stats.skew(degrees) > 0.5
-            else "symmetric"
-        ),
     }
 
     # ── 2. Assortativity ────────────────────────────────────────
     assort = nx.degree_assortativity_coefficient(undirected)
     result["assortativity"] = {
         "coefficient": round(assort, 4),
-        "interpretation": (
-            "disassortative (hubs connect to low-degree nodes — "
-            "patron-client / command structure)"
-            if assort < -0.1
-            else "neutral"
-            if assort < 0.1
-            else "assortative (hubs connect to hubs — peer network)"
-        ),
-        "matches": (
-            ["money_laundering", "patronage", "trafficking"]
-            if assort < -0.1
-            else ["social_network"]
-            if assort > 0.1
-            else []
-        ),
     }
 
     # ── 3. Transitivity / triadic closure ───────────────────────
@@ -295,20 +264,6 @@ def compute_structural_signatures(
     result["transitivity"] = {
         "global": round(transitivity, 4),
         "avg_clustering": round(avg_clustering, 4),
-        "interpretation": (
-            "low triadic closure (strategic compartmentalization)"
-            if transitivity < 0.15
-            else "moderate"
-            if transitivity < 0.35
-            else "high (trust-based / insecure operations)"
-        ),
-        "matches": (
-            ["corruption", "intelligence", "compartmentalized"]
-            if transitivity < 0.15
-            else ["trafficking", "fast_operations"]
-            if transitivity > 0.35
-            else []
-        ),
     }
 
     # ── 4. Small-world test ─────────────────────────────────────
@@ -324,12 +279,6 @@ def compute_structural_signatures(
             "avg_path_length": round(avg_path, 4),
             "sigma": round(sigma, 4),
             "is_small_world": sigma > 1.0,
-            "interpretation": (
-                "small-world (high clustering + short paths — "
-                "consistent with covert/dark networks)"
-                if sigma > 1.0
-                else "not small-world"
-            ),
         }
     else:
         result["small_world"] = {"error": "graph not connected"}
@@ -345,22 +294,6 @@ def compute_structural_signatures(
     result["centralization"] = {
         "degree_share": round(centralization, 4),
         "freeman": round(freeman, 4),
-        "interpretation": (
-            "extreme centralization (cult / coercive control pattern)"
-            if centralization > 0.5
-            else "high centralization (star topology)"
-            if centralization > 0.3
-            else "moderate"
-            if centralization > 0.15
-            else "decentralized"
-        ),
-        "matches": (
-            ["cult", "blackmail", "coercive_control"]
-            if centralization > 0.5
-            else ["hub_and_spoke"]
-            if centralization > 0.3
-            else []
-        ),
     }
 
     # ── 6. Broker detection (betweenness/degree ratio) ──────────
@@ -394,14 +327,6 @@ def compute_structural_signatures(
         "core_density": round(core_density, 4),
         "periphery_density": round(periphery_density, 4),
         "core_members": sorted(core_nodes),
-        "interpretation": (
-            "strong core-periphery (dense core, sparse periphery — "
-            "corruption / elite capture pattern)"
-            if core_density > 0.5 and periphery_density < 0.1
-            else "moderate core-periphery"
-            if core_density > 0.3
-            else "weak core-periphery"
-        ),
     }
 
     # ── 8. Triad census (directed graph) ────────────────────────
@@ -415,10 +340,6 @@ def compute_structural_signatures(
         "030T": triad_census.get("030T", 0),  # transitive
         "111U": triad_census.get("111U", 0),  # mixed
         "300": triad_census.get("300", 0),  # complete
-        "interpretation": (
-            "021D (brokerage) and 030C (hierarchy) are indicators of "
-            "compartmentalized dark networks when overrepresented vs null model"
-        ),
     }
 
     # ── 9. Community modularity ─────────────────────────────────
@@ -434,19 +355,6 @@ def compute_structural_signatures(
             "value": round(modularity, 4),
             "num_communities": len(communities),
             "sizes": comm_sizes,
-            "interpretation": (
-                "high modularity (>0.4 — compartmentalized cells, "
-                "consistent with intelligence / covert operations)"
-                if modularity > 0.4
-                else "moderate modularity"
-                if modularity > 0.25
-                else "low modularity (densely connected)"
-            ),
-            "matches": (
-                ["intelligence", "terrorism", "compartmentalized"]
-                if modularity > 0.4
-                else []
-            ),
         }
     else:
         result["modularity"] = {"error": "no communities detected"}
@@ -455,166 +363,6 @@ def compute_structural_signatures(
     recip = nx.reciprocity(digraph)
     result["reciprocity"] = {
         "value": round(recip, 4),
-        "interpretation": (
-            "high reciprocity (trust-based co-offending pattern)"
-            if recip > 0.5
-            else "moderate"
-            if recip > 0.25
-            else "low reciprocity (hierarchical / one-way commands)"
-        ),
-    }
-
-    # ── 11. Composite pattern matching (gradient scoring) ───────
-    # Continuous gradient functions instead of binary thresholds.
-    # Each returns 0.0-1.0 based on how far the metric is into
-    # the "matching" range, not just whether it crosses a line.
-    def _grad(val, lo, hi, invert=False):
-        """Linear gradient: 0 at lo, 1 at hi. Clamp [0,1]. invert flips."""
-        if hi == lo:
-            return 1.0 if val >= hi else 0.0
-        score = max(0.0, min(1.0, (val - lo) / (hi - lo)))
-        return (1.0 - score) if invert else score
-
-    # Corrected reciprocity: CUE stores bidirectional edges (A→B and B→A),
-    # which inflates directed reciprocity to ~1.0.  Use the undirected
-    # density ratio as a more meaningful symmetry proxy.
-    n_directed_edges = digraph.number_of_edges()
-    n_undirected_edges = undirected.number_of_edges()
-    # If every directed edge has a reverse, ratio ≈ 0.5
-    edge_symmetry = n_undirected_edges / max(n_directed_edges, 1)
-    # True asymmetry: fraction of connections that are NOT reciprocated
-    true_asymmetry = 1.0 - edge_symmetry  # 0 = fully symmetric, ~0.5 = fully asymmetric
-
-    skewness = float(stats.skew(degrees))
-    modularity = result.get("modularity", {}).get("value", 0)
-    sw_sigma = result.get("small_world", {}).get("sigma", 1.0)
-    triad_021d = result.get("triad_census", {}).get("021D", 0)
-    triad_total = max(1, sum(result.get("triad_census", {}).get(k, 0)
-                             for k in ("021D", "030C", "030T", "111U", "300")))
-
-    patterns = {}
-
-    # ── Trafficking ─────────────────────────────────────────────
-    # Disassortative hub-spoke, strong brokers, low triadic closure,
-    # high centralization. Ref: "Not all madams" (Trends Org Crime 2013)
-    patterns["trafficking"] = round(min(1.0,
-        0.25 * _grad(assort, 0.0, -0.4) +                  # disassortative
-        0.25 * _grad(centralization, 0.15, 0.5) +           # centralized
-        0.20 * _grad(max(r for _, r in top_brokers[:3]), 0.3, 1.5) +  # strong brokers
-        0.15 * _grad(transitivity, 0.3, 0.05, invert=True) +  # low closure
-        0.15 * _grad(skewness, 1.0, 8.0)                   # heavy-tailed degree
-    ), 2)
-
-    # ── Money laundering ────────────────────────────────────────
-    # Dense core / sparse periphery, disassortative, layered structure,
-    # heavy-tailed degree. Ref: "Geometry of suspicious money laundering"
-    # (EPJ Data Sci 2022)
-    cp_ratio = core_density / max(periphery_density, 0.001)
-    patterns["money_laundering"] = round(min(1.0,
-        0.25 * _grad(cp_ratio, 5, 50) +                    # core/periphery density ratio
-        0.20 * _grad(assort, 0.0, -0.3) +                  # disassortative
-        0.20 * _grad(skewness, 1.5, 10.0) +                # heavy-tailed
-        0.20 * _grad(transitivity, 0.3, 0.05, invert=True) +  # compartmentalized
-        0.15 * _grad(modularity, 0.2, 0.5)                 # modular cells
-    ), 2)
-
-    # ── Intelligence / covert ───────────────────────────────────
-    # Small-world shortcuts, high modularity (compartmentalized cells),
-    # low triadic closure, brokerage triads overrepresented.
-    # Ref: "Topology of Dark Networks" (CACM)
-    patterns["intelligence_covert"] = round(min(1.0,
-        0.25 * _grad(sw_sigma, 1.0, 20.0) +                # small-world
-        0.25 * _grad(modularity, 0.25, 0.5) +              # compartmentalized
-        0.20 * _grad(transitivity, 0.25, 0.05, invert=True) +  # low closure
-        0.15 * _grad(triad_021d / triad_total, 0.01, 0.15) +  # brokerage triads
-        0.15 * _grad(true_asymmetry, 0.1, 0.4)             # hierarchical command
-    ), 2)
-
-    # ── Corruption / patronage ──────────────────────────────────
-    # Dense inner circle, disassortative patron-client links,
-    # moderate centralization, gatekeeper structure.
-    # Ref: "Criminal organizations exhibit hysteresis" (Sci Rep 2024)
-    patterns["corruption_patronage"] = round(min(1.0,
-        0.25 * _grad(core_density, 0.2, 0.6) +             # dense inner circle
-        0.25 * _grad(assort, 0.0, -0.3) +                  # patron-client
-        0.20 * _grad(freeman, 0.2, 0.8) +                  # gatekeeper centralization
-        0.15 * _grad(transitivity, 0.3, 0.1, invert=True) + # selective trust
-        0.15 * _grad(len(core_nodes) / max(n_nodes, 1), 0.02, 0.15)  # small elite
-    ), 2)
-
-    # ── Coercive control ────────────────────────────────────────
-    # Extreme centralization, very disassortative (one node dominates),
-    # hierarchical command (low reciprocity), cult-like star topology.
-    patterns["coercive_control"] = round(min(1.0,
-        0.30 * _grad(freeman, 0.4, 0.95) +                 # extreme centralization
-        0.25 * _grad(assort, -0.1, -0.5) +                 # extreme disassortativity
-        0.25 * _grad(centralization, 0.3, 0.6) +           # degree monopoly
-        0.20 * _grad(true_asymmetry, 0.1, 0.4)             # one-way commands
-    ), 2)
-
-    # ── Sexual exploitation network ─────────────────────────────
-    # Central recruiter/controller, victim nodes with low degree,
-    # extreme degree skew, very few triads among victims.
-    # Ref: "Not all madams have a central role" + trafficking literature
-    low_degree_fraction = sum(1 for d in degrees if d <= 2) / max(n_nodes, 1)
-    patterns["sexual_exploitation"] = round(min(1.0,
-        0.25 * _grad(freeman, 0.5, 0.95) +                 # central controller
-        0.25 * _grad(low_degree_fraction, 0.3, 0.7) +      # many low-degree victims
-        0.25 * _grad(skewness, 3.0, 12.0) +                # extreme degree skew
-        0.25 * _grad(transitivity, 0.2, 0.03, invert=True)  # victims don't know each other
-    ), 2)
-
-    # ── Ponzi / financial fraud ─────────────────────────────────
-    # Star topology (extreme centralization), disassortative,
-    # very low clustering (no victim-to-victim links), high degree skew.
-    patterns["ponzi_fraud"] = round(min(1.0,
-        0.30 * _grad(centralization, 0.3, 0.6) +           # star topology
-        0.25 * _grad(skewness, 2.0, 10.0) +                # extreme hub
-        0.25 * _grad(transitivity, 0.15, 0.02, invert=True) + # no closure
-        0.20 * _grad(assort, 0.0, -0.3)                    # hub→leaf only
-    ), 2)
-
-    # ── Organized crime (hierarchical) ──────────────────────────
-    # Moderate centralization (not single hub), modular cells,
-    # strong core-periphery, triad hierarchy (030C overrepresented).
-    patterns["organized_crime"] = round(min(1.0,
-        0.20 * _grad(modularity, 0.3, 0.55) +              # cell structure
-        0.20 * _grad(core_density, 0.3, 0.6) +             # strong inner circle
-        0.20 * _grad(freeman, 0.3, 0.7) +                  # hierarchy
-        0.20 * _grad(assort, 0.0, -0.3) +                  # rank structure
-        0.20 * _grad(sw_sigma, 2.0, 15.0)                  # efficient communication
-    ), 2)
-
-    # ── Regulatory capture ──────────────────────────────────────
-    # Moderate centralization, revolving door (cross-community edges),
-    # disassortative, moderate modularity.
-    patterns["regulatory_capture"] = round(min(1.0,
-        0.25 * _grad(freeman, 0.15, 0.5) +                 # moderate centralization
-        0.25 * _grad(assort, 0.0, -0.25) +                 # cross-rank ties
-        0.25 * _grad(modularity, 0.2, 0.45) +              # semi-modular
-        0.25 * _grad(core_density, 0.2, 0.5)               # inner circle access
-    ), 2)
-
-    # ── Pure social network (control baseline) ──────────────────
-    # Assortative, high clustering, moderate reciprocity, low centralization.
-    patterns["social_network"] = round(min(1.0,
-        0.30 * _grad(assort, -0.05, 0.3) +                 # homophily
-        0.30 * _grad(transitivity, 0.1, 0.4) +             # triadic closure
-        0.20 * _grad(centralization, 0.3, 0.05, invert=True) +  # decentralized
-        0.20 * _grad(modularity, 0.15, 0.4)                # community structure
-    ), 2)
-
-    result["pattern_match"] = {
-        "scores": patterns,
-        "best_match": max(patterns, key=lambda k: patterns[k]),
-        "best_score": max(patterns.values()),
-        "edge_symmetry": round(edge_symmetry, 4),
-        "true_asymmetry": round(true_asymmetry, 4),
-        "interpretation": (
-            "Composite scores (0-1) using continuous gradients against academic "
-            "criminology literature. Higher = stronger structural resemblance. "
-            "Metrics are scaled proportionally, not binary thresholds."
-        ),
     }
 
     return result
@@ -697,12 +445,6 @@ def main():
     print("Computing structural signatures...", file=sys.stderr)
     signatures = compute_structural_signatures(
         digraph, undirected, communities, betweenness, coreness,
-    )
-    best = signatures.get("pattern_match", {})
-    print(
-        f"Best pattern match: {best.get('best_match', '?')} "
-        f"({best.get('best_score', 0):.0%} fit)",
-        file=sys.stderr,
     )
 
     print("Exporting graph interchange formats...", file=sys.stderr)

@@ -5,8 +5,6 @@
 // network analysis. Key differences from infrastructure graphs:
 //   - Connections are bidirectional (social ties, not directed dependencies)
 //   - Cycles exist (A→B→C→A is normal in social networks)
-//   - "Failure" means "cooperation/exposure" not "system down"
-//   - "Blast radius" becomes "exposure radius"
 //
 // Export:
 //   cue export -e analysis ./...
@@ -132,50 +130,6 @@ _soleConnectorByEntity: {
 	for _item in _soleConnectorPairs {
 		(_item.entity): pairs: (_item.pair): true
 	}
-}
-
-// ═══════════════════════════════════════════════════════════════
-// EXPOSURE CASCADE — if entity X cooperates/flips, who is
-// directly exposed through their connections?
-//
-// Wave 0: the cooperator
-// Wave 1: direct connections (can be named in testimony)
-// Wave 2: connections of wave 1 (second-degree exposure)
-// Wave 3: third-degree exposure
-//
-// Pre-computed for key entities.
-// ═══════════════════════════════════════════════════════════════
-
-// Maxwell exposure cascade
-_maxwell_w0: {maxwell: true}
-_maxwell_w1: {
-	for _w, _ in _maxwell_w0
-	if _adjacency[_w] != _|_
-	for _n, _ in _adjacency[_w]
-	if _maxwell_w0[_n] == _|_ {(_n): true}
-}
-_maxwell_s1: {_maxwell_w0, _maxwell_w1}
-_maxwell_w2: {
-	for _w, _ in _maxwell_w1
-	if _adjacency[_w] != _|_
-	for _n, _ in _adjacency[_w]
-	if _maxwell_s1[_n] == _|_ {(_n): true}
-}
-
-// Jes Staley exposure cascade (banking→core bridge)
-_staley_w0: {jes_staley: true}
-_staley_w1: {
-	for _w, _ in _staley_w0
-	if _adjacency[_w] != _|_
-	for _n, _ in _adjacency[_w]
-	if _staley_w0[_n] == _|_ {(_n): true}
-}
-_staley_s1: {_staley_w0, _staley_w1}
-_staley_w2: {
-	for _w, _ in _staley_w1
-	if _adjacency[_w] != _|_
-	for _n, _ in _adjacency[_w]
-	if _staley_s1[_n] == _|_ {(_n): true}
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -459,24 +413,6 @@ analysis: {
 				pair_count: len([for _p, _ in _data.pairs {_p}])
 			},
 		]
-	}
-
-	// Exposure cascades — pre-computed key scenarios
-	exposure_cascades: {
-		maxwell: {
-			target:   "maxwell"
-			wave_0:   [for _n, _ in _maxwell_w0 {_n}]
-			wave_1:   [for _n, _ in _maxwell_w1 {_n}]
-			wave_2:   [for _n, _ in _maxwell_w2 {_n}]
-			total_exposed: len([for _n, _ in _maxwell_w1 {_n}]) + len([for _n, _ in _maxwell_w2 {_n}])
-		}
-		jes_staley: {
-			target:   "jes_staley"
-			wave_0:   [for _n, _ in _staley_w0 {_n}]
-			wave_1:   [for _n, _ in _staley_w1 {_n}]
-			wave_2:   [for _n, _ in _staley_w2 {_n}]
-			total_exposed: len([for _n, _ in _staley_w1 {_n}]) + len([for _n, _ in _staley_w2 {_n}])
-		}
 	}
 
 	// Evidence integrity — which entities depend on each document?
