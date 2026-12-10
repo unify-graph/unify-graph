@@ -93,4 +93,6 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 84 | [Fix document types and gaps found in the connection evidence review](issues/84-connection-evidence-fixes.md) | task | ready-for-agent | — |
 | 85 | [Site smoke test in just check and CI](issues/85-site-smoke-in-check.md) | task | done | — |
 | 86 | [Publishing refuses to rewrite published history without explicit approval](issues/86-publish-rewrite-guard.md) | task | done | — |
+| 88 | [GLEIF LEI and corporate structure for organisations](issues/88-gleif-lei.md) | task | ready-for-agent | — |
+| 89 | [UK Companies House for UK organisations](issues/89-uk-companies-house.md) | task | ready-for-agent | — |
 <!-- ticket-table:end -->
