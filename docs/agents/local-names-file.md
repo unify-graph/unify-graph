@@ -6,7 +6,7 @@
 
 | Path | What |
 |------|------|
-| `$UNIFY_STATE_DIR/candidates.local.cue` | The canonical file. `UNIFY_STATE_DIR` defaults to `/mnt/s/repos/state/unify-graph`. |
+| `$UNIFY_STATE_DIR/candidates.local.cue` | The canonical file. `UNIFY_STATE_DIR` defaults to `a private directory outside the repo/`. |
 | `$UNIFY_STATE_DIR/names-backups/` | Dated copies: one before every sweep write, one per `just names-backup`, and any differing worktree copy `just names-link` replaced. |
 | `.kb/candidates.local.cue` | A gitignored symlink to the canonical file, made per worktree. |
 
@@ -40,3 +40,5 @@ just kb-vet                # the salt check recomputes every hash
 ```
 
 Never `cat` or paste the file. It holds names that must not appear in logs, commits or tickets.
+
+Keep the state directory private: mode 700 for directories, 600 for files (`names-link` and `names-backup` set 700 on the directories they create). The old location `/mnt/s/repos/state/unify-graph` (a Windows drive, where modes cannot be restricted) was renamed `*.MOVED-DO-NOT-USE` on 2026-12-10.
