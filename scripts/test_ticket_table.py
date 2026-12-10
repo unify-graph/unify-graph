@@ -69,6 +69,22 @@ class Cli(unittest.TestCase):
         p.write_text(p.read_text().replace("ready-for-agent", "done"))
         self.assertEqual(self.run_cli().returncode, 1)
 
+    def test_live_legacy_claim_fails(self):
+        # ticket 60: a pre-53 claim on an open ticket fails, a leftover on a done one doesn't
+        p = self.feat / "issues/01-x.md"
+        p.write_text(p.read_text().replace("Status: ready-for-agent",
+                                           "Status: claimed\nClaimed-by: s (2026-01-01; was ready-for-agent)"))
+        self.run_cli("--fix")
+        r = self.run_cli()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("pre-53 claim line", r.stderr)
+        p.write_text(p.read_text().replace("Status: claimed", "Status: ready-for-agent"))
+        self.run_cli("--fix")
+        self.assertEqual(self.run_cli().returncode, 1)     # Claimed-by on an open ticket
+        p.write_text(p.read_text().replace("Status: ready-for-agent", "Status: done"))
+        self.run_cli("--fix")
+        self.assertEqual(self.run_cli().returncode, 0)     # leftover on a done ticket
+
     def test_readme_without_markers_is_ignored(self):
         (self.feat / "README.md").write_text("# Feature\n\nHand-kept table.\n")
         self.assertEqual(self.run_cli().returncode, 0)

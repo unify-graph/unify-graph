@@ -465,5 +465,27 @@ class ClaimTest(unittest.TestCase):
         self.assertIn("Status: ready-for-human", (self.clone / ISSUES / "10-human.md").read_text())
 
 
+    def push_script(self, text):
+        seed = self.tmp / "seed"
+        (seed / "scripts").mkdir(exist_ok=True)
+        (seed / "scripts/claim_ticket.py").write_text(text)
+        git(seed, "add", "-A")
+        git(seed, "commit", "-q", "-m", "script")
+        git(seed, "push", "-q", "forgejo", "main")
+
+    def test_stale_script_refused(self):
+        # ticket 60: a copy that differs from the remote main's refuses every command
+        self.push_script("# a newer claim_ticket.py\n")
+        for args in (["claim", "07", "--by", "a"], ["status"]):
+            r = self.run_claim(*args)
+            self.assertEqual(r.returncode, 1, args)
+            self.assertIn("differs from forgejo/main", r.stderr)
+        self.assertEqual(self.claim_record("07", check=False), "")
+
+    def test_current_script_runs(self):
+        self.push_script(SCRIPT.read_text())
+        self.assertEqual(self.run_claim("claim", "07", "--by", "a").returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

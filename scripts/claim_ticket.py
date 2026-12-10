@@ -43,6 +43,13 @@ Legacy claims: before ticket 53, a claim set `Status: claimed` plus a
 holds no record for the ticket, so nothing is lost before or during migration;
 once a record exists it wins. Releasing a legacy claim writes a `Released-by:`
 record, since main still carries the old line.
+
+Freshness (ticket 60): every command first compares this file with the copy on
+the remote's main and refuses when they differ, since a stale copy reads and
+writes claims where other sessions no longer look (on 2026-12-10 a pre-53 copy
+double-claimed two tickets). Update the checkout (`git merge forgejo/main`) or
+run from one that is current. CLAIM_ALLOW_STALE=1 skips the check, for work on
+this script itself. A remote main without the file (other repos, tests) skips it.
 """
 from __future__ import annotations
 
@@ -87,6 +94,23 @@ def fetch(remote, branch, missing_ok=False):
         return None
     git("fetch", "-q", remote, f"+refs/heads/{branch}:refs/remotes/{remote}/{branch}")
     return git("rev-parse", f"refs/remotes/{remote}/{branch}").strip()
+
+
+def check_fresh(args):
+    """Refuse to run when this file differs from the remote main's copy (ticket 60)."""
+    if os.environ.get("CLAIM_ALLOW_STALE"):
+        return
+    tip = fetch(args.remote, args.branch)
+    rel = Path(__file__).resolve().relative_to(Path(__file__).resolve().parent.parent).as_posix()
+    try:
+        remote = git("show", f"{tip}:{rel}")
+    except RuntimeError:
+        return
+    if remote != Path(__file__).read_text():
+        raise Refused(f"this checkout's {rel} differs from {args.remote}/{args.branch}'s; it may "
+                      f"read and write claims where other sessions don't look. Update this "
+                      f"checkout (git merge {args.remote}/{args.branch}) or run from a current one "
+                      f"(CLAIM_ALLOW_STALE=1 only when changing this script)")
 
 
 def tips(args):
@@ -419,6 +443,7 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     try:
+        check_fresh(args)
         if args.cmd == "status":
             return status(args)
         if args.cmd == "migrate":
