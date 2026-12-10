@@ -47,3 +47,5 @@ just claims > /tmp/claims-after.txt && diff /tmp/claims-before.txt /tmp/claims-a
 ```
 
 Dry run against forgejo on 2026-12-10 (read-only): 4 claims to copy (52, 53, 54, 55); 40, 45 and 51 carry `Claimed-by:` lines but are `done`, so they aren't claims. `just claims` from the new script printed the same lines as the old one. Re-running `--apply` is a no-op. Optional cleanup afterwards: `just claims-migrate --strip-local` rewrites the copied legacy lines in the working tree back to their `was` status; commit that on a branch with `just ticket-table --fix`. Not run against forgejo here.
+
+Old-script window: a worktree made before this lands still runs the old `scripts/claim_ticket.py`, which writes claims and new stubs to `main` and never reads `claims`. Its `just claim` can write a legacy line on a ticket the claims branch already gives to someone else (the record wins, so that session wrongly thinks it holds the ticket), and its `just new-ticket` can reuse a number that is reserved but not landed (two `NN-*.md` files; `just claim NN` then reports them as ambiguous). After this lands, rebase or recreate worktrees before using `claim`/`new-ticket`.
