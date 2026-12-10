@@ -72,12 +72,17 @@ schema-test:
 doj-ocr-test:
     cd scripts && {{mx}} python3 -m unittest test_doj_ocr
 
+# Shared name matcher: self-test plus the organisation-head-word and honorific guards (ticket 36)
+match-test:
+    {{mx}} python3 scripts/_match.py --selftest
+    cd scripts && {{mx}} python3 -m unittest test_match
+
 # Warn (never fail) when a local branch's upstream is origin (GitHub)
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, build, check-counts, docs-test, schema-test, hooks-test, claim-test, ticket-table-test, doj-ocr-test, upstream-check
-check: vet kb-vet ticket-table build check-counts docs-test schema-test hooks-test claim-test ticket-table-test doj-ocr-test upstream-check
+# Everything CI runs: vet, kb-vet, ticket-table, build, check-counts, docs-test, schema-test, hooks-test, claim-test, ticket-table-test, doj-ocr-test, match-test, upstream-check
+check: vet kb-vet ticket-table build check-counts docs-test schema-test hooks-test claim-test ticket-table-test doj-ocr-test match-test upstream-check
 
 # Fast checks for the pre-commit hook
 check-fast: vet kb-vet ticket-table
