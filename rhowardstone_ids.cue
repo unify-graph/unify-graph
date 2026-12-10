@@ -1,3 +1,4 @@
+// HAND-CURATED: rhowardstone IDs (SRC-004), merged once in 754eb50 (2026-03-07); no script writes this file.
 package creeps
 
 entities: {
