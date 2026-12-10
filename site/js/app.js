@@ -37,6 +37,8 @@ function switchView(view) {
     else if (view === 'evidence') renderEvidenceMap();
     else if (view === 'map') renderMap();
     else if (view === 'timeline') renderTimeline();
+    else if (view === 'flows') renderFlows();
+    else if (view === 'matrix') renderMatrix();
   }
   writeHashState();
 }

@@ -67,13 +67,13 @@ The analysis layer adapts patterns from infrastructure dependency analysis (fan-
 |----------------------|--------------------------|
 | Transitive dependency closure (DAG) | BFS hop distance (cycle-safe, 4 waves) |
 | Single points of failure | Sole connectors: only bridge between cluster pairs |
-| Health/degradation propagation | Evidence integrity: if a document is discredited, which entities lose their evidence base |
+| Health/degradation propagation | Evidence dependence: which entities rest on a single document |
 
 Key difference: infrastructure graphs are directed acyclic (`depends_on`). Social networks are bidirectional and cyclic. Solved by pre-computing an undirected adjacency matrix and using BFS waves instead of transitive closure.
 
 ## Visualization
 
-Ten views, all rendering pre-computed JSON:
+Twelve views, all rendering pre-computed JSON:
 
 1. **Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, external IDs, investigative leads and a live DugganUSA search. Three color modes: manual clusters, algorithmic communities (greedy modularity, hub removed), betweenness with the hub removed. Domain filters (legal, financial, political, core).
 2. **Gap Dashboard** — sortable table of all entities with gap category filters
@@ -81,10 +81,12 @@ Ten views, all rendering pre-computed JSON:
 4. **Evidence Gaps** — corpus mentions vs. evidence citations; high-mention entities with few citations are work prioritization targets
 5. **Cluster Map** — chord diagram of cross-cluster connection volume with sole connectors highlighted
 6. **Structural** — clustering coefficient, cluster density, bridge redundancy, dependants, cluster affinity, betweenness ranking with the hub removed and rank ranges, NetworkX structural metrics
-7. **BFS Reach** — radial layout showing hop distance from Epstein. 95% of entities are 1 hop away; edges reveal which intermediaries connect the remaining 8
-8. **Evidence Map** — documents linked to the entities they support; click a document to see which entities lose evidence if it's discredited
+7. **BFS Reach** — entities per hop from the centre (95% are 1 hop away) and a table of the remaining 8 with the entities they connect through
+8. **Evidence Map** — documents by source, a filterable list of documents with the entities they are cited for, and the entities resting on a single document
 9. **Geo Map** — entities with a recorded location, with their connections
 10. **Timeline** — entities with first and last appearance dates, against key events in the case
+11. **Money Flows** — recorded payments, transfers, investments and settlements, payers on the left and recipients on the right, with amounts, dates and cited documents in a table
+12. **Matrix** — adjacency matrix grouped by cluster or community; cell colour shows whether a link cites a registered document; the central entity can be hidden
 
 The header's **Show undocumented** switch hides undocumented entities in every view that draws entities. Counts and analysis always use the full graph; the switch only changes what is drawn. While every entity is documented the switch is inactive.
 
@@ -300,7 +302,7 @@ scripts/               Sweeps, analysis & checks
   *_sweep.py, *_enrich.py, *_reconcile.py   Source sweeps
 
 site/                  Static visualization
-  index.html           Markup and Dataset JSON-LD; 10 views, 3 color modes
+  index.html           Markup and Dataset JSON-LD; 12 views, 3 color modes
   css/site.css         Styles, including the narrow-screen layout
   js/                  core, graph, one file per view, a11y, app (classic scripts, no build step)
   vendor/              D3, topojson and the land outline, served locally

@@ -26,8 +26,8 @@ function renderStructural() {
   const healthyCount = pairs.filter(([, v]) => !v.is_single && !v.is_pair).length;
 
   dashboard.innerHTML = `
-    <h2 style="margin-bottom:4px;color:#6ea8fe">Structural Analysis — Pure Topology</h2>
-    <p style="margin-bottom:12px;color:#888">All metrics derived from graph structure alone. No external data, no inference — just set operations over the adjacency matrix at CUE compile time.
+    <h2 style="margin-bottom:4px;color:#6ea8fe">Structural Analysis</h2>
+    <p style="margin-bottom:12px;color:#888">Measures of the graph's shape only: who is linked to whom, ignoring what the links are. Most are computed in CUE at export time; the betweenness ranking and the Signatures tab come from NetworkX. They describe this dataset and how it was collected, not the people in it.
       ${undocCaveat()} ${undocNote()}</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:16px">
@@ -250,7 +250,7 @@ function renderStructural() {
           </div>
         </div>
 
-        <h3 style="color:#6ea8fe;margin-bottom:8px;font-size:13px">Top Brokers — Betweenness/Degree Ratio</h3>
+        <h3 style="color:#6ea8fe;margin-bottom:8px;font-size:13px">Betweenness to degree ratio</h3>
         <p style="color:#888;margin-bottom:8px;font-size:11px">Betweenness divided by degree. With one dominant hub, an entity with two or three connections can top this list on the strength of a single shortest path, so read the order as indicative only.</p>
         <table><thead><tr>
           <th>Entity</th><th>Ratio</th><th>Betweenness</th><th>Degree</th><th style="width:120px">Bar</th>

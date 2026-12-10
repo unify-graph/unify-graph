@@ -37,7 +37,10 @@ nav button:hover { background: #2a2a3a; }
 
 /* Inspector */
 #inspector { background: #12121a; border-left: 1px solid #2a2a3a; overflow-y: auto; padding: 12px; }
-#inspector.empty { display: flex; align-items: center; justify-content: center; color: #888; font-style: italic; }
+#inspector .intro h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #6ea8fe; margin: 14px 0 6px; }
+#inspector .intro h2:first-child { margin-top: 2px; }
+#inspector .intro p { color: #c8c8d0; line-height: 1.5; margin-bottom: 6px; }
+#inspector .intro .intro-hint { color: #888; margin-top: 14px; }
 .inspector-section { margin-bottom: 16px; }
 .inspector-section h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #6ea8fe; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #2a2a3a; }
 .inspector-section.missing h3 { color: #f85149; }
@@ -159,7 +162,6 @@ tr.undoc-row td:first-child { border-left: 2px dashed #888; }
   .main { overflow-y: auto; }
   .main.graph-mode { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
   #inspector { border-left: 0; border-top: 1px solid #2a2a3a; overflow-y: visible; }
-  #inspector.empty { padding: 20px 12px; }
   #dashboard { padding: 10px; }
   #dashboard table { display: block; overflow-x: auto; white-space: nowrap; }
   #dashboard th { position: static; }
