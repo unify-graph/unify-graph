@@ -142,7 +142,7 @@ Sizes are from a local build on 2026-12-10 and change with every refresh.
 | `wikidata_enriched.json` | JSON | Wikidata QIDs and selected statements per entity | ~112 KB |
 | `context.jsonld` | JSON-LD context | Term mapping to Schema.org, Dublin Core and FOAF ([SCHEMA-ORG.md](SCHEMA-ORG.md)) | ~1 KB |
 
-Not published:
+Named in ticket 013 but never built:
 
 - The `external_ids.json` and `analysis_export.json` named in the original ticket
   do not exist. External IDs are inside `entities.json`.

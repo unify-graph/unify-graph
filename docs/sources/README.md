@@ -66,8 +66,8 @@ April and December 2026 is **unconfirmed** until the research note says otherwis
 
 Credit owed wherever the published data is used, one line per `attribution` in
 `.kb/sources.cue`. The same credits appear in the README's source table, the site's
-about panel, the comparison page footer, `LICENSE-DATA` and `docs/PUBLICATION.md`; `just check-sources`
-fails when one of those lists misses a published source's credit. SRC-024 is
+about panel, the comparison page footer, `LICENSE-DATA` and `docs/PUBLICATION.md`;
+`just check-sources` fails when one of those lists misses a published source's credit. SRC-024 is
 internal only (`published: false`), so its credit is owed only where its data is used.
 
 <!-- attribution:start (scripts/check_sources.py checks this list against .kb/sources.cue) -->

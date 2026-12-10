@@ -167,7 +167,7 @@ _sources: {
 		exempt_reason: "rhowardstone_ids.cue holds the v3.0-era IDs, merged once by scripts/rhowardstone_merge.py (754eb50) and frozen since v6 moved to CC BY-NC-SA; do not re-run the merge over it. Candidate leads come through scripts/candidate_sweep.py into .kb/candidates.cue"
 		licence:       "CC BY-NC-SA 4.0 (LICENSE file, checked 2026-12-09). Internal use; publish IDs only (ADR-009)"
 		attribution:   "Person slugs from Epstein-research-data by Rye Howard-Stone (https://github.com/rhowardstone/Epstein-research-data), now CC BY-NC-SA 4.0. unify-graph reuses identifiers only, matched against v3.0."
-		description:   "Structured forensic analysis of the 218GB DOJ release — 606 curated entities, 1,614-person registry (v6, 2026-11-22). Was public domain up to v3.0; now CC BY-NC-SA 4.0: attribution, non-commercial, share-alike. Internal use OK; publish IDs only (ADR-009): only bare IDs plus attribution are published, and the site stays CC BY 4.0. v6 is leads-only, not an extraction: published facts must rest on a non-NC extraction or a primary DOJ or court document. The v3.0-era IDs stay. Connections and annotations are not imported (ADR-008). A relicensing request to the maintainer is drafted privately, outside the repo."
+		description:   "Structured forensic analysis of the 218GB DOJ release — 606 curated entities, 1,614-person registry (v6, 2026-11-22). Was public domain up to v3.0; now CC BY-NC-SA 4.0: attribution, non-commercial, share-alike. Internal use OK; publish IDs only (ADR-009): only bare IDs plus attribution are published, and the site stays CC BY 4.0. v6 is leads-only, not an extraction: published facts must rest on a non-NC extraction or a primary DOJ or court document. The v3.0-era IDs stay. Connections and annotations are not imported (ADR-008)."
 	}
 
 	src005: {
@@ -265,7 +265,7 @@ _sources: {
 		overlays:    ["courtlistener_ids.cue", "courtlistener_documents.cue", "courtlistener_evidence.cue"]
 		attribution: "Court records via CourtListener (Free Law Project, https://www.courtlistener.com)"
 		licence:     "public court records; CourtListener bulk data under Public Domain Mark 1.0 (help/api/bulk-data). API terms (ToS last modified 2026-07-29) name no data licence and bar FCRA-type eligibility uses (checked 2026-12-09)"
-		description: "CourtListener — re-swept 2026-12-09 (ticket 25, `just courtlistener`): 11 dockets incl. the 2026 cases (Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight; ADR-008), 17 key filings in courtlistener_documents.cue, docket IDs on 8 party entities, plus 6 legacy opinion clusters. API v4 needs a token (COURTLISTENER_TOKEN)."
+		description: "CourtListener — re-swept 2026-12-09 (ticket 25, `just courtlistener`): dockets incl. the 2026 cases (Phang v. Blanche, New Mexico v. DOJ, Doe v. FirstBank PR, Black v. House Oversight; ADR-008), key filings in courtlistener_documents.cue, docket IDs on party entities, plus legacy opinion clusters. API v4 needs a token (COURTLISTENER_TOKEN)."
 	}
 
 	// Sources added 2026-12-09 (see docs/sources/README.md). Not yet

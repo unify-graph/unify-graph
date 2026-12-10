@@ -76,7 +76,7 @@ class Attribution(unittest.TestCase):
     def write(self, body, name="LIST.md"):
         (self.root / name).write_text(
             f"intro example.org old-archive.net\n<!-- attribution:start -->\n{body}\n<!-- attribution:end -->\n")
-        return [cs.Region(name, cs.MARKER_START, cs.MARKER_END)]
+        return [cs.Region(name)]
 
     def check(self, regions):
         return list(cs.attribution_problems(self.SOURCES, self.root, regions))
@@ -92,8 +92,8 @@ class Attribution(unittest.TestCase):
 
     def test_missing_markers_fail(self):
         (self.root / "LIST.md").write_text("example.org/feed old-archive.net\n")
-        p = self.check([cs.Region("LIST.md", cs.MARKER_START, cs.MARKER_END)])
-        self.assertEqual(p, ["LIST.md: no attribution list (markers not found)"])
+        p = self.check([cs.Region("LIST.md")])
+        self.assertEqual(p, ["LIST.md: no attribution list (start marker not found)"])
 
     def test_heading_bounded_region(self):
         (self.root / "LICENSE").write_text(
@@ -101,9 +101,20 @@ class Attribution(unittest.TestCase):
         p = self.check([cs.Region("LICENSE", *cs.HEADING_BOUNDS)])
         self.assertEqual(p, ["LICENSE: attribution list does not credit SRC-2 (old-archive.net)"])
 
+    def test_credit_inside_another_name_fails(self):
+        regions = self.write("Example Feed (https://www.example.org/feed/), new-old-archive.net")
+        self.assertEqual(self.check(regions), ["LIST.md: attribution list does not credit SRC-2 (old-archive.net)"])
+
+    def test_missing_end_marker_reported(self):
+        (self.root / "LIST.md").write_text("<!-- attribution:start -->\nexample.org/feed old-archive.net\n")
+        p = self.check([cs.Region("LIST.md")])
+        self.assertEqual(p, ["LIST.md: attribution list has a start but no end marker"])
+
     def test_credit_token(self):
         self.assertEqual(cs.credit_token("A by B (https://github.com/x/y), CC BY 4.0."), "github.com/x/y")
         self.assertEqual(cs.credit_token("Old Archive (old-archive.net)"), "old-archive.net")
+        # a parenthesised licence is not a name: fall back to the whole line
+        self.assertEqual(cs.credit_token("Some Feed (CC BY 4.0)"), "Some Feed (CC BY 4.0)")
 
 
 if __name__ == "__main__":
