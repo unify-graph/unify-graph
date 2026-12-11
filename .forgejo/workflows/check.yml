@@ -86,10 +86,14 @@ jobs:
       - run: just site-smoke
       - run: just privacy-site
       - run: just check-counts
+      - run: just check-parity
+      - run: just analyze-test
+      - run: just entity-pages-test
       - run: just dataset-markup
       - run: just dataset-markup-test
       - run: just docs-test
       - run: just connection-evidence-test
+      - run: just connection-evidence-check
       - run: just schema-test
       - run: just hooks-test
       - run: just claim-test

@@ -25,6 +25,9 @@ entities: {
 		role: "New Mexico ranch — 8,000 acres"
 		location: {lat: 34.837, lon: -105.984, address: "Stanley, NM"}
 		connections: {epstein: true, bill_gates: true}
+		connection_details: {
+			bill_gates: {confidence: "low", notes: "Needs source: no registered document places this person here; the candidate passages report denials or third-party claims. Maintainer decision 2026-12-10 (ticket 84)"}
+		}
 		evidence: {"NM-AG-2019-ZORRO": "court_filing"}
 		notes: "Near Stanley, NM. Visited by Bill Gates. NM AG investigated."
 	}
@@ -56,6 +59,9 @@ entities: {
 			bill_clinton: true
 			prince_andrew: true
 		}
+		connection_details: {
+			bill_clinton: {confidence: "low", notes: "Needs source: no registered document places this person here; the candidate passages report denials or third-party claims. Maintainer decision 2026-12-10 (ticket 84)"}
+		}
 		evidence: {
 			"USVI-2020-COMPLAINT": true
 			"FLIGHT-LOGS-N908JE":  true
@@ -82,7 +88,7 @@ entities: {
 		mention_count: 42
 		role: "NYC prep school — Epstein taught here 1973-75"
 		location: {lat: 40.778, lon: -73.954, address: "108 East 89th Street, New York, NY"}
-		connections: {epstein: true, donald_barr: true, bill_barr: true}
+		connections: {epstein: true, donald_barr: true}
 		evidence: {}
 		notes: "Donald Barr (AG Barr's father) hired Epstein despite no degree."
 	}

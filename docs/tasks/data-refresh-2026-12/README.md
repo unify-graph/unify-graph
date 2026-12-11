@@ -87,13 +87,14 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 78 | [Publish an IRS Form 990 summary file](issues/78-irs-990.md) | task | done | 67 |
 | 79 | [_match.normalize glues words joined by an em/en dash](issues/79-match-normalize-unicode-dashes.md) | task | done | — |
 | 80 | [Publish rewrite strips ProPublica data from history](issues/80-publish-strips-propublica-history.md) | task | done | — |
-| 81 | [IRS 990 gaps: pre-2018 returns, missing batches, COUQ](issues/81-irs-990-gaps.md) | task | ready-for-human | — |
+| 81 | [IRS 990 gaps: pre-2018 returns, missing batches, COUQ](issues/81-irs-990-gaps.md) | task | done | — |
 | 82 | [Check tracked files for conflict markers and the site HTML for syntax errors](issues/82-html-conflict-check.md) | task | ready-for-agent | — |
 | 83 | [Retro follow-ups from ticket 67](issues/83-retro-67-followups.md) | task | done | — |
-| 84 | [Fix document types and gaps found in the connection evidence review](issues/84-connection-evidence-fixes.md) | task | ready-for-agent | — |
+| 84 | [Fix document types and gaps found in the connection evidence review](issues/84-connection-evidence-fixes.md) | task | ready-for-human | — |
 | 85 | [Site smoke test in just check and CI](issues/85-site-smoke-in-check.md) | task | done | — |
 | 86 | [Publishing refuses to rewrite published history without explicit approval](issues/86-publish-rewrite-guard.md) | task | done | — |
 | 87 | [just start for tickets reserved with new-ticket](issues/87-start-reserved-tickets.md) | task | done | — |
 | 88 | [GLEIF LEI and corporate structure for organisations](issues/88-gleif-lei.md) | task | ready-for-agent | — |
 | 89 | [UK Companies House for UK organisations](issues/89-uk-companies-house.md) | task | ready-for-agent | — |
+| 91 | [Port the GitHub front end and analysis sweep to Forgejo main](issues/91-github-sweep-port.md) | task | done | — |
 <!-- ticket-table:end -->

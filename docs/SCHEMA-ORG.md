@@ -18,7 +18,7 @@ folder. It is not in the repository.
 1. **The context barely applies to the data it is attached to.** `graph.json`
    declares `"@context": "data/context.jsonld"`, but its nodes use `id` and
    `types`, not `@id` and `@type`. A JSON-LD processor sees no node identifiers
-   and no types, and most node fields (`bottleneck_score`, `gap_count`, …) fall
+   and no types, and most node fields (`degree`, `gap_count`, …) fall
    through to `@vocab`. The context maps the class names (`Person`, `LawFirm`,
    …), but nothing in `graph.json` is aliased to `@type`, so those mappings are
    never used.
@@ -121,8 +121,8 @@ folder. It is not in the repository.
 
 ## Network-analysis measures (no Schema.org match)
 
-Fields in `graph.json` nodes: `bottleneck_score`, `cascade_impact`,
-`bridge_count`, `bridge_clusters`, `clustering_coeff`, `power_asymmetry`,
+Fields in `graph.json` nodes: `degree`, `cascade_impact`,
+`bridge_count`, `bridge_clusters`, `clustering_coeff`,
 `cluster_affinity`, `reciprocity_pct`, `inbound_count`, `connection_count`,
 `evidence_count`, `evidence_fragility`, `gap_categories`, `gap_count`,
 `is_orphan`, `is_cluster_isolated`, `unidirectional_out`; plus `networkx.json`

@@ -694,6 +694,9 @@ entities: {
 		mention_count: 278
 		role: "Former/current First Lady"
 		connections: {trump: true, epstein: true}
+		connection_details: {
+			epstein: {confidence: "low", notes: "Needs source: no registered document documents a direct relationship; the documented link runs through trump (Donald Trump). Maintainer decision 2026-12-10 (ticket 84)"}
+		}
 		evidence: {}
 		notes: "278 hits."
 	}
@@ -748,8 +751,10 @@ entities: {
 			trump: true
 			geoffrey_berman: true
 			donald_barr: true
-			dalton_school: true
 			mcc_manhattan: true
+		}
+		connection_details: {
+			donald_barr: {confidence: "medium", rel_type: "familial", evidence: {"HOC-barr-2025-08-18": "testimonial"}, notes: "Father; the deposition refers to the witness's father as headmaster of the Dalton School"}
 		}
 		evidence: {}
 		notes: "1000 hits. AG when Epstein died in MCC."
@@ -1160,6 +1165,9 @@ entities: {
 		cluster: "family"
 		role: "William Barr's father — hired Epstein at Dalton School 1973"
 		connections: {bill_barr: true, dalton_school: true, epstein: true}
+		connection_details: {
+			dalton_school: {confidence: "medium", rel_type: "professional", evidence: {"HOC-barr-2025-08-18": "testimonial"}, notes: "Headmaster; named as such (as the witness's father) in the deposition of William Barr"}
+		}
 		evidence: {}
 		notes: "564 EFTA hits. Hired Epstein to teach at Dalton despite no degree."
 	}

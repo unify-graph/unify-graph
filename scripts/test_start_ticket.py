@@ -73,6 +73,10 @@ class StartTest(unittest.TestCase):
         self.assertIn("locked ticket 7 (sess-a)", git(self.repo, "worktree", "list", "--porcelain"))
         self.assertEqual(len(self.claims), 1)
 
+    def test_slug_defaults_to_ticket_file(self):
+        self.assertEqual(self.run_start("7"), 0)
+        self.assertIn("ticket/07-thing", git(self.repo / ".claude/worktrees/t07", "branch", "--show-current"))
+
     def test_refuses_existing_worktree(self):
         self.run_start("7")
         with self.assertRaises(SystemExit) as e:

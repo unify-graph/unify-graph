@@ -260,7 +260,7 @@ def main(argv=None):
         print(f"{REVIEW_FILE}: unchanged")
         return 0
     if args.check:
-        print(f"{REVIEW_FILE}: stale; run `python3 -I scripts/connection_evidence.py`")
+        print(f"{REVIEW_FILE}: stale; run `just connection-evidence`")
         return 1
     path.write_text(text, encoding="utf-8")
     print(f"{REVIEW_FILE}: written")
