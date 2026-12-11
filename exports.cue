@@ -269,12 +269,19 @@ insights: {
 				other:     _f.destination
 				amount:    _f.amount
 				flow_type: _f.flow_type
+				// Who was actually paid, when the destination entity is a stand-in
+				if _f.paid_to != _|_ {
+					paid_to: _f.paid_to
+				}
 			}
 			(_f.destination): (_fname): {
 				role:      "destination"
 				other:     _f.source
 				amount:    _f.amount
 				flow_type: _f.flow_type
+				if _f.paid_to != _|_ {
+					paid_to: _f.paid_to
+				}
 			}
 		}
 	}

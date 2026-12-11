@@ -190,13 +190,32 @@ def convert_connection(
     return ftm
 
 
+def paid_to_id(label: str) -> str:
+    """Stable id for a `paid_to` recipient (a settlement class, a fund, a regulator)."""
+    slug = "".join(c if c.isalnum() else "-" for c in label.lower()).strip("-")
+    while "--" in slug:
+        slug = slug.replace("--", "-")
+    return f"recipient-{slug}"
+
+
+def convert_recipient(label: str) -> Dict[str, Any]:
+    """A LegalEntity for a `paid_to` recipient that is not an entity in the graph."""
+    ftm = _ftm_base(paid_to_id(label), "LegalEntity")
+    ftm["properties"]["name"] = [label]
+    ftm["properties"]["notes"] = ["Recipient of a recorded flow; not an entity in the graph."]
+    return ftm
+
+
 def convert_flow(flow_id: str, flow: Dict[str, Any]) -> Dict[str, Any]:
-    """Convert a CUE financial flow to an FtM Payment entity."""
+    """Convert a CUE financial flow to an FtM Payment entity.
+
+    When the flow names `paid_to`, the destination entity is a stand-in and the
+    beneficiary is the recipient entity made by convert_recipient."""
     ftm = _ftm_base(f"flow-{flow_id}", "Payment")
     props = ftm["properties"]
 
     props["payer"] = [flow["source"]]
-    props["beneficiary"] = [flow["destination"]]
+    props["beneficiary"] = [paid_to_id(flow["paid_to"]) if flow.get("paid_to") else flow["destination"]]
     props["amount"] = [flow["amount"]]
     props["currency"] = [flow.get("currency", "USD")]
 
@@ -293,7 +312,9 @@ def main():
                 detail = other.get("connection_details", {}).get(eid)
             output.append(convert_connection(eid, target_id, detail))
 
-    # Step 3: Convert flows
+    # Step 3: Convert flows, with one LegalEntity per distinct paid_to recipient
+    for label in sorted({flow["paid_to"] for flow in flows.values() if flow.get("paid_to")}):
+        output.append(convert_recipient(label))
     for fid, flow in flows.items():
         output.append(convert_flow(fid, flow))
 

@@ -190,6 +190,16 @@ class Ftm(unittest.TestCase):
         self.assertEqual(e["properties"]["name"], ["X Co"])
         self.assertEqual(e["datasets"], [ftm_export.DATASET_ID])
 
+    def test_flow_beneficiary_is_the_entity_or_the_paid_to_recipient(self):
+        plain = ftm_export.convert_flow("f1", {"source": "a", "destination": "b", "amount": "$1M"})
+        self.assertEqual(plain["properties"]["beneficiary"], ["b"])
+        stand_in = ftm_export.convert_flow("f2", {"source": "a", "destination": "b", "amount": "$1M",
+                                                  "paid_to": "A class (and fund)"})
+        self.assertEqual(stand_in["properties"]["beneficiary"], ["recipient-a-class-and-fund"])
+        rec = ftm_export.convert_recipient("A class (and fund)")
+        self.assertEqual((rec["id"], rec["schema"], rec["properties"]["name"]),
+                         ("recipient-a-class-and-fund", "LegalEntity", ["A class (and fund)"]))
+
     def test_connection_schema(self):
         self.assertEqual(ftm_export.convert_connection("a", "b", {"rel_type": "familial"})["schema"], "Family")
         c = ftm_export.convert_connection("a", "b", None)

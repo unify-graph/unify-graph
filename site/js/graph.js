@@ -380,7 +380,18 @@ function selectNode(d) {
       ${Object.keys(entityFlows).length ? `
         <div class="field" style="margin-top:8px"><span class="field-label">Flows</span></div>
         ${Object.entries(entityFlows).map(([fname, f]) =>
-          `<div class="field"><span class="field-label" style="min-width:20px">${f.role === 'source' ? '→' : '←'}</span><span class="field-value">${f.amount} ${f.role === 'source' ? 'to' : 'from'} ${f.other} (${f.flow_type})</span></div>`
+          {
+            const other = esc(entitiesData[f.other]?.name || f.other), amount = esc(f.amount), type = esc(f.flow_type);
+            // paid_to: the flow went to a class, a fund or a regulator, and this
+            // entity (when it is the destination) only stands in for it.
+            const text = f.role === 'source'
+              ? `${amount} to ${f.paid_to ? esc(f.paid_to) : other} (${type})`
+              : f.paid_to
+                ? `${amount} from ${other} to ${esc(f.paid_to)} (${type}). <span style="color:#888">Not paid to this entity; recorded here as a stand-in.</span>`
+                : `${amount} from ${other} (${type})`;
+            const mark = f.role === 'source' ? '→' : f.paid_to ? '·' : '←';
+            return `<div class="field"><span class="field-label" style="min-width:20px">${mark}</span><span class="field-value">${text}</span></div>`;
+          }
         ).join('')}
       ` : ''}
 
