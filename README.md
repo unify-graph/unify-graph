@@ -42,7 +42,7 @@ CUE is a configuration language with types, constraints, and unification — des
 Most network analyses start with raw data and compute metrics at query time or in the browser. This project defines a **typed schema** for entities, connections, evidence, and financial flows, then lets CUE's compiler do the analysis:
 
 - `cue vet` catches referential integrity errors — if you reference a connection that doesn't exist, it fails. That failure is a lead.
-- `cue export` unifies all data and pre-computes the metrics (gap counts, bridge analysis, BFS hop distance, exposure cascades) into static JSON. The browser does almost no computation; NetworkX metrics come from a Python step in the build.
+- `cue export` unifies all data and pre-computes the metrics (gap counts, bridge analysis, BFS hop distance) into static JSON. The browser does almost no computation; NetworkX metrics come from a Python step in the build.
 - The schemas are closed: a misspelt or undeclared field on an entity, document, flow or event fails `cue vet`. New fields go into `vocab.cue` first.
 - Adding an entity means satisfying the schema — you must declare a cluster, connection set, and evidence map. Empty evidence maps are valid but flagged.
 - CUE unification merges data across files — `external_ids.cue` adds Wikidata QIDs as an additive overlay. If a QID targets an entity key that doesn't exist, `cue vet` fails. The type system validates external ID assignments at compile time.
@@ -51,42 +51,40 @@ Most network analyses start with raw data and compute metrics at query time or i
 *.cue files  →  cue vet  →  cue export  →  JSON  →  static D3 site
 ```
 
-**164 curated entities vs. graphs of extracted names many times larger** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every connection is directional, every evidence citation resolves to a registered document, every gap is classified and ranked. Both are useful. This is the depth side.
+**164 curated entities vs. graphs of extracted names many times larger** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every evidence citation resolves to a registered document, every gap is classified and ranked. Both are useful. This is the depth side.
 
 ## What the model shows
 
-- **Fragility** — 51 cluster pairs depend on a single bridge entity. The graph looks dense but is actually hub-and-spoke. Example: Virginia Giuffre is the only link between the victim cluster and three others (core, allegations, legal). If her testimony is discredited, those connections disappear from the public record. See the [sole connectors view](https://unify-graph.github.io/unify-graph/) and [structural analysis](https://unify-graph.github.io/unify-graph/) for the full SPOF breakdown.
+- **Sole connectors** — 50 cluster pairs depend on a single entity for their direct link. The graph is hub-and-spoke: the central entity is linked to almost every other entity, so nearly every pair of clusters is also connected through it. A sole connector marks where a second direct link may be missing from the data, not a point whose removal splits the graph. See the [sole connectors view](https://unify-graph.github.io/unify-graph/#view=bridges) and the [structural analysis](https://unify-graph.github.io/unify-graph/#view=structural).
 - **Work queue** — 164/164 entities are documented: at least one evidence citation resolves to a registered document (ADR-007). Cited is weaker: a citation to a document ID that isn't registered doesn't count. Documented isn't reviewed either: 282 of the 577 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows entities with many corpus mentions and few citations, the best candidates for document linking.
 - **Perspective bias** — 111 of the 621 connections are one-way. A one-way connection records that one entity's file names the other, not that the relationship runs in one direction. The graph is the investigation's view, not the network's actual topology.
 
 ## Graph analysis: infrastructure patterns adapted
 
-The analysis layer adapts patterns from infrastructure dependency analysis (fan-in, cascade failure, SPOF detection) to investigative network modeling:
+The analysis layer adapts patterns from infrastructure dependency analysis (fan-in, cascade failure, single points of failure) to investigative network modeling:
 
 | Infrastructure Pattern | Investigation Adaptation |
 |----------------------|--------------------------|
 | Transitive dependency closure (DAG) | BFS hop distance (cycle-safe, 4 waves) |
-| Blast radius: what breaks if X goes down | Exposure cascade: who's at risk if X cooperates |
 | Single points of failure | Sole connectors: only bridge between cluster pairs |
-| Health/degradation propagation | Evidence integrity: if a document is discredited, which entities lose their evidence base |
+| Health/degradation propagation | Evidence dependence: which entities rest on a single document |
 
 Key difference: infrastructure graphs are directed acyclic (`depends_on`). Social networks are bidirectional and cyclic. Solved by pre-computing an undirected adjacency matrix and using BFS waves instead of transitive closure.
 
 ## Visualization
 
-Eleven views, all rendering pre-computed JSON:
+Ten views, all rendering pre-computed JSON:
 
-1. **Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, external IDs, investigative leads and a live DugganUSA search. Three color modes: manual clusters, algorithmic communities (greedy modularity), bottleneck heatmap. Domain filters (legal, financial, political, core).
-2. **Gap Dashboard** — sortable table of all entities with gap category filters
-3. **Sole Connectors** — entities that are the only bridge between two cluster worlds
-4. **Exposure Cascade** — if entity X cooperates, who's exposed at wave 1 (direct) and wave 2 (second-degree)
+1. **Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, external IDs, investigative leads and a live DugganUSA search. Three color modes: manual clusters, algorithmic communities (greedy modularity, hub removed), betweenness with the hub removed. Domain filters (legal, financial, political, core). Two toggles: hide the central entity so the rest rearranges, and colour links by whether they cite a registered document.
+2. **Matrix** — adjacency matrix grouped by cluster or community; cell colour shows whether a link cites a registered document; the central entity can be hidden; a list of the linked pairs that cite none
+3. **Gap Dashboard** — sortable table of all entities with gap category filters
+4. **Money Flows** — recorded payments, transfers, investments and settlements, payers on the left and recipients on the right, with amounts, dates and cited documents in a table
 5. **Evidence Gaps** — corpus mentions vs. evidence citations; high-mention entities with few citations are work prioritization targets
-6. **Cluster Map** — chord diagram of cross-cluster connection volume with SPOF highlighting
-7. **Structural** — clustering coefficient, power asymmetry, cluster density, bridge redundancy, cascading orphans, cluster affinity, bottleneck ranking, NetworkX structural signatures
-8. **BFS Reach** — radial layout showing hop distance from Epstein. 95% of entities are 1 hop away; edges reveal which intermediaries connect the remaining 8
-9. **Evidence Map** — documents linked to the entities they support; click a document to see which entities lose evidence if it's discredited
-10. **Geo Map** — entities with a recorded location, with their connections
-11. **Timeline** — entities with first and last appearance dates, against key events in the case
+6. **Cluster Map** — chord diagram of cross-cluster connection volume with sole connectors highlighted
+7. **Structural** — tabs: sole connectors (entities that are the only one in their cluster with a recorded direct link to another cluster), reach (entities per hop from the centre: 95% are 1 hop away, with a table of the remaining 8), structural holes, cluster density, bridge redundancy, dependants, cluster affinity, betweenness ranking with the hub removed and rank ranges, NetworkX structural metrics
+8. **Evidence Map** — documents by source, a filterable list of documents with the entities they are cited for, and the entities resting on a single document; a table of documents cited per entity by source family
+9. **Geo Map** — entities with a recorded location, with their connections
+10. **Timeline** — entities with first and last appearance dates, against key events in the case; a strip of registered documents per year
 
 The header's **Show undocumented** switch hides undocumented entities in every view that draws entities. Counts and analysis always use the full graph; the switch only changes what is drawn. While every entity is documented the switch is inactive.
 
@@ -96,7 +94,7 @@ The header's **Show undocumented** switch hides undocumented entities in every v
 - **Dashed, faded node** = undocumented (no registered document yet)
 - **Node ring** = gap severity (red = 3+ gaps, orange = 1-2 gaps)
 - **Edge style** = solid (both entities list the connection) / dashed (one-way)
-- **Color mode toggle** = Clusters (manual), Communities (NetworkX greedy modularity), Bottleneck (heatmap by composite score)
+- **Color mode toggle** = Clusters (manual), Communities (NetworkX greedy modularity on the graph without the hub), Betweenness (heatmap, hub removed)
 
 ## How this compares
 
@@ -130,8 +128,7 @@ Entities → Typed Schema → Constraint Violations → Structured leads
 - **Dangling reference** → someone mentions a person not yet modeled. Who are they?
 - **Empty evidence map** → entity exists in the graph but no document citation. Unverified.
 - **FinancialEnabler with no flows** → the type says they moved money but no flow is documented.
-- **Sole connector** → one person is the only bridge between two clusters. Discredit them, the connection vanishes.
-- **Exposure cascade** → pre-computed BFS: if X cooperates, who's within 2 degrees? High reach is expected in hub-and-spoke networks — the value is identifying who's NOT reachable.
+- **Sole connector** → one entity is the only recorded direct link between two clusters. The clusters stay connected through other paths; the lead is whether other direct links are missing from the data.
 
 ### Detailed comparison
 
@@ -142,7 +139,7 @@ Entities → Typed Schema → Constraint Violations → Structured leads
 | **Docs indexed** | 71k+ | 19,154 | House Oversight | 69k chunks | 14,674 | 51k+ | ~20k pages + DOJ + FBI | **Registers documents by ID (DOJ EFTA, House Oversight, court dockets); stores no full text** |
 | **Entities** | — | 47 | 15k+ triples | 31 | 30+ | 86k | — | **164 (typed, curated)** |
 | **Entity method** | API search results | pdfplumber + regex | Claude AI + dedup | Ollama embeddings | OWL autonomous | NLP pipeline | OCR text | **Candidate feeds, two-source corroboration, human review into CUE** |
-| **Analysis** | Preset visualizations | Co-occurrence | Cluster filtering | Embedding clusters, RAG | Legal framework | Full-text search | — | **Sole connectors, exposure cascades, evidence chains, BFS, structural analysis, NetworkX (betweenness, PageRank, community detection, k-core)** |
+| **Analysis** | Preset visualizations | Co-occurrence | Cluster filtering | Embedding clusters, RAG | Legal framework | Full-text search | — | **Sole connectors, evidence chains, BFS, structural analysis, NetworkX (betweenness, PageRank, community detection, k-core)** |
 | **Completeness enforcement** | — | — | — | — | — | — | — | **CUE type constraints** |
 | **External ID reconciliation** | — | — | — | — | — | — | — | **115/164 Wikidata QIDs**, plus Epstein Exposed, LittleSis, OpenSanctions, CourtListener, FAA and SEC IDs |
 | **Tech** | Custom backend | Python + vis-network | React + Claude + SQLite | Python + Plotly + Ollama | Vanilla JS + D3 | React + Express + SQLite | CSV + GDrive | **CUE + Python/NetworkX + D3 (static, zero backend)** |
@@ -224,11 +221,11 @@ YENTE_URL=http://<host>:8000 .venv/bin/python3 scripts/opensanctions_reconcile.p
 
 | Export | Contents |
 |--------|----------|
-| `graph` | D3-ready node-link format with gap flags, `documented`, bridge analysis, reciprocity |
+| `graph` | D3-ready node-link format with gap flags, `documented`, degree, bridge analysis |
 | `insights` | Top bridges, research priorities, multi-flag entities, cluster connectivity |
-| `analysis` | Hop distance (BFS), sole connectors, exposure cascades, evidence chains |
+| `analysis` | Hop distance (BFS), sole connectors, evidence chains |
 | `report` | Gap analysis — dangling connections and evidence, missing evidence, undocumented entities, orphans, one-way connections, type inconsistencies, cluster isolation, flow evidence gaps |
-| `networkx` | Betweenness, PageRank, eigenvector, community detection, k-core decomposition, structural signatures |
+| `networkx` | Betweenness (with and without the hub, with rank ranges), PageRank, eigenvector, community detection, k-core decomposition, structural metrics. All on the undirected graph |
 | `graph.toon` | TOON compact format — about 87% smaller than graph.json, for LLM context |
 | `entities.ftm.jsonl` | FollowTheMoney entities (people, companies, payments, documents) |
 | `graph.gexf` / `graph.graphml` | GEXF and GraphML for Gephi, Cytoscape and similar tools |
@@ -277,7 +274,7 @@ Registered but not yet swept: Palm Beach County Clerk, DOJ OPR/OIG reports, USVI
   vocab.cue            Closed schemas (#Entity, #Document, #Flow, #Event, #ConnectionDetail)
   validate.cue         Validation checks, derived `documented` flag, report export
   exports.cue          Graph/insights exports with CUE unification
-  analysis.cue         BFS reachability, sole connectors, exposure cascades, structural analysis
+  analysis.cue         BFS reachability, sole connectors, structural analysis
   people.cue           Person entities
   organizations.cue    Organization entities
   financial_*.cue      Financial institution entities
@@ -303,8 +300,13 @@ scripts/               Sweeps, analysis & checks
   *_sweep.py, *_enrich.py, *_reconcile.py   Source sweeps
 
 site/                  Static visualization
-  index.html           D3 graph + inspector + 11 views + 3 color modes
+  index.html           Markup and Dataset JSON-LD; 10 views, 3 color modes
+  css/site.css         Styles, including the narrow-screen layout
+  js/                  core, graph, one file per view, a11y, app (classic scripts, no build step)
+  vendor/              D3, topojson and the land outline, served locally
   compare.html         Comparison page vs other Epstein projects
+  methods.html         How entities enter, what each measure is and its limits
+  entity/              One static noindex page per entity (build output, scripts/entity_pages.py)
   data/*.json          Pre-computed exports (generated by build.sh)
   data/context.jsonld  JSON-LD context for semantic web interoperability
 

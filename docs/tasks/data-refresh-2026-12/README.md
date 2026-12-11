@@ -96,4 +96,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 87 | [just start for tickets reserved with new-ticket](issues/87-start-reserved-tickets.md) | task | done | — |
 | 88 | [GLEIF LEI and corporate structure for organisations](issues/88-gleif-lei.md) | task | ready-for-agent | — |
 | 89 | [UK Companies House for UK organisations](issues/89-uk-companies-house.md) | task | ready-for-agent | — |
+| 91 | [Port the GitHub front end and analysis sweep to Forgejo main](issues/91-github-sweep-port.md) | task | ready-for-human | — |
 <!-- ticket-table:end -->

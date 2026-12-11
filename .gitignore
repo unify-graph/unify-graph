@@ -4,6 +4,7 @@ site/data/*.toon
 site/data/*.jsonl
 site/data/*.gexf
 site/data/*.graphml
+site/entity/
 graph.json
 report.json
 insights.json

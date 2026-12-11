@@ -30,6 +30,7 @@
 | `id` | `id` | — | Prefix with `flow-` |
 | `source` | — | `payer` | Array: `[source]` |
 | `destination` | — | `beneficiary` | Array: `[destination]` |
+| `paid_to` | `LegalEntity` (`recipient-<slug>`) | `beneficiary` | When set, the destination entity is a stand-in: the beneficiary is a `LegalEntity` named after `paid_to`, and `destination` is not used |
 | `amount` | — | `amount` | Array: `[amount]` |
 | `currency` | — | `currency` | Array: `[currency]` (default "USD") |
 | `date` | — | `date` | Array: `[date]` |

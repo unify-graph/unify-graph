@@ -159,6 +159,7 @@ flows: {
 	deutsche_bank_fine: {
 		source:      "deutsche_bank"
 		destination: "epstein"
+		paid_to:     "NYDFS (regulator)"
 		amount:      "$150M"
 		flow_type:   "settlement"
 		date:        "2020-07"
@@ -169,6 +170,7 @@ flows: {
 	jp_morgan_usvi_settlement: {
 		source:      "jp_morgan"
 		destination: "epstein"
+		paid_to:     "US Virgin Islands government"
 		amount:      "$75M"
 		flow_type:   "settlement"
 		date:        "2023-06"
@@ -179,6 +181,7 @@ flows: {
 	jp_morgan_victim_settlement: {
 		source:      "jp_morgan"
 		destination: "virginia_giuffre"
+		paid_to:     "Epstein victims (class and fund)"
 		amount:      "$290M"
 		flow_type:   "settlement"
 		date:        "2023-11"
@@ -234,6 +237,7 @@ flows: {
 	estate_victim_settlement: {
 		source:      "epstein"
 		destination: "virginia_giuffre"
+		paid_to:     "Epstein victims (class and fund)"
 		amount:      "$35M"
 		flow_type:   "settlement"
 		date:        "2026-02"
@@ -244,6 +248,7 @@ flows: {
 	estate_restitution_fund: {
 		source:      "epstein"
 		destination: "virginia_giuffre"
+		paid_to:     "Epstein victims (class and fund)"
 		amount:      "$121M"
 		flow_type:   "settlement"
 		date:        "2020"
@@ -254,6 +259,7 @@ flows: {
 	deutsche_bank_victim_settlement: {
 		source:      "deutsche_bank"
 		destination: "virginia_giuffre"
+		paid_to:     "Epstein victims (class and fund)"
 		amount:      "$75M"
 		flow_type:   "settlement"
 		date:        "2023"
