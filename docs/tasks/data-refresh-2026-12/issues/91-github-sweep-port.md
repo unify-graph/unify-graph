@@ -1,7 +1,7 @@
 # 91 — Port the GitHub front end and analysis sweep to Forgejo main
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -20,8 +20,10 @@ Ticket 90 (site review fixes) was being filed when the machine went down; its re
 
 - The sweep is on a Forgejo branch, and the tree matches GitHub `sweep/handoff` except for the publish-rewritten files and Forgejo's commits since `178da4b`
 - `just check` passes
-- Landed with `just land`; tickets 84 and 76 (tier-2 batch 1) are then rebased onto it
+- Landed with `just land`
 
 ## Comments
 
 **2026-12-11.** Diff applied with `git apply -3` (54 files; no conflicts, `justfile` and `.gitignore` merged). Every file that still differs from GitHub `sweep/handoff` is either one the publish rewrite changed or one Forgejo changed since `178da4b`.
+
+**2026-12-11.** Landed. Follow-ups outside this ticket: rebase tickets 84 and 76 (tier-2 batch 1) onto the new main before landing them; the open items in `docs/tasks/frontend-analysis-sweep-2026-12/README.md` are not ticketed yet.
