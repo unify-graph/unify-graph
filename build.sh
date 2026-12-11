@@ -54,6 +54,12 @@ for f in scripts/wikidata_enriched.json scripts/irs990_summary.json; do
   fi
 done
 
+# One static, noindex page per entity (site/entity/, build output).
+echo "Writing entity pages..."
+PY=python3
+[ -x .venv/bin/python3 ] && PY=.venv/bin/python3
+"$PY" -I scripts/entity_pages.py
+
 echo ""
 echo "Build complete. Data files in site/data/"
 echo "Serve with: python3 -m http.server -d site 8080"

@@ -103,12 +103,24 @@ ticket-table *args:
 ticket-table-test:
     cd scripts && {{mx}} python3 -m unittest test_ticket_table
 
-# Claim a ticket before starting it; release it if you stop. Claims live on forgejo/claims, not main (tickets 38, 53)
 # Start a ticket: refuse if its worktree exists or is locked by another session, claim it,
 # create .claude/worktrees/tNN on ticket/NN-<slug>, lock it, run setup (ticket 83)
-start ticket slug="work":
+start ticket *slug:
     {{mx}} python3 -I scripts/start_ticket.py {{ticket}} {{slug}}
 
+# File and start a new ticket: reserve the next number (no stub in this checkout), then
+# `just start` it, which writes the stub into the new worktree (ticket 87)
+[positional-arguments]
+start-new slug title="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    out=$({{mx}} python3 -I scripts/claim_ticket.py new "$1" ${2:+--title "$2"} --no-stub)
+    echo "$out"
+    num=$(printf '%s\n' "$out" | sed -n 's|.*/issues/\([0-9][0-9]*\)-.*|\1|p' | head -1)
+    [ -n "$num" ] || { echo "start-new: could not read the reserved number" >&2; exit 1; }
+    {{mx}} python3 -I scripts/start_ticket.py "$num"
+
+# Claim a ticket before starting it; release it if you stop. Claims live on forgejo/claims, not main (tickets 38, 53)
 claim ticket *args:
     {{mx}} python3 -I scripts/claim_ticket.py claim {{ticket}} {{args}}
 
@@ -219,8 +231,20 @@ sec-test:
 irs990-test:
     cd scripts && {{mx}} python3 -m unittest test_irs990
 
+# NetworkX analysis, TOON and FtM exports on synthetic graphs (2026-12 sweep)
+analyze-test:
+    cd scripts && ../.venv/bin/python3 -m unittest test_analyze
+
+# Static entity pages on a made-up graph: noindex, escaping, no notes or birth dates
+entity-pages-test:
+    cd scripts && {{mx}} python3 -m unittest test_entity_pages
+
+# CUE and NetworkX agree on hop distance, clustering coefficient and degree; needs a build
+check-parity:
+    .venv/bin/python3 -I scripts/check_parity.py
+
 # Browser smoke test of the built site: selects one entity of each type, fails on any page
-# or console error (ticket 83). Needs `just build`, playwright in the shared venv, libnss3
+# or console error (tickets 83, 85). Needs `just build`, playwright in the venv, libnss3
 site-smoke:
     .venv/bin/python3 -I scripts/site_smoke.py
 
@@ -245,8 +269,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, irs990-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test, connection-evidence-check
-check: vet kb-vet ticket-table check-headers build check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test irs990-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, irs990-test, analyze-test, check-parity, entity-pages-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test, connection-evidence-check
+check: vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content,
 # counts when a root .cue is staged)
@@ -273,7 +297,9 @@ install-hooks: upstream-check
 #   ${UNIFY_PUBLISH_RULES:-~/.config/unify-graph/publish}/{mailmap,replace-text.txt,replace-message.txt}
 # plus the optional private-terms.txt wordlist checked against the published tree (ticket 73).
 # Needs git-filter-repo (`pipx install git-filter-repo`). Pushing is left to a
-# human: the rewritten history needs --force on origin.
+# human, with the printed lease-based push line. A copy that does not fast-forward
+# the published main is refused: rewriting published history needs the
+# maintainer's explicit OK (ticket 86; docs/agents/github-publish.md).
 publish-github ref="refs/remotes/forgejo/main":
     #!/usr/bin/env bash
     set -euo pipefail
@@ -301,9 +327,12 @@ publish-github ref="refs/remotes/forgejo/main":
     # The push below then goes through the same guard.
     git config core.hooksPath "$src/scripts/hooks"
     git remote add origin "$(git -C "$src" remote get-url origin)"
-    echo "Cleaned copy: $out (main = $(git rev-parse --short main), $(git rev-list --count main) commits)"
-    echo "Review it, then publish with:"
-    echo "  git -C $out push --force origin main"
+    echo "Cleaned copy: $out (main = $(git rev-parse --short main), $(git rev-list --count main) commits). Review it before pushing."
+    # Compare with the published main (ticket 86): a lease-based push line when the
+    # copy fast-forwards it; otherwise a warning and a non-zero exit, because the
+    # push would rewrite published history and needs the maintainer's explicit OK.
+    bash "$src/scripts/publish_ff_check.sh" \
+        || { echo "publish-github: not pushed; the copy stays at $out" >&2; exit 1; }
 
 # Go/no-go before a GitHub repo is (or stays) public: asks GitHub for each known-sensitive SHA
 # (private list next to the publish rules). Reports only; never changes visibility (ticket 61)
@@ -400,6 +429,11 @@ candidates *ARGS:
 reconcile-test:
     cd scripts && python3 -m unittest test_reconcile_common
     python3 scripts/_match.py --selftest
+
+# FEC contributions (SRC-026; writes fec_documents.cue, fec_ids.cue, docs/sources/fec-review.tsv).
+# Bulk files (~10 GB for 1990-2020) are cached in the shared cache fec/; --offline uses only the cache (ticket 77)
+fec *ARGS:
+    {{mx}} python3 -I scripts/fec_sweep.py {{ARGS}}
 
 # SEC EDGAR CIK overlay (writes sec_ids.cue). The SEC User-Agent comes only from
 # SEC_USER_AGENT in a local env file outside the repo (mode 600, outside the repo).

@@ -107,6 +107,7 @@ import "list"
 		faa?:             string // FAA registry N-number, e.g., "N908JE"
 		sec_cik?:         string // SEC EDGAR Central Index Key
 		ein?:             string // IRS employer identification number (SRC-025)
+		fec_candidate?:   string // FEC candidate ID, e.g., "P80001571"
 	}
 
 	// Optional: data provenance — which sources contributed to this entity
@@ -201,6 +202,10 @@ import "list"
 	id:          string
 	source:      string // entity ID — MUST resolve
 	destination: string // entity ID — MUST resolve
+	// Who was actually paid, when `destination` is a stand-in entity: a
+	// settlement class, a restitution fund, a regulator. Views show this
+	// instead of the destination entity.
+	paid_to?:    string
 	amount:      string // "$158M+", "$4.45M", etc.
 	currency:    *"USD" | string
 

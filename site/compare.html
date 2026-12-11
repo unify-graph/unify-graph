@@ -182,13 +182,8 @@ td:last-child { font-weight: 600; }
   </div>
   <div class="lead-card">
     <div class="lead-title">Sole Connector</div>
-    <div class="lead-desc">One person is the only bridge between two cluster worlds.</div>
-    <div class="lead-example">→ 52 cluster pairs depend on a single entity. Discredit them, the connection vanishes.</div>
-  </div>
-  <div class="lead-card">
-    <div class="lead-title">Exposure Cascade</div>
-    <div class="lead-desc">Pre-computed BFS: if X cooperates, who's within 2 degrees?</div>
-    <div class="lead-example">→ High reach is expected in a hub-and-spoke network — what matters is which entities are NOT reachable.</div>
+    <div class="lead-desc">One entity is the only recorded direct link between two clusters.</div>
+    <div class="lead-example">→ 51 cluster pairs depend on a single entity for their direct link. Are other links missing from the data?</div>
   </div>
   <div class="lead-card">
     <div class="lead-title">Cluster Isolation</div>
@@ -197,8 +192,8 @@ td:last-child { font-weight: 600; }
   </div>
   <div class="lead-card">
     <div class="lead-title">Community vs Cluster Mismatch</div>
-    <div class="lead-desc">NetworkX greedy-modularity community detection disagrees with the manual cluster label.</div>
-    <div class="lead-example">→ 98/164 entities structurally belong to a different group than their label says. Either the label is wrong or the entity operates across domains.</div>
+    <div class="lead-desc">NetworkX greedy-modularity community detection, run with the hub removed, disagrees with the manual cluster label.</div>
+    <div class="lead-example">→ 69/164 entities structurally belong to a different group than their label says. A place to check the label.</div>
   </div>
   <div class="lead-card">
     <div class="lead-title">Entity Reconciliation</div>
@@ -289,7 +284,7 @@ td:last-child { font-weight: 600; }
       <td>Legal framework</td>
       <td>Full-text search</td>
       <td>—</td>
-      <td class="col-ug">Gap detection, bridges, cascades, BFS, reciprocity, NetworkX (betweenness, PageRank, community detection, k-core)</td>
+      <td class="col-ug">Gap detection, bridges, BFS, NetworkX (betweenness, PageRank, community detection, k-core)</td>
     </tr>
     <tr>
       <td>External ID reconciliation</td>
@@ -382,18 +377,18 @@ td:last-child { font-weight: 600; }
 
 <table style="max-width:700px">
   <tbody>
-    <tr><td>Documentation</td><td><strong>164/164 entities are documented</strong>: at least one evidence citation resolves to a registered document. That is not review: 281 of the 492 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The rest is the work queue, not a discovery about the network.</td></tr>
-    <tr><td>Fragility</td><td>Most cross-cluster relationships depend on a single bridge entity. Discredit that person and the connection between those worlds disappears from the public record. <em>This is a genuine structural finding</em> — the graph looks dense but is actually hub-and-spoke.</td></tr>
+    <tr><td>Documentation</td><td><strong>164/164 entities are documented</strong>: at least one evidence citation resolves to a registered document. That is not review: 281 of the 576 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The rest is the work queue, not a discovery about the network.</td></tr>
+    <tr><td>Sole connectors</td><td>Many pairs of clusters have only one recorded direct link. Those are places where a second link may be missing from the data; the clusters stay connected through other paths.</td></tr>
     <tr><td>Directionality bias</td><td>111 of the 619 connections are one-way: one entity lists the other, but not the reverse. That reflects how the records were written, not a one-way relationship. The graph shows the investigation's perspective, not the network's actual topology.</td></tr>
     <tr><td>Reachability</td><td>Everyone is within 2 hops of Epstein. This is a mathematical consequence of hub-and-spoke structure, not an investigative finding — it would be true of any network built around a central figure.</td></tr>
-    <tr><td>Cluster validation</td><td>NetworkX greedy-modularity detection found 14 communities vs. 19 manual clusters. 98/164 entities mismatch. Community 0 alone spans 52 entities across 14 clusters, and no one cluster holds more than 10 of them. <em>This validates the model's usefulness</em> — the disagreements identify cross-domain operators and potential misclassifications.</td></tr>
+    <tr><td>Cluster validation</td><td>NetworkX greedy-modularity detection, run with the hub removed, found 15 communities vs. 19 manual clusters. 69/164 entities mismatch: they sit in a community whose most common label is not theirs. Community 0 alone spans 22 entities across 7 clusters, and no one cluster holds more than 6 of them. Entities linked only to the hub are in no community and are not counted. A mismatch is a place to check a label, not a finding about the entity.</td></tr>
   </tbody>
 </table>
 
 <p style="margin-top:32px;color:#888;font-size:11px">
   Built with <a href="https://cuelang.org">CUE</a>, <a href="https://networkx.org">NetworkX</a>, and <a href="https://d3js.org">D3.js</a>.
   <!-- attribution:start (scripts/check_sources.py checks these credits against .kb/sources.cue) -->
-  Documents from the DOJ EFTA release, House Oversight, Senate Finance, court records via <a href="https://www.courtlistener.com">CourtListener</a> and FAA/SEC records. Citations found via <a href="https://analytics.dugganusa.com/epstein/">DugganUSA</a>. IDs from <a href="https://epsteinexposed.com">Epstein Exposed</a>, <a href="https://www.wikidata.org">Wikidata</a>, <a href="https://littlesis.org">LittleSis</a>, <a href="https://www.opensanctions.org">OpenSanctions</a>, the Epstein Document Archive (epsteininvestigation.org) and <a href="https://github.com/rhowardstone/Epstein-research-data">Epstein-research-data</a> by Rye Howard-Stone. Document hashes from <a href="https://github.com/rhowardstone/doj-rescan">doj-rescan</a> by Rye Howard-Stone. Candidate corroboration uses DOJ OCR text from <a href="https://huggingface.co/datasets/kabasshouse/epstein-data">epstein-data</a> by kabasshouse; only EFTA IDs are kept. Foundation figures from the <a href="https://www.irs.gov/charities-non-profits/form-990-series-downloads">IRS Form 990 Series Downloads</a> (Internal Revenue Service). Graph data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  Documents from the DOJ EFTA release, House Oversight, Senate Finance, court records via <a href="https://www.courtlistener.com">CourtListener</a>, FAA/SEC records and contribution records from the <a href="https://www.fec.gov">Federal Election Commission</a>. Citations found via <a href="https://analytics.dugganusa.com/epstein/">DugganUSA</a>. IDs from <a href="https://epsteinexposed.com">Epstein Exposed</a>, <a href="https://www.wikidata.org">Wikidata</a>, <a href="https://littlesis.org">LittleSis</a>, <a href="https://www.opensanctions.org">OpenSanctions</a>, the Epstein Document Archive (epsteininvestigation.org) and <a href="https://github.com/rhowardstone/Epstein-research-data">Epstein-research-data</a> by Rye Howard-Stone. Document hashes from <a href="https://github.com/rhowardstone/doj-rescan">doj-rescan</a> by Rye Howard-Stone. Candidate corroboration uses DOJ OCR text from <a href="https://huggingface.co/datasets/kabasshouse/epstein-data">epstein-data</a> by kabasshouse; only EFTA IDs are kept. Foundation figures from the <a href="https://www.irs.gov/charities-non-profits/form-990-series-downloads">IRS Form 990 Series Downloads</a> (Internal Revenue Service). Graph data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
   <!-- attribution:end -->
   <a href="https://github.com/unify-graph/unify-graph">Source on GitHub</a>.
 </p>

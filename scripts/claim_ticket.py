@@ -327,7 +327,10 @@ def new(args):
         sha = commit_ref(claims_tip, {f"{name}/reserved/{num}": record}, msg)
         if push(args.remote, args.claims_branch, sha):
             print(f"{msg} -> {args.remote}/{args.claims_branch} {sha[:7]}")
-            print(f"{path}: {write_stub(path, stub(num, title))}")
+            if args.no_stub:
+                print(f"{path}: reserved; no stub written (--no-stub)")
+            else:
+                print(f"{path}: {write_stub(path, stub(num, title))}")
             return 0
     raise Refused(f"could not push after {RETRIES} attempts; the remote kept moving")
 
@@ -444,6 +447,8 @@ def parse_args(argv=None):
     ap.add_argument("--apply", action="store_true", help="migrate: push (default: dry run)")
     ap.add_argument("--resume", action="store_true",
                     help="claim: accept a claim already held under your name (your own earlier claim)")
+    ap.add_argument("--no-stub", action="store_true",
+                    help="new: reserve only; `just start NN` writes the stub into its worktree")
     ap.add_argument("--strip-local", action="store_true",
                     help="migrate: also undo the copied legacy claim lines in the working tree")
     args = ap.parse_args(argv)

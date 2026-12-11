@@ -77,3 +77,25 @@ Every entity cites at least one registered document, but most connections do not
 - **Tier-3 rule.** Reason: "co-mention only (tier-3 rule, 2026-12-10)". Where a pair's top candidate is a deposition and no candidate passage names both entities in a relationship (a roll call, a name list, unrelated adjacency, or the names never within 300 characters of each other), every candidate is rejected. The review file has no reason field, so the rule is recorded here. 59 pairs, 207 candidates:
   acosta|ken_starr, bill_clinton|harvey_weinstein, bill_richardson|george_mitchell, brad_edwards|jack_scarola, brad_edwards|virginia_giuffre, brunel|lolita_express, brunel|maxwell, casey_wasserman|epstein, casey_wasserman|maxwell, dalton_school|wexner, david_copperfield|epstein, dershowitz|ken_starr, dershowitz|laura_menninger, dershowitz|lolita_express, dershowitz|obama, dershowitz|sarah_kellen, dershowitz|trump, east_71st|maxwell, ehud_barak|peter_thiel, elon_musk|jeff_bezos, elon_musk|maxwell, elon_musk|peter_thiel, epstein|harvey_weinstein, epstein|james_comey, epstein|obama, epstein|peggy_siegal, epstein|robert_mueller, epstein|terramar, epstein|tony_blair, glenn_dubin|obama, glenn_dubin|virginia_giuffre, harvey_weinstein|maxwell, harvey_weinstein|obama, harvey_weinstein|trump, jack_scarola|maxwell, james_comey|robert_mueller, james_comey|trump, jeff_bezos|trump, jes_staley|obama, larry_summers|martin_nowak, larry_summers|maxwell, larry_summers|obama, little_st_james|prince_andrew, lolita_express|maxwell, lolita_express|prince_andrew, lolita_express|trump, mark_epstein|southern_trust, marvin_minsky|virginia_giuffre, maxwell|mc2_agency, maxwell|melania_trump, maxwell|naomi_campbell, maxwell|peter_mandelson, maxwell|sarah_ferguson, melania_trump|trump, obama|tom_pritzker, obama|trump, peter_thiel|reid_hoffman, prince_andrew|sarah_ferguson, southern_trust|wexner.
 - Data problems found while reading the candidates are filed as ticket 84.
+
+**2026-12-10 (review batch 2):** The review file was current (`--check` passed), so no refresh. Maintainer decisions on the rest of tier 1:
+
+- **Accepted** one document each on 10 pairs; `--apply` added 10 citations, evidence keys only (no `confidence` or connection change):
+
+  | Connection | Document | Strength |
+  |---|---|---|
+  | epstein → joichi_ito | HOC-majority-report-2026-11-10 | documentary |
+  | epstein → lawrence_krauss | HOC-majority-report-2026-11-10 | documentary |
+  | little_st_james → epstein | HOC-staley-2026-07-24 | testimonial |
+  | epstein → maxwell | HOC-majority-report-2026-11-10 | documentary |
+  | mcc_manhattan → epstein | HOC-majority-report-2026-11-10 | documentary |
+  | seth_lloyd → epstein | HOC-majority-report-2026-11-10 | documentary |
+  | epstein → wexner | HOC-kahn-2026-03-11 | testimonial |
+  | zorro_ranch → epstein | HOC-kahn-2026-03-11 | testimonial |
+  | harvard_university → martin_nowak | HOC-majority-report-2026-11-10 | documentary |
+  | jes_staley → jp_morgan | HOC-majority-report-2026-11-10 | documentary |
+
+  The other candidates of these pairs stay pending.
+- **Rejected by decision** (all candidates, 30 in all): epstein–marie_villafana, epstein–nadia_marcinkova, epstein–reid_hoffman, harvard_university–wexner, lawrence_krauss–martin_nowak, lesley_groff–reid_hoffman, little_st_james–maxwell, maxwell–nadia_marcinkova, nadia_marcinkova–sarah_kellen.
+- **Left pending:** pairs whose candidates have no cached text (epstein–juan_alessi, epstein–peter_thiel, epstein–philippe_laffont, epstein–rothschild_geneva, epstein–sigrid_mccawley, epstein–steve_cohen, epstein–valar_ventures, honeycomb–steve_cohen, maxwell–sigrid_mccawley, peter_thiel–valar_ventures, sigrid_mccawley–virginia_giuffre), and epstein–lesley_groff (held until EFTA02731039's doc_type is fixed, ticket 84).
+- Review file after this batch: 21 accepted, 245 rejected, 855 pending candidates; 273 unevidenced pairs.

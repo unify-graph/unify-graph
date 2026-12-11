@@ -53,13 +53,13 @@ _mentionCounts: {
 }
 
 // ── CROSS-CLUSTER BRIDGES ─────────────────────────────────────
-// For each entity, which foreign clusters do their connections reach?
+// For each entity, which foreign clusters do its neighbours (undirected) belong to?
 
 _bridgeClusterSets: {
 	for _ename, _e in entities {
 		(_ename): {
-			for _conn, _ in _e.connections
-			if _entityNames[_conn] != _|_
+			if _adjacency[_ename] != _|_
+			for _conn, _ in _adjacency[_ename]
 			if entities[_conn].cluster != _e.cluster {
 				(entities[_conn].cluster): true
 			}
@@ -85,7 +85,7 @@ _gapCategories: {
 			[for _x in ["orphan"]
 				if _hasInbound[_ename] == _|_ {_x}],
 			[for _x in ["cluster_isolated"]
-				if _clusterConnCounts[_ename] == 0
+				if _clusterNeighborCounts[_ename] == 0
 				if len([for _m, _ in _clusterMembers[_e.cluster] {_m}]) > 1 {_x}],
 			[for _x in ["type_inconsistent"]
 				if _financialEnablerIDs[_ename] != _|_
@@ -149,12 +149,13 @@ graph: {
 			evidence_count:   len([for _k, _ in _e.evidence {_k}])
 			connection_count: len([for _k, _ in _e.connections {_k}])
 			inbound_count:    _inboundCounts[_ename]
+			degree:           _degree[_ename]
 			mention_count:    _mentionCounts[_ename]
 			// Gap analysis
 			has_evidence:        len([for _k, _ in _e.evidence {_k}]) > 0
 			documented:          _documented[_ename]
 			is_orphan:           _hasInbound[_ename] == _|_
-			is_cluster_isolated: _clusterConnCounts[_ename] == 0
+			is_cluster_isolated: _clusterNeighborCounts[_ename] == 0
 			gap_categories:      _gapCategories[_ename]
 			gap_count:           len(_gapCategories[_ename])
 			// Connection quality
@@ -165,10 +166,8 @@ graph: {
 			bridge_clusters: [for _c, _ in _bridgeClusterSets[_ename] {_c}]
 			// Structural metrics
 			clustering_coeff:    _clusteringCoeff[_ename]
-			power_asymmetry:     _powerAsymmetry[_ename]
 			cluster_affinity:    _clusterAffinity[_ename]
 			evidence_fragility:  len([for _k, _ in _e.evidence {_k}]) == 1
-			bottleneck_score:    _bottleneckScore[_ename]
 			cascade_impact:      _cascadeImpact[_ename]
 			// Optional metadata (CUE unification includes only if present)
 			if _e.role != _|_ {
@@ -270,12 +269,19 @@ insights: {
 				other:     _f.destination
 				amount:    _f.amount
 				flow_type: _f.flow_type
+				// Who was actually paid, when the destination entity is a stand-in
+				if _f.paid_to != _|_ {
+					paid_to: _f.paid_to
+				}
 			}
 			(_f.destination): (_fname): {
 				role:      "destination"
 				other:     _f.source
 				amount:    _f.amount
 				flow_type: _f.flow_type
+				if _f.paid_to != _|_ {
+					paid_to: _f.paid_to
+				}
 			}
 		}
 	}
