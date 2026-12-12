@@ -6,6 +6,14 @@
 package creeps
 
 documents: {
+	"FEC-1990-bill_richardson": {
+		description: "FEC individual contributions, 1989-1990 cycle: 1 contribution totalling $769.00 from Bill Richardson to 1 committee, 1990-06-18. Recipients: SENATOR TOM BENAVIDES FOR U S SENATE (C00243998) $769.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110002349356"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1990-06-18"
+		year: 1990
+		mentions: {bill_richardson: true}
+	}
 	"FEC-1990-dershowitz": {
 		description: "FEC individual contributions, 1989-1990 cycle: 2 contributions totalling $1,000.00 from Alan Dershowitz to 1 committee, 1989-06-21 to 1990-10-24. Recipients: KERRY COMMITTEE (C00177147) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110002050343, 3061920110002524134"
 		doc_type: "financial_record"
@@ -30,6 +38,22 @@ documents: {
 		year: 1989
 		mentions: {leon_black: true}
 	}
+	"FEC-1990-trump": {
+		description: "FEC individual contributions, 1989-1990 cycle: 20 contributions totalling $22,750.00 from Donald Trump to 18 committees, 1989-04-21 to 1990-06-11. Recipients: PRESIDENT'S DINNER/AKA 1989 REPUBLICAN SENATE/HOUSE DINNER COMMITTEE (C00235887) $5,000.00; CAMPAIGN AMERICA (C00088369) $2,000.00; PEOPLE FOR BOSCHWITZ 1990 (C00128330) $2,000.00; RANGEL FOR CONGRESS COMMITTEE (C00004242) $1,250.00; COMMITTEE TO RE-ELECT TOM FOLEY (C00002592) $1,000.00; CITIZENS COMMITTEE FOR ERNEST F. HOLLINGS (AKA CITIZENS COMMITTEE, THE) (C00028332) $1,000.00; SAM NUNN CAMPAIGN COMMITTEE (C00046235) $1,000.00; COHEN FOR SENATOR (C00082552) $1,000.00; FRIENDS OF HOWELL HEFLIN COMMITTEE (C00085951) $1,000.00; FRIENDS OF PHIL GRAMM A/K/A THE TEXAS PRESIDENTIAL GALA (C00170712) $1,000.00; other committees (8) $6,500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110002053278, 3061920110002056792, 3061920110002105148, 3061920110002127958, 3061920110002131936, 3061920110002139939, 3061920110002173034, 3061920110002190806, 3061920110002218041, 3061920110002221014, 3061920110002221457, 3061920110002227162, 3061920110002251699, 3061920110002261598, 3061920110002265410, 3061920110002295901, 3061920110002322863, 3061920110002354636, 3061920110002354637, 3061920110002383075"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1989-04-21"
+		year: 1989
+		mentions: {trump: true}
+	}
+	"FEC-1992-bill_richardson": {
+		description: "FEC individual contributions, 1991-1992 cycle: 2 contributions totalling $1,500.00 from Bill Richardson to 2 committees, 1991-06-21 to 1991-11-12. Recipients: PASTOR FOR ARIZONA (C00251918) $1,000.00; LES AUCOIN FOR SENATE COMMITTEE (C00166157) $500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110002653453, 3061920110002756732"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1991-06-21"
+		year: 1991
+		mentions: {bill_richardson: true}
+	}
 	"FEC-1992-dershowitz": {
 		description: "FEC individual contributions, 1991-1992 cycle: 3 contributions totalling $2,000.00 from Alan Dershowitz to 3 committees, 1991-05-07 to 1991-11-26. Recipients: ABRAMS '92 (C00250381) $1,000.00; CITIZENS FOR ARLEN SPECTER (C00216218) $500.00; CITIZENS FOR SENATOR WOFFORD (C00252049) $500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110002641401, 3061920110002725282, 3061920110002766065"
 		doc_type: "financial_record"
@@ -37,6 +61,14 @@ documents: {
 		date: "1991-05-07"
 		year: 1991
 		mentions: {dershowitz: true}
+	}
+	"FEC-1992-george_mitchell": {
+		description: "FEC individual contributions, 1991-1992 cycle: 1 contribution totalling $1,000.00 from George Mitchell to 1 committee, 1992-11-20. Recipients: WYCHE FOWLER FOR SENATE (C00202028) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110003002794"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1992-11-20"
+		year: 1992
+		mentions: {george_mitchell: true}
 	}
 	"FEC-1992-howard_lutnick": {
 		description: "FEC individual contributions, 1991-1992 cycle: 5 contributions totalling $4,500.00 from Howard Lutnick to 3 committees, 1991-04-08 to 1992-10-28. Recipients: ABRAMS '92 (C00250381) $2,000.00; LIZ HOLTZMAN FOR SENATE (C00253252) $2,000.00; RICH WILLIAMSON FOR U S SENATE (C00257824) $500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110002673797, 3061920110002673798, 3061920110002739973, 3061920110002739974, 3061920110002885833"
@@ -54,6 +86,14 @@ documents: {
 		year: 1991
 		mentions: {leon_black: true}
 	}
+	"FEC-1992-trump": {
+		description: "FEC individual contributions, 1991-1992 cycle: 1 contribution totalling $1,000.00 from Donald Trump to 1 committee, 1992-12-17. Recipients: LAUTENBERG COMMITTEE (C00235994) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110003018166"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1992-12-17"
+		year: 1992
+		mentions: {trump: true}
+	}
 	"FEC-1994-bill_barr": {
 		description: "FEC individual contributions, 1993-1994 cycle: 1 contribution totalling $1,000.00 from William Barr to 1 committee, 1994-10-05. Recipients: HATCH ELECTION COMMITTEE (C00104752) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110004334622"
 		doc_type: "financial_record"
@@ -62,6 +102,14 @@ documents: {
 		year: 1994
 		mentions: {bill_barr: true}
 	}
+	"FEC-1994-bill_richardson": {
+		description: "FEC individual contributions, 1993-1994 cycle: 2 contributions totalling $1,000.00 from Bill Richardson to 2 committees, 1994-03-08 to 1994-05-31. Recipients: CRAIG WASHINGTON FOR CONGRESS (C00238329) $500.00; NATHAN DEAL FOR CONGRESS (C00263608) $500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110003983958, 3061920110004021200"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1994-03-08"
+		year: 1994
+		mentions: {bill_richardson: true}
+	}
 	"FEC-1994-dershowitz": {
 		description: "FEC individual contributions, 1993-1994 cycle: 6 contributions totalling $5,000.00 from Alan Dershowitz to 3 committees, 1993-05-25 to 1994-09-30. Recipients: KENNEDY FOR SENATE (C00174862) $2,000.00; HYATT FOR SENATE COMMITTEE (C00253203) $2,000.00; CITIZENS FOR SENATOR WOFFORD (C00252049) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110003544431, 3061920110003613139, 3061920110004077703, 3061920110004215364, 3061920110004231964, 3061920110004250014"
 		doc_type: "financial_record"
@@ -69,6 +117,14 @@ documents: {
 		date: "1993-05-25"
 		year: 1993
 		mentions: {dershowitz: true}
+	}
+	"FEC-1994-george_mitchell": {
+		description: "FEC individual contributions, 1993-1994 cycle: 1 contribution totalling $1,000.00 from George Mitchell to 1 committee, 1994-09-24. Recipients: STUART PRICE FOR CONGRESS (C00296897) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110003842608"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1994-09-24"
+		year: 1994
+		mentions: {george_mitchell: true}
 	}
 	"FEC-1994-howard_lutnick": {
 		description: "FEC individual contributions, 1993-1994 cycle: 7 contributions totalling $8,000.00 from Howard Lutnick to 5 committees, 1993-03-25 to 1994-09-29. Recipients: LEADERSHIP FOR AMERICA (C00281188) $2,500.00; MOYNIHAN COMMITTEE INC (C00078295) $2,000.00; GRAMM '96 COMMITTEE (C00253971) $2,000.00; ROMNEY FOR U S SENATE COMMITTEE INC (C00285866) $1,000.00; FRIENDS OF BILL BROCK FOR U S SENATE INC (C00287805) $500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110003701110, 3061920110003701111, 3061920110003719463, 3061920110004130618, 3061920110004149910, 3061920110004184962, 3061920110004207613"
@@ -86,13 +142,29 @@ documents: {
 		year: 1993
 		mentions: {leon_black: true}
 	}
-	"FEC-1996-bill_barr": {
-		description: "FEC individual contributions, 1995-1996 cycle: 2 contributions totalling $2,000.00 from William Barr to 2 committees, 1996-06-07 to 1996-10-07. Recipients: CONNECTICUT REPUBLICAN FEDERAL CAMPAIGN COMMITTEE (C00023838) $1,000.00; WELD FOR SENATE INC (C00309583) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110004820250, 3061920110005539524"
+	"FEC-1994-trump": {
+		description: "FEC individual contributions, 1993-1994 cycle: 18 contributions totalling $13,250.00 from Donald Trump to 14 committees, 1993-06-14 to 1994-06-29. Recipients: ROSTENKOWSKI FOR CONGRESS COMMITTEE (C00002576) $2,000.00; KENNEDY FOR SENATE (C00174862) $2,000.00; RANGEL FOR CONGRESS COMMITTEE (C00004242) $1,000.00; DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE (C00042366) $1,000.00; TRENT LOTT FOR MISSISSIPPI (C00219220) $1,000.00; LIEBERMAN '94 COMMITTEE (C00235515) $1,000.00; COMMITTEE TO RE-ELECT SUSAN MOLINARI (C00247726) $1,000.00; GRAMM '96 COMMITTEE (C00253971) $1,000.00; SENATE VICTORY '94 (C00284976) $1,000.00; MITCHELL FOR SENATE (C00139899) $500.00; other committees (4) $1,750.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110003496354, 3061920110003523605, 3061920110003619697, 3061920110003654041, 3061920110003703909, 3061920110003707525, 3061920110003735354, 3061920110003850298, 3061920110003869317, 3061920110004030990, 3061920110004032367, 3061920110004097611, 3061920110004104082, 3061920110004111026, 3061920110004111478, 3061920110004123686, 3061920110004166617, 3061920110004179111"
 		doc_type: "financial_record"
 		source: "FEC bulk data: contributions by individuals"
-		date: "1996-06-07"
+		date: "1993-06-14"
+		year: 1993
+		mentions: {george_mitchell: true, trump: true}
+	}
+	"FEC-1996-bill_barr": {
+		description: "FEC individual contributions, 1995-1996 cycle: 3 contributions totalling $3,000.00 from William Barr to 3 committees, 1996-05-13 to 1996-10-07. Recipients: CONNECTICUT REPUBLICAN FEDERAL CAMPAIGN COMMITTEE (C00023838) $1,000.00; DOLE/KEMP '96 COMPLIANCE COMMITTEE INC (C00301077) $1,000.00; WELD FOR SENATE INC (C00309583) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110004820250, 3061920110005436684, 3061920110005539524"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1996-05-13"
 		year: 1996
 		mentions: {bill_barr: true}
+	}
+	"FEC-1996-bill_richardson": {
+		description: "FEC individual contributions, 1995-1996 cycle: 2 contributions totalling $1,000.00 from Bill Richardson to 2 committees, 1995-11-18 to 1996-10-07. Recipients: JESSE JACKSON JR FOR CONGRESS COMMITTEE (C00305920) $500.00; NAVARRO FOR CONGRESS (C00312306) $500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110004683393, 3061920110005239949"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1995-11-18"
+		year: 1995
+		mentions: {bill_richardson: true}
 	}
 	"FEC-1996-dershowitz": {
 		description: "FEC individual contributions, 1995-1996 cycle: 2 contributions totalling $1,000.00 from Alan Dershowitz to 2 committees, 1996-10-21 to 1996-10-28. Recipients: KERRY COMMITTEE (C00177147) $500.00; SWETT FOR SENATE (C00301382) $500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110004770983, 3061920110004860193"
@@ -109,6 +181,14 @@ documents: {
 		date: "1995-12-06"
 		year: 1995
 		mentions: {howard_lutnick: true}
+	}
+	"FEC-1996-trump": {
+		description: "FEC individual contributions, 1995-1996 cycle: 18 contributions totalling $18,000.00 from Donald Trump to 13 committees, 1995-02-07 to 1996-11-05. Recipients: NEW YORK STATE DEMOCRATIC COMMITTEE (C00143230) $4,000.00; FRIENDS OF LARRY PRESSLER (C00082214) $2,000.00; COMMITTEE TO RE-ELECT SUSAN MOLINARI (C00247726) $2,000.00; KERRY COMMITTEE (C00177147) $1,500.00; DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE (C00000935) $1,000.00; FRIENDS OF SCHUMER (C00126219) $1,000.00; SHELBY FOR U S SENATE (C00193623) $1,000.00; LOBIONDO FOR CONGRESS (C00269340) $1,000.00; FRIENDS OF SENATOR D'AMATO (1998 COMMITTEE) (C00282889) $1,000.00; DOLE FOR PRESIDENT INC (C00300608) $1,000.00; other committees (3) $2,500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110004276890, 3061920110004424936, 3061920110004433807, 3061920110004434225, 3061920110004472012, 3061920110004472013, 3061920110004611719, 3061920110004652175, 3061920110004688047, 3061920110004783825, 3061920110004818935, 3061920110004905067, 3061920110005005606, 3061920110005009005, 3061920110005014593, 3061920110005053036, 3061920110005073289, 3061920110005215351"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1995-02-07"
+		year: 1995
+		mentions: {trump: true}
 	}
 	"FEC-1998-bill_barr": {
 		description: "FEC individual contributions, 1997-1998 cycle: 1 contribution totalling $1,000.00 from William Barr to 1 committee, 1997-12-22. Recipients: CITIZENS FOR ARLEN SPECTER (C00280206) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110005872458"
@@ -150,6 +230,14 @@ documents: {
 		year: 1998
 		mentions: {tom_pritzker: true}
 	}
+	"FEC-1998-trump": {
+		description: "FEC individual contributions, 1997-1998 cycle: 23 contributions totalling $45,000.00 from Donald Trump to 20 committees, 1997-02-10 to 1998-12-11. Recipients: NEW YORK SALUTE 1998 (C00330860) $10,000.00; DSCC NON-FEDERAL INDIVIDUALS (C60000601) $10,000.00; NATIONAL REPUBLICAN CONGRESSIONAL COMMITTEE CONTRIBUTIONS (C00002931) $5,000.00; DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE (C00000935) $2,000.00; MOYNIHAN COMMITTEE INC (C00078295) $2,000.00; CITIZENS FOR ARLEN SPECTER (C00280206) $2,000.00; FLORIDA VICTORY FUND (C00325746) $2,000.00; DEAR FOR CONGRESS INC (C00328955) $2,000.00; CITIZENS COMMITTEE FOR ERNEST F. HOLLINGS (AKA CITIZENS COMMITTEE, THE) (C00028332) $1,000.00; SHELBY FOR U S SENATE (C00193623) $1,000.00; other committees (10) $8,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110005558365, 3061920110005587895, 3061920110005621211, 3061920110005640563, 3061920110005711840, 3061920110005869265, 3061920110005870220, 3061920110005886971, 3061920110005895356, 3061920110005899017, 3061920110005899827, 3061920110005904110, 3061920110006069246, 3061920110006099349, 3061920110006146637, 3061920110006171017, 3061920110006303894, 3061920110006331086, 3061920110006369663, 3061920110006373075, 3061920110006411773, 3061920110006432524, 3061920110006500259"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1997-02-10"
+		year: 1997
+		mentions: {trump: true}
+	}
 	"FEC-2000-bill_barr": {
 		description: "FEC individual contributions, 1999-2000 cycle: 4 contributions totalling $4,000.00 from William Barr to 4 committees, 1999-03-30 to 2000-10-28. Recipients: LAZIO 2000 INC (C00323618) $1,000.00; STENBERG FOR SENATE 2000 (C00342436) $1,000.00; BUSH FOR PRESIDENT INC (C00343509) $1,000.00; FRIENDS OF GEORGE ALLEN (C00344853) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110006727398, 3061920110007230225, 3061920110007877112, 3061920110008058360"
 		doc_type: "financial_record"
@@ -183,7 +271,7 @@ documents: {
 		mentions: {jes_staley: true}
 	}
 	"FEC-2000-leon_black": {
-		description: "FEC individual contributions, 1999-2000 cycle: 14 contributions totalling $38,000.00 from Leon Black to 11 committees, 1999-01-19 to 2000-12-15. Recipients: DNC-NON-FEDERAL INDIVIDUAL (C60000254) $25,000.00; KERREY FOR U S SENATE COMMITTEE (C00219865) $2,000.00; ROBB FOR THE SENATE (C00221242) $2,000.00; HILLARY RODHAM CLINTON FOR US SENATE COMMITTEE INC (C00346544) $2,000.00; FRIENDS FOR HARRY REID (C00204370) $1,000.00; LIEBERMAN 2000 COMMITTEE (C00235515) $1,000.00; BINGAMAN 2000 (C00305110) $1,000.00; GORE 2000 INC (C00342204) $1,000.00; GORE/LIEBERMAN GENERAL ELECTION LEGAL AND ACCOUNTING COMPLIANCE FUND (C00342212) $1,000.00; ORRIN HATCH PRESIDENTIAL EXPLORATORY COMMITTEE INC (C00346783) $1,000.00; other committees (1) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110006580549, 3061920110006580550, 3061920110006608766, 3061920110006608767, 3061920110006634577, 3061920110006892946, 3061920110007198559, 3061920110007237099, 3061920110007311402, 3061920110007325209, 3061920110007325210, 3061920110007588546, 3061920110007850307, 3061920110008028471"
+		description: "FEC individual contributions, 1999-2000 cycle: 16 contributions totalling $40,000.00 from Leon Black to 12 committees, 1999-01-19 to 2000-12-15. Recipients: DNC-NON-FEDERAL INDIVIDUAL (C60000254) $25,000.00; KERREY FOR U S SENATE COMMITTEE (C00219865) $2,000.00; ROBB FOR THE SENATE (C00221242) $2,000.00; FRIENDS OF CONRAD BURNS - 2000 (C00310490) $2,000.00; HILLARY RODHAM CLINTON FOR US SENATE COMMITTEE INC (C00346544) $2,000.00; FRIENDS FOR HARRY REID (C00204370) $1,000.00; LIEBERMAN 2000 COMMITTEE (C00235515) $1,000.00; BINGAMAN 2000 (C00305110) $1,000.00; GORE 2000 INC (C00342204) $1,000.00; GORE/LIEBERMAN GENERAL ELECTION LEGAL AND ACCOUNTING COMPLIANCE FUND (C00342212) $1,000.00; other committees (2) $2,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110006580549, 3061920110006580550, 3061920110006608766, 3061920110006608767, 3061920110006634577, 3061920110006706432, 3061920110006706433, 3061920110006892946, 3061920110007198559, 3061920110007237099, 3061920110007311402, 3061920110007325209, 3061920110007325210, 3061920110007588546, 3061920110007850307, 3061920110008028471"
 		doc_type: "financial_record"
 		source: "FEC bulk data: contributions by individuals"
 		date: "1999-01-19"
@@ -198,6 +286,14 @@ documents: {
 		year: 1999
 		mentions: {tom_pritzker: true}
 	}
+	"FEC-2000-trump": {
+		description: "FEC individual contributions, 1999-2000 cycle: 27 contributions totalling $31,650.00 from Donald Trump to 16 committees, 1999-01-20 to 2000-12-15. Recipients: DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE-CONTRIBUTIONS (C00347864) $6,000.00; DSCC NON-FEDERAL INDIVIDUALS (C60000601) $5,000.00; DCCCC NON-FEDERAL ACCOUNT #5 (C60001492) $5,000.00; FRIENDS OF GIULIANI EXPLORATORY COMMITTEE (C00335521) $2,000.00; FRIENDS OF GEORGE ALLEN (C00344853) $2,000.00; FRIENDS OF SCHUMER (C00346312) $2,000.00; LOBIONDO FOR CONGRESS (C00269340) $1,500.00; SOLUTIONS AMERICA PAC (C00335448) $1,500.00; BUD SHUSTER FOR CONGRESS COMMITTEE (C00014944) $1,000.00; FRIENDS OF CLAY SHAW (C00117119) $1,000.00; other committees (6) $4,650.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110006588230, 3061920110006588231, 3061920110006618151, 3061920110006658744, 3061920110006715112, 3061920110006737678, 3061920110006754566, 3061920110006757148, 3061920110006807722, 3061920110006865334, 3061920110006867221, 3061920110006999732, 3061920110007079764, 3061920110007098652, 3061920110007134761, 3061920110007231614, 3061920110007403105, 3061920110007446468, 3061920110007446469, 3061920110007446470, 3061920110007707700, 3061920110007769517, 3061920110007915980, 3061920110007947898, 3061920110007955245, 3061920110008023675, 3061920110008243647"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "1999-01-20"
+		year: 1999
+		mentions: {trump: true}
+	}
 	"FEC-2002-bill_barr": {
 		description: "FEC individual contributions, 2001-2002 cycle: 5 contributions totalling $5,000.00 from William Barr to 5 committees, 2002-03-26 to 2002-12-23. Recipients: JOHN D. DINGELL FOR CONGRESS COMMITTEE (C00002600) $1,000.00; GRASSLEY COMMITTEE (C00230482) $1,000.00; CITIZENS FOR ARLEN SPECTER (C00280206) $1,000.00; TEAM SUNUNU (C00370031) $1,000.00; OVER THE HILL PAC (C00373829) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110008810622, 3061920110009089582, 3061920110009515225, 3061920110009578614, 3061920110009589639"
 		doc_type: "financial_record"
@@ -205,6 +301,22 @@ documents: {
 		date: "2002-03-26"
 		year: 2002
 		mentions: {bill_barr: true}
+	}
+	"FEC-2002-bill_clinton": {
+		description: "FEC individual contributions, 2001-2002 cycle: 3 contributions totalling $3,000.00 from Bill Clinton to 3 committees, 2001-06-26 to 2001-11-15. Recipients: MIKE ROSS FOR CONGRESS COMMITTEE (C00345710) $1,000.00; MARK PRYOR FOR US SENATE (C00366401) $1,000.00; MIKE HATHORN FOR CONGRESS COMMITTEE (C00366674) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110008378503, 3061920110008459458, 3061920110008773253"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2001-06-26"
+		year: 2001
+		mentions: {bill_clinton: true}
+	}
+	"FEC-2002-bill_richardson": {
+		description: "FEC individual contributions, 2001-2002 cycle: 1 contribution totalling $1,000.00 from Bill Richardson to 1 committee, 2002-06-21. Recipients: RICHARD ROMERO FOR CONGRESS (C00372169) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110009309588"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2002-06-21"
+		year: 2002
+		mentions: {bill_richardson: true}
 	}
 	"FEC-2002-dershowitz": {
 		description: "FEC individual contributions, 2001-2002 cycle: 1 contribution totalling $500.00 from Alan Dershowitz to 1 committee, 2002-09-04. Recipients: CITIZENS FOR ARLEN SPECTER (C00280206) $500.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110009535626"
@@ -230,6 +342,14 @@ documents: {
 		year: 2001
 		mentions: {howard_lutnick: true}
 	}
+	"FEC-2002-kushner": {
+		description: "FEC individual contributions, 2001-2002 cycle: 1 contribution totalling $1,000.00 from Jared Kushner to 1 committee, 2002-10-23. Recipients: PASCRELL FOR CONGRESS INC. (C00313510) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110009700071"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2002-10-23"
+		year: 2002
+		mentions: {kushner: true}
+	}
 	"FEC-2002-leon_black": {
 		description: "FEC individual contributions, 2001-2002 cycle: 13 contributions totalling $13,000.00 from Leon Black to 9 committees, 2001-02-27 to 2002-06-07. Recipients: FRIENDS OF SENATOR CARL LEVIN (C00088484) $2,000.00; FRIENDS OF DICK DURBIN COMMITTEE (C00148999) $2,000.00; KERRY COMMITTEE (C00177147) $2,000.00; FRIENDS OF SCHUMER (C00346312) $2,000.00; TIM JOHNSON FOR SOUTH DAKOTA INC (C00201533) $1,000.00; REED COMMITTEE (C00238907) $1,000.00; FRIENDS OF MAX CLELAND FOR THE US SENATE INC (C00307512) $1,000.00; FRIENDS OF MARY LANDRIEU INC (C00325126) $1,000.00; COMMITTEE TO ELECT ARTUR DAVIS TO CONGRESS (C00347872) $1,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110008317135, 3061920110008317136, 3061920110008329303, 3061920110008397456, 3061920110008397457, 3061920110008588939, 3061920110008632594, 3061920110008664011, 3061920110008805539, 3061920110008945528, 3061920110008945529, 3061920110008971950, 3061920110009290465"
 		doc_type: "financial_record"
@@ -246,6 +366,22 @@ documents: {
 		year: 2001
 		mentions: {peter_thiel: true}
 	}
+	"FEC-2002-trump": {
+		description: "FEC individual contributions, 2001-2002 cycle: 20 contributions totalling $50,000.00 from Donald Trump to 16 committees, 2001-03-28 to 2002-11-15. Recipients: DSCC/NON-FED UNINCORP ASSOC (C60001245) $25,000.00; NATIONAL REPUBLICAN CONGRESSIONAL COMMITTEE CONTRIBUTIONS (C00002931) $11,000.00; FRIENDS OF CLAY SHAW (C00117119) $2,000.00; SUE KELLY FOR CONGRESS (C00294900) $1,250.00; HOLLINGS FOR SENATE (C00028332) $1,000.00; LOBIONDO FOR CONGRESS (C00269340) $1,000.00; AMERICANS FOR A REPUBLICAN MAJORITY (ARMPAC) (C00292946) $1,000.00; FRIENDS OF PATRICK J KENNEDY INC (C00326140) $1,000.00; FRIENDS OF MAX BAUCUS (C00328211) $1,000.00; FRIENDS OF CHRIS DODD 2004 (C00347310) $1,000.00; other committees (6) $4,750.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 3061920110008193473, 3061920110008288544, 3061920110008419865, 3061920110008540145, 3061920110008720339, 3061920110008745359, 3061920110008764031, 3061920110008784750, 3061920110008805693, 3061920110008805694, 3061920110009051590, 3061920110009081653, 3061920110009356671, 3061920110009423962, 3061920110009497060, 3061920110009516169, 3061920110009563676, 3061920110009617505, 3061920110009629981, 3061920110009687085"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2001-03-28"
+		year: 2001
+		mentions: {trump: true}
+	}
+	"FEC-2004-andrew_farkas": {
+		description: "FEC individual contributions, 2003-2004 cycle: 3 contributions totalling $27,500.00 from Andrew Farkas to 3 committees, 2004-04-13 to 2004-11-24. Recipients: REPUBLICAN NATIONAL COMMITTEE (C00003418) $25,000.00; JOHN KERRY FOR PRESIDENT, INC (C00383653) $2,000.00; DRISCOLL FOR CONRGRESS (C00395269) $500.00. FEC filing IDs: 163309, 179970, 189583; FEC record IDs (SUB_ID): 4020120051053514293, 4071920051059297314, 4110320051061819650"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2004-04-13"
+		year: 2004
+		mentions: {andrew_farkas: true}
+	}
 	"FEC-2004-bill_barr": {
 		description: "FEC individual contributions, 2003-2004 cycle: 2 contributions totalling $3,000.00 from William Barr to 2 committees, 2003-07-03 to 2004-11-02. Recipients: BUSH-CHENEY '04 INC (C00386987) $2,000.00; GRASSLEY COMMITTEE (C00230482) $1,000.00. FEC filing IDs: 150101; FEC record IDs (SUB_ID): 2122220041047380415, 4110620041045167888"
 		doc_type: "financial_record"
@@ -260,7 +396,7 @@ documents: {
 		source: "FEC bulk data: contributions by individuals"
 		date: "2003-07-29"
 		year: 2003
-		mentions: {dershowitz: true}
+		mentions: {dershowitz: true, obama: true}
 	}
 	"FEC-2004-howard_lutnick": {
 		description: "FEC individual contributions, 2003-2004 cycle: 6 contributions totalling $41,000.00 from Howard Lutnick to 5 committees, 2003-04-29 to 2004-11-02. Recipients: NATIONAL REPUBLICAN CONGRESSIONAL COMMITTEE (C00075820) $25,000.00; THE BOND MARKET ASSOCIATION POLITICAL ACTION COMMITTEE (C00158980) $5,000.00; NEW JERSEY FIRST (C00391458) $5,000.00; FRIENDS OF SCHUMER (C00346312) $4,000.00; HENRY J. HYDE FOR CONGRESS COMMITTEE (C00013573) $2,000.00. FEC filing IDs: 129534, 169239, 175732, 187534; FEC record IDs (SUB_ID): 1070820110006835794, 1070820110006835795, 4040420051055837369, 4060320051058025104, 4072520041040793024, 4092920051060961706"
@@ -278,6 +414,22 @@ documents: {
 		year: 2003
 		mentions: {leon_black: true}
 	}
+	"FEC-2004-mort_zuckerman": {
+		description: "FEC individual contributions, 2003-2004 cycle: 2 contributions totalling $4,000.00 from Mort Zuckerman to 1 committee, 2004-05-21 to 2004-05-21. Recipients: ERSKINE BOWLES FOR US SENATE (C00369561) $4,000.00. FEC filing IDs: none listed; FEC record IDs (SUB_ID): 1070820110006697105, 1070820110006708535"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2004-05-21"
+		year: 2004
+		mentions: {mort_zuckerman: true}
+	}
+	"FEC-2004-obama": {
+		description: "FEC individual contributions, 2003-2004 cycle: 1 contribution totalling $1,000.00 from Barack Obama to 1 committee, 2004-10-19. Recipients: PATTY WETTERLING FOR CONGRESS (C00400572) $1,000.00. FEC filing IDs: 155634; FEC record IDs (SUB_ID): 4121320041046619759"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2004-10-19"
+		year: 2004
+		mentions: {obama: true}
+	}
 	"FEC-2004-peter_thiel": {
 		description: "FEC individual contributions, 2003-2004 cycle: 1 contribution totalling $2,000.00 from Peter Thiel to 1 committee, 2004-04-01. Recipients: COMMITTEE TO RE-ELECT CONGRESSMAN DANA ROHRABACHER (C00224691) $2,000.00. FEC filing IDs: 162065; FEC record IDs (SUB_ID): 4012920051053365741"
 		doc_type: "financial_record"
@@ -285,6 +437,30 @@ documents: {
 		date: "2004-04-01"
 		year: 2004
 		mentions: {peter_thiel: true}
+	}
+	"FEC-2004-steve_cohen": {
+		description: "FEC individual contributions, 2003-2004 cycle: 2 contributions totalling $4,000.00 from Steve Cohen to 2 committees, 2004-02-03 to 2004-05-05. Recipients: BENNETT ELECTION COMMITTEE INC (C00343327) $2,000.00; BUSH-CHENEY '04 INC (C00386987) $2,000.00. FEC filing IDs: 150123; FEC record IDs (SUB_ID): 1070820110006620625, 4110420041044969111"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2004-02-03"
+		year: 2004
+		mentions: {steve_cohen: true}
+	}
+	"FEC-2004-trump": {
+		description: "FEC individual contributions, 2003-2004 cycle: 21 contributions totalling $53,750.00 from Donald Trump to 17 committees, 2003-03-21 to 2004-12-09. Recipients: DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE (C00042366) $25,000.00; SOLUTIONS AMERICA PAC (C00335448) $5,000.00; A LOT OF PEOPLE SUPPORTING TOM DASCHLE INC (C00080655) $4,000.00; FRIENDS FOR HARRY REID (C00204370) $4,000.00; CITIZENS FOR ARLEN SPECTER (C00280206) $2,500.00; JOHN KERRY FOR PRESIDENT, INC (C00383653) $2,000.00; BUSH-CHENEY '04 INC (C00386987) $2,000.00; FRIENDS OF CLAY SHAW (C00117119) $1,000.00; LOBIONDO FOR CONGRESS (C00269340) $1,000.00; REFORM PAC (C00315275) $1,000.00; other committees (7) $6,250.00. FEC filing IDs: 95643, 97808, 100034, 107500, 121823, 123054, 150091, 161357, 189570, 217947; FEC record IDs (SUB_ID): 1070820110006225517, 1070820110006500913, 1070820110006500914, 1070820110007363254, 1070820110007363255, 1070820110007849239, 1070820110008018897, 1070820110008018898, 1070820110008030116, 2021020041035805988, 2042820041037853466, 4013120051053392626, 4020620041035725085, 4051920061066407940, 4060420041039161547, 4062220041039501083, 4092320031035263854, 4101920051061411195, 4102420031035983652, 4110520041045154145, 4112420031036496668"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2003-03-21"
+		year: 2003
+		mentions: {trump: true}
+	}
+	"FEC-2006-andrew_farkas": {
+		description: "FEC individual contributions, 2005-2006 cycle: 6 contributions totalling $9,100.00 from Andrew Farkas to 4 committees, 2005-11-03 to 2006-10-02. Recipients: FORWARD TOGETHER PAC (C00412791) $3,500.00; FRIENDS OF HILLARY (C00358895) $2,500.00; EVAN BAYH COMMITTEE (C00306860) $2,100.00; MALONEY FOR CONGRESS (C00273169) $1,000.00. FEC filing IDs: 201737, 229673, 252793, 253144, 265764; FEC record IDs (SUB_ID): 1070820110006787434, 1070820110006787435, 2021020061064101151, 4011820071074414584, 4081020061068361582, 4112220061072328356"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2005-11-03"
+		year: 2005
+		mentions: {andrew_farkas: true}
 	}
 	"FEC-2006-bill_barr": {
 		description: "FEC individual contributions, 2005-2006 cycle: 9 contributions totalling $10,100.00 from William Barr to 6 committees, 2005-04-04 to 2006-10-27. Recipients: JON KYL FOR U S SENATE (C00279521) $3,900.00; HATCH ELECTION COMMITTEE INC (C00104752) $3,000.00; JOHN D. DINGELL FOR CONGRESS COMMITTEE (C00002600) $1,000.00; TALENT FOR SENATE COMMITTEE (C00368183) $1,000.00; ED BRYANT FOR US SENATE INC (C00409383) $1,000.00; CALIFORNIA REPUBLICAN PARTY/VICTORY 2006 (C00140590) $200.00. FEC filing IDs: 193818, 194987, 216779, 230851, 252433, 254069, 266239; FEC record IDs (SUB_ID): 1070820110005978987, 1070820110005978989, 1070820110006107486, 1070820110006489325, 1070820110007221712, 1070820110007501752, 2051720061066385951, 4103120061071402875, 4122720051062813535"
@@ -334,6 +510,30 @@ documents: {
 		year: 2006
 		mentions: {steve_cohen: true}
 	}
+	"FEC-2006-trump": {
+		description: "FEC individual contributions, 2005-2006 cycle: 25 contributions totalling $58,650.00 from Donald Trump to 16 committees, 2005-03-11 to 2006-09-12. Recipients: DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE (C00000935) $20,000.00; LAUTENBERG 20 YEARS COMMITTEE (C00409482) $10,000.00; DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE (C00042366) $5,000.00; THE COMMONWEALTH PAC (C00403022) $5,000.00; STRAIGHT TALK AMERICA (C00413245) $5,000.00; FRIENDS OF HILLARY (C00358895) $2,900.00; LOBIONDO FOR CONGRESS (C00269340) $2,250.00; NATIONAL REPUBLICAN CONGRESSIONAL COMMITTEE (C00075820) $1,000.00; MALONEY FOR CONGRESS (C00273169) $1,000.00; HAROLD FORD JR FOR TENNESSEE (C00316141) $1,000.00; other committees (6) $5,500.00. FEC filing IDs: 170438, 180502, 189259, 193263, 199013, 202446, 203392, 203935, 207999, 212016, 219512, 220164, 221068, 231063, 265768, 311793, 317223; FEC record IDs (SUB_ID): 1070820110006618028, 1070820110007251004, 1070820110007395630, 1070820110007948023, 1070820110008362824, 1070820110008379464, 1110320110009187607, 2060620061066680629, 4011820071074415083, 4020320061063757655, 4022720081085320804, 4030120061064675019, 4030120061064675020, 4032420061065081720, 4041420051056141146, 4042520061065674426, 4052520061066490380, 4052520061066490381, 4060220061066618267, 4071920051059360925, 4071920051059360926, 4071920051059360927, 4071920051059360928, 4101820051061370452, 4120620071082788409"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2005-03-11"
+		year: 2005
+		mentions: {trump: true}
+	}
+	"FEC-2008-acosta": {
+		description: "FEC individual contributions, 2007-2008 cycle: 1 contribution totalling $250.00 from Alexander Acosta to 1 committee, 2007-02-23. Recipients: U.S.-CUBA DEMOCRACY POLITICAL ACTION COMMITTEE (C00387720) $250.00. FEC filing IDs: 297109; FEC record IDs (SUB_ID): 4081020071079372076"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2007-02-23"
+		year: 2007
+		mentions: {acosta: true}
+	}
+	"FEC-2008-andrew_farkas": {
+		description: "FEC individual contributions, 2007-2008 cycle: 10 contributions totalling $53,500.00 from Andrew Farkas to 9 committees, 2007-03-13 to 2008-07-22. Recipients: OBAMA VICTORY FUND (C00451393) $33,100.00; RUDY GIULIANI PRESIDENTIAL COMMITTEE INC (C00430512) $4,600.00; CHRIS DODD FOR PRESIDENT INC (C00431379) $4,600.00; LAUTENBERG FOR SENATE (C00382457) $2,300.00; ROMNEY FOR PRESIDENT INC. (C00431171) $2,300.00; JOHN EDWARDS FOR PRESIDENT (C00431205) $2,300.00; RICHARDSON FOR PRESIDENT INC. (C00431577) $2,300.00; MALONEY FOR CONGRESS (C00273169) $1,000.00; FRIENDS OF JARED POLIS COMMITTEE (C00435370) $1,000.00. FEC filing IDs: 294233, 297209, 298362, 308823, 313836, 333317, 337352, 392247, 860973; FEC record IDs (SUB_ID): 1121520090001601240, 4032020131185283084, 4032020131185283085, 4041720081087558711, 4050720081088885719, 4071320071078364017, 4072520071078930519, 4102420071081823215, 4121820081103180037, 4122620071083168739"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2007-03-13"
+		year: 2007
+		mentions: {andrew_farkas: true, bill_richardson: true}
+	}
 	"FEC-2008-bill_barr": {
 		description: "FEC individual contributions, 2007-2008 cycle: 15 contributions totalling $58,900.00 from William Barr to 13 committees, 2007-06-29 to 2008-05-21. Recipients: NATIONAL REPUBLICAN CONGRESSIONAL COMMITTEE (C00075820) $25,000.00; BOB GOODLATTE FOR CONGRESS COMMITTEE (C00257956) $4,600.00; CANTOR FOR CONGRESS (C00355461) $4,600.00; JOHN MCCAIN 2008 INC. (C00430470) $4,600.00; COLLINS FOR SENATOR (C00314575) $3,300.00; STEVENS FOR SENATE COMMITTEE (C00028316) $2,300.00; PEOPLE FOR PETE DOMENICI (C00202648) $2,300.00; MISSOURIANS FOR KIT BOND (C00216705) $2,300.00; HEATHER WILSON FOR SENATE (C00334060) $2,300.00; TEAM SUNUNU (C00370031) $2,300.00; other committees (3) $5,300.00. FEC filing IDs: 305242, 309215, 313015, 321504, 321808, 321969, 335115, 336052, 336901, 342680, 353478, 398782, 401467, 876806; FEC record IDs (SUB_ID): 1121520090001226250, 1121520090001236615, 1121520090001359907, 2012920091106667151, 2021220081084635446, 2050520081088811691, 2100420071081071846, 2102420071081878585, 4020320091106877673, 4042120081087673084, 4060220081090173234, 4060220081090173235, 4071820131192554691, 4080520081093126628, 4121920071082995306"
 		doc_type: "financial_record"
@@ -341,6 +541,22 @@ documents: {
 		date: "2007-06-29"
 		year: 2007
 		mentions: {bill_barr: true}
+	}
+	"FEC-2008-bill_clinton": {
+		description: "FEC individual contributions, 2007-2008 cycle: 1 contribution totalling $2,300.00 from Bill Clinton to 1 committee, 2008-06-27. Recipients: OBAMA FOR AMERICA (C00431445) $2,300.00. FEC filing IDs: 753769; FEC record IDs (SUB_ID): 4120220111147262645"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2008-06-27"
+		year: 2008
+		mentions: {bill_clinton: true, obama: true}
+	}
+	"FEC-2008-bill_richardson": {
+		description: "FEC individual contributions, 2007-2008 cycle: 2 contributions totalling $3,300.00 from Bill Richardson to 2 committees, 2008-07-07 to 2008-09-22. Recipients: OBAMA FOR AMERICA (C00431445) $2,300.00; PEOPLE FOR BEN (C00443689) $1,000.00. FEC filing IDs: 411668, 753761; FEC record IDs (SUB_ID): 4043020091114435896, 4112320111145924943"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2008-07-07"
+		year: 2008
+		mentions: {bill_richardson: true, obama: true}
 	}
 	"FEC-2008-dershowitz": {
 		description: "FEC individual contributions, 2007-2008 cycle: 4 contributions totalling $2,000.00 from Alan Dershowitz to 3 committees, 2007-03-31 to 2008-09-25. Recipients: HILLARY CLINTON FOR PRESIDENT (C00431569) $1,000.00; AL FRANKEN FOR SENATE (C00432278) $750.00; UDALL FOR COLORADO (C00331439) $250.00. FEC filing IDs: 310541, 360963, 374664, 379517; FEC record IDs (SUB_ID): 2090820081095629296, 2102220081098349290, 2102820081099641094, 4111320071082319005"
@@ -374,6 +590,14 @@ documents: {
 		year: 2007
 		mentions: {leon_black: true}
 	}
+	"FEC-2008-obama": {
+		description: "FEC individual contributions, 2007-2008 cycle: 2 contributions totalling $6,706.00 from Barack Obama to 2 committees, 2008-07-31 to 2008-08-08. Recipients: HILLARY CLINTON FOR PRESIDENT (C00431569) $4,600.00; OBAMA 2010 INC (C00411934) $2,106.00. FEC filing IDs: 426944, 854373; FEC record IDs (SUB_ID): 2072720091116690743, 4020520131180766870"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2008-07-31"
+		year: 2008
+		mentions: {obama: true}
+	}
 	"FEC-2008-peter_thiel": {
 		description: "FEC individual contributions, 2007-2008 cycle: 2 contributions totalling $4,600.00 from Peter Thiel to 2 committees, 2008-06-27 to 2008-06-30. Recipients: COLLINS FOR SENATOR (C00314575) $2,300.00; COLEMAN FOR SENATE 08 (C00386458) $2,300.00. FEC filing IDs: 354087, 354929; FEC record IDs (SUB_ID): 1121520090001538104, 1121520090001643691"
 		doc_type: "financial_record"
@@ -383,7 +607,7 @@ documents: {
 		mentions: {peter_thiel: true}
 	}
 	"FEC-2008-steve_cohen": {
-		description: "FEC individual contributions, 2007-2008 cycle: 12 contributions totalling $77,700.00 from Steve Cohen to 9 committees, 2007-03-23 to 2008-11-04. Recipients: NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $28,500.00; DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE (C00042366) $28,500.00; TEAM SUNUNU (C00370031) $4,600.00; CHRIS DODD FOR PRESIDENT INC (C00431379) $4,600.00; MCCONNELL SENATE COMMITTEE '14 (C00193342) $2,300.00; FRIENDS FOR HARRY REID (C00204370) $2,300.00; FRIENDS OF MAX BAUCUS (C00328211) $2,300.00; DAVE CAMP FOR CONGRESS 2010 (C00347476) $2,300.00; CANTOR FOR CONGRESS (C00355461) $2,300.00. FEC filing IDs: 287023, 299363, 321808, 325630, 388378, 391828, 402685, 402686, 406638, 860973; FEC record IDs (SUB_ID): 1121520090001236708, 1121520090001236709, 1121520090001320996, 1121520090001664748, 1121520090002048676, 2020920091107172203, 2020920091107173453, 2042620071077009230, 4031020091110341894, 4032020131185282798, 4032020131185282799, 4121120081102187530"
+		description: "FEC individual contributions, 2007-2008 cycle: 14 contributions totalling $85,000.00 from Steve Cohen to 11 committees, 2007-03-23 to 2008-11-04. Recipients: NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $28,500.00; DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE (C00042366) $28,500.00; MANAGED FUNDS ASSOCIATION POLITICAL ACTION COMMITTEE (C00306894) $5,000.00; TEAM SUNUNU (C00370031) $4,600.00; CHRIS DODD FOR PRESIDENT INC (C00431379) $4,600.00; MCCONNELL SENATE COMMITTEE '14 (C00193342) $2,300.00; FRIENDS FOR HARRY REID (C00204370) $2,300.00; FRIENDS OF MAX BAUCUS (C00328211) $2,300.00; LARSON FOR CONGRESS (C00330142) $2,300.00; DAVE CAMP FOR CONGRESS 2010 (C00347476) $2,300.00; other committees (1) $2,300.00. FEC filing IDs: 287023, 299363, 321808, 325630, 345421, 388378, 391828, 402685, 402686, 405736, 406638, 860973; FEC record IDs (SUB_ID): 1121520090001236708, 1121520090001236709, 1121520090001320996, 1121520090001664748, 1121520090002048676, 2020920091107172203, 2020920091107173453, 2042620071077009230, 4030220091108553305, 4031020091110341894, 4032020131185282798, 4032020131185282799, 4072720081092550319, 4121120081102187530"
 		doc_type: "financial_record"
 		source: "FEC bulk data: contributions by individuals"
 		date: "2007-03-23"
@@ -398,6 +622,30 @@ documents: {
 		year: 2007
 		mentions: {tom_pritzker: true}
 	}
+	"FEC-2008-trump": {
+		description: "FEC individual contributions, 2007-2008 cycle: 12 contributions totalling $53,600.00 from Donald Trump to 10 committees, 2007-05-02 to 2008-04-30. Recipients: DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE (C00042366) $25,000.00; NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $10,000.00; ANDREWS FOR SENATE (C00448654) $6,900.00; CITIZENS FOR ARLEN SPECTER (C00280206) $2,300.00; FRIENDS OF WEINER (C00327742) $2,300.00; GILLIBRAND VICTORY FUND (C00439828) $2,100.00; FRIENDS OF DAN MAFFEI (C00417550) $2,000.00; DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE (C00000935) $1,000.00; MENENDEZ FOR SENATE (C00264564) $1,000.00; LOBIONDO FOR CONGRESS (C00269340) $1,000.00. FEC filing IDs: 297615, 303205, 303404, 307413, 325518, 325628, 333423, 336345, 343307, 346687, 354416, 354417; FEC record IDs (SUB_ID): 1031920120009506835, 1031920120009519193, 1121520090001315013, 1121520090001470282, 1121520090001546243, 2031220081085997340, 4042920081088624284, 4052120081089455317, 4070120081091629177, 4091420071080265618, 4091720071080357310, 4101620071081373768"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2007-05-02"
+		year: 2007
+		mentions: {trump: true}
+	}
+	"FEC-2010-acosta": {
+		description: "FEC individual contributions, 2009-2010 cycle: 1 contribution totalling $500.00 from Alexander Acosta to 1 committee, 2009-12-30. Recipients: U.S.-CUBA DEMOCRACY POLITICAL ACTION COMMITTEE (C00387720) $500.00. FEC filing IDs: 514903; FEC record IDs (SUB_ID): 4010420111133273982"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2009-12-30"
+		year: 2009
+		mentions: {acosta: true}
+	}
+	"FEC-2010-andrew_farkas": {
+		description: "FEC individual contributions, 2009-2010 cycle: 6 contributions totalling $14,400.00 from Andrew Farkas to 4 committees, 2009-03-31 to 2010-10-25. Recipients: MALONEY FOR CONGRESS (C00273169) $4,800.00; FRIENDS OF SCHUMER (C00346312) $4,800.00; FRIENDS OF MAX BAUCUS (C00328211) $2,400.00; GILLIBRAND FOR SENATE (C00413914) $2,400.00. FEC filing IDs: 413529, 427630, 438134, 765990; FEC record IDs (SUB_ID): 2021720121151613580, 2073020091117171169, 2073020091117171170, 2102620091120137009, 4042020091114007846, 4042020091114007847"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2009-03-31"
+		year: 2009
+		mentions: {andrew_farkas: true}
+	}
 	"FEC-2010-bill_barr": {
 		description: "FEC individual contributions, 2009-2010 cycle: 2 contributions totalling $6,800.00 from William Barr to 2 committees, 2009-01-20 to 2009-11-13. Recipients: BOB GOODLATTE FOR CONGRESS COMMITTEE (C00257956) $4,500.00; CANTOR FOR CONGRESS (C00355461) $2,300.00. FEC filing IDs: 413210, 494812; FEC record IDs (SUB_ID): 4050420091114522116, 4092220101129801367"
 		doc_type: "financial_record"
@@ -405,6 +653,14 @@ documents: {
 		date: "2009-01-20"
 		year: 2009
 		mentions: {bill_barr: true}
+	}
+	"FEC-2010-bill_clinton": {
+		description: "FEC individual contributions, 2009-2010 cycle: 1 contribution totalling $1,000.00 from Bill Clinton to 1 committee, 2009-10-30. Recipients: DEMOCRATIC PARTY OF ARKANSAS (C00024372) $1,000.00. FEC filing IDs: 440626; FEC record IDs (SUB_ID): 4112320091121445525"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2009-10-30"
+		year: 2009
+		mentions: {bill_clinton: true}
 	}
 	"FEC-2010-glenn_dubin": {
 		description: "FEC individual contributions, 2009-2010 cycle: 10 contributions totalling $24,419.00 from Glenn Dubin to 7 committees, 2009-03-31 to 2010-10-29. Recipients: MANAGED FUNDS ASSOCIATION POLITICAL ACTION COMMITTEE (C00306894) $5,000.00; FRIENDS OF SCHUMER (C00346312) $4,800.00; GILLIBRAND FOR SENATE (C00413914) $4,800.00; SCOTT MURPHY FOR CONGRESS (C00458893) $3,419.00; CHARLIE CRIST FOR US SENATE (C00462135) $2,400.00; FRIENDS OF BLANCHE LINCOLN (C00255463) $2,000.00; MIKE MCMAHON FOR CONGRESS (C00451138) $2,000.00. FEC filing IDs: 415535, 438378, 464821, 466596, 703169, 706070, 710047, 765736; FEC record IDs (SUB_ID): 1020120100003860927, 1060420100004292141, 2021520121151121509, 2021520121151121510, 2043020091114471895, 2043020091114471896, 4021720111136002276, 4031020111137123564, 4031020111137130486, 4051720101126357830"
@@ -430,13 +686,45 @@ documents: {
 		year: 2009
 		mentions: {leon_black: true}
 	}
+	"FEC-2010-mort_zuckerman": {
+		description: "FEC individual contributions, 2009-2010 cycle: 1 contribution totalling $2,400.00 from Mort Zuckerman to 1 committee, 2009-09-08. Recipients: FRIENDS OF ROY BLUNT (C00304758) $2,400.00. FEC filing IDs: 452182; FEC record IDs (SUB_ID): 2021820101123507862"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2009-09-08"
+		year: 2009
+		mentions: {mort_zuckerman: true}
+	}
+	"FEC-2010-paul_cassell": {
+		description: "FEC individual contributions, 2009-2010 cycle: 1 contribution totalling $250.00 from Paul Cassell to 1 committee, 2010-01-06. Recipients: FRIENDS OF MIKE LEE INC (C00473827) $250.00. FEC filing IDs: 480333; FEC record IDs (SUB_ID): 2071520101127495832"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2010-01-06"
+		year: 2010
+		mentions: {paul_cassell: true}
+	}
 	"FEC-2010-steve_cohen": {
-		description: "FEC individual contributions, 2009-2010 cycle: 16 contributions totalling $86,200.00 from Steve Cohen to 14 committees, 2009-04-24 to 2010-11-12. Recipients: NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $30,400.00; TAKE BACK THE HOUSE 2010 (C00489484) $15,000.00; EVERY REPUBLICAN IS CRUCIAL (ERICPAC) (C00384701) $5,000.00; TRUTH ACCOUNTABILITY AND COURAGE POLITICAL ACTION COMMITTEE (TACPAC) (C00413070) $5,000.00; ENSIGN FOR SENATE (C00286476) $4,800.00; CANTOR FOR CONGRESS (C00355461) $4,800.00; FRIENDS OF KELLY AYOTTE (C00464297) $4,800.00; HATCH ELECTION COMMITTEE INC (C00104752) $2,400.00; MARY BONO MACK COMMITTEE (C00332890) $2,400.00; KIRK FOR SENATE (C00350785) $2,400.00; other committees (4) $9,200.00. FEC filing IDs: 426942, 431124, 438422, 438671, 446381, 446971, 449246, 449317, 450025, 484671, 516373, 519392, 524366, 714456; FEC record IDs (SUB_ID): 1010720100003821393, 1032520100004029805, 1061520110005862295, 1101620090001116398, 2021520111135948933, 2103020091120290700, 2110420091120490830, 2111920101131638956, 2111920101131638985, 4012720101122748635, 4020120101122983182, 4020120101122983183, 4020220101123020792, 4021620111135963007, 4030520101124202675, 4081220111142202920"
+		description: "FEC individual contributions, 2009-2010 cycle: 17 contributions totalling $91,200.00 from Steve Cohen to 15 committees, 2009-04-24 to 2010-11-12. Recipients: NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $30,400.00; TAKE BACK THE HOUSE 2010 (C00489484) $15,000.00; MANAGED FUNDS ASSOCIATION POLITICAL ACTION COMMITTEE (C00306894) $5,000.00; EVERY REPUBLICAN IS CRUCIAL (ERICPAC) (C00384701) $5,000.00; TRUTH ACCOUNTABILITY AND COURAGE POLITICAL ACTION COMMITTEE (TACPAC) (C00413070) $5,000.00; ENSIGN FOR SENATE (C00286476) $4,800.00; CANTOR FOR CONGRESS (C00355461) $4,800.00; FRIENDS OF KELLY AYOTTE (C00464297) $4,800.00; HATCH ELECTION COMMITTEE INC (C00104752) $2,400.00; MARY BONO MACK COMMITTEE (C00332890) $2,400.00; other committees (5) $11,600.00. FEC filing IDs: 426942, 431124, 438422, 438671, 446381, 446971, 449246, 449317, 450025, 484671, 516373, 519392, 524366, 714456, 754991; FEC record IDs (SUB_ID): 1010720100003821393, 1032520100004029805, 1061520110005862295, 1101620090001116398, 2021520111135948933, 2103020091120290700, 2110420091120490830, 2111920101131638956, 2111920101131638985, 4012720101122748635, 4020120101122983182, 4020120101122983183, 4020220101123020792, 4021620111135963007, 4030520101124202675, 4081220111142202920, 4122120111148834172"
 		doc_type: "financial_record"
 		source: "FEC bulk data: contributions by individuals"
 		date: "2009-04-24"
 		year: 2009
 		mentions: {steve_cohen: true}
+	}
+	"FEC-2010-trump": {
+		description: "FEC individual contributions, 2009-2010 cycle: 12 contributions totalling $48,600.00 from Donald Trump to 9 committees, 2009-03-26 to 2010-11-02. Recipients: NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $30,400.00; CHARLIE CRIST FOR US SENATE (C00462135) $4,800.00; FRIENDS OF SCHUMER (C00346312) $4,000.00; FRIENDS FOR HARRY REID (C00204370) $2,400.00; FRIENDS OF WEINER (C00327742) $2,000.00; BILL NELSON FOR U S SENATE (C00344051) $2,000.00; MALONEY FOR CONGRESS (C00273169) $1,000.00; COBURN FOR SENATE 2010 (C00409888) $1,000.00; CHRIS COX FOR CONGRESS (C00474395) $1,000.00. FEC filing IDs: 414991, 427630, 436498, 438670, 452753, 453853, 463056, 484667, 495491, 738465; FEC record IDs (SUB_ID): 1020220110005288141, 1060920100004311291, 1060920100004311292, 1102220100004768294, 1121520090001367518, 2022220101123683060, 2022220101123683061, 2073020091117172330, 2110420091120490587, 4050320101126005672, 4080420111141952976, 4103020091120274531"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2009-03-26"
+		year: 2009
+		mentions: {trump: true}
+	}
+	"FEC-2012-andrew_farkas": {
+		description: "FEC individual contributions, 2011-2012 cycle: 7 contributions totalling $15,800.00 from Andrew Farkas to 6 committees, 2011-02-25 to 2011-12-19. Recipients: MALONEY FOR CONGRESS (C00273169) $4,800.00; BEN CARDIN FOR SENATE (C00411587) $2,500.00; GILLIBRAND FOR SENATE (C00413914) $2,500.00; KAINE FOR VIRGINIA (C00495358) $2,500.00; DAVID WEPRIN FOR CONGRESS (C00499103) $2,500.00; JEFFRIES FOR CONGRESS (C00503052) $1,000.00. FEC filing IDs: 737526, 738319, 749625, 763107, 765581, 830548; FEC record IDs (SUB_ID): 1053020120009881308, 1072020120010223507, 2103120121168941258, 4022220121151680135, 4080220111141909707, 4080220111141909708, 4110220111144621628"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2011-02-25"
+		year: 2011
+		mentions: {andrew_farkas: true}
 	}
 	"FEC-2012-bill_barr": {
 		description: "FEC individual contributions, 2011-2012 cycle: 1 contribution totalling $2,500.00 from William Barr to 1 committee, 2011-05-11. Recipients: BOB GOODLATTE FOR CONGRESS COMMITTEE (C00257956) $2,500.00. FEC filing IDs: 735495; FEC record IDs (SUB_ID): 4072220111141548053"
@@ -453,6 +741,14 @@ documents: {
 		date: "2012-06-20"
 		year: 2012
 		mentions: {dershowitz: true}
+	}
+	"FEC-2012-george_mitchell": {
+		description: "FEC individual contributions, 2011-2012 cycle: 2 contributions totalling $1,500.00 from George Mitchell to 2 committees, 2012-04-03 to 2012-09-24. Recipients: OBAMA VICTORY FUND 2012 (C00494740) $1,000.00; FRIENDS OF PATRICK MURPHY (C00493825) $500.00. FEC filing IDs: 809371, 818395; FEC record IDs (SUB_ID): 4091320121163526284, 4102220121167745530"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2012-04-03"
+		year: 2012
+		mentions: {george_mitchell: true}
 	}
 	"FEC-2012-glenn_dubin": {
 		description: "FEC individual contributions, 2011-2012 cycle: 6 contributions totalling $38,300.00 from Glenn Dubin to 4 committees, 2011-03-04 to 2012-10-17. Recipients: ROMNEY VICTORY INC (C00518282) $30,000.00; FRIENDS OF MARK WARNER (C00438713) $4,800.00; ROMNEY FOR PRESIDENT INC. (C00431171) $2,500.00; KAINE FOR VIRGINIA (C00495358) $1,000.00. FEC filing IDs: 726721, 830547, 889722, 894334, 944268; FEC record IDs (SUB_ID): 2042920111139220496, 2042920111139220497, 2103120121168937976, 4080620141220396765, 4102520131197941667, 4110820131198668805"
@@ -503,11 +799,11 @@ documents: {
 		mentions: {sigrid_mccawley: true}
 	}
 	"FEC-2012-steve_cohen": {
-		description: "FEC individual contributions, 2011-2012 cycle: 1 contribution totalling $30,800.00 from Steve Cohen to 1 committee, 2012-10-31. Recipients: NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $30,800.00. FEC filing IDs: 847224; FEC record IDs (SUB_ID): 1060320130014126299"
+		description: "FEC individual contributions, 2011-2012 cycle: 3 contributions totalling $38,300.00 from Steve Cohen to 3 committees, 2011-09-28 to 2012-11-02. Recipients: NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $30,800.00; MANAGED FUNDS ASSOCIATION POLITICAL ACTION COMMITTEE (C00306894) $5,000.00; LARSON FOR CONGRESS (C00330142) $2,500.00. FEC filing IDs: 750100, 847224, 854881; FEC record IDs (SUB_ID): 1060320130014126299, 4021220131181188968, 4102720111144409140"
 		doc_type: "financial_record"
 		source: "FEC bulk data: contributions by individuals"
-		date: "2012-10-31"
-		year: 2012
+		date: "2011-09-28"
+		year: 2011
 		mentions: {steve_cohen: true}
 	}
 	"FEC-2012-tom_pritzker": {
@@ -517,6 +813,22 @@ documents: {
 		date: "2011-06-21"
 		year: 2011
 		mentions: {tom_pritzker: true}
+	}
+	"FEC-2012-trump": {
+		description: "FEC individual contributions, 2011-2012 cycle: 14 contributions totalling $211,900.00 from Donald Trump to 10 committees, 2011-04-06 to 2012-10-26. Recipients: CONGRESSIONAL LEADERSHIP FUND (C00504530) $100,000.00; NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $92,400.00; LINDA MCMAHON FOR SENATE 2012 INC (C00467100) $5,000.00; USA SUPER PAC (C00518217) $5,000.00; HUCK PAC (C00448373) $2,500.00; HELLER FOR SENATE (C00494229) $2,500.00; PETE KING FOR CONGRESS COMMITTEE (C00272211) $2,000.00; KING FOR CONGRESS (C00373563) $1,000.00; HOOSIERS FOR RICHARD MOURDOCK INC (C00493288) $1,000.00; NORTH CAROLINA REPUBLICAN PARTY (C00038505) $500.00. FEC filing IDs: 730250, 734975, 778881, 781912, 792625, 799738, 804199, 813644, 840442, 842789, 858866, 928314; FEC record IDs (SUB_ID): 1042320130013858497, 1050920130013953484, 1082120120010330111, 1090820140016048215, 1101820130014681668, 2061020141214927868, 2061020141214927869, 4011020131178036268, 4030620131185037472, 4042720121155359102, 4071520111141332126, 4071920121159422107, 4101020121167123646, 4121720121175995387"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2011-04-06"
+		year: 2011
+		mentions: {trump: true}
+	}
+	"FEC-2014-andrew_farkas": {
+		description: "FEC individual contributions, 2013-2014 cycle: 9 contributions totalling $19,900.00 from Andrew Farkas to 4 committees, 2013-02-28 to 2014-12-17. Recipients: FRIENDS OF SCHUMER (C00346312) $5,200.00; KATHLEEN RICE FOR CONGRESS (C00555813) $5,200.00; SHAHEEN FOR SENATE (C00457325) $5,000.00; MALONEY FOR CONGRESS (C00273169) $4,500.00. FEC filing IDs: 886815, 930612, 958624, 990832, 999629; FEC record IDs (SUB_ID): 2032820151241024909, 2032820151241024942, 2082720131195715353, 2082720131195715982, 4020420151238027951, 4020420151238027952, 4062620141215823853, 4062620141215823854, 4110520141226612587"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2013-02-28"
+		year: 2013
+		mentions: {andrew_farkas: true}
 	}
 	"FEC-2014-dershowitz": {
 		description: "FEC individual contributions, 2013-2014 cycle: 1 contribution totalling $1,000.00 from Alan Dershowitz to 1 committee, 2013-07-31. Recipients: JOE KENNEDY FOR CONGRESS (C00512970) $1,000.00. FEC filing IDs: 938943; FEC record IDs (SUB_ID): 4072820141218578057"
@@ -542,6 +854,14 @@ documents: {
 		year: 2014
 		mentions: {ken_starr: true}
 	}
+	"FEC-2014-kushner": {
+		description: "FEC individual contributions, 2013-2014 cycle: 6 contributions totalling $35,600.00 from Jared Kushner to 4 committees, 2013-03-04 to 2014-10-14. Recipients: CORY BOOKER FOR SENATE (C00540500) $10,400.00; BOOKER SENATE VICTORY (C00548586) $10,000.00; SEAN ELDRIDGE VICTORY FUND (C00565390) $10,000.00; SEAN ELDRIDGE FOR CONGRESS (C00541227) $5,200.00. FEC filing IDs: 895082, 897905, 904482, 955731, 970777; FEC record IDs (SUB_ID): 2111920131199147991, 2122020131204168656, 4032120141210653601, 4032120141210653602, 4101720141226151395, 4111920141231630527"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2013-03-04"
+		year: 2013
+		mentions: {kushner: true}
+	}
 	"FEC-2014-leon_black": {
 		description: "FEC individual contributions, 2013-2014 cycle: 30 contributions totalling $233,150.00 from Leon Black to 24 committees, 2013-03-20 to 2014-10-20. Recipients: CONGRESSIONAL LEADERSHIP FUND (C00504530) $100,000.00; LEADERSHIP FUND (C00544106) $42,600.00; NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $15,000.00; BENNET FOR COLORADO (C00458398) $5,200.00; CORY BOOKER FOR SENATE (C00540500) $5,200.00; MOULTON FOR CONGRESS (C00547240) $5,200.00; FRIENDS OF DICK DURBIN (C00148999) $5,000.00; MARKEY COMMITTEE; THE (C00196774) $5,000.00; REED COMMITTEE (C00238907) $5,000.00; UDALL FOR COLORADO (C00331439) $5,000.00; other committees (14) $39,950.00. FEC filing IDs: 868645, 869445, 893681, 902607, 903754, 906852, 907139, 907906, 908236, 908237, 908239, 909797, 914176, 916840, 922126, 929515, 931333, 944323, 944325, 947297, 948104, 958707, 966057, 979931, 980618, 1032536; FEC record IDs (SUB_ID): 1031220140015306376, 1031220140015306377, 1050620140015434675, 1051320140015462898, 1051320140015462914, 1060320140015590431, 1061920150017607942, 1082920140016023984, 1090520140016037020, 1090520140016037566, 1102420130014748729, 1121220140016470486, 2013120141204887529, 2020720141205093701, 2022020141205383856, 2022520141205530676, 2042320131188273704, 2050220141212202919, 2050620141212249462, 2060620141214862521, 2060620141214862590, 2062020141215611082, 2080720141220531422, 2090320141221454728, 2111420151257153790, 4010220151233781529, 4021320141205242585, 4063020141215908846, 4103120141226408476, 4111820141231530069"
 		doc_type: "financial_record"
@@ -549,6 +869,38 @@ documents: {
 		date: "2013-03-20"
 		year: 2013
 		mentions: {leon_black: true}
+	}
+	"FEC-2014-trump": {
+		description: "FEC individual contributions, 2013-2014 cycle: 34 contributions totalling $208,400.00 from Donald Trump to 27 committees, 2013-02-14 to 2014-10-22. Recipients: NATIONAL REPUBLICAN SENATORIAL COMMITTEE (C00027466) $64,800.00; KENTUCKIANS FOR STRONG LEADERSHIP (C00543256) $60,000.00; REPUBLICAN NATIONAL COMMITTEE (C00003418) $32,400.00; TEXANS FOR SENATOR JOHN CORNYN INC (C00369033) $5,100.00; JOBS GROWTH AND FREEDOM FUND (C00536540) $5,000.00; TIM SCOTT FOR SENATE (C00540302) $4,500.00; KING FOR CONGRESS (C00373563) $3,000.00; COMSTOCK FOR CONGRESS (C00554261) $3,000.00; PETE KING FOR CONGRESS COMMITTEE (C00272211) $2,600.00; FRIENDS OF SESSIONS SENATE COMMITTEE INC (C00306704) $2,000.00; other committees (17) $26,000.00. FEC filing IDs: 869434, 878482, 889219, 894374, 917332, 919417, 919441, 920125, 922894, 923367, 928862, 930362, 939959, 942181, 942762, 943944, 944457, 949013, 952037, 965447, 966412, 966992, 968149, 974140, 974141, 976531, 979231, 979781, 980543, 980993, 992214, 992462, 997496, 1000759; FEC record IDs (SUB_ID): 1011720140015110102, 1021320150016646635, 1051520140015469327, 1102020150017983676, 1120720170036038550, 1122320140016531086, 2040220151241661310, 2050220131188545361, 2060220141213972113, 2080620131195012006, 2080820141220557484, 2090320141221469185, 2120920141232360892, 4010520151233805326, 4020520151238143531, 4020820151238213921, 4052220141213701062, 4053020141213935117, 4060520141214038612, 4061620141215176691, 4061620141215200143, 4061920141215504016, 4071920141218132138, 4072120141218201375, 4072820141218609052, 4080420141220290030, 4092220141223446204, 4092520131197346656, 4110220141226476541, 4110220141226477277, 4110920141229808560, 4111820141231544239, 4121620141233167019, 4121620141233195818"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2013-02-14"
+		year: 2013
+		mentions: {trump: true}
+	}
+	"FEC-2014-wexner": {
+		description: "FEC individual contributions, 2013-2014 cycle: 4 contributions totalling $15,000.00 from Les Wexner to 3 committees, 2013-06-13 to 2014-09-12. Recipients: L BRANDS, INC. POLITICAL ACTION COMMITTEE (L BRANDS PAC) (C00214338) $10,000.00; SCHOCK FOR CONGRESS (C00437756) $2,500.00; ROUNDS FOR SENATE (C00532465) $2,500.00. FEC filing IDs: 880185, 941327, 958883, 1032543; FEC record IDs (SUB_ID): 2111420151257155970, 4072520141218432181, 4080520131194945359, 4110520141226620298"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2013-06-13"
+		year: 2013
+		mentions: {wexner: true}
+	}
+	"FEC-2016-andrew_farkas": {
+		description: "FEC individual contributions, 2015-2016 cycle: 7 contributions totalling $20,400.00 from Andrew Farkas to 4 committees, 2015-10-16 to 2016-10-07. Recipients: BLUMENTHAL FOR CONNECTICUT (C00492991) $10,800.00; SHELBY FOR U S SENATE (C00193623) $5,400.00; HILLARY FOR AMERICA (C00575795) $2,700.00; MCGINTY VICTORY 2016 (C00619452) $1,500.00. FEC filing IDs: 1056917, 1066849, 1067969, 1081052, 1117675; FEC record IDs (SUB_ID): 2042920161284580960, 2042920161284581175, 2052420161293160974, 2052420161293161482, 4032920161278421636, 4070720161305864007, 4112820161354748355"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2015-10-16"
+		year: 2015
+		mentions: {andrew_farkas: true}
+	}
+	"FEC-2016-bill_richardson": {
+		description: "FEC individual contributions, 2015-2016 cycle: 1 contribution totalling $500.00 from Bill Richardson to 1 committee, 2016-10-28. Recipients: PEOPLE FOR BEN (C00443689) $500.00. FEC filing IDs: 1184332; FEC record IDs (SUB_ID): 4100620171458138832"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2016-10-28"
+		year: 2016
+		mentions: {bill_richardson: true}
 	}
 	"FEC-2016-dershowitz": {
 		description: "FEC individual contributions, 2015-2016 cycle: 1 contribution totalling $250.00 from Alan Dershowitz to 1 committee, 2016-03-12. Recipients: JAMIE RASKIN FOR CONGRESS (C00575126) $250.00. FEC filing IDs: 1061763; FEC record IDs (SUB_ID): 4041520161283208188"
@@ -558,6 +910,14 @@ documents: {
 		year: 2016
 		mentions: {dershowitz: true}
 	}
+	"FEC-2016-george_mitchell": {
+		description: "FEC individual contributions, 2015-2016 cycle: 2 contributions totalling $2,000.00 from George Mitchell to 1 committee, 2016-04-18 to 2016-09-12. Recipients: CAIN FOR CONGRESS (C00546077) $2,000.00. FEC filing IDs: 1075885, 1108181; FEC record IDs (SUB_ID): 4060320161294484888, 4111420161347115653"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2016-04-18"
+		year: 2016
+		mentions: {george_mitchell: true}
+	}
 	"FEC-2016-howard_lutnick": {
 		description: "FEC individual contributions, 2015-2016 cycle: 11 contributions totalling $103,600.00 from Howard Lutnick to 9 committees, 2015-03-31 to 2016-11-07. Recipients: SCHUMER COMMITTEE FOR THE MAJORITY (C00620013) $32,000.00; ARIZONA GRASSROOTS ACTION PAC (C00558445) $25,000.00; RIGHT TO RISE USA (C00571372) $25,000.00; FRIENDS OF SCHUMER (C00346312) $5,400.00; FRIENDS OF DAVID JOLLY (C00551572) $5,400.00; ZELDIN FOR CONGRESS (C00552547) $2,700.00; HILLARY FOR AMERICA (C00575795) $2,700.00; JEB 2016, INC. (C00579458) $2,700.00; MARCO RUBIO FOR SENATE 2016 (C00620518) $2,700.00. FEC filing IDs: 1020601, 1024052, 1032167, 1073907, 1132837, 1133103, 1135727, 1137046, 1178877; FEC record IDs (SUB_ID): 1092120150017881644, 1092120150017882235, 2011220171367501640, 2012520171368838266, 2111020151256947826, 2111020151256947827, 4010520171359536910, 4052320161293088453, 4081620171447543265, 4090920151249632426, 4123020161358200258"
 		doc_type: "financial_record"
@@ -565,6 +925,14 @@ documents: {
 		date: "2015-03-31"
 		year: 2015
 		mentions: {howard_lutnick: true}
+	}
+	"FEC-2016-kushner": {
+		description: "FEC individual contributions, 2015-2016 cycle: 1 contribution totalling $2,500.00 from Jared Kushner to 1 committee, 2016-04-15. Recipients: REAL ESTATE ROUNDTABLE POLITICAL ACTION COMMITTEE (REALPAC) (C00033779) $2,500.00. FEC filing IDs: 1073343; FEC record IDs (SUB_ID): 4052020161293011791"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2016-04-15"
+		year: 2016
+		mentions: {kushner: true}
 	}
 	"FEC-2016-leon_black": {
 		description: "FEC individual contributions, 2015-2016 cycle: 32 contributions totalling $569,300.00 from Leon Black to 22 committees, 2015-03-30 to 2016-12-28. Recipients: SENATE MAJORITY PAC (C00484642) $250,000.00; CONGRESSIONAL LEADERSHIP FUND (C00504530) $150,000.00; RIGHT TO RISE USA (C00571372) $100,000.00; LEAHY FOR U.S. SENATOR COMMITTEE (C00068353) $5,400.00; SHELBY FOR U S SENATE (C00193623) $5,400.00; GRASSLEY COMMITTEE INC (C00230482) $5,400.00; MIKE CRAPO FOR US SENATE (C00330886) $5,400.00; FRIENDS OF SCHUMER (C00346312) $5,400.00; KIRK FOR SENATE (C00350785) $5,400.00; PORTMAN FOR SENATE COMMITTEE (C00458463) $5,400.00; other committees (12) $31,500.00. FEC filing IDs: 1006102, 1019024, 1019053, 1020081, 1031166, 1031857, 1049814, 1051761, 1052017, 1052158, 1052160, 1066866, 1066977, 1067965, 1067969, 1073907, 1079828, 1090614, 1092853, 1131139, 1134084, 1148368, 1154903, 1167324; FEC record IDs (SUB_ID): 1041820160018606145, 1091920160031899610, 1092920160031936541, 1092920160031936612, 2021020171370629652, 2022320161272778167, 2022320161272778168, 2022520161272893588, 2022520161272893683, 2022520161272895587, 2022520161272895588, 2042920161284593198, 2042920161284593199, 2043020151242366777, 2052420161293160232, 2052420161293161152, 2052420161293161496, 2062420161300288414, 2062420161300288646, 2073020151248074669, 2073120151248158455, 2080820161308999891, 2102720151256511363, 2110520151256874578, 2110520151256874675, 2121220161357237164, 4040520171393170591, 4052320161293088297, 4062320171410347076, 4080520151248366888, 4080820161308989306, 4122820161358159528"
@@ -589,6 +957,30 @@ documents: {
 		date: "2015-05-28"
 		year: 2015
 		mentions: {steve_cohen: true}
+	}
+	"FEC-2016-trump": {
+		description: "FEC individual contributions, 2015-2016 cycle: 7 contributions totalling $32,400.00 from Donald Trump to 6 committees, 2015-03-31 to 2016-04-07. Recipients: NY REPUBLICAN FEDERAL CAMPAIGN COMMITTEE (C00055582) $10,000.00; REPUBLICAN PARTY OF IOWA (C00014498) $9,000.00; DONOVAN FOR CONGRESS (C00571869) $5,400.00; NEW HAMPSHIRE REPUBLICAN STATE COMMITTEE (C00136457) $5,000.00; HELLER FOR SENATE (C00494229) $2,000.00; TEXANS FOR SENATOR JOHN CORNYN INC (C00369033) $1,000.00. FEC filing IDs: 1006337, 1008862, 1009654, 1011429, 1018136, 1073666; FEC record IDs (SUB_ID): 2050420151242407668, 2072820151247976663, 4052220151243889541, 4052320161293057982, 4060520151244030364, 4060520151244030365, 4062220151245901764"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2015-03-31"
+		year: 2015
+		mentions: {trump: true}
+	}
+	"FEC-2016-wexner": {
+		description: "FEC individual contributions, 2015-2016 cycle: 18 contributions totalling $338,600.00 from Les Wexner to 13 committees, 2015-02-03 to 2016-11-15. Recipients: FIGHTING FOR OHIO FUND (C00573014) $250,000.00; REPUBLICAN NATIONAL COMMITTEE (C00003418) $32,000.00; OHIO REPUBLICAN PARTY STATE CENTRAL & EXECUTIVE COMMITTEE (C00162339) $10,000.00; L BRANDS, INC. POLITICAL ACTION COMMITTEE (L BRANDS PAC) (C00214338) $10,000.00; THE RICHARD BURR COMMITTEE (C00385526) $5,400.00; FRIENDS OF KELLY AYOTTE INC (C00464297) $5,400.00; BOB GOODLATTE FOR CONGRESS COMMITTEE (C00257956) $5,200.00; RETAIL INDUSTRY LEADERS ASSOCIATION POLITICAL ACTION COMMITTEE AKA RETAIL LEADERS PAC (C00112763) $5,000.00; LINCOLN PAC (C00491241) $5,000.00; BRADY FOR CONGRESS (C00311043) $2,700.00; other committees (3) $7,900.00. FEC filing IDs: 1004064, 1015033, 1019364, 1027863, 1049823, 1066846, 1078706, 1082345, 1087064, 1095688, 1110608, 1119839, 1148550, 1150769, 1167478, 1170405; FEC record IDs (SUB_ID): 2021820161272526090, 2021820161272526437, 2042920161284578005, 2042920161284578868, 2101420151255587279, 2111620161350825518, 4021320171370651266, 4022420171373609171, 4042020151242049519, 4062020161299889113, 4062620171410413122, 4071120161306508078, 4071420171418862869, 4071520151247112725, 4072720161307218727, 4073120151248103864, 4081920161313131430, 4120220161356530553"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2015-02-03"
+		year: 2015
+		mentions: {wexner: true}
+	}
+	"FEC-2018-andrew_farkas": {
+		description: "FEC individual contributions, 2017-2018 cycle: 3 contributions totalling $10,400.00 from Andrew Farkas to 3 committees, 2017-11-27 to 2018-09-17. Recipients: CAROLYN'S PAC (C00341990) $5,000.00; FRIENDS OF MARIA (C00349506) $2,700.00; HEIDI FOR SENATE (C00505552) $2,700.00. FEC filing IDs: 1207589, 1222103, 1271065; FEC record IDs (SUB_ID): 2022820181516175873, 4041820181526085586, 4110820181615471532"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2017-11-27"
+		year: 2017
+		mentions: {andrew_farkas: true}
 	}
 	"FEC-2018-bill_barr": {
 		description: "FEC individual contributions, 2017-2018 cycle: 21 contributions totalling $59,100.00 from William Barr to 13 committees, 2017-04-02 to 2018-12-03. Recipients: NRSC (C00027466) $31,000.00; COMSTOCK FOR CONGRESS (C00554261) $4,700.00; MIKE BRAUN FOR INDIANA (C00653147) $3,700.00; TED CRUZ FOR SENATE (C00492785) $3,000.00; MCSALLY FOR SENATE INC (C00666040) $3,000.00; COTTON VICTORY (C00571018) $2,700.00; MARSHA FOR SENATE (C00376939) $2,000.00; MATT ROSENDALE FOR MONTANA (C00548289) $2,000.00; JOHN JAMES FOR SENATE INC (C00651208) $2,000.00; JOSH HAWLEY FOR SENATE (C00652727) $2,000.00; other committees (3) $3,000.00. FEC filing IDs: 1171805, 1246177, 1272928, 1282497, 1282585, 1283495, 1283641, 1296594, 1299372, 1302439, 1305245, 1306441, 1306833, 1324224, 1330188, 1333214, 1334258, 1540565, 1540584, 1554051; FEC record IDs (SUB_ID): 4010520221387540845, 4020520191637915253, 4021020191638909418, 4021020191638922439, 4021720191640388733, 4041320191646264721, 4051020191647487399, 4061420191658027919, 4061420191658027920, 4061820191658195596, 4071620181576037612, 4071820171422341454, 4100620211372377361, 4100720211372435441, 4110920181616631481, 4111320181617277604, 4111320181617562475, 4111420181617594762, 4111520181617832822, 4121820181622385309, 4122120181623403953"
@@ -638,6 +1030,22 @@ documents: {
 		year: 2018
 		mentions: {tom_pritzker: true}
 	}
+	"FEC-2018-wexner": {
+		description: "FEC individual contributions, 2017-2018 cycle: 8 contributions totalling $323,500.00 from Les Wexner to 5 committees, 2017-05-31 to 2018-09-20. Recipients: WITH HONOR FUND, INC. (C00659011) $300,000.00; L BRANDS, INC. POLITICAL ACTION COMMITTEE (L BRANDS PAC) (C00214338) $10,000.00; STIVERS FOR CONGRESS (C00441352) $5,400.00; BALDERSON FOR CONGRESS (C00662650) $5,400.00; ANTHONY GONZALEZ FOR CONGRESS (C00654079) $2,700.00. FEC filing IDs: 1181573, 1201285, 1202554, 1260851, 1267169, 1272365; FEC record IDs (SUB_ID): 4013120181503541055, 4021520181504844015, 4091220171455391778, 4091220171455391780, 4091220181590977050, 4091220181590977081, 4101120181599182237, 4102820181600922822"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2017-05-31"
+		year: 2017
+		mentions: {wexner: true}
+	}
+	"FEC-2020-andrew_farkas": {
+		description: "FEC individual contributions, 2019-2020 cycle: 4 contributions totalling $11,100.00 from Andrew Farkas to 3 committees, 2019-06-10 to 2019-10-08. Recipients: MALONEY FOR CONGRESS (C00273169) $5,600.00; HICKENLOOPER FOR COLORADO (C00716720) $2,800.00; SHAHEEN FOR SENATE (C00457325) $2,700.00. FEC filing IDs: 1360423, 1376651, 1417253; FEC record IDs (SUB_ID): 4021520201692463377, 4070820201779901401, 4103020191676083264, 4103020191676083266"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2019-06-10"
+		year: 2019
+		mentions: {andrew_farkas: true}
+	}
 	"FEC-2020-bill_barr": {
 		description: "FEC individual contributions, 2019-2020 cycle: 2 contributions totalling $20,000.00 from William Barr to 1 committee, 2019-01-03 to 2019-02-03. Recipients: NRSC (C00027466) $20,000.00. FEC filing IDs: 1320462, 1320480; FEC record IDs (SUB_ID): 4032120191645299603, 4032120191645562977"
 		doc_type: "financial_record"
@@ -678,21 +1086,53 @@ documents: {
 		year: 2019
 		mentions: {philippe_laffont: true}
 	}
+	"FEC-2020-trump": {
+		description: "FEC individual contributions, 2019-2020 cycle: 3 contributions totalling $3,000.00 from Donald Trump to 3 committees, 2020-09-21 to 2020-09-21. Recipients: MARK KELLY FOR SENATE (C00696526) $1,000.00; CAL FOR NC (C00709410) $1,000.00; HICKENLOOPER FOR COLORADO (C00716720) $1,000.00. FEC filing IDs: 1482832; FEC record IDs (SUB_ID): 4012120212120916518, 4012120212120920244, 4012120212120933647"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2020-09-21"
+		year: 2020
+		mentions: {trump: true}
+	}
+	"FEC-2020-wexner": {
+		description: "FEC individual contributions, 2019-2020 cycle: 5 contributions totalling $18,400.00 from Les Wexner to 4 committees, 2019-04-20 to 2020-12-10. Recipients: MIKE JOHNSTON FOR US SENATE (C00695411) $5,600.00; L BRANDS, INC./LIMITED BRANDS POLITICAL ACTION COMMITTEE (LIMITED BRANDS PAC) (C00214338) $5,000.00; WITH HONOR PAC (C00661272) $5,000.00; STIVERS FOR CONGRESS (C00441352) $2,800.00. FEC filing IDs: 1340506, 1371938, 1391900, 1493129; FEC record IDs (SUB_ID): 4012220201685456324, 4013020212139210618, 4032520201714763199, 4071820191660171357, 4071820191660171577"
+		doc_type: "financial_record"
+		source: "FEC bulk data: contributions by individuals"
+		date: "2019-04-20"
+		year: 2019
+		mentions: {wexner: true}
+	}
 }
 
 entities: {
+	acosta: evidence: {"FEC-2008-acosta": "financial_record", "FEC-2010-acosta": "financial_record"}
+	andrew_farkas: evidence: {"FEC-2004-andrew_farkas": "financial_record", "FEC-2006-andrew_farkas": "financial_record", "FEC-2008-andrew_farkas": "financial_record", "FEC-2010-andrew_farkas": "financial_record", "FEC-2012-andrew_farkas": "financial_record", "FEC-2014-andrew_farkas": "financial_record", "FEC-2016-andrew_farkas": "financial_record", "FEC-2018-andrew_farkas": "financial_record", "FEC-2020-andrew_farkas": "financial_record"}
 	bill_barr: evidence: {"FEC-1994-bill_barr": "financial_record", "FEC-1996-bill_barr": "financial_record", "FEC-1998-bill_barr": "financial_record", "FEC-2000-bill_barr": "financial_record", "FEC-2002-bill_barr": "financial_record", "FEC-2004-bill_barr": "financial_record", "FEC-2006-bill_barr": "financial_record", "FEC-2008-bill_barr": "financial_record", "FEC-2010-bill_barr": "financial_record", "FEC-2012-bill_barr": "financial_record", "FEC-2018-bill_barr": "financial_record", "FEC-2020-bill_barr": "financial_record"}
+	bill_clinton: evidence: {"FEC-2002-bill_clinton": "financial_record", "FEC-2008-bill_clinton": "financial_record", "FEC-2010-bill_clinton": "financial_record"}
+	bill_richardson: evidence: {"FEC-1990-bill_richardson": "financial_record", "FEC-1992-bill_richardson": "financial_record", "FEC-1994-bill_richardson": "financial_record", "FEC-1996-bill_richardson": "financial_record", "FEC-2002-bill_richardson": "financial_record", "FEC-2008-bill_richardson": "financial_record", "FEC-2016-bill_richardson": "financial_record"}
 	dershowitz: evidence: {"FEC-1990-dershowitz": "financial_record", "FEC-1992-dershowitz": "financial_record", "FEC-1994-dershowitz": "financial_record", "FEC-1996-dershowitz": "financial_record", "FEC-1998-dershowitz": "financial_record", "FEC-2000-dershowitz": "financial_record", "FEC-2002-dershowitz": "financial_record", "FEC-2004-dershowitz": "financial_record", "FEC-2006-dershowitz": "financial_record", "FEC-2008-dershowitz": "financial_record", "FEC-2012-dershowitz": "financial_record", "FEC-2014-dershowitz": "financial_record", "FEC-2016-dershowitz": "financial_record"}
+	george_mitchell: evidence: {"FEC-1992-george_mitchell": "financial_record", "FEC-1994-george_mitchell": "financial_record", "FEC-2012-george_mitchell": "financial_record", "FEC-2016-george_mitchell": "financial_record"}
 	glenn_dubin: evidence: {"FEC-2002-glenn_dubin": "financial_record", "FEC-2006-glenn_dubin": "financial_record", "FEC-2008-glenn_dubin": "financial_record", "FEC-2010-glenn_dubin": "financial_record", "FEC-2012-glenn_dubin": "financial_record"}
 	howard_lutnick: evidence: {"FEC-1990-howard_lutnick": "financial_record", "FEC-1992-howard_lutnick": "financial_record", "FEC-1994-howard_lutnick": "financial_record", "FEC-1996-howard_lutnick": "financial_record", "FEC-1998-howard_lutnick": "financial_record", "FEC-2000-howard_lutnick": "financial_record", "FEC-2002-howard_lutnick": "financial_record", "FEC-2004-howard_lutnick": "financial_record", "FEC-2006-howard_lutnick": "financial_record", "FEC-2008-howard_lutnick": "financial_record", "FEC-2010-howard_lutnick": "financial_record", "FEC-2012-howard_lutnick": "financial_record", "FEC-2014-howard_lutnick": "financial_record", "FEC-2016-howard_lutnick": "financial_record", "FEC-2018-howard_lutnick": "financial_record", "FEC-2020-howard_lutnick": "financial_record"}
 	jes_staley: evidence: {"FEC-2000-jes_staley": "financial_record", "FEC-2012-jes_staley": "financial_record"}
 	josh_harris: evidence: {"FEC-2020-josh_harris": "financial_record"}
 	ken_starr: evidence: {"FEC-2012-ken_starr": "financial_record", "FEC-2014-ken_starr": "financial_record"}
+	kushner: evidence: {"FEC-2002-kushner": "financial_record", "FEC-2014-kushner": "financial_record", "FEC-2016-kushner": "financial_record"}
 	leon_black: evidence: {"FEC-1990-leon_black": "financial_record", "FEC-1992-leon_black": "financial_record", "FEC-1994-leon_black": "financial_record", "FEC-1998-leon_black": "financial_record", "FEC-2000-leon_black": "financial_record", "FEC-2002-leon_black": "financial_record", "FEC-2004-leon_black": "financial_record", "FEC-2006-leon_black": "financial_record", "FEC-2008-leon_black": "financial_record", "FEC-2010-leon_black": "financial_record", "FEC-2012-leon_black": "financial_record", "FEC-2014-leon_black": "financial_record", "FEC-2016-leon_black": "financial_record", "FEC-2018-leon_black": "financial_record", "FEC-2020-leon_black": "financial_record"}
+	mort_zuckerman: evidence: {"FEC-2004-mort_zuckerman": "financial_record", "FEC-2010-mort_zuckerman": "financial_record"}
+	obama: evidence: {"FEC-2004-obama": "financial_record", "FEC-2008-obama": "financial_record"}
+	paul_cassell: evidence: {"FEC-2010-paul_cassell": "financial_record"}
 	peter_thiel: evidence: {"FEC-2002-peter_thiel": "financial_record", "FEC-2004-peter_thiel": "financial_record", "FEC-2008-peter_thiel": "financial_record"}
 	philippe_laffont: evidence: {"FEC-2016-philippe_laffont": "financial_record", "FEC-2020-philippe_laffont": "financial_record"}
 	sigrid_mccawley: evidence: {"FEC-2012-sigrid_mccawley": "financial_record", "FEC-2018-sigrid_mccawley": "financial_record"}
-	steve_cohen: evidence: {"FEC-2006-steve_cohen": "financial_record", "FEC-2008-steve_cohen": "financial_record", "FEC-2010-steve_cohen": "financial_record", "FEC-2012-steve_cohen": "financial_record", "FEC-2016-steve_cohen": "financial_record", "FEC-2018-steve_cohen": "financial_record"}
+	steve_cohen: evidence: {"FEC-2004-steve_cohen": "financial_record", "FEC-2006-steve_cohen": "financial_record", "FEC-2008-steve_cohen": "financial_record", "FEC-2010-steve_cohen": "financial_record", "FEC-2012-steve_cohen": "financial_record", "FEC-2016-steve_cohen": "financial_record", "FEC-2018-steve_cohen": "financial_record"}
 	tom_pritzker: evidence: {"FEC-1998-tom_pritzker": "financial_record", "FEC-2000-tom_pritzker": "financial_record", "FEC-2008-tom_pritzker": "financial_record", "FEC-2012-tom_pritzker": "financial_record", "FEC-2018-tom_pritzker": "financial_record"}
+	trump: evidence: {"FEC-1990-trump": "financial_record", "FEC-1992-trump": "financial_record", "FEC-1994-trump": "financial_record", "FEC-1996-trump": "financial_record", "FEC-1998-trump": "financial_record", "FEC-2000-trump": "financial_record", "FEC-2002-trump": "financial_record", "FEC-2004-trump": "financial_record", "FEC-2006-trump": "financial_record", "FEC-2008-trump": "financial_record", "FEC-2010-trump": "financial_record", "FEC-2012-trump": "financial_record", "FEC-2014-trump": "financial_record", "FEC-2016-trump": "financial_record", "FEC-2020-trump": "financial_record"}
+	wexner: evidence: {"FEC-2014-wexner": "financial_record", "FEC-2016-wexner": "financial_record", "FEC-2018-wexner": "financial_record", "FEC-2020-wexner": "financial_record"}
+	andrew_farkas: connection_details: bill_richardson: {confidence: "low", rel_type: "financial", evidence: {"FEC-2008-andrew_farkas": "financial_record"}}
+	bill_clinton: connection_details: obama: {confidence: "low", rel_type: "financial", evidence: {"FEC-2008-bill_clinton": "financial_record"}}
+	bill_richardson: connection_details: obama: {confidence: "low", rel_type: "financial", evidence: {"FEC-2008-bill_richardson": "financial_record"}}
+	dershowitz: connection_details: obama: evidence: {"FEC-2004-dershowitz": "financial_record"}
 	glenn_dubin: connection_details: bill_richardson: {confidence: "low", rel_type: "financial", evidence: {"FEC-2008-glenn_dubin": "financial_record"}}
+	trump: connection_details: george_mitchell: {confidence: "low", rel_type: "financial", evidence: {"FEC-1994-trump": "financial_record"}}
 }

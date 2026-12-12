@@ -13,7 +13,10 @@ matches contributors to Person entities conservatively, and writes:
                      entry that carries the document as evidence
   fec_ids.cue        external_ids.fec_candidate on Politician entities: an
                      exact-name match in the candidate master that is also the
-                     entity's Wikidata P1839 value (namesakes run for office)
+                     entity's Wikidata P1839 value (namesakes run for office),
+                     or the IDs recorded by hand in fec_review.cue
+                     (candidate_ids), which always win; a list when there
+                     are several
   docs/sources/fec-review.tsv
                      what was not accepted: entity id, cycles, row counts and a
                      reason. No address, city, employer or occupation.
@@ -54,6 +57,20 @@ This check only removes rows from the accepted set.
 
 Corroborated rows that pass the initial check are accepted; every other
 name-matched row stays out of the graph and is counted in the review list.
+
+Maintainer review (fec_review.cue, HAND-CURATED, read and never written
+here): decisions on held-back rows are recorded per row group, the unit that
+--inspect prints: name as filed, employer, occupation and state. A group is
+named by group_key(), a 16-hex sha256 prefix of those four fields, so the
+tracked file holds no employer, occupation or place. fec_review.accept groups
+are accepted as they stand (a person checked the exact name as filed, so the
+middle-initial rule does not apply to them); fec_review.reject groups never
+enter the graph and are listed in the review file as rejected. Every other
+row follows the rules above. A recorded key that matches no current group, or
+whose row count changed, is reported on stderr and in the review list; the
+decision is not applied to anything else. fec_review.candidate_ids holds
+candidate IDs checked by hand against the candidate master: they are written
+to fec_ids.cue as recorded, whatever Wikidata says, so a rerun keeps them.
 
 Rows: individuals only (ENTITY_TP IND, or blank in older cycles). Refunds
 (negative amounts) are summed in.
@@ -121,6 +138,7 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) research-client/1.0"
 DOCS_OUT = "fec_documents.cue"
 IDS_OUT = "fec_ids.cue"
 REVIEW_OUT = REPO / "docs" / "sources" / "fec-review.tsv"
+REVIEW_IN = "fec_review.cue"   # HAND-CURATED maintainer decisions, read only
 SOURCE = "FEC bulk data: contributions by individuals"
 DEFAULT_CYCLES = "1990-2020"
 
@@ -391,13 +409,47 @@ def parse_cycles(spec: str):
     return [c for c in range(lo, hi + 1) if c % 2 == 0]
 
 
+def _export_without_own_overlays(expr):
+    files = sorted(p.name for p in REPO.glob("*.cue") if p.name not in (DOCS_OUT, IDS_OUT))
+    out = subprocess.run(_match._cue_cmd() + ["export", *files, "-e", expr], cwd=REPO,
+                         check=True, capture_output=True, text=True)
+    return json.loads(out.stdout)
+
+
 def entities_without_own_overlays():
     """Entities from every root .cue except this script's overlays, so the
     existing connection_details are known without our own additions."""
-    files = sorted(p.name for p in REPO.glob("*.cue") if p.name not in (DOCS_OUT, IDS_OUT))
-    out = subprocess.run(_match._cue_cmd() + ["export", *files, "-e", "entities"], cwd=REPO,
-                         check=True, capture_output=True, text=True)
-    return json.loads(out.stdout)
+    return _export_without_own_overlays("entities")
+
+
+def load_review():
+    """fec_review from fec_review.cue: {"accept": {eid: {key: group}},
+    "reject": {...}, "candidate_ids": {eid: {"ids": [...], ...}}}."""
+    r = _export_without_own_overlays("fec_review")
+    return {k: r.get(k) or {} for k in ("accept", "reject", "candidate_ids")}
+
+
+def group_key(r) -> str:
+    """Review key of a row's --inspect group (name as filed, employer,
+    occupation, state): a sha256 prefix, so fec_review.cue names the group
+    without holding any of those fields."""
+    raw = "\t".join(r.get(k, "").upper() for k in ("NAME", "EMPLOYER", "OCCUPATION", "STATE"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def stale_review(review, rows):
+    """Recorded groups that match no current row group, or whose row count
+    changed: [(eid, key, recorded rows, current rows)]."""
+    out = []
+    for kind in ("accept", "reject"):
+        for eid, groups in sorted((review.get(kind) or {}).items()):
+            have = defaultdict(int)
+            for r in rows.get(eid, {}).values():
+                have[group_key(r)] += 1
+            for key, g in sorted(groups.items()):
+                if have.get(key, 0) != g["rows"]:
+                    out.append((eid, key, g["rows"], have.get(key, 0)))
+    return out
 
 
 def targets(entities, wikidata):
@@ -513,15 +565,37 @@ def dedupe(rs, stats):
     return others
 
 
-def decide(tgt, words, rows, names):
+def _span(rs):
+    cycles = sorted({r["cycle"] for r in rs})
+    return f"{cycles[0]}-{cycles[-1]}" if len(cycles) > 1 else str(cycles[0])
+
+
+def decide(tgt, words, rows, names, decisions=None):
     """{eid: accepted rows}, [review records].
 
-    A row is accepted only when its employer or occupation corroborates and
-    its middle initial, if it has one, agrees with the person's (see
-    allowed_initials); every other name-matched row goes to review."""
+    Rows in a group the maintainer accepted (decisions["accept"]) are
+    accepted; rows in a rejected group are listed as rejected and go no
+    further. Otherwise a row is accepted only when its employer or occupation
+    corroborates and its middle initial, if it has one, agrees with the
+    person's (see allowed_initials); every other name-matched row goes to
+    review."""
+    decisions = decisions or {}
     accepted, review = {}, []
     for eid in sorted(tgt):
         rs = list(rows.get(eid, {}).values())
+        if not rs:
+            continue
+        acc_keys = set((decisions.get("accept") or {}).get(eid, {}))
+        rej_keys = set((decisions.get("reject") or {}).get(eid, {}))
+        by_hand = [r for r in rs if group_key(r) in acc_keys]
+        rejected = [r for r in rs if group_key(r) in rej_keys and group_key(r) not in acc_keys]
+        if by_hand:
+            accepted[eid] = by_hand
+        if rejected:
+            review.append((eid, _span(rejected), len(rejected), 0,
+                           "rejected in maintainer review (fec_review.cue): not this person; not written"))
+        decided = {id(r) for r in by_hand + rejected}
+        rs = [r for r in rs if id(r) not in decided]
         if not rs:
             continue
         hits = [(r, employer_hit(r, words[eid])) for r in rs]
@@ -537,7 +611,7 @@ def decide(tgt, words, rows, names):
         keep = [r for r in good if row_initial(parse_fec_name(r["NAME"])) in allowed | {None}]
         moved = [r for r in good if r not in keep]
         if keep:
-            accepted[eid] = keep
+            accepted[eid] = accepted.get(eid, []) + keep
         if len(good) < len(rs):
             review.append((eid, span, len(rs) - len(good), 0,
                            "accepted rows written; these uncorroborated rows were not"))
@@ -574,13 +648,24 @@ def wikidata_fec_ids(qids, offline):
     return {q: set(cached.get(q, [])) for q in qids}
 
 
-def candidate_ids(tgt, candidates, offline):
-    """{eid: CAND_ID} for Politician entities. A name match in the candidate
-    master is not enough (namesakes run for office), so an ID is written only
-    when it is also the entity's single Wikidata P1839 value among the exact-name
-    matches; everything else goes to review."""
+def candidate_ids(tgt, candidates, offline, hand=None):
+    """({eid: [CAND_ID, ...]}, review records) for Politician
+    entities. IDs recorded by hand (fec_review.candidate_ids) are used as they
+    stand. Otherwise a name match in the candidate master is not enough
+    (namesakes run for office), so an ID is written only when it is also the
+    entity's single Wikidata P1839 value among the exact-name matches;
+    everything else goes to review."""
+    hand = hand or {}
+    ids = {eid: list(d["ids"]) for eid, d in hand.items()}
+    known = {cid for cyc in candidates.values() for cid in cyc}
+    for eid, cids in ids.items():
+        for cid in cids:
+            if candidates and cid not in known:
+                print(f"fec: warning: hand-recorded candidate ID {cid} ({eid}) is not in the "
+                      "candidate master of any cycle swept", file=sys.stderr)
     found = defaultdict(set)
-    pols = {eid: e for eid, e in tgt.items() if "Politician" in (e.get("@type") or {})}
+    pols = {eid: e for eid, e in tgt.items()
+            if "Politician" in (e.get("@type") or {}) and eid not in hand}
     for eid, e in pols.items():
         ps = [p for p in map(parse_entity_name, _match.entity_names(e)) if p]
         for cyc in candidates.values():
@@ -589,11 +674,11 @@ def candidate_ids(tgt, candidates, offline):
                     found[eid].add(cid)
     qids = {eid: (pols[eid].get("external_ids") or {}).get("wikidata") for eid in found}
     wd = wikidata_fec_ids({q for q in qids.values() if q}, offline) if any(qids.values()) else {}
-    ids, review = {}, []
+    review = []
     for eid, s in sorted(found.items()):
         both = s & wd.get(qids[eid], set())
         if len(both) == 1:
-            ids[eid] = next(iter(both))
+            ids[eid] = sorted(both)
         elif not both:
             review.append((eid, "-", len(s), 0, "candidate ID overlay: name matches an FEC candidate but Wikidata P1839 does not confirm it"))
         else:
@@ -619,7 +704,7 @@ def build(accepted, entities, committees, cand_ids):
     date, the top recipients by amount (committee name, ID, amount; up to
     TOP_RECIPIENTS, then an "other committees" total) and every FEC filing ID
     and record ID, so each contribution stays traceable."""
-    by_cand = {cid: eid for eid, cid in cand_ids.items()}
+    by_cand = {cid: eid for eid, cids in cand_ids.items() for cid in cids}
     groups = defaultdict(list)
     for eid, rs in accepted.items():
         for r in rs:
@@ -702,45 +787,56 @@ def render_docs(docs, evidence, details, existing, foreign, meta_line):
     return "\n".join(out)
 
 
-def render_ids(cand_ids, meta_line):
+def render_ids(cand_ids, meta_line, hand=None):
+    hand = hand or {}
     out = ["// GENERATED by scripts/fec_sweep.py; do not edit by hand.",
            "// Source: SRC-026 FEC bulk data, candidate master (https://www.fec.gov/data/browse-data/?tab=bulk-data)",
            meta_line,
-           "// FEC candidate IDs on Politician entities only: an exact-name match in the candidate master that Wikidata P1839 confirms.",
+           "// FEC candidate IDs on Politician entities only: an exact-name match in the candidate master that Wikidata P1839 confirms,",
+           "// or IDs recorded by hand in fec_review.cue (candidate_ids), copied as they stand with their source note.",
            "package creeps", "", "entities: {"]
-    for eid, cid in sorted(cand_ids.items()):
-        out.append(f"\t{eid}: external_ids: fec_candidate: {cue_str(cid)}")
+    for eid, cids in sorted(cand_ids.items()):
+        val = cue_str(cids[0]) if len(cids) == 1 else "[" + ", ".join(map(cue_str, cids)) + "]"
+        if eid in hand:
+            out.append(f"\t// {eid}: {hand[eid]['note']}")
+        out.append(f"\t{eid}: external_ids: fec_candidate: {val}")
     out += ["}", ""]
     return "\n".join(out)
 
 
 def leaks(docs, rows):
     """Privacy problems in the documents about to be written: the site-data
-    check's FEC rules, plus any matched row's ZIP code in the text before the
-    filing IDs."""
+    check's FEC rules, plus any matched row's ZIP code, as a number of its own,
+    in the text before the filing IDs (the digits inside a committee ID such as
+    C00100225 are not a ZIP code)."""
     found = list(check_site_data.fec_problems(DOCS_OUT, {d: dict(b, doc_id=d) for d, b in docs.items()}))
     zips = {r["ZIP_CODE"].strip()[:5] for r in rows if len(r["ZIP_CODE"].strip()) >= 5}
     for d, b in docs.items():
         head = check_site_data.FEC_FILINGS.sub("", b["description"])
-        if any(z in head for z in zips):
+        if any(re.search(rf"\b{re.escape(z)}\b", head) for z in zips):
             found.append(f"{d}: a contributor ZIP code appears in the description")
     return found
 
 
-def inspect(eid, words, rows):
-    """Group one entity's matched rows by name, employer, occupation and state."""
+def inspect(eid, words, rows, decisions=None):
+    """Group one entity's matched rows by name, employer, occupation and state,
+    with each group's review key (group_key) and recorded decision."""
+    decisions = decisions or {}
+    acc = (decisions.get("accept") or {}).get(eid, {})
+    rej = (decisions.get("reject") or {}).get(eid, {})
     groups = defaultdict(lambda: [0, 0.0, set()])
     for r in rows.get(eid, {}).values():
         hit = employer_hit(r, words.get(eid, set()))
-        g = groups[(r["NAME"].upper(), r["EMPLOYER"].upper(), r["OCCUPATION"].upper(), r["STATE"],
-                    ",".join(sorted(hit)) or "-")]
+        g = groups[(group_key(r), r["NAME"].upper(), r["EMPLOYER"].upper(), r["OCCUPATION"].upper(),
+                    r["STATE"], ",".join(sorted(hit)) or "-")]
         g[0] += 1
         g[1] += float(r["TRANSACTION_AMT"] or 0)
         g[2].add(r["cycle"])
     print(f"{eid}: corroborating words {sorted(words.get(eid, set()))}")
-    print("rows\ttotal\tcycles\tname\temployer\toccupation\tstate\tcorroborated by")
-    for (name, emp, occ, st, hit), (n, tot, cyc) in sorted(groups.items(), key=lambda kv: -kv[1][0]):
-        print(f"{n}\t{money(tot)}\t{min(cyc)}-{max(cyc)}\t{name}\t{emp}\t{occ}\t{st}\t{hit}")
+    print("key\treview\trows\ttotal\tcycles\tname\temployer\toccupation\tstate\tcorroborated by")
+    for (key, name, emp, occ, st, hit), (n, tot, cyc) in sorted(groups.items(), key=lambda kv: (-kv[1][0], kv[0])):
+        dec = "accept" if key in acc else "reject" if key in rej else "-"
+        print(f"{key}\t{dec}\t{n}\t{money(tot)}\t{min(cyc)}-{max(cyc)}\t{name}\t{emp}\t{occ}\t{st}\t{hit}")
 
 
 def main(argv=None) -> int:
@@ -756,11 +852,18 @@ def main(argv=None) -> int:
     tgt, entities, names, words, rows, committees, candidates, done = sweep(cycles, a.offline)
     stats = defaultdict(int)
     rows = {eid: {r["SUB_ID"]: r for r in dedupe(list(rs.values()), stats)} for eid, rs in rows.items()}
-    accepted, review = decide(tgt, words, rows, names)
+    decisions = load_review()
+    accepted, review = decide(tgt, words, rows, names, decisions)
     if a.inspect:
-        inspect(a.inspect, words, rows)
+        inspect(a.inspect, words, rows, decisions)
         return 0
-    cand_ids, cand_review = candidate_ids(tgt, candidates, a.offline)
+    if a.cycles == DEFAULT_CYCLES:  # a partial sweep sees fewer rows per group
+        for eid, key, want, got in stale_review(decisions, rows):
+            print(f"fec: warning: fec_review.cue group {eid}/{key} recorded {want} rows, "
+                  f"matches {got} now; not applied to other rows", file=sys.stderr)
+            review.append((eid, "-", got, 0, f"maintainer review group {key} recorded {want} rows; "
+                           "the data changed, review it again"))
+    cand_ids, cand_review = candidate_ids(tgt, candidates, a.offline, decisions["candidate_ids"])
     review += cand_review
     docs, evidence, details = build(accepted, entities, committees, cand_ids)
     n_rows = sum(len(v) for v in accepted.values())
@@ -786,7 +889,7 @@ def main(argv=None) -> int:
             print(f"fec: {b}", file=sys.stderr)
         raise SystemExit("fec: refusing to write: the output would leak contributor data")
     (REPO / DOCS_OUT).write_text(text)
-    (REPO / IDS_OUT).write_text(render_ids(cand_ids, meta_line))
+    (REPO / IDS_OUT).write_text(render_ids(cand_ids, meta_line, decisions["candidate_ids"]))
     lines = ["# GENERATED by scripts/fec_sweep.py. FEC matches held back for human review (ticket 77).",
              "# Columns: entity id, cycles with name matches, rows, corroborated rows, reason.",
              "# Rows never include addresses, cities, employers or occupations.",

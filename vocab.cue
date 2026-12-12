@@ -107,7 +107,7 @@ import "list"
 		faa?:             string // FAA registry N-number, e.g., "N908JE"
 		sec_cik?:         string // SEC EDGAR Central Index Key
 		ein?:             string // IRS employer identification number (SRC-025)
-		fec_candidate?:   string // FEC candidate ID, e.g., "P80001571"
+		fec_candidate?:   #FECCandidateID | [#FECCandidateID, #FECCandidateID, ...#FECCandidateID] // FEC candidate ID, e.g., "P80001571"; a list when one person ran for several offices (fec_ids.cue, fec_review.cue)
 		uk_company?:      string // UK Companies House company number, e.g., "00048839" (SRC-028)
 		lei?:             =~"^[A-Z0-9]{18}[0-9]{2}$" // GLEIF Legal Entity Identifier (SRC-027)
 	}
@@ -128,6 +128,10 @@ import "list"
 	// misspelt or invented field in an entity file is caught. Add new fields
 	// here first.
 }
+
+// FEC candidate ID: office letter (H, S, P), election-year digit, state or
+// "00", sequence number. E.g. "P80001571", "S4IL00180".
+#FECCandidateID: =~"^[HSP][0-9][A-Z0-9]{2}[0-9]{5}$"
 
 // ISO 8601 date at year, month or day precision: 1955, 1955-10, 1955-10-28
 #Date: =~"^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"

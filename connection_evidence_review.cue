@@ -193,6 +193,7 @@ connection_evidence_review: {
 		{doc_id: "FLIGHT-LOGS-N908JE", doc_type: "flight_log", decision: "pending"},
 	]
 	bill_clinton: obama: [
+		{doc_id: "FEC-2008-bill_clinton", doc_type: "financial_record", decision: "pending"},
 		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
 	]
@@ -480,6 +481,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
 	]
 	dershowitz: obama: [
+		{doc_id: "FEC-2004-dershowitz", doc_type: "financial_record", decision: "pending"},
 		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
 	]
