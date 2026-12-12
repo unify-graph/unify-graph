@@ -29,7 +29,11 @@ package creeps
 }
 
 #FECAcceptReason: "employer or office named in the graph"
-#FECRejectReason: "namesake: contrary field on the row" | "spouse named on the row"
+
+// contrary field: employer, occupation or middle initial; other state: a
+// blank, retired or not-employed row filed from a state the person has no
+// tie to in the graph.
+#FECRejectReason: "namesake: contrary field on the row" | "namesake: other state, nothing corroborating" | "spouse named on the row"
 
 fec_review: {
 	accept: [string]: [#FECGroupKey]: #FECReviewGroup & {reason: #FECAcceptReason}
@@ -344,17 +348,17 @@ fec_review: reject: {
 		"9811fa627360b445": {rows: 1, cycles: "2012", reason: "namesake: contrary field on the row"}
 		"a4fe1c63ed4286b3": {rows: 1, cycles: "2012", reason: "namesake: contrary field on the row"}
 		"f35a78226dfe0863": {rows: 1, cycles: "2012", reason: "namesake: contrary field on the row"}
-		"25274aaeda1085b4": {rows: 1, cycles: "2016", reason: "namesake: contrary field on the row"}
-		"cf14b761c716eadc": {rows: 1, cycles: "2018", reason: "namesake: contrary field on the row"}
+		"25274aaeda1085b4": {rows: 1, cycles: "2016", reason: "namesake: other state, nothing corroborating"}
+		"cf14b761c716eadc": {rows: 1, cycles: "2018", reason: "namesake: other state, nothing corroborating"}
 		"e653e6032d62a702": {rows: 6, cycles: "2018-2020", reason: "namesake: contrary field on the row"}
 		"fc1f28fbbda92410": {rows: 8, cycles: "2018-2020", reason: "namesake: contrary field on the row"}
-		"041075832404d89b": {rows: 11, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"1caa2bec49d6e348": {rows: 3, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"9508a1cd14c2f437": {rows: 4, cycles: "2020", reason: "namesake: contrary field on the row"}
+		"041075832404d89b": {rows: 11, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
+		"1caa2bec49d6e348": {rows: 3, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
+		"9508a1cd14c2f437": {rows: 4, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
 	}
 	bill_richardson: {
 		"019f9fe2147b028b": {rows: 1, cycles: "1992", reason: "namesake: contrary field on the row"}
-		"90b832aef70c4d41": {rows: 1, cycles: "1996", reason: "namesake: contrary field on the row"}
+		"90b832aef70c4d41": {rows: 1, cycles: "1996", reason: "namesake: other state, nothing corroborating"}
 		"d0b9033356162aa6": {rows: 1, cycles: "1998", reason: "namesake: contrary field on the row"}
 		"03d66d73b3f240bf": {rows: 10, cycles: "1998-2000", reason: "namesake: contrary field on the row"}
 		"0e683288e6b74530": {rows: 4, cycles: "1998-2002", reason: "namesake: contrary field on the row"}
@@ -379,15 +383,15 @@ fec_review: reject: {
 		"dd4335a1c2973d3a": {rows: 2, cycles: "2012", reason: "namesake: contrary field on the row"}
 		"51d5799da9b9ba93": {rows: 1, cycles: "2014", reason: "namesake: contrary field on the row"}
 		"8637ce8ab2efebac": {rows: 3, cycles: "2014-2016", reason: "namesake: contrary field on the row"}
-		"64ed090c6516cce8": {rows: 1, cycles: "2018", reason: "namesake: contrary field on the row"}
-		"07bc8f586e16d0e5": {rows: 1, cycles: "2020", reason: "namesake: contrary field on the row"}
+		"64ed090c6516cce8": {rows: 1, cycles: "2018", reason: "namesake: other state, nothing corroborating"}
+		"07bc8f586e16d0e5": {rows: 1, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
 		"133387ccf061d6f6": {rows: 2, cycles: "2020", reason: "namesake: contrary field on the row"}
 		"2ebc29aff9199f49": {rows: 1, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"3fce3221b94c0b4b": {rows: 38, cycles: "2020", reason: "namesake: contrary field on the row"}
+		"3fce3221b94c0b4b": {rows: 38, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
 		"4b3461103f645f9c": {rows: 7, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"651054f3e63030dd": {rows: 1, cycles: "2020", reason: "namesake: contrary field on the row"}
+		"651054f3e63030dd": {rows: 1, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
 		"6b388f6ba148d5fb": {rows: 1, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"7aa0e3059783475a": {rows: 2, cycles: "2020", reason: "namesake: contrary field on the row"}
+		"7aa0e3059783475a": {rows: 2, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
 		"a9ffce35f66d3f83": {rows: 8, cycles: "2020", reason: "namesake: contrary field on the row"}
 	}
 	brad_edwards: {
@@ -863,14 +867,16 @@ fec_review: reject: {
 		"67c95e3f1a00d436": {rows: 1, cycles: "2014", reason: "namesake: contrary field on the row"}
 		"adeb88250250da65": {rows: 1, cycles: "2018", reason: "namesake: contrary field on the row"}
 		"be6822a29a101c24": {rows: 22, cycles: "2018-2020", reason: "namesake: contrary field on the row"}
-		"0125d49599cefffb": {rows: 3, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"1baf7452a6af7fa0": {rows: 1, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"1eb208b199ad7fd0": {rows: 16, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"3d5d3b2e0840d559": {rows: 1, cycles: "2020", reason: "namesake: contrary field on the row"}
+		"0125d49599cefffb": {rows: 3, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
+		"1baf7452a6af7fa0": {rows: 1, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
+		"1eb208b199ad7fd0": {rows: 16, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
+		"3d5d3b2e0840d559": {rows: 1, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
+		"96e4318cbdee9052": {rows: 8, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
 		"b72581461c0929c1": {rows: 1, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"c52a47296541a2ca": {rows: 3, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"cf55ee6c6fcc76a0": {rows: 6, cycles: "2020", reason: "namesake: contrary field on the row"}
-		"d51c695d7b3c22eb": {rows: 2, cycles: "2020", reason: "namesake: contrary field on the row"}
+		"c52a47296541a2ca": {rows: 3, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
+		"ce96de07d4307eb4": {rows: 1, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
+		"cf55ee6c6fcc76a0": {rows: 6, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
+		"d51c695d7b3c22eb": {rows: 2, cycles: "2020", reason: "namesake: other state, nothing corroborating"}
 	}
 }
 

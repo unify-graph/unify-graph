@@ -60,6 +60,6 @@ steve_bannon	2020	1	0	name match only; employer/occupation does not corroborate
 steve_cohen	1990-2020	1846	0	accepted rows written; these uncorroborated rows were not
 steve_cohen	2000-2020	398	0	rejected in maintainer review (fec_review.cue): not this person; not written
 tom_pritzker	1998-2018	2	0	accepted rows written; these uncorroborated rows were not
-trump	1990-2020	62	0	rejected in maintainer review (fec_review.cue): not this person; not written
-trump	1990-2020	150	0	no corroborating employer word known for the entity
+trump	1990-2020	71	0	rejected in maintainer review (fec_review.cue): not this person; not written
+trump	1990-2020	141	0	no corroborating employer word known for the entity
 wexner	1990-2020	404	0	name match only; employer/occupation does not corroborate
