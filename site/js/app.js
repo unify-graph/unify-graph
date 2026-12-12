@@ -34,7 +34,6 @@ function switchView(view) {
     legend.style.display = 'none';
     if (view === 'dashboard') renderDashboard();
     else if (view === 'scatter') renderGapScatter();
-    else if (view === 'chord') renderChordDiagram();
     else if (view === 'structural') renderStructural();
     else if (view === 'evidence') renderEvidenceMap();
     else if (view === 'map') renderMap();

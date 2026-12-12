@@ -4,7 +4,7 @@
 Serves site/ on a free local port, opens index.html and compare.html in
 headless Chromium (Playwright, in the shared venv), selects one entity of each
 @type in the inspector, opens every view and checks that it drew something,
-checks keyboard access to the table rows, checks that a view and an entity can
+checks keyboard access to the table rows and the graph nodes, checks that a view and an entity can
 be linked through the URL hash, and fails
 on any page error, console error, or request to another host. Needs
 `just build` first (site/data).
@@ -127,6 +127,21 @@ def _run(sync_playwright, srv) -> int:
         page.wait_for_timeout(500)
         if page.evaluate("currentView") != "graph" or not page.evaluate("!!selectedNode"):
             errors.append("keyboard: Enter on a table row did not open the entity")
+        # Keyboard: a force-graph node takes focus, and Enter selects it.
+        want = page.evaluate("""() => {
+            const g = [...document.querySelectorAll('#graph-container g.node')]
+                .find(el => el.tabIndex === 0 && d3.select(el).datum().id !== (selectedNode && selectedNode.id));
+            if (!g) return '';
+            g.focus();
+            return document.activeElement === g ? d3.select(g).datum().id : '';
+        }""")
+        if not want:
+            errors.append("keyboard: no force-graph node can take focus")
+        else:
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(300)
+            if page.evaluate("selectedNode && selectedNode.id") != want:
+                errors.append("keyboard: Enter on a graph node did not select it")
         # A linked view and a linked entity open as linked.
         eid = picked[0].split(":", 1)[1] if picked and not picked[0].startswith("ERROR") else ""
         page.goto(f"{base}/index.html#view=timeline")
