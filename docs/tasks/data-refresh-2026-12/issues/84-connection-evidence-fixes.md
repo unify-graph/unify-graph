@@ -1,7 +1,7 @@
 # 84 — Fix document types and gaps found in the connection evidence review
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -126,3 +126,19 @@ Also noted, no change asked: when a pair had no `connection_details` entry, `--a
 - Figures refreshed with `check_counts.py --fix`; `just check` passes.
 
 Still open for the maintainer: item 4's `harvard_university`–`wexner` and `bill_clinton`–`lolita_express` (including whether to re-open the unread `FLIGHT-LOGS-N908JE` candidate); `lesley_groff`'s role text and `reid_hoffman` connection; the `PBSO-2005-INVESTIGATION` description; the reference font for the Waitt text; and whether evidence-only `connection_details` get a `confidence`.
+
+**2026-12-12:** Remaining decisions, delegated by the maintainer ("fix as needed") and applied with the defaults the review prep proposed.
+
+- **`harvard_university`–`wexner`:** kept, both directions `confidence: "low"` with a "Needs source" note, as for the other item-4 connections. No registered document states a tie; the Wexner transcript names Harvard only for visits and meetings.
+- **`bill_clinton`–`lolita_express`:** kept, both directions `confidence: "low"` with a "Needs source" note. His deposition (p.17) says he travelled on Epstein's airplane without naming the aircraft. A 2002 pilot logbook page in the DOJ OCR corpus lists him on N908JE, but it is not a registered document, so it does not count yet (ADR-005). The `FLIGHT-LOGS-N908JE` candidate is set back to `pending`, because it was rejected without its text being read.
+- **`lesley_groff`:** the role text no longer says she arranged meetings with `reid_hoffman`. The connection is kept in both directions at `confidence: "low"` with a "Needs source" note.
+- **`PBSO-2005-INVESTIGATION`:** the description now names the Palm Beach Police Department. The two cached OCR copies that match it name Alfredo Rodriguez and the El Brillo Way address but never Juan Alessi, so the `juan_alessi` mention is unconfirmed (it may be redacted). Kept, not removed.
+- **Waitt reference font:** no repository change. The re-extracted text stays in the shared cache. A cold-cache rerun needs the re-extraction step again.
+- **`confidence` on evidence-only details:** left unset. A reviewer sets it per connection.
+
+Follow-ups, not part of this ticket:
+
+- Register flight-log pages as documents, one page per trip, through the House Oversight sweep. This would give `bill_clinton`–`lolita_express` a primary record.
+- Connections to review in the next batch: `deutsche_bank`–`jes_staley`, `epstein`–`goldman_sachs`, `epstein`–`jeff_bezos`, `epstein`–`l_brands`, `epstein`–`victoria_secret`, `maxwell`–`trump`.
+
+`just check` passes.

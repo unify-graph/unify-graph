@@ -16,4 +16,4 @@ The sweep handoff listed `TODO.md`, `docs/plans/` and the notebook as describing
 
 ## Comments
 
-**2026-12-12.** Already handled by `978fe9e` (docs: standardize agent instructions and layout): `TODO.md` and `docs/plans/2026-02-06-visualization-design.md` open with a notice naming the removed features, and the notebook ranks on the hub-removed graph. Its PageRank is on that graph, which the rules allow. Filed for the record and closed.
+**2026-12-12.** Already handled by the commit that standardized the agent instructions and layout: `TODO.md` and `docs/plans/2026-02-06-visualization-design.md` open with a notice naming the removed features, and the notebook ranks on the hub-removed graph. Its PageRank is on that graph, which the rules allow. Filed for the record and closed.
