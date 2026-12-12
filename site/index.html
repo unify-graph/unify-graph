@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epstein Network — CUE Investigation Model</title>
-<meta name="description" content="Open investigation model of the Epstein network. 164 entities, 620 connections, gap analysis, sole connectors. Built with CUE and D3.">
+<meta name="description" content="Open investigation model of the Epstein network. 167 entities, 632 connections, gap analysis, sole connectors. Built with CUE and D3.">
 <meta property="og:title" content="Epstein Network — CUE Investigation Model">
-<meta property="og:description" content="164 entities, 620 connections. CUE's type system surfaces investigative gaps as structured data — dangling references, missing evidence, type inconsistencies.">
+<meta property="og:description" content="167 entities, 632 connections. CUE's type system surfaces investigative gaps as structured data — dangling references, missing evidence, type inconsistencies.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Epstein Network — CUE Investigation Model">
@@ -21,7 +21,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Epstein Network Investigation Model",
-  "description": "CUE-typed investigation model of the Jeffrey Epstein network. 164 entities, 620 connections across 19 clusters. Emphasizes structural gaps and missing evidence rather than known connections.",
+  "description": "CUE-typed investigation model of the Jeffrey Epstein network. 167 entities, 632 connections across 19 clusters. Emphasizes structural gaps and missing evidence rather than known connections.",
   "url": "https://unify-graph.github.io/unify-graph/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "version": "2026.12.10",
@@ -225,13 +225,13 @@
     a reference to an entity that is not defined, a claim with no document behind it, a type that the rest of the record does not support.
     A gap is a task for whoever maintains the data, not a finding about a person. All analysis is pre-computed at export time — the browser renders static JSON.
     <br><br>
-    <strong style="color:#e8e8f0">Current state:</strong> <span data-count="entities">164</span> entities, <span data-count="connections">620</span> connections.
-    Each entity lists its own connections; <span data-count="one_way">112</span> of the <span data-count="connections">620</span> connections are one-way (the other entity lists none back).
-    <span data-count="documented">164</span>/<span data-count="entities">164</span> entities are <em>documented</em>: at least one of their evidence citations resolves to a registered document.
+    <strong style="color:#e8e8f0">Current state:</strong> <span data-count="entities">167</span> entities, <span data-count="connections">632</span> connections.
+    Each entity lists its own connections; <span data-count="one_way">112</span> of the <span data-count="connections">632</span> connections are one-way (the other entity lists none back).
+    <span data-count="documented">167</span>/<span data-count="entities">167</span> entities are <em>documented</em>: at least one of their evidence citations resolves to a registered document.
     <em>Cited</em> is weaker: an entity can cite a document ID that isn't registered, and that doesn't count.
     Documented isn't <em>reviewed</em> either: <span data-count="duggan_docs">281</span> of the <span data-count="documents">579</span> registered documents
     are stubs generated from DugganUSA citations, which nobody here has read yet.
-    Connections are thinner: <span data-count="unevidenced_connections">254</span> of the <span data-count="connection_pairs">366</span> connected pairs cite no registered document on the connection itself.
+    Connections are thinner: <span data-count="unevidenced_connections">254</span> of the <span data-count="connection_pairs">372</span> connected pairs cite no registered document on the connection itself.
     Undocumented entities stay in the graph, drawn dashed and faded; the <strong style="color:#e8e8f0">Show undocumented</strong> switch in the header hides them in every view.
     It is inactive while every entity is documented. Counts and analysis always use the full graph.
     Many pairs of clusters have only one recorded direct link. Those are places where a second link may be missing from the data; the clusters stay connected through other paths.
@@ -300,7 +300,7 @@
     <div id="inspector" class="empty" role="region" aria-label="Entity details" tabindex="-1">
       <div class="intro">
         <h2>What this is</h2>
-        <p>A hand-curated graph of <span data-count="entities">164</span> people, organisations and places that appear in public records connected to the Epstein case, with the documents that mention them.</p>
+        <p>A hand-curated graph of <span data-count="entities">167</span> people, organisations and places that appear in public records connected to the Epstein case, with the documents that mention them.</p>
         <h2>What a link means</h2>
         <p>Two entities are recorded as connected in a source. A link is not an allegation, and appearing here is not evidence of wrongdoing. Victims, witnesses, lawyers, prosecutors and banks are all in the graph.</p>
         <h2>What it measures</h2>

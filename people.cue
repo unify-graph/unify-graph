@@ -70,6 +70,8 @@ entities: {
 			deutsche_bank: true
 			jp_morgan: true
 			bear_stearns: true
+			usvi_government: true
+			epstein_victims: true
 		}
 		evidence: {EFTA02731082: "documentary"}
 	}

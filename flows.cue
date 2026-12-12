@@ -158,19 +158,17 @@ flows: {
 
 	deutsche_bank_fine: {
 		source:      "deutsche_bank"
-		destination: "epstein"
-		paid_to:     "NYDFS (regulator)"
+		destination: "ny_dfs"
 		amount:      "$150M"
 		flow_type:   "settlement"
 		date:        "2020-07"
 		evidence: {}
-		notes: "NYDFS fine for compliance failures. Not paid to Epstein — paid to regulators. Modeled as flow because it quantifies the banking relationship's regulatory impact."
+		notes: "Fine under the NY DFS consent order for compliance failures in the Epstein relationship."
 	}
 
 	jp_morgan_usvi_settlement: {
 		source:      "jp_morgan"
-		destination: "epstein"
-		paid_to:     "US Virgin Islands government"
+		destination: "usvi_government"
 		amount:      "$75M"
 		flow_type:   "settlement"
 		date:        "2023-06"
@@ -180,13 +178,12 @@ flows: {
 
 	jp_morgan_victim_settlement: {
 		source:      "jp_morgan"
-		destination: "virginia_giuffre"
-		paid_to:     "Epstein victims (class and fund)"
+		destination: "epstein_victims"
 		amount:      "$290M"
 		flow_type:   "settlement"
 		date:        "2023-11"
 		evidence: {}
-		notes: "Class settlement with Epstein victims represented in Doe v. JP Morgan. Virginia Giuffre used as destination as lead plaintiff representative."
+		notes: "Class settlement with Epstein victims (Doe v. JP Morgan)."
 	}
 
 	// ═══════════════════════════════════════════════════════════
@@ -236,19 +233,17 @@ flows: {
 
 	estate_victim_settlement: {
 		source:      "epstein"
-		destination: "virginia_giuffre"
-		paid_to:     "Epstein victims (class and fund)"
+		destination: "epstein_victims"
 		amount:      "$35M"
 		flow_type:   "settlement"
 		date:        "2026-02"
 		evidence: {}
-		notes: "Epstein estate class action settlement. Indyke and Kahn (co-executors) named defendants. Up to $35M if 40+ eligible claimants, $25M if fewer. Virginia Giuffre used as destination representing victim class."
+		notes: "Epstein estate class action settlement. Indyke and Kahn (co-executors) named defendants. Up to $35M if 40+ eligible claimants, $25M if fewer."
 	}
 
 	estate_restitution_fund: {
 		source:      "epstein"
-		destination: "virginia_giuffre"
-		paid_to:     "Epstein victims (class and fund)"
+		destination: "epstein_victims"
 		amount:      "$121M"
 		flow_type:   "settlement"
 		date:        "2020"
@@ -258,13 +253,12 @@ flows: {
 
 	deutsche_bank_victim_settlement: {
 		source:      "deutsche_bank"
-		destination: "virginia_giuffre"
-		paid_to:     "Epstein victims (class and fund)"
+		destination: "epstein_victims"
 		amount:      "$75M"
 		flow_type:   "settlement"
 		date:        "2023"
 		evidence: {}
-		notes: "Deutsche Bank settlement with Epstein victims. Virginia Giuffre used as destination representing victim class."
+		notes: "Deutsche Bank settlement with Epstein victims."
 	}
 
 	// ═══════════════════════════════════════════════════════════

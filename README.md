@@ -9,18 +9,18 @@ This project does something CUE is suited for that document processing isn't: **
 - **Type inconsistencies** = logical gaps (e.g. `FinancialEnabler` entities with no documented financial flows)
 - **Cluster isolation** = entities disconnected from their own community
 
-The result: 164 entities modeled in depth, where the data model itself tells you what to investigate next.
+The result: 167 entities modeled in depth, where the data model itself tells you what to investigate next.
 
 Site: <https://unify-graph.github.io/unify-graph/>
 
 ## What the graph holds
 
-- **Entities.** 164 entities, 620 connections across 19 clusters. Most entities are people; the rest are organisations (banks, investment firms, shell companies, foundations, law firms), plus properties and an aircraft. Each has one manual cluster and one or more types (`Person`, `FinancialInstitution`, `Politician`, `FinancialEnabler`, …).
-- **Connections.** Each entity lists the entities it connects to, so a connection is directed. 112 of the 620 connections are one-way: the other entity doesn't list a connection back. A connection can carry `connection_details`: a confidence (`high`, `medium`, `low`, or `unassessed`), a relationship type, a period and its own evidence.
+- **Entities.** 167 entities, 632 connections across 19 clusters. Most entities are people; the rest are organisations (banks, investment firms, shell companies, foundations, law firms), plus properties and an aircraft. Each has one manual cluster and one or more types (`Person`, `FinancialInstitution`, `Politician`, `FinancialEnabler`, …).
+- **Connections.** Each entity lists the entities it connects to, so a connection is directed. 112 of the 632 connections are one-way: the other entity doesn't list a connection back. A connection can carry `connection_details`: a confidence (`high`, `medium`, `low`, or `unassessed`), a relationship type, a period and its own evidence.
 - **Documents.** Evidence points at registered documents (`documents.cue` and the generated `documents_*.cue` files): DOJ EFTA files by EFTA ID, House Oversight items by Bates number, court filings by CourtListener docket, grand jury transcripts and exhibits, Senate Finance and other reports, an FAA registry record, FEC contribution records (one per person and election cycle), UK Companies House company records. The registry stores IDs, URLs and short citations, never full text. 281 of the 579 registered documents are stubs generated from DugganUSA citations: the DOJ file exists and mentions the entity, but nobody here has read it.
 - **Evidence.** An entity's `evidence` maps document IDs to a strength tag (`documentary`, `testimonial`, `court_filing`, `financial_record`, `flight_log`, `email`, `photograph`, …). A citation counts only if its document is registered (ADR-005).
-- **Documented.** An entity is *documented* when at least one evidence citation resolves to a registered document. CUE derives the flag; nobody sets it by hand (ADR-007). 164/164 entities are documented. Documented is not reviewed: see the DugganUSA stubs above.
-- **Connection evidence.** A connected pair (either entity lists the other) is evidenced when the `connection_details` of either direction cite a registered document. 254 of the 366 connected pairs cite none (`report.unevidenced_connections`). `scripts/connection_evidence.py` lists candidate documents for them in `connection_evidence_review.cue` for human review (ticket 76).
+- **Documented.** An entity is *documented* when at least one evidence citation resolves to a registered document. CUE derives the flag; nobody sets it by hand (ADR-007). 167/167 entities are documented. Documented is not reviewed: see the DugganUSA stubs above.
+- **Connection evidence.** A connected pair (either entity lists the other) is evidenced when the `connection_details` of either direction cite a registered document. 254 of the 372 connected pairs cite none (`report.unevidenced_connections`). `scripts/connection_evidence.py` lists candidate documents for them in `connection_evidence_review.cue` for human review (ticket 76).
 
 ### How entities enter
 
@@ -51,13 +51,13 @@ Most network analyses start with raw data and compute metrics at query time or i
 *.cue files  →  cue vet  →  cue export  →  JSON  →  static D3 site
 ```
 
-**164 curated entities vs. graphs of extracted names many times larger** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every evidence citation resolves to a registered document, every gap is classified and ranked. Both are useful. This is the depth side.
+**167 curated entities vs. graphs of extracted names many times larger** is a deliberate tradeoff. NLP extraction gives breadth — name co-occurrence across thousands of documents. Typed modeling gives depth — every evidence citation resolves to a registered document, every gap is classified and ranked. Both are useful. This is the depth side.
 
 ## What the model shows
 
 - **Sole connectors** — 53 cluster pairs depend on a single entity for their direct link. The graph is hub-and-spoke: the central entity is linked to almost every other entity, so nearly every pair of clusters is also connected through it. A sole connector marks where a second direct link may be missing from the data, not a point whose removal splits the graph. See the [sole connectors view](https://unify-graph.github.io/unify-graph/#view=bridges) and the [structural analysis](https://unify-graph.github.io/unify-graph/#view=structural).
-- **Work queue** — 164/164 entities are documented: at least one evidence citation resolves to a registered document (ADR-007). Cited is weaker: a citation to a document ID that isn't registered doesn't count. Documented isn't reviewed either: 281 of the 579 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows entities with many corpus mentions and few citations, the best candidates for document linking.
-- **Perspective bias** — 112 of the 620 connections are one-way. A one-way connection records that one entity's file names the other, not that the relationship runs in one direction. The graph is the investigation's view, not the network's actual topology.
+- **Work queue** — 167/167 entities are documented: at least one evidence citation resolves to a registered document (ADR-007). Cited is weaker: a citation to a document ID that isn't registered doesn't count. Documented isn't reviewed either: 281 of the 579 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The [evidence gap scatter](https://unify-graph.github.io/unify-graph/) shows entities with many corpus mentions and few citations, the best candidates for document linking.
+- **Perspective bias** — 112 of the 632 connections are one-way. A one-way connection records that one entity's file names the other, not that the relationship runs in one direction. The graph is the investigation's view, not the network's actual topology.
 
 ## Graph analysis: infrastructure patterns adapted
 
@@ -123,7 +123,7 @@ This project starts from a reviewed model and adds what CUE *is* good at — ref
 Entities → Typed Schema → Constraint Violations → Structured leads
 ```
 
-164 entities modeled in CUE. The compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something *doesn't* satisfy the schema, that's not a bug — it's a lead:
+167 entities modeled in CUE. The compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something *doesn't* satisfy the schema, that's not a bug — it's a lead:
 
 - **Dangling reference** → someone mentions a person not yet modeled. Who are they?
 - **Empty evidence map** → entity exists in the graph but no document citation. Unverified.
@@ -137,11 +137,11 @@ Entities → Typed Schema → Constraint Violations → Structured leads
 | **Layer** | Search | Extract→Viz | Extract→Viz | Extract→Viz | Extract→Viz | Search | Archive | **Typed model** |
 | **Core question** | What's in the docs? | Who connects? | What relationships? | What clusters? | Sufficient for conviction? | What's in the corpus? | Where are the files? | **What's incomplete?** |
 | **Docs indexed** | 71k+ | 19,154 | House Oversight | 69k chunks | 14,674 | 51k+ | ~20k pages + DOJ + FBI | **Registers documents by ID (DOJ EFTA, House Oversight, court dockets); stores no full text** |
-| **Entities** | — | 47 | 15k+ triples | 31 | 30+ | 86k | — | **164 (typed, curated)** |
+| **Entities** | — | 47 | 15k+ triples | 31 | 30+ | 86k | — | **167 (typed, curated)** |
 | **Entity method** | API search results | pdfplumber + regex | Claude AI + dedup | Ollama embeddings | OWL autonomous | NLP pipeline | OCR text | **Candidate feeds, two-source corroboration, human review into CUE** |
 | **Analysis** | Preset visualizations | Co-occurrence | Cluster filtering | Embedding clusters, RAG | Legal framework | Full-text search | — | **Sole connectors, evidence chains, BFS, structural analysis, NetworkX (betweenness, PageRank, community detection, k-core)** |
 | **Completeness enforcement** | — | — | — | — | — | — | — | **CUE type constraints** |
-| **External ID reconciliation** | — | — | — | — | — | — | — | **115/164 Wikidata QIDs**, plus Epstein Exposed, LittleSis, OpenSanctions, CourtListener, FAA and SEC IDs |
+| **External ID reconciliation** | — | — | — | — | — | — | — | **115/167 Wikidata QIDs**, plus Epstein Exposed, LittleSis, OpenSanctions, CourtListener, FAA and SEC IDs |
 | **Tech** | Custom backend | Python + vis-network | React + Claude + SQLite | Python + Plotly + Ollama | Vanilla JS + D3 | React + Express + SQLite | CSV + GDrive | **CUE + Python/NetworkX + D3 (static, zero backend)** |
 
 ### Complementary, not competing
@@ -256,7 +256,7 @@ The published graph carries facts and identifiers, never a source's expression: 
 | [DugganUSA](https://analytics.dugganusa.com/epstein/) | evidence | EFTA IDs, which DOJ document mentions which entity, a document-type label. Facts only, never DugganUSA text: "citations found via DugganUSA" |
 | [Epstein Exposed](https://epsteinexposed.com) | ID overlay, candidate feed | Person IDs. Attribution requested |
 | [Epstein-research-data](https://github.com/rhowardstone/Epstein-research-data) (rhowardstone) | ID overlay, candidate feed | Bare IDs matched against v3.0. Now CC BY-NC-SA 4.0: v6 is an internal lead only |
-| [Wikidata](https://www.wikidata.org/) | ID overlay | QIDs (115/164 QIDs) and SPARQL enrichment (no family relationships or email addresses). CC0 |
+| [Wikidata](https://www.wikidata.org/) | ID overlay | QIDs (115/167 QIDs) and SPARQL enrichment (no family relationships or email addresses). CC0 |
 | [LittleSis](https://littlesis.org) | ID overlay | Bare IDs only (CC BY-SA 4.0) |
 | [OpenSanctions](https://www.opensanctions.org) | ID overlay | Bare IDs only (CC BY-NC 4.0) |
 | Epstein Document Archive (epsteininvestigation.org) | ID overlay (source defunct) | Frozen IDs from a 2026-02-15 capture; the site retired in May 2026 |
@@ -284,7 +284,7 @@ Registered but not yet swept: Palm Beach County Clerk, DOJ OPR/OIG reports, USVI
   documents.cue        Hand-registered documents
   documents_*.cue, *_documents.cue   Generated document registries (DugganUSA, House Oversight, grand jury, ...)
   *_evidence.cue       Generated evidence overlays
-  *_ids.cue, external_ids.cue        Generated external ID overlays (Wikidata QIDs for 115/164 entities)
+  *_ids.cue, external_ids.cue        Generated external ID overlays (Wikidata QIDs for 115/167 entities)
   reconcile_review.cue Human decisions on Wikidata and OpenSanctions IDs
 
 .kb/                   Knowledge base (package kb, not published)

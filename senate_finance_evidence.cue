@@ -13,13 +13,6 @@
 // bank records it reviewed; "documentary" otherwise.
 //
 // Not cited, for a human to decide:
-//   - jp_morgan_usvi_settlement ($290M) / jp_morgan_victim_settlement ($75M):
-//     the report's p.58 table gives the reverse (JPMC $290M to victims, $75M
-//     to USVI). jp_morgan's role/notes in financial_institutions.cue repeat
-//     the graph's version.
-//   - deutsche_bank_victim_settlement, estate_victim_settlement: amounts
-//     appear in the p.58 table (sourced to press), but the flows use
-//     virginia_giuffre as destination and the report never names her.
 //   - estate_restitution_fund ($121M): not in the report.
 //   - dubin_epstein_investments: p.43-44 says JPMC SARs show transactions
 //     between Epstein and the Dubin family, details confidential; no
@@ -199,6 +192,10 @@ entities: {
 	}
 	// p.10 fn.14: a holder of the Black accounts at Bank of America
 	debra_black: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// Ticket 99: p.45 (NY DFS consent order) and the p.58 settlements table
+	ny_dfs: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	usvi_government: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	epstein_victims: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
 }
 
 flows: {
@@ -213,4 +210,11 @@ flows: {
 	epstein_deutsche_bank: evidence: {"SFC-wyden-report-2026-08-04": "financial_record"}
 	// p.45, p.58: $150M NYDFS fine (2020 consent order)
 	deutsche_bank_fine: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	// p.58 table (sourced to press). Ticket 99 gave these flows their real
+	// recipients (usvi_government, epstein_victims); before, the destination
+	// was a stand-in entity the report never names.
+	jp_morgan_usvi_settlement: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	jp_morgan_victim_settlement: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	deutsche_bank_victim_settlement: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
+	estate_victim_settlement: evidence: {"SFC-wyden-report-2026-08-04": "documentary"}
 }

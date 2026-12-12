@@ -11,7 +11,7 @@ entities: {
 		cluster: "banking"
 		mention_count: 1000
 		role: "Primary banking relationship — fined $150M over Epstein failures"
-		connections: {epstein: true, jes_staley: true}
+		connections: {epstein: true, jes_staley: true, ny_dfs: true, epstein_victims: true}
 		evidence: {}
 		notes: "DB-SDNY prefix docs = Deutsche Bank subpoena production."
 	}
@@ -23,7 +23,7 @@ entities: {
 		cluster: "banking"
 		mention_count: 1000
 		role: "Banking relationship — $290M victims / $75M USVI settlements"
-		connections: {epstein: true, jes_staley: true}
+		connections: {epstein: true, jes_staley: true, usvi_government: true, epstein_victims: true}
 		evidence: {}
 		notes: "$290M settlement with Epstein victims and $75M with the US Virgin Islands (2023; corrected 2026-12-09 per Senate Finance report p.58)."
 	}

@@ -162,7 +162,7 @@ td:last-child { font-weight: 600; }
   <span class="highlight-text">"Here's what we DON'T know"</span>
 </div>
 
-<p>164 curated entities modeled in <a href="https://cuelang.org">CUE</a> — a configuration language designed for infrastructure-as-code. The CUE compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something <em>doesn't</em> satisfy the schema, that's not a bug — it's a lead.</p>
+<p>167 curated entities modeled in <a href="https://cuelang.org">CUE</a> — a configuration language designed for infrastructure-as-code. The CUE compiler enforces that every reference resolves, every type is consistent, every constraint is satisfied. When something <em>doesn't</em> satisfy the schema, that's not a bug — it's a lead.</p>
 
 <div class="lead-grid">
   <div class="lead-card">
@@ -193,11 +193,11 @@ td:last-child { font-weight: 600; }
   <div class="lead-card">
     <div class="lead-title">Community vs Cluster Mismatch</div>
     <div class="lead-desc">NetworkX greedy-modularity community detection, run with the hub removed, disagrees with the manual cluster label.</div>
-    <div class="lead-example">→ 69/164 entities structurally belong to a different group than their label says. A place to check the label.</div>
+    <div class="lead-example">→ 72/167 entities structurally belong to a different group than their label says. A place to check the label.</div>
   </div>
   <div class="lead-card">
     <div class="lead-title">Entity Reconciliation</div>
-    <div class="lead-desc">115/164 entities linked to Wikidata QIDs. CUE validates the mapping at compile time.</div>
+    <div class="lead-desc">115/167 entities linked to Wikidata QIDs. CUE validates the mapping at compile time.</div>
     <div class="lead-example">→ QIDs enable federated queries: SPARQL can pull in all linked identifiers (OpenCorporates, LittleSis, court records) from a single ID.</div>
   </div>
 </div>
@@ -262,7 +262,7 @@ td:last-child { font-weight: 600; }
       <td>30+</td>
       <td>86k</td>
       <td>—</td>
-      <td class="col-ug">164 (typed, curated)</td>
+      <td class="col-ug">167 (typed, curated)</td>
     </tr>
     <tr>
       <td>Entity method</td>
@@ -295,7 +295,7 @@ td:last-child { font-weight: 600; }
       <td>—</td>
       <td>—</td>
       <td>—</td>
-      <td class="col-ug">115/164 Wikidata QIDs</td>
+      <td class="col-ug">115/167 Wikidata QIDs</td>
     </tr>
     <tr>
       <td>Completeness enforcement</td>
@@ -377,11 +377,11 @@ td:last-child { font-weight: 600; }
 
 <table style="max-width:700px">
   <tbody>
-    <tr><td>Documentation</td><td><strong>164/164 entities are documented</strong>: at least one evidence citation resolves to a registered document. That is not review: 281 of the 579 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The rest is the work queue, not a discovery about the network.</td></tr>
+    <tr><td>Documentation</td><td><strong>167/167 entities are documented</strong>: at least one evidence citation resolves to a registered document. That is not review: 281 of the 579 registered documents are stubs generated from DugganUSA citations, not documents anyone here has read. The rest is the work queue, not a discovery about the network.</td></tr>
     <tr><td>Sole connectors</td><td>Many pairs of clusters have only one recorded direct link. Those are places where a second link may be missing from the data; the clusters stay connected through other paths.</td></tr>
-    <tr><td>Directionality bias</td><td>112 of the 620 connections are one-way: one entity lists the other, but not the reverse. That reflects how the records were written, not a one-way relationship. The graph shows the investigation's perspective, not the network's actual topology.</td></tr>
+    <tr><td>Directionality bias</td><td>112 of the 632 connections are one-way: one entity lists the other, but not the reverse. That reflects how the records were written, not a one-way relationship. The graph shows the investigation's perspective, not the network's actual topology.</td></tr>
     <tr><td>Reachability</td><td>Everyone is within 2 hops of Epstein. This is a mathematical consequence of hub-and-spoke structure, not an investigative finding — it would be true of any network built around a central figure.</td></tr>
-    <tr><td>Cluster validation</td><td>NetworkX greedy-modularity detection, run with the hub removed, found 15 communities vs. 19 manual clusters. 69/164 entities mismatch: they sit in a community whose most common label is not theirs. Community 0 alone spans 22 entities across 7 clusters, and no one cluster holds more than 6 of them. Entities linked only to the hub are in no community and are not counted. A mismatch is a place to check a label, not a finding about the entity.</td></tr>
+    <tr><td>Cluster validation</td><td>NetworkX greedy-modularity detection, run with the hub removed, found 15 communities vs. 19 manual clusters. 72/167 entities mismatch: they sit in a community whose most common label is not theirs. Community 0 alone spans 22 entities across 7 clusters, and no one cluster holds more than 6 of them. Entities linked only to the hub are in no community and are not counted. A mismatch is a place to check a label, not a finding about the entity.</td></tr>
   </tbody>
 </table>
 

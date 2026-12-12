@@ -256,4 +256,48 @@ entities: {
 		evidence: {"DB-SDNY-0005122": "financial_record"}
 		notes: "On visualization but zero direct hits in corpus."
 	}
+
+	// Recipients of settlements and fines (ticket 99): the flows in flows.cue
+	// used a stand-in destination before. Senate Finance citations are in
+	// senate_finance_evidence.cue.
+	ny_dfs: {
+		name: "New York State Department of Financial Services"
+		aliases: ["NY DFS", "NYDFS"]
+		"@type": {Organization: true}
+		cluster: "doj"
+		role: "State banking regulator — 2020 consent order with Deutsche Bank"
+		connections: {deutsche_bank: true}
+		connection_details: {
+			deutsche_bank: {confidence: "high", rel_type: "legal", evidence: {"SFC-wyden-report-2026-08-04": true}, notes: "$150M fine under a 2020 consent order (Senate Finance report p.45)"}
+		}
+		evidence: {}
+	}
+
+	usvi_government: {
+		name: "Government of the U.S. Virgin Islands"
+		aliases: ["USVI"]
+		"@type": {Organization: true}
+		cluster: "doj"
+		role: "Territorial government — civil suit against the Epstein estate; settlement with JP Morgan"
+		connections: {jp_morgan: true, epstein: true}
+		connection_details: {
+			jp_morgan: {confidence: "high", rel_type: "legal", evidence: {"SFC-wyden-report-2026-08-04": true}, notes: "$75M settlement (Senate Finance report p.58 table)"}
+			epstein: {confidence: "high", rel_type: "legal", evidence: {"USVI-2020-COMPLAINT": true}, notes: "Attorney General's civil complaint against the estate"}
+		}
+		evidence: {"USVI-2020-COMPLAINT": "court_filing"}
+	}
+
+	epstein_victims: {
+		name: "Epstein victims (settlement classes and funds)"
+		"@type": {Organization: true}
+		cluster: "victim"
+		role: "Recipients of settlements with Epstein victims, as a group; names no individual"
+		connections: {jp_morgan: true, deutsche_bank: true, epstein: true}
+		connection_details: {
+			jp_morgan: {confidence: "high", rel_type: "legal", evidence: {"SFC-wyden-report-2026-08-04": true}, notes: "$290M settlement with Epstein victims (Senate Finance report p.58 table)"}
+			deutsche_bank: {confidence: "high", rel_type: "legal", evidence: {"SFC-wyden-report-2026-08-04": true}, notes: "$75M settlement with Epstein victims (Senate Finance report p.58 table)"}
+			epstein: {confidence: "high", rel_type: "legal", evidence: {"SFC-wyden-report-2026-08-04": true}, notes: "Estate settlements with Epstein victims (Senate Finance report p.58 table)"}
+		}
+		evidence: {}
+	}
 }
