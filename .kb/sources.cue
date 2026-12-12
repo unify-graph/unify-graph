@@ -488,4 +488,18 @@ _sources: {
 		attribution: "Federal Election Commission (https://www.fec.gov)"
 		description: "FEC bulk data per two-year cycle: contributions by individuals (indivYY.zip), committee master (cmYY.zip), candidate master (cnYY.zip). No key needed; the OpenFEC API's DEMO_KEY is too rate-limited for a sweep. First pass: cycles 1990-2020, Person entities with US political, finance, legal or core-network roles. A contributor matches on exact first name and surname plus an employer or occupation word from the entity's role or Wikidata employers (never a place name); the rest goes to docs/sources/fec-review.tsv. Rows are de-duplicated first: memo rows skipped, superseded amended filings dropped (latest FILE_NUM kept), earmarked conduit pass-throughs (ActBlue, WinRed) counted once at the final recipient. Evidence: one financial_record document per person and election cycle (count, total, first and last date, top recipients with amounts, FEC filing and record IDs). ID overlay: FEC candidate IDs on Politician entities only. Contributor addresses, cities, ZIP codes, employers and occupations are never published. Downloads cached in the shared cache (fec/)."
 	}
+
+	src028: {
+		id:          "SRC-028"
+		file:        "https://download.companieshouse.gov.uk/en_output.html"
+		format:      "csv"
+		origin:      "companies-house-bulk"
+		role:        ["evidence", "id_overlay"]
+		status:      "active"
+		script:      "scripts/companies_house_sweep.py"
+		overlays:    ["companies_house_documents.cue", "companies_house_ids.cue"]
+		licence:     "Open Government Licence v3.0 (Companies House data products, checked 2026-12-10)"
+		attribution: "Contains public sector information licensed under the Open Government Licence v3.0 — Companies House"
+		description: "UK Companies House Free Company Data Product: a monthly snapshot of the live companies on the register as one CSV in a ZIP (about 0.5 GB), no API key. Dissolved companies are not in it, so dissolution dates are mostly absent. scripts/companies_house_sweep.py streams it from the shared cache (companies-house/) and matches Organization entities conservatively: a company number is written only when Wikidata P2622 on the entity lists it and the company's current name equals the entity's name or an alias after normalisation (legal-form words stripped, and for a P2622-confirmed number one trailing HOLDINGS or GROUP), with no date contradiction; everything else goes to docs/sources/companies-house-review.tsv. Evidence: one registry_record document per matched company (UKCH-<number>: name, category, status, incorporation date, SIC codes, previous names). ID overlay: external_ids.uk_company. Registered office addresses are never written. Officer appointments need the REST API and a key; they are deferred until the maintainer supplies one, and officers' personal details (residential address, date of birth, nationality) are on the site-data guard's forbidden list."
+	}
 }

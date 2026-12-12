@@ -435,6 +435,12 @@ reconcile-test:
 fec *ARGS:
     {{mx}} python3 -I scripts/fec_sweep.py {{ARGS}}
 
+# UK Companies House company numbers (SRC-028; writes companies_house_ids.cue, companies_house_documents.cue,
+# docs/sources/companies-house-review.tsv). Bulk snapshot (~0.5 GB) cached in the shared cache companies-house/;
+# --offline uses only the cache (ticket 89)
+companies-house *ARGS:
+    {{mx}} python3 -I scripts/companies_house_sweep.py {{ARGS}}
+
 # SEC EDGAR CIK overlay (writes sec_ids.cue). The SEC User-Agent comes only from
 # SEC_USER_AGENT in a local env file outside the repo (mode 600, outside the repo).
 sec *ARGS:

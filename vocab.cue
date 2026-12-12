@@ -108,6 +108,7 @@ import "list"
 		sec_cik?:         string // SEC EDGAR Central Index Key
 		ein?:             string // IRS employer identification number (SRC-025)
 		fec_candidate?:   string // FEC candidate ID, e.g., "P80001571"
+		uk_company?:      string // UK Companies House company number, e.g., "00048839" (SRC-028)
 	}
 
 	// Optional: data provenance — which sources contributed to this entity
