@@ -288,6 +288,51 @@ class FecDocuments(unittest.TestCase):
         self.assertFalse(set(allowlist.FEC_DOCUMENT) & allowlist.FEC_NEVER)
 
 
+GLEIF_DOC = {"doc_id": "GLEIF-RR-AAAAAAAAAAAAAAAAAA00-BBBBBBBBBBBBBBBBBB00", "doc_type": "registry_record",
+             "description": "GLEIF relationship record: Child Co (LEI AAAAAAAAAAAAAAAAAA00) is consolidated by "
+                            "Parent Co (LEI BBBBBBBBBBBBBBBBBB00) as its direct parent; relationship status active",
+             "source": "GLEIF Level 2 relationship record (accounting consolidation)",
+             "url": "https://api.gleif.org/api/v1/lei-records/AAAAAAAAAAAAAAAAAA00/direct-parent-relationship",
+             "notes": "Relationship type IS_DIRECTLY_CONSOLIDATED_BY.",
+             "mentions": {"child": True, "parent": True}}
+
+
+class GleifDocuments(unittest.TestCase):
+    """GLEIF documents carry identifiers and relationship facts only (ticket 88)."""
+
+    def setUp(self):
+        self.dir = pathlib.Path(tempfile.mkdtemp())
+
+    def check(self, doc):
+        (self.dir / "documents.json").write_text(json.dumps({doc["doc_id"]: doc}))
+        return list(csd.problems(self.dir))
+
+    def test_clean_document_ok(self):
+        self.assertEqual(self.check(dict(GLEIF_DOC)), [])
+
+    def test_unlisted_key_fails(self):
+        out = self.check(dict(GLEIF_DOC, legal_address="x"))
+        self.assertTrue(any("not allowlisted for GLEIF" in p for p in out), out)
+
+    def test_street_in_text_fails(self):
+        out = self.check(dict(GLEIF_DOC, notes="registered at 200 West Street"))
+        self.assertTrue(any("street-address-shaped" in p for p in out), out)
+
+    def test_sweep_writes_only_allowlisted_fields(self):
+        import gleif_sweep
+        rel = {"child": "child", "parent": "parent", "child_lei": "AAAAAAAAAAAAAAAAAA00",
+               "parent_lei": "BBBBBBBBBBBBBBBBBB00", "kinds": ["direct", "ultimate"],
+               "attrs": {"relationship": {"type": "IS_DIRECTLY_CONSOLIDATED_BY", "status": "ACTIVE",
+                                          "periods": [{"type": "RELATIONSHIP_PERIOD",
+                                                       "startDate": "2020-01-01T00:00:00Z"}]},
+                         "registration": {"status": "PUBLISHED", "corroborationLevel": "FULLY_CORROBORATED",
+                                          "lastUpdateDate": "2026-01-01T00:00:00Z"}}}
+        ents = {"child": {"name": "Child Co"}, "parent": {"name": "Parent Co"}}
+        doc = gleif_sweep.document(rel, ents)
+        self.assertLessEqual(set(doc) | {"doc_id"}, set(allowlist.GLEIF_DOCUMENT))
+        self.assertEqual(self.check(dict(doc, doc_id="GLEIF-RR-AAAAAAAAAAAAAAAAAA00-BBBBBBBBBBBBBBBBBB00")), [])
+
+
 CH_DOC = {"doc_id": "UKCH-00000001", "doc_type": "registry_record",
           "description": "Companies House register: SOME COMPANY PLC (company number 00000001), "
                          "Public Limited Company, status Active, incorporated 1900-01-01. "

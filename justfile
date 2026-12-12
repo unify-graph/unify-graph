@@ -226,6 +226,10 @@ cache-test:
 sec-test:
     cd scripts && {{mx}} python3 -m unittest test_sec_edgar
 
+# Unit tests for the GLEIF LEI sweep (ticket 88)
+gleif-test:
+    cd scripts && {{mx}} python3 -m unittest test_gleif_sweep
+
 # IRS 990 sweep (SRC-025, ticket 67): parsing, range reads, overlay, hashed 990 candidates,
 # ProPublica lead writes the shared cache only; synthetic data, no network
 irs990-test:
@@ -269,8 +273,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, irs990-test, analyze-test, check-parity, entity-pages-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test, connection-evidence-check
-check: vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check
+# Everything CI runs: vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, gleif-test, irs990-test, analyze-test, check-parity, entity-pages-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test, connection-evidence-check
+check: vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test gleif-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check
 
 # Fast checks for the pre-commit hook (CUE vet, ticket table, root .cue headers, privacy scan of staged content,
 # counts when a root .cue is staged)
@@ -440,6 +444,11 @@ fec *ARGS:
 # --offline uses only the cache (ticket 89)
 companies-house *ARGS:
     {{mx}} python3 -I scripts/companies_house_sweep.py {{ARGS}}
+# GLEIF LEI overlay and parent relationships (SRC-027, ticket 88; writes gleif_ids.cue,
+# gleif_documents.cue, docs/sources/gleif-review.tsv). Responses cached in the shared cache gleif/;
+# --offline uses only the cache, --out-dir DIR is a dry run
+gleif *ARGS:
+    {{mx}} python3 -I scripts/gleif_sweep.py {{ARGS}}
 
 # SEC EDGAR CIK overlay (writes sec_ids.cue). The SEC User-Agent comes only from
 # SEC_USER_AGENT in a local env file outside the repo (mode 600, outside the repo).

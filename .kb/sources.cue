@@ -502,4 +502,19 @@ _sources: {
 		attribution: "Contains public sector information licensed under the Open Government Licence v3.0 — Companies House"
 		description: "UK Companies House Free Company Data Product: a monthly snapshot of the live companies on the register as one CSV in a ZIP (about 0.5 GB), no API key. Dissolved companies are not in it, so dissolution dates are mostly absent. scripts/companies_house_sweep.py streams it from the shared cache (companies-house/) and matches Organization entities conservatively: a company number is written only when Wikidata P2622 on the entity lists it and the company's current name equals the entity's name or an alias after normalisation (legal-form words stripped, and for a P2622-confirmed number one trailing HOLDINGS or GROUP), with no date contradiction; everything else goes to docs/sources/companies-house-review.tsv. Evidence: one registry_record document per matched company (UKCH-<number>: name, category, status, incorporation date, SIC codes, previous names). ID overlay: external_ids.uk_company. Registered office addresses are never written. Officer appointments need the REST API and a key; they are deferred until the maintainer supplies one, and officers' personal details (residential address, date of birth, nationality) are on the site-data guard's forbidden list."
 	}
+
+	src027: {
+		id:          "SRC-027"
+		file:        "https://api.gleif.org/api/v1"
+		format:      "json"
+		origin:      "gleif"
+		role:        ["evidence", "id_overlay"]
+		status:      "active"
+		script:      "scripts/gleif_sweep.py"
+		overlays:    ["gleif_ids.cue", "gleif_documents.cue"]
+		licence:     "CC0 1.0 (GLEIF Terms of Use: LEI reference data and relationship records are free to use and redistribute without restriction). Checked 2026-12-11"
+		attribution: "Legal Entity Identifier data from GLEIF (https://www.gleif.org), CC0"
+		extracted_at: "2026-12-11"
+		description: "GLEIF API (api.gleif.org/api/v1), no key: LEI records (Level 1) and direct and ultimate parent relationship records (Level 2). scripts/gleif_sweep.py finds the LEI of Organization entities by identifier routes only: Wikidata P1278 on the entity's QID (checked against the GLEIF record's names), or the entity's SEC CIK, whose EDGAR name and state or country of incorporation must pick exactly one GLEIF record. Name-only matches, ties and disagreements go to docs/sources/gleif-review.tsv, settled in reconcile_review.gleif. ID overlay: external_ids.lei on organisations. Evidence: a GLEIF relationship record is registered as a registry_record document (GLEIF-RR-<child LEI>-<parent LEI>) only when both the child and the parent are entities with LEIs, and cited on their connection. Identifiers and relationship facts only; no addresses. Responses cached in the shared cache (gleif/)."
+	}
 }

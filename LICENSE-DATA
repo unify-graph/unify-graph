@@ -80,6 +80,8 @@ credits every published source with an attribution line in .kb/sources.cue.
   solicit contributions or for commercial purposes (52 U.S.C. 30111(a)(4)).
 - SRC-028: Contains public sector information licensed under the Open Government Licence v3.0 — Companies House.
   Company numbers, names, status, incorporation dates and SIC codes.
+- SRC-027: Legal Entity Identifier data from GLEIF (https://www.gleif.org),
+  CC0. LEIs and parent relationship records; no addresses.
 - SRC-002: Epstein Document Archive (epsteininvestigation.org). Frozen IDs
   from a 2026-02-15 capture; its terms asked for attribution.
 - SRC-003: Epstein Exposed (https://epsteinexposed.com). Person IDs;
