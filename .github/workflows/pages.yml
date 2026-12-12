@@ -25,8 +25,8 @@ jobs:
 
       - name: Install CUE
         env:
-          # Pinned to the version mise installs locally (ticket 96); "latest" resolves to the current release tag.
-          CUE_VERSION: "v0.18.0"
+          # Tracks the latest CUE release, like mise locally (ticket 98). Set e.g. "v0.18.0" to pin one run.
+          CUE_VERSION: "latest"
         run: |
           tag="$CUE_VERSION"
           if [ "$tag" = "latest" ]; then

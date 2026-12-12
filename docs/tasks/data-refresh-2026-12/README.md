@@ -103,4 +103,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 95 | [Canvas for repository interaction types](issues/95-repo-canvas-interactions.md) | task | ready-for-agent | — |
 | 96 | [Claude Code guards, add-source skill and evidence-reviewer agent](issues/96-claude-config.md) | task | done | — |
 | 97 | [Read guard points to AGENTS.md](issues/97-guard-message-wording.md) | task | done | — |
+| 98 | [Sweep handoff: mark the GitHub port done; CI tracks the latest CUE release](issues/98-sweep-followups.md) | task | done | — |
 <!-- ticket-table:end -->

@@ -6,7 +6,7 @@ A review of the site and of the analysis behind it, followed by fixes and a hand
 
 ## What changed
 
-Ten pull requests on the GitHub mirror, merged in order. They were made there and not through `just land`, so **GitHub `main` is ahead of Forgejo `main` and none of this has been through the full `just check`**. See "Still open".
+Ten pull requests on the GitHub mirror, merged in order. They were made there and not through `just land`; ticket 91 ported them to Forgejo `main` as one diff and ran the full `just check` on the result.
 
 | PR | Change |
 |---|---|
@@ -39,8 +39,8 @@ Not ticketed: ticket numbers are reserved on Forgejo with `just new-ticket`.
 
 **Before the next publish**
 
-1. Merge GitHub `main` into Forgejo `main`.
-2. Run the full `just check` on the result. Three recipes have never run under `just`: `analyze-test`, `check-parity`, `entity-pages-test`.
+1. Done in ticket 91: the sweep was ported to Forgejo `main` (the mirror's rewritten history shares no commits with it, so it was applied as a diff, not merged).
+2. Done in ticket 91: the full `just check` passed on the result, including `analyze-test`, `check-parity` and `entity-pages-test`.
 3. Check the publish steps against a site that is no longer one file and that has build output outside `site/data` (`site/entity/`).
 
 **Data**
