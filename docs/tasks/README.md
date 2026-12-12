@@ -1,5 +1,14 @@
 # unify-graph Task Plans
 
+## Layout
+
+- `docs/tasks/<feature-slug>/` is the layout for active work. It contains `spec.md`, `README.md`,
+  and one implementation issue per file in `issues/`.
+- Flat files `001-*.md` through `014-*.md` are legacy plans. Keep them for history and references;
+  do not create new flat task plans.
+- Issue status and claims are governed by `docs/agents/issue-tracker.md`; run `just ticket-table --fix`
+  after changing ticket metadata.
+
 Concise task plans for remaining TODO items in unify-graph. Each file follows a standard template: Goal, Approach (numbered steps), Files to Create/Modify, Dependencies, and Effort estimate.
 
 ## Task List

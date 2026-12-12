@@ -1,5 +1,9 @@
 # Epstein Network Visualization — Design Document
 
+> **Historical design:** written for an earlier implementation and retained for project history.
+> It describes removed features including exposure cascades and composite bottleneck scores.
+> Use `AGENTS.md`, the current CUE model, and `site/js/` for present behavior.
+
 ## Purpose
 
 Dual-purpose tool:
