@@ -306,6 +306,42 @@ counts-staged:
         python3 -I scripts/check_counts.py || { echo "counts-staged: run python3 -I scripts/check_counts.py --fix and stage the result" >&2; exit 1; }
     fi
 
+# Every check that passes in a fresh public clone: no forgejo remote, no names file, no shared
+# cache, no publish rules dir; only a venv. `just publish-github` runs it in the cleaned copy and
+# the GitHub Pages workflow before its build, so a publish rule that rewrites code or a test
+# fixture fails before the push (ticket 94). Runs them all and names every one that failed.
+# Left out of `check`, with the reason:
+#   privacy-check, privacy-site: fail by design outside CI without the local names file;
+#     publish_verify.sh has already run the same scan, names included, over the copy's history.
+#   check-fast, counts-staged, privacy-staged: the pre-commit subset, over staged content only.
+# site-smoke runs when Playwright's Chromium starts in .venv, and is skipped with a note otherwise.
+# reconcile-test is added: it is a *-test that `check` does not run.
+check-published:
+    #!/usr/bin/env bash
+    set -uo pipefail
+    failed=()
+    run() { echo "check-published: $1" >&2; "{{just_executable()}}" --justfile "{{justfile()}}" "$1" || failed+=("$1"); }
+    for r in check-markers check-html vet kb-vet ticket-table check-headers build; do run "$r"; done
+    if .venv/bin/python3 -I -c 'from playwright.sync_api import sync_playwright as s; p = s().start(); p.chromium.launch().close(); p.stop()' >/dev/null 2>&1; then
+        run site-smoke
+    else
+        echo "check-published: site-smoke skipped: Playwright's Chromium does not start in .venv" >&2
+    fi
+    for r in check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test \
+        private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test \
+        match-test candidate-test land-test cache-test sec-test gleif-test irs990-test analyze-test \
+        check-parity entity-pages-test privacy-test preflight-test upstream-check check-sources \
+        check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test \
+        connection-evidence-test connection-evidence-check check-markers-test check-html-test \
+        reconcile-test; do
+        run "$r"
+    done
+    if [ "${#failed[@]}" -gt 0 ]; then
+        echo "check-published: failed: ${failed[*]}" >&2
+        exit 1
+    fi
+    echo "check-published: all passed" >&2
+
 # Use the tracked hooks in scripts/hooks (pre-commit runs check-fast; pre-push guards GitHub)
 install-hooks: upstream-check
     git config core.hooksPath scripts/hooks
@@ -316,6 +352,8 @@ install-hooks: upstream-check
 # scrubbed. The rules live outside the repo, because they name what they hide:
 #   ${UNIFY_PUBLISH_RULES:-~/.config/unify-graph/publish}/{mailmap,replace-text.txt,replace-message.txt}
 # plus the optional private-terms.txt wordlist checked against the published tree (ticket 73).
+# The copy must then pass its own `just check-published`, run like a public clone
+# (scripts/publish_check_copy.sh, ticket 94); a failure names the check and prints no push line.
 # Needs git-filter-repo (`pipx install git-filter-repo`). Pushing is left to a
 # human, with the printed lease-based push line. A copy that does not fast-forward
 # the published main is refused: rewriting published history needs the
@@ -344,6 +382,12 @@ publish-github ref="refs/remotes/forgejo/main":
     # counts only, never the private strings themselves.
     UNIFY_PUBLISH_RULES="$rules" bash "$src/scripts/publish_verify.sh" main \
         || { echo "publish-github: not safe to publish; inspect $out" >&2; exit 1; }
+    # The copy must still work (ticket 94): the rules rewrite code and fixtures too. Run its
+    # check-published like a public clone: shared venv, no names file, caches or rules.
+    python3 -I scripts/_cache.py venv >/dev/null \
+        || { echo "publish-github: could not link the shared venv in $out" >&2; exit 1; }
+    bash "$src/scripts/publish_check_copy.sh" \
+        || { echo "publish-github: the cleaned copy fails its checks; not pushed; inspect $out" >&2; exit 1; }
     # The push below then goes through the same guard.
     git config core.hooksPath "$src/scripts/hooks"
     git remote add origin "$(git -C "$src" remote get-url origin)"

@@ -48,6 +48,21 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install -r requirements.txt
 
+      - name: Install just and git-filter-repo
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSf https://just.systems/install.sh | bash -s -- --to "$HOME/.local/bin"
+          # hooks-test runs a real publish rewrite (it fails rather than skips in CI without it).
+          curl -sSfL https://raw.githubusercontent.com/newren/git-filter-repo/v2.47.0/git-filter-repo -o "$HOME/.local/bin/git-filter-repo"
+          chmod +x "$HOME/.local/bin/git-filter-repo"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      # Every check that passes in a public clone (ticket 94), so a publish rule that breaks
+      # code or a test fixture shows up here too. site-smoke is skipped with a note: no
+      # Playwright here. Of the privacy scans it leaves out, the site/data one runs in Build.
+      - name: Checks on the published tree
+        run: just check-published
+
       - name: Validate .kb knowledge base
         run: cd .kb && cue vet -c=false .
 

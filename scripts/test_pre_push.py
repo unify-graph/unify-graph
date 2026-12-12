@@ -19,6 +19,7 @@ NEVER = [ln for ln in (Path(__file__).resolve().parent / "never_published.txt").
 HOOKS = Path(__file__).resolve().parent / "hooks"
 UPSTREAMS = Path(__file__).resolve().parent / "check_upstreams.sh"
 FF_CHECK = Path(__file__).resolve().parent / "publish_ff_check.sh"
+CHECK_COPY = Path(__file__).resolve().parent / "publish_check_copy.sh"
 
 PROJECT = "project@example.invalid"
 PRIVATE = "private@example.invalid"
@@ -388,6 +389,75 @@ class PublishFastForwardCheck(unittest.TestCase):
         r = self.run_check()
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertEqual(r.stdout, "")
+
+
+def _just_binary():
+    """The real just binary: a mise shim does not work with the sandbox's HOME."""
+    if shutil.which("mise"):
+        r = subprocess.run(["mise", "which", "just"], capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip()
+    return shutil.which("just")
+
+
+# A test in the published tree whose fixture a replace-text rule rewrites (ticket 94,
+# the ticket 93 failure in small): after the rewrite the fixture no longer matches its glob.
+FIXTURE_TEST = f"""import fnmatch, unittest
+FIXTURE = "docs/{SECRET_TEXT}.md"
+class Fixture(unittest.TestCase):
+    def test_fixture_matches_glob(self):
+        self.assertTrue(fnmatch.fnmatch(FIXTURE, "docs/*0xA1*"))
+"""
+COPY_JUSTFILE = """fixture-test:
+    python3 -m unittest -q test_fixture
+
+check-published:
+    #!/usr/bin/env bash
+    "{{just_executable()}}" fixture-test || { echo "check-published: failed: fixture-test" >&2; exit 1; }
+"""
+
+
+@unittest.skipUnless((shutil.which("git-filter-repo") and _just_binary()) or os.environ.get("CI"),
+                     "git-filter-repo or just not installed")
+class PublishCheckCopy(unittest.TestCase):
+    """scripts/publish_check_copy.sh between publish_verify.sh and publish_ff_check.sh in
+    `just publish-github` (ticket 94): a rewrite that breaks a test fixture stops the
+    publish, names the failing check and prints no push line."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="unify-check-copy-")
+        self.sb = Sandbox(self.tmp)
+        self.sb.env["PATH"] = f"{Path(_just_binary()).parent}{os.pathsep}{self.sb.env['PATH']}"
+        self.sb.commit(path="justfile", text=COPY_JUSTFILE)
+        self.sb.commit(path="test_fixture.py", text=FIXTURE_TEST)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def publish(self, rules):
+        """The publish-github steps after the rewrite: check the copy, then the push line."""
+        out = self.sb.root / "publish"
+        self.sb.git("init", "-q", "--initial-branch=unborn", str(out), cwd=self.sb.root)
+        self.sb.git("fetch", "-q", str(self.sb.repo), "+refs/heads/main:refs/heads/main", cwd=out)
+        self.sb.git("checkout", "-q", "main", cwd=out)
+        self.sb.git("filter-repo", "--force", "--quiet", *rules, cwd=out)
+        self.sb.git("remote", "add", "origin", str(self.sb.github), cwd=out)
+        return subprocess.run(["bash", "-c", 'bash "$1" || exit 1; bash "$2"', "_",
+                               str(CHECK_COPY), str(FF_CHECK)],
+                              cwd=out, env=self.sb.env, capture_output=True, text=True)
+
+    def test_rule_that_rewrites_a_fixture_fails_the_publish(self):
+        r = self.publish(["--replace-text", str(self.sb.rules / "replace-text.txt")])
+        self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("publish-check-copy: the cleaned copy fails: fixture-test", r.stderr)
+        self.assertNotIn("Publish with:", r.stdout + r.stderr)
+        self.assertNotIn("push", r.stdout)
+
+    def test_copy_that_passes_prints_the_push_line(self):
+        r = self.publish(["--mailmap", str(self.sb.rules / "mailmap")])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Publish with:", r.stdout)
+        self.assertNotIn("fails", r.stderr)
 
 
 class UpstreamWarning(unittest.TestCase):
