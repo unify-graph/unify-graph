@@ -73,18 +73,17 @@ Key difference: infrastructure graphs are directed acyclic (`depends_on`). Socia
 
 ## Visualization
 
-Ten views, all rendering pre-computed JSON:
+Nine views, all rendering pre-computed JSON:
 
 1. **Graph + Entity Inspector** — click any node to see known info, gaps, NetworkX metrics, external IDs, investigative leads and a live DugganUSA search. Three color modes: manual clusters, algorithmic communities (greedy modularity, hub removed), betweenness with the hub removed. Domain filters (legal, financial, political, core). Two toggles: hide the central entity so the rest rearranges, and colour links by whether they cite a registered document.
 2. **Matrix** — adjacency matrix grouped by cluster or community; cell colour shows whether a link cites a registered document; the central entity can be hidden; a list of the linked pairs that cite none
 3. **Gap Dashboard** — sortable table of all entities with gap category filters
 4. **Money Flows** — recorded payments, transfers, investments and settlements, payers on the left and recipients on the right, with amounts, dates and cited documents in a table
 5. **Evidence Gaps** — corpus mentions vs. evidence citations; high-mention entities with few citations are work prioritization targets
-6. **Cluster Map** — chord diagram of cross-cluster connection volume with sole connectors highlighted
-7. **Structural** — tabs: sole connectors (entities that are the only one in their cluster with a recorded direct link to another cluster), reach (entities per hop from the centre: 95% are 1 hop away, with a table of the remaining 8), structural holes, cluster density, bridge redundancy, dependants, cluster affinity, betweenness ranking with the hub removed and rank ranges, NetworkX structural metrics
-8. **Evidence Map** — documents by source, a filterable list of documents with the entities they are cited for, and the entities resting on a single document; a table of documents cited per entity by source family
-9. **Geo Map** — entities with a recorded location, with their connections
-10. **Timeline** — entities with first and last appearance dates, against key events in the case; a strip of registered documents per year
+6. **Structural** — tabs: sole connectors (entities that are the only one in their cluster with a recorded direct link to another cluster), reach (entities per hop from the centre: 95% are 1 hop away, with a table of the remaining 8), structural holes, cluster density, bridge redundancy, dependants, cluster affinity, betweenness ranking with the hub removed and rank ranges, NetworkX structural metrics
+7. **Evidence Map** — documents by source, a filterable list of documents with the entities they are cited for, and the entities resting on a single document; a table of documents cited per entity by source family
+8. **Geo Map** — entities with a recorded location, with their connections; places too close to tell apart are drawn side by side with a line to the location
+9. **Timeline** — entities with first and last appearance dates, against key events in the case; a strip of registered documents per year on the same year scale
 
 The header's **Show undocumented** switch hides undocumented entities in every view that draws entities. Counts and analysis always use the full graph; the switch only changes what is drawn. While every entity is documented the switch is inactive.
 
@@ -264,6 +263,7 @@ The published graph carries facts and identifiers, never a source's expression: 
 | [kabasshouse/epstein-data](https://huggingface.co/datasets/kabasshouse/epstein-data) | extraction | Nothing beyond EFTA IDs; used internally to corroborate candidates |
 | [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) | lead (SRC-024), internal only | EINs and IRS 990 figures for foundations, kept in the shared cache (regenerate with `scripts/propublica_enrich.py`) and never published: ProPublica's Data Terms of Use forbid stand-alone redistribution. Used to rank which foundations to examine; the graph cites the IRS filing instead. The site only links to each foundation's Nonprofit Explorer page by EIN |
 | [IRS Form 990 Series Downloads](https://www.irs.gov/charities-non-profits/form-990-series-downloads) | evidence, ID overlay, candidate feed (SRC-025) | E-filed 990, 990-PF and 990-EZ returns (tax years 2018 on) as `IRS990-<EIN>-<YYYYMM>` documents with filed totals, EINs on foundations, grants to existing organisations as flows; a per-foundation, per-year summary published as `site/data/irs990_summary.json`. People named in returns enter only as hashed candidates. Public records; facts only |
+| [Natural Earth](https://www.naturalearthdata.com) 1:110m land (world-atlas 2.0.2) | display (SRC-029) | Nothing in the graph; the Geo Map draws its land outline from it. Made with Natural Earth. Public domain |
 
 <!-- attribution:end -->
 

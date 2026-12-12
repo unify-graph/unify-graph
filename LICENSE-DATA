@@ -82,6 +82,8 @@ credits every published source with an attribution line in .kb/sources.cue.
   Company numbers, names, status, incorporation dates and SIC codes.
 - SRC-027: Legal Entity Identifier data from GLEIF (https://www.gleif.org),
   CC0. LEIs and parent relationship records; no addresses.
+- SRC-029: Made with Natural Earth (https://www.naturalearthdata.com). The
+  Geo Map's land outline only, via world-atlas 2.0.2; public domain.
 - SRC-002: Epstein Document Archive (epsteininvestigation.org). Frozen IDs
   from a 2026-02-15 capture; its terms asked for attribution.
 - SRC-003: Epstein Exposed (https://epsteinexposed.com). Person IDs;

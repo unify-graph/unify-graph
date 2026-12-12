@@ -51,10 +51,10 @@ Not ticketed: ticket numbers are reserved on Forgejo with `just new-ticket`.
 
 **Site**
 
-7. The nodes of the force graph cannot take keyboard focus. The Gap Dashboard table is the keyboard route.
-8. The documents-per-year strip on the timeline has its own year axis and does not line up with the bars under it.
-9. Co-located places on the Geo Map overlap; the list under the map carries the names.
-10. The Cluster Map (chord diagram) shows less than the Matrix does and could go.
+7. Done in ticket 103: force-graph nodes take keyboard focus, and Enter or Space selects one.
+8. Done in ticket 103: the documents-per-year strip on the timeline shares the bars' year scale.
+9. Done in ticket 103: co-located places on the Geo Map are drawn side by side, each joined by a line to its location.
+10. Done in ticket 103: the Cluster Map (chord diagram) was removed; the Matrix and the Sole Connectors tab show what it showed.
 11. Entity pages are `noindex` for now. Making them indexable is a decision about exposure of the people named, not a technical one.
 
 **Docs**

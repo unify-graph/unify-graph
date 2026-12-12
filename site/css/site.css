@@ -31,6 +31,8 @@ nav button:hover { background: #2a2a3a; }
 .node circle { cursor: pointer; stroke-width: 1.5; }
 .node text { font-size: 9px; fill: #888; pointer-events: none; }
 .node.selected circle { stroke: #fff !important; stroke-width: 3; }
+.node:focus { outline: none; }
+.node:focus-visible circle { stroke: #fff !important; stroke-width: 2; filter: drop-shadow(0 0 2px #6ea8fe) drop-shadow(0 0 4px #6ea8fe); }
 .link { stroke-opacity: 0.4; }
 .link.bidirectional { stroke-opacity: 0.6; }
 .link.highlighted { stroke-opacity: 1; stroke-width: 3 !important; }

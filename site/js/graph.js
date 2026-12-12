@@ -70,8 +70,10 @@ function renderGraph() {
   });
   const links = Array.from(linkMap.values());
 
+  // A group, not an image: the nodes inside it take keyboard focus.
   const svg = d3.select('#graph-container').append('svg')
-    .attr('viewBox', [0, 0, width, height]);
+    .attr('viewBox', [0, 0, width, height])
+    .attr('role', 'group').attr('aria-label', 'Network graph: Tab moves between entities, Enter or Space selects one');
 
   // Zoom
   const g = svg.append('g');
@@ -98,6 +100,14 @@ function renderGraph() {
   const node = g.append('g').selectAll('g')
     .data(graphData.nodes).join('g')
     .attr('class', 'node')
+    .attr('tabindex', 0)
+    .attr('role', 'button')
+    .attr('aria-label', d => `${d.name}, ${d.degree} connections`)
+    .on('keydown', (e, d) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      selectNode(d);
+    })
     .call(d3.drag().on('start', dragStart).on('drag', dragging).on('end', dragEnd));
 
   // Node circles
@@ -273,7 +283,9 @@ function filterByDomain(domain) {
   const domainCount = isAll ? graphData.nodes.length :
     graphData.nodes.filter(d => nodeDomain(d) === domain).length;
 
-  window._graphNode.transition().duration(300)
+  window._graphNode
+    .attr('tabindex', d => visibleNodes.has(d.id) ? 0 : -1)   // faded nodes leave the Tab order
+    .transition().duration(300)
     .attr('opacity', d => visibleNodes.has(d.id) ? 1 : 0.06);
   window._graphNode.select('text')
     .transition().duration(300)

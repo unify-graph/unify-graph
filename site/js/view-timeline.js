@@ -8,10 +8,11 @@
 
 function renderTimeline() {
   const dash = document.getElementById('dashboard');
-  dash.innerHTML = '<h2 style="margin-bottom:4px">Network Timeline</h2><p style="margin-bottom:12px">Entities with first and last appearance dates, against key events in the case. ' + undocNote() + '</p><div id="timeline-docs" style="margin-bottom:10px"></div><div id="timeline-container" style="width:100%;overflow-x:auto;height:calc(100vh - 140px);overflow-y:auto"></div>';
+  // The documents strip sits inside the scrolling box, above the bars, so the
+  // two scroll together and share one year scale.
+  dash.innerHTML = '<h2 style="margin-bottom:4px">Network Timeline</h2><p style="margin-bottom:12px">Entities with first and last appearance dates, against key events in the case. ' + undocNote() + '</p><div id="timeline-container" style="width:100%;overflow-x:auto;height:calc(100vh - 140px);overflow-y:auto"><div id="timeline-docs" style="margin-bottom:10px"></div></div>';
 
   const container = document.getElementById('timeline-container');
-  drawDocumentYears(document.getElementById('timeline-docs'));
   const width = Math.max(720, container.clientWidth || 900);   // narrower than this the bars vanish; the view scrolls sideways
 
   // Parse dates from entities
@@ -68,10 +69,13 @@ function renderTimeline() {
   const marginTop = 60;
   const height = marginTop + temporal.length * rowHeight + 80;
 
-  // Time scale
-  const minDate = new Date(1970, 0);
-  const maxDate = new Date(2027, 0);
+  // Time scale, shared with the documents strip; it starts early enough for
+  // the earliest dated document.
+  const docYears = Object.values(docsData || {}).map(docYear).filter(Boolean);
+  const minDate = new Date(Math.min(1970, Math.floor(Math.min(...docYears, 1970) / 5) * 5), 0);
+  const maxDate = new Date(Math.max(2027, Math.max(...docYears, 2026) + 1), 0);
   const x = d3.scaleTime().domain([minDate, maxDate]).range([marginLeft, width - 40]);
+  drawDocumentYears(document.getElementById('timeline-docs'), { width, left: marginLeft, x: y => x(new Date(y, 0, 1)) });
 
   const svg = d3.select('#timeline-container').append('svg')
     .attr('width', width).attr('height', height)
@@ -175,7 +179,10 @@ function docYear(d) {
 
 // Registered documents per year, for the documents that carry a date. Most
 // do not, and the caption says how many. Also drawn by the Corpus view.
-function drawDocumentYears(el) {
+// The timeline passes its own width, left margin and year-to-pixel scale
+// (`at.width`, `at.left`, `at.x`) so the
+// strip lines up with the bars under it.
+function drawDocumentYears(el, at) {
   const years = {};
   let dated = 0, total = 0;
   Object.values(docsData || {}).forEach(d => {
@@ -186,10 +193,12 @@ function drawDocumentYears(el) {
   const ys = Object.keys(years).map(Number);
   if (!ys.length) return;
   const y0 = Math.min(...ys), y1 = Math.max(...ys), max = Math.max(...Object.values(years));
-  const width = Math.max(720, el.clientWidth || 900), height = 86, left = 150, right = 20, base = height - 18;
-  const x = d3.scaleLinear().domain([y0, y1 + 1]).range([left, width - right]);
-  const bw = Math.max(2, (width - left - right) / (y1 - y0 + 1) - 1);
-  el.innerHTML = `<div style="color:#888;font-size:11px;margin-bottom:2px">Registered documents by year: <span style="color:#6ea8fe;font-weight:600">${dated}</span> of ${total} carry a date. The rest are not on this chart.</div><div style="overflow-x:auto"></div>`;
+  const height = 86, base = height - 18;
+  const width = at ? at.width : Math.max(720, el.clientWidth || 900);
+  const left = at ? at.left : 150, right = 20;
+  const x = at ? at.x : d3.scaleLinear().domain([y0, y1 + 1]).range([left, width - right]);
+  const bw = Math.max(2, x(y0 + 1) - x(y0) - 1);
+  el.innerHTML = `<div style="color:#888;font-size:11px;margin-bottom:2px">Registered documents by year: <span style="color:#6ea8fe;font-weight:600">${dated}</span> of ${total} carry a date. The rest are not on this chart.</div><div${at ? '' : ' style="overflow-x:auto"'}></div>`;
   const svg = d3.select(el.lastChild).append('svg').attr('width', width).attr('height', height)
     .attr('role', 'img').attr('aria-label', `Registered documents by year, ${y0} to ${y1}: ${dated} of ${total} documents carry a date.`);
   svg.append('g').selectAll('rect').data(ys).join('rect')
@@ -198,7 +207,8 @@ function drawDocumentYears(el) {
     .attr('fill', '#6ea8fe').attr('fill-opacity', 0.7)
     .append('title').text(y => `${y}: ${years[y]} document${years[y] === 1 ? '' : 's'}`);
   svg.append('g').selectAll('text').data(d3.range(Math.ceil(y0 / 5) * 5, y1 + 1, 5)).join('text')
-    .attr('x', y => x(y) + bw / 2).attr('y', height - 4).attr('text-anchor', 'middle')
+    // On the timeline a year label sits at the year's start, like the axis under it.
+    .attr('x', y => at ? x(y) : x(y) + bw / 2).attr('y', height - 4).attr('text-anchor', 'middle')
     .attr('fill', '#888').attr('font-size', '9px').attr('font-family', 'inherit').text(y => y);
   svg.append('text').attr('x', left - 8).attr('y', base - 2).attr('text-anchor', 'end')
     .attr('fill', '#888').attr('font-size', '10px').attr('font-family', 'inherit').text(`documents (max ${max})`);
