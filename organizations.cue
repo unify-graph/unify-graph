@@ -23,7 +23,6 @@ entities: {
 		role: "Trust company — financial vehicle"
 		connections: {epstein: true}
 		evidence: {}
-		notes: "1000+ hits."
 	}
 
 	gratitude_america: {

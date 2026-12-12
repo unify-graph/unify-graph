@@ -179,10 +179,8 @@ async function loadData() {
   }
 }
 
-// Corpus mention counts come from a search index that reports at most 1,000
-// hits per query, so exactly 1000 means "1,000 or more".
-const MENTION_CAP = 1000;
-function fmtMentions(n) { n = n || 0; return n === MENTION_CAP ? '1,000+' : n.toLocaleString(); }
+// Corpus mention counts as reported by the search index (not capped at 1,000).
+function fmtMentions(n) { return (n || 0).toLocaleString(); }
 
 // Minimal HTML escaping for dynamic text
 function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }

@@ -122,7 +122,7 @@ entities: {
 		role: "Maxwell defense attorney"
 		connections: {maxwell: true, sigrid_mccawley: true, dershowitz: true}
 		evidence: {}
-		notes: "1000+ hits. Maxwell trial defense team."
+		notes: "Maxwell trial defense team."
 	}
 
 	jes_staley: {

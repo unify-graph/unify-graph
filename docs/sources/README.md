@@ -1,6 +1,6 @@
 # Source catalog
 
-**Updated:** 2026-12-10
+**Updated:** 2026-12-12
 
 Every external source unify-graph uses or is considering. The typed registry is
 [`.kb/sources.cue`](../../.kb/sources.cue): each row's `SRC-` id points to its entry there.
@@ -31,7 +31,7 @@ and 022 were checked on 2026-12-09, and SRC-024's on 2026-12-10; the citations a
 | 004 | rhowardstone/Epstein-research-data | https://github.com/rhowardstone/Epstein-research-data | CSV, SQLite (v6) | Git clone / raw files / releases. **Licence: CC BY-NC-SA 4.0**, no longer public domain. **Internal use OK; publish IDs only** (ADR-009): v6 is a lead, and published facts need a non-NC extraction or a primary document | `scripts/rhowardstone_merge.py`, `rhowardstone_ids.cue` |
 | 005 | House Oversight Committee releases | https://oversight.house.gov/ | PDF | Per-release downloads | none |
 | 006 | Unsealed grand jury transcripts: SDNY 2019, Maxwell 2020, FL 2005/2007 | various courts | PDF | Per-document | none |
-| 007 | DugganUSA EFTA API | https://analytics.dugganusa.com/api/v1/search | JSON | API. **No open licence:** only draft terms exist and they bar passing the data on. Published on a facts-only basis (ADR-010): EFTA IDs (DOJ's own), which DOJ document mentions which entity, and a document-type label, attributed "citations found via DugganUSA"; never DugganUSA text | `duggan_evidence.cue` |
+| 007 | DugganUSA EFTA API | https://analytics.dugganusa.com/api/v1/search | JSON | API. **No open licence:** only draft terms exist and they bar passing the data on. Published on a facts-only basis (ADR-010): EFTA IDs (DOJ's own), which DOJ document mentions which entity, and a document-type label, attributed "citations found via DugganUSA"; never DugganUSA text. `totalHits` (the mention count) is not capped at 1,000: cached responses report up to 16,421; responses returned 20 rows in `hits` when 25 were requested (ticket 101) | `duggan_evidence.cue` |
 | 008 | OpenSanctions (self-hosted yente) | local yente stack | JSON | API. **CC BY-NC 4.0** data: internal use OK; publish IDs only (ADR-009) | `opensanctions_ids.cue` |
 | 009 | LittleSis | littlesis.org API | JSON | API. **CC BY-SA 4.0**: publish bare IDs only, since properties would trigger ShareAlike | `scripts/littlesis_enrich.py`, `littlesis_ids.cue` |
 | 010 | Wikidata | SPARQL endpoint | JSON | API | `scripts/wikidata_*.py`, `wikidata_bio.cue` |
