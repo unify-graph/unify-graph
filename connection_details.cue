@@ -12,6 +12,7 @@ entities: {
 	bill_clinton: {
 		connections: {harvey_weinstein: true, wexner: true}
 		connection_details: {
+			lolita_express: {confidence: "low", notes: "Needs source: his deposition (p.17) says he travelled on Epstein's airplane without naming the aircraft; a 2002 pilot logbook page in the DOJ OCR corpus lists him on N908JE but is not registered. Maintainer decision 2026-12-12 (ticket 84)"}
 			epstein: {confidence: "low", rel_type: "social", notes: "Friend . LittleSis (social)", period: "2002-2005"}
 			harvey_weinstein: {confidence: "medium", rel_type: "financial", notes: "Campaign Contribution. $2,000. LittleSis (donation)", period: "1995-1997"}
 			maxwell: {confidence: "low", rel_type: "social", notes: "friend. LittleSis (social)"}
@@ -116,6 +117,9 @@ entities: {
 	}
 	harvard_university: {
 		connections: {wexner: true}
+		connection_details: {
+			wexner: {confidence: "low", notes: "Needs source: no registered document states a tie between them; the Wexner transcript names Harvard only for visits and meetings, and the candidate passage was rejected. Maintainer decision 2026-12-12 (ticket 84)"}
+		}
 	}
 	harvey_weinstein: {
 		connections: {bill_clinton: true, obama: true, trump: true}
@@ -176,6 +180,9 @@ entities: {
 	}
 	lolita_express: {
 		connections: {brunel: true, dershowitz: true}
+		connection_details: {
+			bill_clinton: {confidence: "low", notes: "Needs source: his deposition (p.17) says he travelled on Epstein's airplane without naming the aircraft; a 2002 pilot logbook page in the DOJ OCR corpus lists him on N908JE but is not registered. Maintainer decision 2026-12-12 (ticket 84)"}
+		}
 	}
 	maxwell: {
 		connections: {brock_pierce: true, casey_wasserman: true, elon_musk: true, jack_scarola: true, larry_summers: true, leon_black: true, melania_trump: true, sigrid_mccawley: true, steven_pinker: true}
@@ -274,6 +281,7 @@ entities: {
 		connections: {bill_clinton: true, dalton_school: true, harvard_university: true, juan_alessi: true, sarah_kellen: true, sigrid_mccawley: true}
 		connection_details: {
 			epstein: {confidence: "medium", rel_type: "financial", notes: "real estate seller. $20,000,000. LittleSis (transaction)", period: "1998-2000"}
+			harvard_university: {confidence: "low", notes: "Needs source: no registered document states a tie between them; the Wexner transcript names Harvard only for visits and meetings, and the candidate passage was rejected. Maintainer decision 2026-12-12 (ticket 84)"}
 		}
 	}
 }

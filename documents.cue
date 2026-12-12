@@ -209,7 +209,7 @@ documents: {
 	// ═══════════════════════════════════════════════════════════
 
 	"PBSO-2005-INVESTIGATION": {
-		description: "Palm Beach Sheriff's Office investigation report — El Brillo Way"
+		description: "Palm Beach Police Department investigation report (2005) — El Brillo Way"
 		doc_type:    "report"
 		mentions: {
 			epstein:         true

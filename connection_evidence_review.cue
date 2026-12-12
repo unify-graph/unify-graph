@@ -173,7 +173,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
-		{doc_id: "FLIGHT-LOGS-N908JE", doc_type: "flight_log", decision: "reject"},
+		{doc_id: "FLIGHT-LOGS-N908JE", doc_type: "flight_log", decision: "pending"},
 	]
 	bill_clinton: maxwell: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},

@@ -164,8 +164,11 @@ entities: {
 		"@type": {Person: true, CoreNetwork: true, Scheduler: true}
 		cluster: "staff"
 		mention_count: 420
-		role: "Scheduler — NPA immunity recipient. Arranged Reid Hoffman meetings."
+		role: "Scheduler — NPA immunity recipient"
 		connections: {epstein: true, maxwell: true, reid_hoffman: true, sarah_kellen: true}
+		connection_details: {
+			reid_hoffman: {confidence: "low", notes: "Needs source: the meetings in the earlier role text are not in EFTA02731039, and no other registered document shows them. Maintainer decision 2026-12-12 (ticket 84)"}
+		}
 		evidence: {EFTA02731039: true}
 	}
 
@@ -990,6 +993,9 @@ entities: {
 		mention_count: 540
 		role: "LinkedIn founder — newsletter email to Epstein April 2014"
 		connections: {epstein: true, peter_thiel: true, lesley_groff: true, joichi_ito: true}
+		connection_details: {
+			lesley_groff: {confidence: "low", notes: "Needs source: the meetings in the earlier role text are not in EFTA02731039, and no other registered document shows them. Maintainer decision 2026-12-12 (ticket 84)"}
+		}
 		evidence: {EFTA01925403: true}
 	}
 
