@@ -88,7 +88,7 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 79 | [_match.normalize glues words joined by an em/en dash](issues/79-match-normalize-unicode-dashes.md) | task | done | — |
 | 80 | [Publish rewrite strips ProPublica data from history](issues/80-publish-strips-propublica-history.md) | task | done | — |
 | 81 | [IRS 990 gaps: pre-2018 returns, missing batches, COUQ](issues/81-irs-990-gaps.md) | task | done | — |
-| 82 | [Check tracked files for conflict markers and the site HTML for syntax errors](issues/82-html-conflict-check.md) | task | ready-for-agent | — |
+| 82 | [Check tracked files for conflict markers and the site HTML for syntax errors](issues/82-html-conflict-check.md) | task | done | — |
 | 83 | [Retro follow-ups from ticket 67](issues/83-retro-67-followups.md) | task | done | — |
 | 84 | [Fix document types and gaps found in the connection evidence review](issues/84-connection-evidence-fixes.md) | task | ready-for-human | — |
 | 85 | [Site smoke test in just check and CI](issues/85-site-smoke-in-check.md) | task | done | — |
