@@ -98,4 +98,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 89 | [UK Companies House for UK organisations](issues/89-uk-companies-house.md) | task | done | — |
 | 91 | [Port the GitHub front end and analysis sweep to Forgejo main](issues/91-github-sweep-port.md) | task | done | — |
 | 92 | [Agent documentation and repository layout](issues/92-agent-docs-layout.md) | task | done | — |
+| 95 | [Canvas for repository interaction types](issues/95-repo-canvas-interactions.md) | task | ready-for-agent | — |
 <!-- ticket-table:end -->
