@@ -29,6 +29,9 @@ STRANGER = "stranger@example.invalid"
 WITHHELD = "Zebulon Quarkfeather"   # fake hashed candidate for the privacy scan (ticket 39)
 WITHHELD_HASH = "sha256:" + "e" * 64
 PRIVATE_TERM = "Fakeword-Qx7"   # synthetic entry in the fake private-terms.txt (ticket 73)
+# Matches the hook's docs/*outreach* glob, but no publish replace-text rule, so the
+# published copy of this test still builds a history the hook must refuse (ticket 93).
+OUTREACH_FIXTURE = "docs/test-outreach-fixture.md"
 
 FAKE_RULES = {
     # A comment naming an email must not make that email allowed.
@@ -142,8 +145,8 @@ class PrePushGitHub(unittest.TestCase):
 
     def test_refuses_history_with_outreach_draft(self):
         self.sb.commit()
-        self.sb.commit(path="a private file", text="dear x\n")
-        self.sb.git("rm", "-q", "a private file")
+        self.sb.commit(path=OUTREACH_FIXTURE, text="dear x\n")
+        self.sb.git("rm", "-q", OUTREACH_FIXTURE)
         self.sb.git("commit", "-q", "--no-verify", "-m", "Drop draft")
         self.assertRefused(self.sb.push("main"), "2 commits touch outreach drafts")
 
@@ -296,7 +299,7 @@ class PrePushGitHub(unittest.TestCase):
 
     def test_non_github_remote_unchanged(self):
         self.sb.identity(PRIVATE)
-        self.sb.commit(path="a private file", text=f"{SECRET_TEXT}\n")
+        self.sb.commit(path=OUTREACH_FIXTURE, text=f"{SECRET_TEXT}\n")
         self.sb.mark_forgejo("main")
         self.sb.git("branch", "feature")
         self.assertAllowed(self.sb.push("main", "feature", remote="forgejo"))
@@ -308,7 +311,7 @@ class PrePushGitHub(unittest.TestCase):
         # Dirty Forgejo history, every kind of private content.
         self.sb.identity(PRIVATE)
         self.sb.commit(message=f"Start\n\nSession: {SECRET_MSG}")
-        self.sb.commit(path="a private file", text="dear x\n")
+        self.sb.commit(path=OUTREACH_FIXTURE, text="dear x\n")
         self.sb.commit(path="notes.txt", text=f"see {SECRET_TEXT}\n")
         self.sb.commit(path="scripts/propublica_enriched.json", text="{}\n")
         self.sb.mark_forgejo("main")
