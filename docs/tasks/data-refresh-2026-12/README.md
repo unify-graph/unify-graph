@@ -99,6 +99,6 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 91 | [Port the GitHub front end and analysis sweep to Forgejo main](issues/91-github-sweep-port.md) | task | done | — |
 | 92 | [Agent documentation and repository layout](issues/92-agent-docs-layout.md) | task | done | — |
 | 93 | [Pre-push test fixture survives the publish rewrite](issues/93-publish-fixture-survives-rewrite.md) | task | done | — |
-| 94 | [Publishing runs the checks on the cleaned copy](issues/94-publish-tests-cleaned-copy.md) | task | ready-for-agent | 93 |
+| 94 | [Publishing runs the checks on the cleaned copy](issues/94-publish-tests-cleaned-copy.md) | task | done | 93 |
 | 95 | [Canvas for repository interaction types](issues/95-repo-canvas-interactions.md) | task | ready-for-agent | — |
 <!-- ticket-table:end -->
