@@ -105,6 +105,32 @@ FEC_NEVER = frozenset({"street", "address", "city", "state", "zip", "zip_code", 
                        "image_url", "pdf_url"})
 
 
+# --- UK Companies House (scripts/companies_house_sweep.py ->
+# companies_house_documents.cue, published through site/data/documents.json,
+# SRC-028, ticket 89). One #Document per matched company (UKCH-<number>). ---
+# {document field: reason}
+CH_DOCUMENT = {
+    "doc_id": "UKCH-<company number>",
+    "description": "company name, number, category, status, incorporation and dissolution dates, SIC codes, previous names, snapshot date",
+    "doc_type": "always registry_record",
+    "source": "names the Companies House data product",
+    "url": "the company's page on the public register",
+    "date": "incorporation date, for timelines",
+    "year": "year of incorporation",
+    "mentions": "the organisation entity",
+}
+# Never published under a Companies House document: registered office address
+# fields (never written by the sweep) and officers' personal details, for when
+# officer appointments are added (they need the REST API and a key; deferred).
+# check_site_data rejects these keys at any depth and UK-postcode-shaped text.
+CH_NEVER = frozenset({
+    "address", "registered_office_address", "regaddress", "address_line_1", "address_line_2",
+    "care_of", "po_box", "post_town", "postal_code", "postcode", "locality", "region", "premises",
+    "date_of_birth", "dob", "month_of_birth", "year_of_birth", "nationality",
+    "country_of_residence", "usual_residential_address", "residential_address",
+    "service_address", "occupation", "officer_address",
+})
+
 # --- IRS Form 990 summary (scripts/irs990_sweep.py -> scripts/irs990_summary.json,
 # copied to site/data/irs990_summary.json by build.sh, published; SRC-025,
 # ticket 78). Built from the IRS e-file XML in the shared cache, never from
@@ -134,6 +160,21 @@ IRS990_FILING = {
 IRS990_GRANT = {
     "recipient": "graph entity ID of the recipient organisation (never a person)",
     "amount": "cash plus non-cash grant amount in US dollars, summed per recipient",
+}
+
+# --- GLEIF (scripts/gleif_sweep.py -> gleif_documents.cue, published through
+# site/data/documents.json, SRC-027, ticket 88). One #Document per GLEIF parent
+# relationship record between two entities. Identifiers and relationship facts
+# only; check_site_data rejects other fields and address-shaped text. ---
+# {document field: reason}
+GLEIF_DOCUMENT = {
+    "doc_id": "GLEIF-RR-<child LEI>-<parent LEI>",
+    "description": "child and parent entity names with their LEIs, direct and/or ultimate parent, relationship status and period",
+    "doc_type": "always registry_record",
+    "source": "names the GLEIF Level 2 relationship data",
+    "url": "the GLEIF API record, so the fact can be checked",
+    "notes": "relationship type, registration status, corroboration level, record update date",
+    "mentions": "the child and the parent entity",
 }
 
 def wikidata_props(group=None):

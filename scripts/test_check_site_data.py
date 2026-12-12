@@ -288,5 +288,143 @@ class FecDocuments(unittest.TestCase):
         self.assertFalse(set(allowlist.FEC_DOCUMENT) & allowlist.FEC_NEVER)
 
 
+GLEIF_DOC = {"doc_id": "GLEIF-RR-AAAAAAAAAAAAAAAAAA00-BBBBBBBBBBBBBBBBBB00", "doc_type": "registry_record",
+             "description": "GLEIF relationship record: Child Co (LEI AAAAAAAAAAAAAAAAAA00) is consolidated by "
+                            "Parent Co (LEI BBBBBBBBBBBBBBBBBB00) as its direct parent; relationship status active",
+             "source": "GLEIF Level 2 relationship record (accounting consolidation)",
+             "url": "https://api.gleif.org/api/v1/lei-records/AAAAAAAAAAAAAAAAAA00/direct-parent-relationship",
+             "notes": "Relationship type IS_DIRECTLY_CONSOLIDATED_BY.",
+             "mentions": {"child": True, "parent": True}}
+
+
+class GleifDocuments(unittest.TestCase):
+    """GLEIF documents carry identifiers and relationship facts only (ticket 88)."""
+
+    def setUp(self):
+        self.dir = pathlib.Path(tempfile.mkdtemp())
+
+    def check(self, doc):
+        (self.dir / "documents.json").write_text(json.dumps({doc["doc_id"]: doc}))
+        return list(csd.problems(self.dir))
+
+    def test_clean_document_ok(self):
+        self.assertEqual(self.check(dict(GLEIF_DOC)), [])
+
+    def test_unlisted_key_fails(self):
+        out = self.check(dict(GLEIF_DOC, legal_address="x"))
+        self.assertTrue(any("not allowlisted for GLEIF" in p for p in out), out)
+
+    def test_street_in_text_fails(self):
+        out = self.check(dict(GLEIF_DOC, notes="registered at 200 West Street"))
+        self.assertTrue(any("street-address-shaped" in p for p in out), out)
+
+    def test_sweep_writes_only_allowlisted_fields(self):
+        import gleif_sweep
+        rel = {"child": "child", "parent": "parent", "child_lei": "AAAAAAAAAAAAAAAAAA00",
+               "parent_lei": "BBBBBBBBBBBBBBBBBB00", "kinds": ["direct", "ultimate"],
+               "attrs": {"relationship": {"type": "IS_DIRECTLY_CONSOLIDATED_BY", "status": "ACTIVE",
+                                          "periods": [{"type": "RELATIONSHIP_PERIOD",
+                                                       "startDate": "2020-01-01T00:00:00Z"}]},
+                         "registration": {"status": "PUBLISHED", "corroborationLevel": "FULLY_CORROBORATED",
+                                          "lastUpdateDate": "2026-01-01T00:00:00Z"}}}
+        ents = {"child": {"name": "Child Co"}, "parent": {"name": "Parent Co"}}
+        doc = gleif_sweep.document(rel, ents)
+        self.assertLessEqual(set(doc) | {"doc_id"}, set(allowlist.GLEIF_DOCUMENT))
+        self.assertEqual(self.check(dict(doc, doc_id="GLEIF-RR-AAAAAAAAAAAAAAAAAA00-BBBBBBBBBBBBBBBBBB00")), [])
+
+
+CH_DOC = {"doc_id": "UKCH-00000001", "doc_type": "registry_record",
+          "description": "Companies House register: SOME COMPANY PLC (company number 00000001), "
+                         "Public Limited Company, status Active, incorporated 1900-01-01. "
+                         "SIC: 64191 - Banks. Free Company Data Product snapshot 2026-12-10",
+          "source": "Companies House Free Company Data Product",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/00000001",
+          "date": "1900-01-01", "year": 1900, "mentions": {"some_company": True}}
+
+
+class CompaniesHouseDocuments(unittest.TestCase):
+    """Companies House documents carry no addresses or officer personal data (ticket 89)."""
+
+    def setUp(self):
+        self.dir = pathlib.Path(tempfile.mkdtemp())
+
+    def check(self, doc):
+        (self.dir / "documents.json").write_text(json.dumps({doc["doc_id"]: doc}))
+        return list(csd.problems(self.dir))
+
+    def test_clean_document_ok(self):
+        self.assertEqual(self.check(dict(CH_DOC)), [])
+
+    def test_unlisted_key_fails(self):
+        p = self.check(dict(CH_DOC, notes="x"))
+        self.assertEqual(len(p), 1)
+        self.assertIn("'notes'", p[0])
+
+    def test_officer_and_address_keys_fail(self):
+        for key in ("date_of_birth", "nationality", "usual_residential_address",
+                    "country_of_residence", "registered_office_address", "postal_code"):
+            with self.subTest(key=key):
+                p = self.check(dict(CH_DOC, mentions={"some_company": True, key: "x"}))
+                self.assertTrue(any(repr(key) in x and "forbidden" in x for x in p), p)
+
+    def test_postcode_in_text_fails(self):
+        p = self.check(dict(CH_DOC, source="registered at SW1A 2AA"))
+        self.assertEqual(len(p), 1)
+        self.assertIn("postcode", p[0])
+
+    def test_sweep_document_is_allowlisted_and_drops_address(self):
+        import companies_house_sweep as ch
+        row = {"CompanyName": "SOME COMPANY PLC", "CompanyNumber": "00000001",
+               "CompanyCategory": "Public Limited Company", "CompanyStatus": "Active",
+               "CountryOfOrigin": "United Kingdom", "DissolutionDate": "",
+               "IncorporationDate": "01/01/1900", "SICCode.SicText_1": "64191 - Banks",
+               "SICCode.SicText_2": "", "SICCode.SicText_3": "", "SICCode.SicText_4": "",
+               "previous": [], "RegAddress.PostCode": "SW1A 2AA"}
+        body = ch.document("some_company", row, "2026-12-10")
+        self.assertLessEqual(set(body) | {"doc_id"}, set(allowlist.CH_DOCUMENT))
+        self.assertNotIn("SW1A", json.dumps(body))
+        self.assertEqual(self.check(dict(body, doc_id=ch.doc_id(row))), [])
+
+    def test_sweep_match_needs_wikidata_and_name(self):
+        import companies_house_sweep as ch
+        def row(num, name):
+            return {"CompanyName": name, "CompanyNumber": num, "CompanyStatus": "Active",
+                    "IncorporationDate": "01/01/1900", "previous": []}
+        ents = {"acme": {"name": "Acme", "@type": {"Organization": True},
+                         "external_ids": {"wikidata": "Q1"}},
+                "namesake": {"name": "Namesake", "@type": {"Organization": True}}}
+        wds = {"Q1": {"p2622": ["1", "2"], "uk": True}}
+        rows = [row("1", "ACME PLC"), row("2", "ACME BANK PLC"), row("3", "NAMESAKE LIMITED")]
+        accepted, review, stats = ch.match(ents, wds, rows)
+        self.assertEqual({k: v["CompanyNumber"] for k, v in accepted.items()}, {"acme": "1"})
+        self.assertEqual(sorted((r["entity"], r["company_number"]) for r in review),
+                         [("acme", "2"), ("namesake", "3")])
+        self.assertEqual(stats, {"orgs": 2, "uk_linked": 1})
+
+    def test_sweep_group_suffix_only_with_wikidata(self):
+        import companies_house_sweep as ch
+        def row(num, name):
+            return {"CompanyName": name, "CompanyNumber": num, "CompanyStatus": "Active",
+                    "IncorporationDate": "01/01/1959", "previous": []}
+        ents = {"hsbc": {"name": "HSBC", "@type": {"Organization": True},
+                         "external_ids": {"wikidata": "Q1"}},
+                "barclays": {"name": "Barclays", "@type": {"Organization": True},
+                             "external_ids": {"wikidata": "Q2"}},
+                "acme": {"name": "Acme", "@type": {"Organization": True}}}
+        wds = {"Q1": {"p2622": ["1"], "uk": True}, "Q2": {"p2622": ["2", "3"], "uk": True}}
+        rows = [row("1", "HSBC HOLDINGS PLC"), row("2", "BARCLAYS PLC"),
+                row("3", "BARCLAYS BANK PLC"), row("4", "ACME GROUP LIMITED")]
+        accepted, review, _ = ch.match(ents, wds, rows)
+        self.assertEqual({k: v["CompanyNumber"] for k, v in accepted.items()},
+                         {"hsbc": "1", "barclays": "2"})
+        self.assertEqual(sorted((r["entity"], r["company_number"]) for r in review),
+                         [("barclays", "3")])
+
+    def test_ch_entries_have_reasons(self):
+        for reason in allowlist.CH_DOCUMENT.values():
+            self.assertTrue(reason.strip())
+        self.assertFalse(set(allowlist.CH_DOCUMENT) & allowlist.CH_NEVER)
+
+
 if __name__ == "__main__":
     unittest.main()

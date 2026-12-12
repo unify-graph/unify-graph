@@ -77,6 +77,10 @@ jobs:
           cue version
           just --version
 
+      - run: just check-markers
+      - run: just check-html
+      - run: just check-markers-test
+      - run: just check-html-test
       - run: just vet
       - run: just kb-vet
       - run: just check-sources

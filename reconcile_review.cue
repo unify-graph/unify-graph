@@ -1,11 +1,11 @@
 // HAND-CURATED
 // Human review decisions for the reconcile scripts.
 //
-// scripts/wikidata_reconcile.py, opensanctions_reconcile.py, littlesis_enrich.py
-// and sec_edgar.py read this field (cue export -e reconcile_review .) through
+// scripts/wikidata_reconcile.py, opensanctions_reconcile.py, littlesis_enrich.py,
+// sec_edgar.py and gleif_sweep.py read this field (cue export -e reconcile_review .) through
 // scripts/reconcile_common.py and never write it. It is the only place a
 // review decision lives: the overlays they generate (external_ids.cue,
-// opensanctions_ids.cue, littlesis_ids.cue, sec_ids.cue) are rebuilt from the
+// opensanctions_ids.cue, littlesis_ids.cue, sec_ids.cue, gleif_ids.cue) are rebuilt from the
 // accepted IDs plus this file, so a rerun cannot undo a decision.
 //
 // Per entity, per source:
@@ -19,7 +19,9 @@
 // add on its own differs: Wikidata/OpenSanctions only an exact QID match whose
 // names agree (name-only candidates go to the review queue in the results
 // JSON); LittleSis a unique shared-matcher hit; SEC an EDGAR/Wikidata
-// agreement or an exact unique EDGAR match (see each script's docstring).
+// agreement or an exact unique EDGAR match; GLEIF an identifier route (Wikidata
+// P1278, the SEC CIK's EDGAR name) or an exact unique name + jurisdiction match
+// (see each script's docstring).
 package creeps
 
 #ReviewDecision: {
@@ -34,6 +36,7 @@ reconcile_review: {
 	opensanctions: [string]: #ReviewDecision
 	littlesis: [string]:     #ReviewDecision
 	sec: [string]:           #ReviewDecision
+	gleif: [string]:         #ReviewDecision
 }
 
 // Every review key must name a defined entity.
@@ -42,7 +45,7 @@ _unknownReviewKeys: [
 ] & []
 
 // external_ids field each review section governs.
-_reviewField: {wikidata: "wikidata", opensanctions: "opensanctions", littlesis: "littlesis", sec: "sec_cik"}
+_reviewField: {wikidata: "wikidata", opensanctions: "opensanctions", littlesis: "littlesis", sec: "sec_cik", gleif: "lei"}
 
 // The overlays must carry every confirmed ID and no rejected one, so a hand
 // edit or a stale overlay fails cue vet instead of contradicting a review.
