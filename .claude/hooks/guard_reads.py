@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse guard (ticket 96): keep the names files and the large data files out of context.
 
-CLAUDE.md's context-budget rules, enforced:
+AGENTS.md "Context and privacy" rules, enforced:
 - .kb/candidates.cue and .kb/candidates.local.cue hold candidate names, some withheld.
   Look one up with `just candidate <key or hash prefix>`; never read or grep the files.
 - The raw and generated JSON files (discovery*.json, graph.json, report.json,
@@ -26,9 +26,9 @@ DUMPERS = re.compile(r"\b(cat|less|more|tail|grep|rg|ag|jq|yq|sed|awk|python3?|n
 HEAD_BYTES = re.compile(r"\bhead\s+(-c\s*\d+|--bytes[= ]\d+)")
 
 CAND_MSG = ("Blocked: .kb/candidates*.cue holds candidate names, some withheld. "
-            "Use `just candidate <key or hash prefix>` instead (CLAUDE.md, context budget).")
+            "Use `just candidate <key or hash prefix>` instead (AGENTS.md, context and privacy).")
 JSON_MSG = ("Blocked: that JSON file is large. Inspect structure with `head -c 500 <file>`, "
-            "or query the CUE with `mise exec -- cue export -e <expr> ./...` (CLAUDE.md, context budget).")
+            "or query the CUE with `mise exec -- cue export -e <expr> ./...` (AGENTS.md, context and privacy).")
 
 
 def check_path(p: str):

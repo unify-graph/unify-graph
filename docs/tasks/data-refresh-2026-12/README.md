@@ -102,4 +102,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 94 | [Publishing runs the checks on the cleaned copy](issues/94-publish-tests-cleaned-copy.md) | task | done | 93 |
 | 95 | [Canvas for repository interaction types](issues/95-repo-canvas-interactions.md) | task | ready-for-agent | — |
 | 96 | [Claude Code guards, add-source skill and evidence-reviewer agent](issues/96-claude-config.md) | task | done | — |
+| 97 | [Read guard points to AGENTS.md](issues/97-guard-message-wording.md) | task | done | — |
 <!-- ticket-table:end -->
