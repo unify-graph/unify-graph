@@ -88,6 +88,10 @@ class Rules(unittest.TestCase):
         p = check({"@context": ctx, "links": [{"source": "a"}]})
         self.assertTrue(any("jobTitle" in x for x in p), p)
 
+    def test_graph_nodes_are_checked(self):
+        p = check({"@context": SDO, "@graph": [{"@type": "MoneyTransfer", "recipient": {"@id": "x"}}]})
+        self.assertTrue(any("@graph[0].recipient" in x for x in p), p)
+
     def test_context_terms_must_be_in_table(self):
         ctx = {"schema": "https://schema.org/", "Person": "schema:Person", "x": "schema:warpFactor"}
         p = jc.check_context_terms(ctx, TABLE)

@@ -90,7 +90,7 @@ MEASURES = [
     ("degree", "Number of other entities the entity is linked to, counting each link once whichever entity's record lists it"),
     ("evidence_count", "Number of evidence citations on the entity's record"),
     ("documented", "True when at least one of the entity's evidence citations is a registered document"),
-    ("mention_count", "Mention count carried over from the source record; 0 when the source gives none"),
+    ("mention_count", "Value of the entity record's optional mention_count field, a count of mentions recorded in the data; 0 when the record has none"),
     ("gap_count", "Number of data-entry gap categories the entity falls in (no evidence; no other entity's record lists it; no link inside its cluster; tagged FinancialEnabler with no recorded flow); a task for the data"),
 ]
 
