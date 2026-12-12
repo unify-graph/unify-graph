@@ -128,3 +128,38 @@ Every entity cites at least one registered document, but most connections do not
 - Rejected by decision in this batch: 9 pairs, 50 candidates.
 - **Left pending:** acosta–alberto_gonzales.
 - Review file after this batch: 36 accepted, 295 rejected, 790 pending candidates; 258 unevidenced pairs.
+
+**2026-12-12 (review tier 2, batch 2):** The review file was current (`--check` passed), so no refresh. Maintainer decisions on the next 30 tier-2 pairs, plus the pairs that gained a new pending candidate when the `HOC-waitt-2026-04-30` text was re-extracted (ticket 84):
+
+- **Accepted** one document each on 20 pairs; `--apply` added 20 citations, evidence keys only (no `confidence` or connection change):
+
+  | Connection | Document | Strength |
+  |---|---|---|
+  | brunel → epstein | HOC-majority-report-2026-11-10 | documentary |
+  | brunel → mc2_agency | HOC-kahn-2026-03-11 | testimonial |
+  | butterfly_trust → epstein | HOC-kahn-2026-03-11 | testimonial |
+  | cantor_fitzgerald → howard_lutnick | HOC-lutnick-2026-05-06 | testimonial |
+  | chelsea_clinton → maxwell | HOC-waitt-2026-04-30 | testimonial |
+  | couq_foundation → epstein | HOC-kahn-2026-03-11 | testimonial |
+  | dalton_school → epstein | HOC-black-2026-06-26 | testimonial |
+  | darren_indyke → epstein | HOC-indyke-2026-03-19 | testimonial |
+  | deutsche_bank → epstein | HOC-kahn-2026-03-11 | testimonial |
+  | ehud_barak → epstein | HOC-black-2026-06-26 | testimonial |
+  | eva_dubin → epstein | HOC-gates-2026-06-10 | testimonial |
+  | epstein → financial_trust | SFC-wyden-report-2026-08-04 | documentary |
+  | epstein → george_mitchell | HOC-black-2026-06-26 | testimonial |
+  | epstein → glenn_dubin | HOC-kahn-2026-03-11 | testimonial |
+  | epstein → gratitude_america | HOC-kahn-2026-03-11 | testimonial |
+  | highbridge_capital → epstein | HOC-staley-2026-07-24 | testimonial |
+  | epstein → howard_lutnick | HOC-lutnick-2026-05-06 | testimonial |
+  | epstein → jes_staley | HOC-staley-2026-07-24 | testimonial |
+  | epstein → jp_morgan | HOC-staley-2026-07-24 | testimonial |
+  | kathryn_ruemmler → epstein | HOC-ruemmler-2026-07-15 | testimonial |
+
+  The other candidates of these pairs stay pending. On epstein–glenn_dubin, the deposition passage describes a client relationship, while the pending Wyden report passage describes a personal one; the edge's rel_type is unchanged. On ehud_barak–epstein, the passage describes a friendship and the edge says professional; the rel_type is a maintainer call and is unchanged.
+- **Rejected, names only** (all candidates): chelsea_clinton–epstein, deutsche_bank–jes_staley, ehud_barak–maxwell, elon_musk–trump, epstein–goldman_sachs, epstein–jack_scarola.
+- **Rejected, passages contradict the edge** (all candidates): epstein–jeff_bezos. The connection itself is for ticket 84's connection review; this ticket does not change it.
+- **Rejected, names only, new candidate only:** `HOC-waitt-2026-04-30` on bill_clinton–little_st_james, bill_clinton–trump, bill_clinton–wexner, bill_gates–zorro_ranch, epstein–terramar and little_st_james–maxwell. Their other candidates were already rejected.
+- Rejected by decision in this batch: 13 pairs, 42 candidates.
+- **Left pending:** elon_musk–epstein (the only passage naming both is a list of referrals to a bank), epstein–hsbc (no passage confirms or denies an account), epstein–josh_harris (a shared meeting, no stated relationship), and the new `HOC-waitt-2026-04-30` candidate on brunel–maxwell.
+- Review file after this batch: 58 accepted, 334 rejected, 746 pending candidates; 234 unevidenced pairs.

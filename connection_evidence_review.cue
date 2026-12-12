@@ -167,7 +167,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-lutnick-2026-05-06", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "reject"},
-		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "reject"},
 	]
 	bill_clinton: lolita_express: [
 		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "reject"},
@@ -206,7 +206,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-lutnick-2026-05-06", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
-		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "reject"},
 	]
@@ -221,7 +221,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-lutnick-2026-05-06", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "reject"},
-		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "reject"},
 	]
@@ -267,7 +267,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "reject"},
-		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "reject"},
 	]
 	bill_richardson: epstein: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
@@ -325,7 +325,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
+		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "accept"},
 		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
 	]
 	brunel: lolita_express: [
@@ -350,7 +350,7 @@ connection_evidence_review: {
 	]
 	brunel: mc2_agency: [
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
 	]
@@ -358,14 +358,14 @@ connection_evidence_review: {
 	butterfly_trust: epstein: [
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
 	]
 	cantor_fitzgerald: howard_lutnick: [
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-lutnick-2026-05-06", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-lutnick-2026-05-06", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 		{doc_id: "EFTA00020515", doc_type: "efta_release", decision: "pending"},
 	]
@@ -380,24 +380,24 @@ connection_evidence_review: {
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
 	]
 	chelsea_clinton: epstein: [
-		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "reject"},
 	]
 	chelsea_clinton: maxwell: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "accept"},
 	]
 	citibank: epstein: []
 	coatue_management: philippe_laffont: []
 	couq_foundation: epstein: [
 		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "pending"},
 	]
 	credit_suisse: epstein: []
 	dalton_school: epstein: [
 		{doc_id: "HOC-barr-2025-08-18", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "accept"},
 	]
 	dalton_school: wexner: [
 		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "reject"},
@@ -408,7 +408,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-lutnick-2026-05-06", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "pending"},
@@ -527,7 +527,7 @@ connection_evidence_review: {
 	deutsche_bank: epstein: [
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
@@ -537,12 +537,12 @@ connection_evidence_review: {
 		{doc_id: "EFTA01460765", doc_type: "efta_release", decision: "pending"},
 	]
 	deutsche_bank: jes_staley: [
-		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
-		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
+		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "reject"},
+		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "reject"},
 	]
 	donald_barr: epstein: []
 	donald_barr: trump: []
@@ -569,7 +569,7 @@ connection_evidence_review: {
 	ehud_barak: epstein: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
@@ -581,18 +581,18 @@ connection_evidence_review: {
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 	]
 	ehud_barak: maxwell: [
-		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
+		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "reject"},
 	]
 	ehud_barak: peter_thiel: [
 		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "reject"},
@@ -632,18 +632,18 @@ connection_evidence_review: {
 		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "reject"},
 	]
 	elon_musk: trump: [
-		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-bondi-2026-05-29", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-bondi-2026-05-29", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
 	]
 	emmy_taylor: epstein: []
 	emmy_taylor: maxwell: []
 	epstein: eva_dubin: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
@@ -656,7 +656,7 @@ connection_evidence_review: {
 	epstein: financial_trust: [
 		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "pending"},
-		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
+		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "accept"},
 	]
 	epstein: geoffrey_berman: [
 		{doc_id: "EFTA02731082", doc_type: "report", decision: "pending"},
@@ -665,7 +665,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-barr-2025-08-18", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-black-2026-06-26", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
@@ -681,7 +681,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "pending"},
@@ -689,14 +689,14 @@ connection_evidence_review: {
 		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
 	]
 	epstein: goldman_sachs: [
-		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "reject"},
 	]
 	epstein: gordon_brown: []
 	epstein: gratitude_america: [
 		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 	]
 	epstein: harvard_university: [
@@ -711,7 +711,7 @@ connection_evidence_review: {
 	]
 	epstein: highbridge_capital: [
 		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
 	]
@@ -727,7 +727,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-lutnick-2026-05-06", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-lutnick-2026-05-06", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 		{doc_id: "EFTA00020515", doc_type: "efta_release", decision: "pending"},
@@ -737,19 +737,19 @@ connection_evidence_review: {
 		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
 	]
 	epstein: jack_scarola: [
-		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "reject"},
 	]
 	epstein: james_comey: [
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
 	]
 	epstein: janusz_banasiak: []
 	epstein: jeff_bezos: [
-		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
+		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-gates-2026-06-10", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "reject"},
+		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "reject"},
 	]
 	epstein: jes_staley: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
@@ -761,7 +761,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
@@ -782,7 +782,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-indyke-2026-03-19", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-noel-2026-05-18", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
 		{doc_id: "SFC-wyden-report-2026-08-04", doc_type: "report", decision: "pending"},
 		{doc_id: "EFTA00370319", doc_type: "email", decision: "pending"},
@@ -803,7 +803,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-groff-2026-06-09", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-kahn-2026-03-11", doc_type: "deposition", decision: "pending"},
-		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "accept"},
 		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-wexner-2026-02-18", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "pending"},
@@ -1116,7 +1116,7 @@ connection_evidence_review: {
 	epstein: terramar: [
 		{doc_id: "HOC-bill-clinton-2026-02-27", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-hillary-clinton-2026-02-26", doc_type: "deposition", decision: "reject"},
-		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "reject"},
 	]
 	epstein: tom_pritzker: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "pending"},
@@ -1443,7 +1443,7 @@ connection_evidence_review: {
 		{doc_id: "HOC-lutnick-2026-05-06", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-ruemmler-2026-07-15", doc_type: "deposition", decision: "reject"},
 		{doc_id: "HOC-staley-2026-07-24", doc_type: "deposition", decision: "reject"},
-		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "pending"},
+		{doc_id: "HOC-waitt-2026-04-30", doc_type: "deposition", decision: "reject"},
 	]
 	little_st_james: prince_andrew: [
 		{doc_id: "HOC-band-2026-06-30", doc_type: "deposition", decision: "reject"},
@@ -1694,18 +1694,38 @@ connection_evidence_applied: {
 	bill_richardson: epstein: {"HOC-black-2026-06-26": "testimonial"}
 	boris_nikolic: epstein: {"HOC-gates-2026-06-10": "testimonial"}
 	brad_edwards: epstein: {"HOC-bill-clinton-2026-02-27": "testimonial"}
+	brunel: epstein: {"HOC-majority-report-2026-11-10": "documentary"}
+	brunel: mc2_agency: {"HOC-kahn-2026-03-11": "testimonial"}
+	butterfly_trust: epstein: {"HOC-kahn-2026-03-11": "testimonial"}
+	cantor_fitzgerald: howard_lutnick: {"HOC-lutnick-2026-05-06": "testimonial"}
+	chelsea_clinton: maxwell: {"HOC-waitt-2026-04-30": "testimonial"}
+	couq_foundation: epstein: {"HOC-kahn-2026-03-11": "testimonial"}
+	dalton_school: epstein: {"HOC-black-2026-06-26": "testimonial"}
+	darren_indyke: epstein: {"HOC-indyke-2026-03-19": "testimonial"}
 	darren_indyke: richard_kahn: {"IRS990-660789697-201812": "financial_record"}
 	dechert_llp: epstein: {"EFTA02730996": "documentary"}
 	dershowitz: epstein: {"HOC-groff-2026-06-09": "testimonial", "brown_v_maxwell": "court_filing"}
 	dershowitz: virginia_giuffre: {"HOC-ruemmler-2026-07-15": "testimonial"}
+	deutsche_bank: epstein: {"HOC-kahn-2026-03-11": "testimonial"}
 	east_71st: epstein: {"HOC-kahn-2026-03-11": "testimonial"}
+	ehud_barak: epstein: {"HOC-black-2026-06-26": "testimonial"}
+	epstein: financial_trust: {"SFC-wyden-report-2026-08-04": "documentary"}
+	epstein: george_mitchell: {"HOC-black-2026-06-26": "testimonial"}
+	epstein: glenn_dubin: {"HOC-kahn-2026-03-11": "testimonial"}
+	epstein: gratitude_america: {"HOC-kahn-2026-03-11": "testimonial"}
+	epstein: howard_lutnick: {"HOC-lutnick-2026-05-06": "testimonial"}
+	epstein: jes_staley: {"HOC-staley-2026-07-24": "testimonial"}
 	epstein: joichi_ito: {"HOC-majority-report-2026-11-10": "documentary"}
+	epstein: jp_morgan: {"HOC-staley-2026-07-24": "testimonial"}
 	epstein: lawrence_krauss: {"HOC-majority-report-2026-11-10": "documentary"}
 	epstein: maxwell: {"HOC-majority-report-2026-11-10": "documentary"}
 	epstein: wexner: {"HOC-kahn-2026-03-11": "testimonial"}
+	eva_dubin: epstein: {"HOC-gates-2026-06-10": "testimonial"}
 	harvard_university: epstein: {"HOC-majority-report-2026-11-10": "documentary"}
 	harvard_university: martin_nowak: {"HOC-majority-report-2026-11-10": "documentary"}
+	highbridge_capital: epstein: {"HOC-staley-2026-07-24": "testimonial"}
 	jes_staley: jp_morgan: {"HOC-majority-report-2026-11-10": "documentary"}
+	kathryn_ruemmler: epstein: {"HOC-ruemmler-2026-07-15": "testimonial"}
 	kevin_spacey: bill_clinton: {"HOC-bill-clinton-2026-02-27": "testimonial"}
 	leon_black: apollo: {"EFTA02730996": "documentary"}
 	little_st_james: epstein: {"HOC-staley-2026-07-24": "testimonial"}
