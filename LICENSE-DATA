@@ -52,6 +52,9 @@ no copied prose, descriptions, summaries, curated selections or annotations
   The IRS-compiled index and EO BMF files are US government works; return
   content is filer-authored, so only facts are taken: EINs, tax periods,
   filed totals, grant amounts and recipient organisations, never narrative.
+- UK Companies House company data (SRC-028) is under the Open Government
+  Licence v3.0. Company records only: never registered office addresses or
+  anything about officers.
 - Non-commercial and share-alike sources contribute bare identifiers only,
   with attribution. They are used internally for matching and review; no
   property derived from them is published (ADR-009). This applies to
@@ -75,6 +78,10 @@ credits every published source with an attribution line in .kb/sources.cue.
   dates, amounts, recipient committees, filing and record IDs; public domain.
   Never contributor addresses. FEC contributor data may not be sold or used to
   solicit contributions or for commercial purposes (52 U.S.C. 30111(a)(4)).
+- SRC-028: Contains public sector information licensed under the Open Government Licence v3.0 — Companies House.
+  Company numbers, names, status, incorporation dates and SIC codes.
+- SRC-027: Legal Entity Identifier data from GLEIF (https://www.gleif.org),
+  CC0. LEIs and parent relationship records; no addresses.
 - SRC-002: Epstein Document Archive (epsteininvestigation.org). Frozen IDs
   from a 2026-02-15 capture; its terms asked for attribution.
 - SRC-003: Epstein Exposed (https://epsteinexposed.com). Person IDs;

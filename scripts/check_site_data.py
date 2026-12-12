@@ -24,6 +24,16 @@ Checks (maintainer decisions 2026-12-10):
     hold only the fields in enrichment_allowlist.FEC_DOCUMENT, no key from
     FEC_NEVER at any depth, and no ZIP-shaped or street-address-shaped text
     (contributor addresses are never published).
+
+  - Companies House documents (doc IDs starting UKCH-, SRC-028, ticket 89) in
+    any JSON file hold only the fields in enrichment_allowlist.CH_DOCUMENT, no
+    key from CH_NEVER at any depth (registered office addresses; officers'
+    residential addresses, dates of birth, nationality and other personal
+    details, for when officer appointments are added), and no UK-postcode-shaped
+    text.
+  - GLEIF documents (doc IDs starting GLEIF-, SRC-027, ticket 88) hold only the
+    fields in enrichment_allowlist.GLEIF_DOCUMENT and no street-address-shaped
+    text (identifiers and relationship facts only).
 Exit 1 with one line per problem; exit 0 when clean.
 """
 import json
@@ -159,17 +169,29 @@ FEC_STREET_RE = re.compile(r"(?<![$,.\d])\b\d+[A-Z]?\s+(?:[A-Za-z0-9.]+\s+){0,4}
 FEC_FILINGS = re.compile(r"FEC filing IDs:.*$", re.S)
 
 
-def _fec_docs(node):
-    """Yield (doc_id, body) for every FEC document anywhere in node."""
+def _fec_docs(node, prefix="FEC-"):
+    """Yield (doc_id, body) for every document whose ID starts with prefix anywhere in node."""
     if isinstance(node, dict):
         for k, v in node.items():
-            if isinstance(k, str) and k.startswith("FEC-") and isinstance(v, dict):
+            if isinstance(k, str) and k.startswith(prefix) and isinstance(v, dict):
                 yield k, v
             elif isinstance(v, (dict, list)):
-                yield from _fec_docs(v)
+                yield from _fec_docs(v, prefix)
     elif isinstance(node, list):
         for v in node:
-            yield from _fec_docs(v)
+            yield from _fec_docs(v, prefix)
+
+
+def gleif_problems(path, data):
+    """Problems with the GLEIF documents in one parsed JSON file (SRC-027)."""
+    for doc_id, body in _fec_docs(data, "GLEIF-"):
+        for k in (body if "doc_type" in body else ()):
+            if k not in allowlist.GLEIF_DOCUMENT:
+                yield f"{path}: {doc_id}.{k}: key {k!r} not allowlisted for GLEIF documents"
+        for p, key, text in _walk(body, f"$.{doc_id}"):
+            if key is None and not p.endswith((".mentions", ".doc_id", ".url")) \
+                    and FEC_STREET_RE.search(text):
+                yield f"{path}: {p}: street-address-shaped text in a GLEIF document (privacy)"
 
 
 def fec_problems(path, data):
@@ -194,6 +216,39 @@ def fec_problems(path, data):
                 yield f"{path}: {p}: street-address-shaped text in an FEC document (privacy)"
 
 
+UK_POSTCODE_RE = re.compile(r"\b(?:GIR ?0AA|[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2})\b")
+
+
+def _prefixed_docs(node, prefix):
+    """Yield (doc_id, body) for every document keyed `prefix...` anywhere in node."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if isinstance(k, str) and k.startswith(prefix) and isinstance(v, dict):
+                yield k, v
+            elif isinstance(v, (dict, list)):
+                yield from _prefixed_docs(v, prefix)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _prefixed_docs(v, prefix)
+
+
+def ch_problems(path, data):
+    """Problems with the Companies House documents in one parsed JSON file."""
+    for doc_id, body in _prefixed_docs(data, "UKCH-"):
+        for k in (body if "doc_type" in body else ()):
+            if k not in allowlist.CH_DOCUMENT:
+                yield f"{path}: {doc_id}.{k}: key {k!r} not allowlisted for Companies House documents"
+        for p, key, text in _walk(body, f"$.{doc_id}"):
+            if key is not None:
+                if key.lower() in allowlist.CH_NEVER:
+                    yield f"{path}: {p}.{key}: forbidden key {key!r} (address or officer personal data)"
+                continue
+            if p.endswith((".mentions", ".doc_id", ".url")):
+                continue
+            if UK_POSTCODE_RE.search(text):
+                yield f"{path}: {p}: UK-postcode-shaped text in a Companies House document (privacy)"
+
+
 def problems(data_dir):
     data_dir = pathlib.Path(data_dir)
     for name in FORBIDDEN_FILES:
@@ -212,6 +267,8 @@ def problems(data_dir):
         except (OSError, ValueError):
             continue  # unreadable JSON is reported by the checks that own the file
         yield from fec_problems(f, fdata)
+        yield from ch_problems(f, fdata)
+        yield from gleif_problems(f, fdata)
     wd = data_dir / "wikidata_enriched.json"
     if not wd.exists():
         return
