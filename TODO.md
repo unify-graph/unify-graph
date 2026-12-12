@@ -1,5 +1,9 @@
 # unify-graph TODO
 
+> **Accuracy notice:** items below include historical completed work and may be stale after later sweeps.
+> Removed features are not current implementation plans. Historical-only items include exposure
+> cascades, composite bottleneck scores, and notebook-only pattern analysis.
+
 ## Data Refresh — December 2026 (active)
 
 Tickets: [`docs/tasks/data-refresh-2026-12/`](docs/tasks/data-refresh-2026-12/README.md). Last enrichment was 2026-04-25.
