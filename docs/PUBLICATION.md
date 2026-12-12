@@ -111,6 +111,7 @@ comes from [`.kb/sources.cue`](../.kb/sources.cue) (checked 2026-12-09).
 | 018 | FAA aircraft registry | N-numbers, registry records | US government work (public domain) |
 | 019 | SEC EDGAR | CIKs | US government work (public domain) |
 | 026 | Federal Election Commission (https://www.fec.gov) | Contribution dates, amounts, recipient committees, FEC filing and record IDs; candidate IDs. Never contributor addresses | US government work (public domain); 52 U.S.C. 30111(a)(4) bars soliciting or commercial use of contributor data |
+| 027 | Legal Entity Identifier data from GLEIF (https://www.gleif.org) | LEIs; parent relationship records between entities | CC0 |
 | 022 | doj-rescan by Rye Howard-Stone (https://github.com/rhowardstone/doj-rescan) | SHA-256 hashes and scan dates of DOJ files | No licence declared; reproducible facts, attributed (ADR-010) |
 | 023 | epstein-data by kabasshouse (https://huggingface.co/datasets/kabasshouse/epstein-data) | EFTA IDs only | CC BY 4.0; IDs only (ADR-013) |
 | 025 | IRS Form 990 Series Downloads, Internal Revenue Service (https://www.irs.gov/charities-non-profits/form-990-series-downloads) | EINs, filed totals per tax year, grants to graph entities, document IDs (`irs990_summary.json`); no person named | Public-disclosure records (IRC 6104); facts only (ADR-010) |
