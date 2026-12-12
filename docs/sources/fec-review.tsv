@@ -18,6 +18,7 @@ george_mitchell	-	2	0	candidate ID overlay: name matches an FEC candidate but Wi
 george_mitchell	1990-2020	1190	0	no corroborating employer word known for the entity
 glenn_dubin	1992-2020	58	0	accepted rows written; these uncorroborated rows were not
 howard_lutnick	1990-2020	10	0	accepted rows written; these uncorroborated rows were not
+howard_lutnick	1996	1	1	employer corroborates, but the middle initial differs from the most common one among corroborated rows
 jack_scarola	2004-2018	11	0	no corroborating employer word known for the entity
 james_comey	2000-2020	24	0	name match only; employer/occupation does not corroborate
 jes_staley	2000-2014	1	0	accepted rows written; these uncorroborated rows were not
@@ -26,6 +27,7 @@ ken_starr	1994-2020	215	0	accepted rows written; these uncorroborated rows were 
 kushner	1992-2016	53	0	no corroborating employer word known for the entity
 laura_menninger	2010-2018	2	0	no corroborating employer word known for the entity
 leon_black	1990-2020	104	0	accepted rows written; these uncorroborated rows were not
+leon_black	2012	1	1	employer corroborates, but the middle initial differs from the most common one among corroborated rows
 lesley_groff	2008-2014	2	0	name match only; employer/occupation does not corroborate
 maxwell	2004-2008	3	0	no corroborating employer word known for the entity
 michael_milken	2002-2004	4	0	no corroborating employer word known for the entity

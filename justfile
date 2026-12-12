@@ -258,6 +258,10 @@ sec-test:
 gleif-test:
     cd scripts && {{mx}} python3 -m unittest test_gleif_sweep
 
+# Unit tests for the FEC sweep's accept rule (ticket 77); synthetic rows, no network
+fec-test:
+    cd scripts && {{mx}} python3 -m unittest test_fec_sweep
+
 # IRS 990 sweep (SRC-025, ticket 67): parsing, range reads, overlay, hashed 990 candidates,
 # ProPublica lead writes the shared cache only; synthetic data, no network
 irs990-test:
@@ -301,8 +305,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: check-markers, check-html, vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, jsonld-check, jsonld-check-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, gleif-test, irs990-test, analyze-test, check-parity, entity-pages-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test, connection-evidence-check
-check: check-markers check-html vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test jsonld-check jsonld-check-test docs-test schema-test hooks-test claude-hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test gleif-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check check-markers-test check-html-test
+# Everything CI runs: check-markers, check-html, vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, jsonld-check, jsonld-check-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, gleif-test, fec-test, irs990-test, analyze-test, check-parity, entity-pages-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test, connection-evidence-check
+check: check-markers check-html vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test jsonld-check jsonld-check-test docs-test schema-test hooks-test claude-hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test gleif-test fec-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check check-markers-test check-html-test
 
 # Fast checks for the pre-commit hook (conflict markers, site HTML, CUE vet, ticket table, root .cue headers, privacy scan of staged content,
 # counts when a root .cue is staged)
@@ -341,7 +345,7 @@ check-published:
     fi
     for r in check-counts dataset-markup dataset-markup-test jsonld-check jsonld-check-test docs-test schema-test hooks-test \
         private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test \
-        match-test candidate-test land-test cache-test sec-test gleif-test irs990-test analyze-test \
+        match-test candidate-test land-test cache-test sec-test gleif-test fec-test irs990-test analyze-test \
         check-parity entity-pages-test privacy-test preflight-test upstream-check check-sources \
         check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test \
         connection-evidence-test connection-evidence-check check-markers-test check-html-test \

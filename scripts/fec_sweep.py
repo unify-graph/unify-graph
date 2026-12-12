@@ -43,8 +43,17 @@ never corroborates on its own (too many entities share New York or Palm
 Beach), and RETIRED / SELF-EMPLOYED / INFORMATION REQUESTED / blank employers
 corroborate nothing.
 
-Corroborated rows are accepted; every other name-matched row stays out of the
-graph and is counted in the review list.
+Middle initial (needed to auto-accept): the name rule above ignores a middle
+initial that only the row has, so a corroborated row is accepted only when its
+middle initial, if any, agrees with the person's. The person's initial is the
+one documented in the entity name or an alias; when none is, it is the most
+common initial among that entity's corroborated rows (on a tie there is none,
+and every corroborated row with an initial goes to review). Honorifics and
+titles in the middle slot (MR, HON, THE HONORABLE, PROFESSOR) are not initials.
+This check only removes rows from the accepted set.
+
+Corroborated rows that pass the initial check are accepted; every other
+name-matched row stays out of the graph and is counted in the review list.
 
 Rows: individuals only (ENTITY_TP IND, or blank in older cycles). Refunds
 (negative amounts) are summed in.
@@ -205,6 +214,38 @@ def names_match(a, b) -> bool:
     if a[0] != b[0] or a[2] != b[2] or a[3] != b[3]:
         return False
     return all(x[0] == y[0] for x, y in zip(a[1], b[1]))
+
+
+# Tokens that can stand in the middle-name slot without being a name.
+NOT_MIDDLE = _match.HONORIFICS | {"professor", "the"}
+
+
+def row_initial(parsed):
+    """First letter of the first real middle name ("W MR" -> "w"; "MR" -> None)."""
+    if parsed is None:
+        return None
+    return next((t[0] for t in parsed[1] if t not in NOT_MIDDLE), None)
+
+
+def allowed_initials(entity_names, good):
+    """(initials a corroborated row may carry, where they come from).
+
+    The person's documented middle initials (entity name and aliases); if none
+    is documented, the most common initial among the corroborated rows; on a
+    tie, none (every row with an initial goes to review)."""
+    documented = {row_initial(p) for p in entity_names} - {None}
+    if documented:
+        return documented, "documented one"
+    counts = defaultdict(int)
+    for r in good:
+        i = row_initial(parse_fec_name(r["NAME"]))
+        if i:
+            counts[i] += 1
+    if not counts:
+        return set(), "most common one among corroborated rows"
+    top = max(counts.values())
+    best = [i for i, n in counts.items() if n == top]
+    return (set(best) if len(best) == 1 else set()), "most common one among corroborated rows"
 
 
 # ── corroboration ────────────────────────────────────────────────
@@ -472,8 +513,12 @@ def dedupe(rs, stats):
     return others
 
 
-def decide(tgt, words, rows):
-    """{eid: accepted rows}, [review records]."""
+def decide(tgt, words, rows, names):
+    """{eid: accepted rows}, [review records].
+
+    A row is accepted only when its employer or occupation corroborates and
+    its middle initial, if it has one, agrees with the person's (see
+    allowed_initials); every other name-matched row goes to review."""
     accepted, review = {}, []
     for eid in sorted(tgt):
         rs = list(rows.get(eid, {}).values())
@@ -488,10 +533,19 @@ def decide(tgt, words, rows):
                       else "name match only; employer/occupation does not corroborate")
             review.append((eid, span, len(rs), 0, reason))
             continue
-        accepted[eid] = good
+        allowed, basis = allowed_initials(names.get(eid, []), good)
+        keep = [r for r in good if row_initial(parse_fec_name(r["NAME"])) in allowed | {None}]
+        moved = [r for r in good if r not in keep]
+        if keep:
+            accepted[eid] = keep
         if len(good) < len(rs):
             review.append((eid, span, len(rs) - len(good), 0,
                            "accepted rows written; these uncorroborated rows were not"))
+        if moved:
+            mc = sorted({r["cycle"] for r in moved})
+            mspan = f"{mc[0]}-{mc[-1]}" if len(mc) > 1 else str(mc[0])
+            review.append((eid, mspan, len(moved), len(moved),
+                           f"employer corroborates, but the middle initial differs from the {basis}"))
     return accepted, review
 
 
@@ -699,10 +753,10 @@ def main(argv=None) -> int:
                          "writes nothing. Output holds employers and states: never paste it into tracked files")
     a = ap.parse_args(argv)
     cycles = parse_cycles(a.cycles)
-    tgt, entities, _names, words, rows, committees, candidates, done = sweep(cycles, a.offline)
+    tgt, entities, names, words, rows, committees, candidates, done = sweep(cycles, a.offline)
     stats = defaultdict(int)
     rows = {eid: {r["SUB_ID"]: r for r in dedupe(list(rs.values()), stats)} for eid, rs in rows.items()}
-    accepted, review = decide(tgt, words, rows)
+    accepted, review = decide(tgt, words, rows, names)
     if a.inspect:
         inspect(a.inspect, words, rows)
         return 0
