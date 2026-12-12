@@ -167,15 +167,21 @@ function renderTimeline() {
     .text(`${temporal.length} entities with temporal data | ${knownEvents.length} key events | dashed, faded bar = undocumented`);
 }
 
+// A registered document's year, from `year` or `date`; null when it has neither.
+function docYear(d) {
+  const y = +(d.year || String(d.date || '').slice(0, 4));
+  return y > 1900 ? y : null;
+}
+
 // Registered documents per year, for the documents that carry a date. Most
-// do not, and the caption says how many.
+// do not, and the caption says how many. Also drawn by the Corpus view.
 function drawDocumentYears(el) {
   const years = {};
   let dated = 0, total = 0;
   Object.values(docsData || {}).forEach(d => {
     total++;
-    const y = +(d.year || String(d.date || '').slice(0, 4));
-    if (y > 1900) { years[y] = (years[y] || 0) + 1; dated++; }
+    const y = docYear(d);
+    if (y) { years[y] = (years[y] || 0) + 1; dated++; }
   });
   const ys = Object.keys(years).map(Number);
   if (!ys.length) return;

@@ -25,10 +25,9 @@ function sourceFamily(s) {
   return s ? 'Other' : 'Not registered';
 }
 
-function renderEvidenceMap() {
-  const dashboard = document.getElementById('dashboard');
-
-  // doc → entities and entity → docs, from document mentions and entity evidence
+// doc → entities and entity → docs, from document mentions and entity
+// evidence. Shared with the Corpus view, so the two pages count alike.
+function documentCitations() {
   const entityEvidence = {}, docEntities = {};
   const link = (docId, eid) => {
     (docEntities[docId] = docEntities[docId] || new Set()).add(eid);
@@ -36,6 +35,12 @@ function renderEvidenceMap() {
   };
   Object.entries(docsData || {}).forEach(([docId, doc]) => Object.keys(doc.mentions || {}).forEach(eid => link(docId, eid)));
   Object.entries(entitiesData || {}).forEach(([eid, ent]) => Object.keys(ent.evidence || {}).forEach(docId => link(docId, eid)));
+  return { entityEvidence, docEntities };
+}
+
+function renderEvidenceMap() {
+  const dashboard = document.getElementById('dashboard');
+  const { entityEvidence, docEntities } = documentCitations();
 
   // Hidden (undocumented, switch off) entities drop out
   const docs = Object.keys(docEntities)

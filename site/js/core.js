@@ -49,7 +49,7 @@ function readHashState() {
 }
 // The view and the selected entity live in the hash so both can be linked:
 // #view=timeline, #entity=<id> (the graph view is the default and is omitted).
-const VIEWS = ['graph', 'matrix', 'dashboard', 'bridges', 'flows', 'scatter', 'chord', 'structural', 'radial', 'evidence', 'map', 'timeline'];
+const VIEWS = ['graph', 'matrix', 'dashboard', 'bridges', 'flows', 'scatter', 'chord', 'structural', 'radial', 'evidence', 'map', 'timeline', 'fec', 'corpus'];
 function applyHashNav() {
   const p = new URLSearchParams(location.hash.slice(1));
   const view = VIEWS.includes(p.get('view')) ? p.get('view') : 'graph';

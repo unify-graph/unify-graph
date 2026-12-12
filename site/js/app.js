@@ -41,6 +41,8 @@ function switchView(view) {
     else if (view === 'timeline') renderTimeline();
     else if (view === 'flows') renderFlows();
     else if (view === 'matrix') renderMatrix();
+    else if (view === 'fec') renderFec();
+    else if (view === 'corpus') renderCorpus();
   }
   writeHashState();
 }
