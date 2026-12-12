@@ -13,7 +13,9 @@ import "quicue.ca/kg/ext@v0"
 // lead (ADR-009, ticket 67): used internally only, to rank what to examine and
 // to spot gaps. Nothing from it is committed or published; the facts it points
 // to enter the graph only by citing a primary source.
-#SourceRole: "id_overlay" | "evidence" | "candidate_feed" | "mirror" | "extraction" | "lead"
+// display (ticket 100): a vendored file the site draws but never reads facts
+// from, such as the map's land outline. It adds no entity, ID or citation.
+#SourceRole: "id_overlay" | "evidence" | "candidate_feed" | "mirror" | "extraction" | "lead" | "display"
 
 #Source: {
 	ext.#SourceFile...
@@ -74,7 +76,7 @@ import "quicue.ca/kg/ext@v0"
 // deferred:     not integrated yet; nothing sweeps it and nothing is written.
 // subset:       tagged on another source's documents, with no sweep of its own.
 // hand-curated: its data lives only in HAND-CURATED root files (listed in curated).
-// no-overlay:   its role writes no root .cue (an extraction or cache-only source);
+// no-overlay:   its role writes no root .cue (an extraction, cache-only or display source);
 //               script is still named when one exists.
 #SourceExemption: "deferred" | "subset" | "hand-curated" | "no-overlay"
 
@@ -516,5 +518,21 @@ _sources: {
 		attribution: "Legal Entity Identifier data from GLEIF (https://www.gleif.org), CC0"
 		extracted_at: "2026-12-11"
 		description: "GLEIF API (api.gleif.org/api/v1), no key: LEI records (Level 1) and direct and ultimate parent relationship records (Level 2). scripts/gleif_sweep.py finds the LEI of Organization entities by identifier routes only: Wikidata P1278 on the entity's QID (checked against the GLEIF record's names), or the entity's SEC CIK, whose EDGAR name and state or country of incorporation must pick exactly one GLEIF record. Name-only matches, ties and disagreements go to docs/sources/gleif-review.tsv, settled in reconcile_review.gleif. ID overlay: external_ids.lei on organisations. Evidence: a GLEIF relationship record is registered as a registry_record document (GLEIF-RR-<child LEI>-<parent LEI>) only when both the child and the parent are entities with LEIs, and cited on their connection. Identifiers and relationship facts only; no addresses. Responses cached in the shared cache (gleif/)."
+	}
+
+	src029: {
+		id:            "SRC-029"
+		file:          "site/vendor/land-110m.json"
+		sha256:        "ead5f68119c49a9250902e7da303bcb209341bbb8fefe7369a439b48b704658a"
+		format:        "json"
+		origin:        "natural-earth"
+		role:          ["display"]
+		status:        "active"
+		exempt:        "no-overlay"
+		exempt_reason: "Display role (ticket 100): the Geo Map draws the land outline from the vendored file; nothing sweeps it and it writes no root .cue, site/data or citation"
+		licence:       "Natural Earth data: public domain ('All versions of Natural Earth raster + vector map data found on this website are in the public domain', naturalearthdata.com terms of use, checked 2026-12-12). The world-atlas 2.0.2 TopoJSON packaging is ISC (package.json and LICENSE in the npm package, checked 2026-12-12); the vendored file is byte-identical to the package's land-110m.json"
+		attribution:   "Made with Natural Earth (https://www.naturalearthdata.com)"
+		extracted_at:  "2026-12-12"
+		description:   "Natural Earth 1:110m land boundaries (version 4.1.0) as TopoJSON, from the world-atlas 2.0.2 npm package (land-110m.json), vendored in site/vendor so the site makes no request to another host. Used only to draw the land outline behind the Geo Map. The vendored d3 and topojson libraries are code, not data, and are not registered as sources; their licences are listed in site/vendor/README.md."
 	}
 }
