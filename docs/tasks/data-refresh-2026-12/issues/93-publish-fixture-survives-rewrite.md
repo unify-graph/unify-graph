@@ -1,7 +1,7 @@
 # 93 — Pre-push test fixture survives the publish rewrite
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -22,3 +22,5 @@ On the GitHub mirror, `just hooks-test` fails: `test_refuses_history_with_outrea
 ## Comments
 
 **2026-12-11:** The three fixture paths in `scripts/test_pre_push.py` are now one module-level constant, `OUTREACH_FIXTURE = "docs/test-outreach-fixture.md"`, which still matches `docs/*outreach*`. Checked against the publish rules without printing them: one replace-text rule matched the old fixture paths, and none matches the new one or any other test path under the glob. That rule only covers draft-shaped names, so it was left unchanged. `just hooks-test` and `just check` pass.
+
+A `just publish-github` copy of this branch was built (not pushed): `cd scripts && python3 -m unittest test_pre_push` passes in it, 34 tests. That run stopped at `publish-verify` on an unrelated commit identity already on `main`, which needs a mapping in the publish rules before the next publish.
