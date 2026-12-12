@@ -335,7 +335,7 @@ check-published:
     else
         echo "check-published: site-smoke skipped: Playwright's Chromium does not start in .venv" >&2
     fi
-    for r in check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test \
+    for r in check-counts dataset-markup dataset-markup-test jsonld-check jsonld-check-test docs-test schema-test hooks-test \
         private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test \
         match-test candidate-test land-test cache-test sec-test gleif-test irs990-test analyze-test \
         check-parity entity-pages-test privacy-test preflight-test upstream-check check-sources \
