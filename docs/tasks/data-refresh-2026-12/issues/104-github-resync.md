@@ -1,7 +1,7 @@
 # 104 — Publish Forgejo main to GitHub after the sweep port
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: —
 
 Spec: [spec.md](../spec.md)
@@ -19,3 +19,5 @@ The sweep was merged on the GitHub mirror as ten pull requests and ported to For
 
 - GitHub `main` matches the published copy of Forgejo `main`
 - No `sweep/*` branches remain on GitHub
+
+**2026-12-12:** Done. `just publish-github` confirmed the copy was not a fast-forward of GitHub `main`. Its tree held everything on GitHub `main`; the only differences were files Forgejo changed after the port. The maintainer approved the rewrite, and the copy was pushed with `UNIFY_ALLOW_REWRITE=1` and a lease on the published `main`. The Pages build, including the new checks on the published tree, passed. A later publish fast-forwarded normally. The nine `sweep/*` branches were deleted from GitHub with the maintainer's OK. Entity pages stay `noindex`.

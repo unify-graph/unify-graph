@@ -110,5 +110,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 101 | [Confirm the 1,000 cap on mention counts with DugganUSA](issues/101-mention-count-cap.md) | task | done | — |
 | 102 | [TODO.md, docs/plans and the notebook describe removed analysis](issues/102-stale-analysis-docs.md) | task | done | — |
 | 103 | [Site polish left by the sweep: graph keyboard focus, timeline strip, Geo Map overlap, Cluster Map](issues/103-site-view-polish.md) | task | done | — |
-| 104 | [Publish Forgejo main to GitHub after the sweep port](issues/104-github-resync.md) | task | ready-for-human | — |
+| 104 | [Publish Forgejo main to GitHub after the sweep port](issues/104-github-resync.md) | task | done | — |
 <!-- ticket-table:end -->
