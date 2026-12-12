@@ -104,4 +104,10 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 96 | [Claude Code guards, add-source skill and evidence-reviewer agent](issues/96-claude-config.md) | task | done | — |
 | 97 | [Read guard points to AGENTS.md](issues/97-guard-message-wording.md) | task | done | — |
 | 98 | [Sweep handoff: mark the GitHub port done; CI tracks the latest CUE release](issues/98-sweep-followups.md) | task | done | — |
+| 99 | [Flows paid to a stand-in entity: real recipient entities](issues/99-flow-stand-in-recipients.md) | task | ready-for-human | — |
+| 100 | [Register the vendored land outline (Natural Earth) as a source](issues/100-land-outline-source.md) | task | ready-for-agent | — |
+| 101 | [Confirm the 1,000 cap on mention counts with DugganUSA](issues/101-mention-count-cap.md) | task | ready-for-agent | — |
+| 102 | [TODO.md, docs/plans and the notebook describe removed analysis](issues/102-stale-analysis-docs.md) | task | done | — |
+| 103 | [Site polish left by the sweep: graph keyboard focus, timeline strip, Geo Map overlap, Cluster Map](issues/103-site-view-polish.md) | task | ready-for-agent | — |
+| 104 | [Publish Forgejo main to GitHub after the sweep port](issues/104-github-resync.md) | task | ready-for-human | — |
 <!-- ticket-table:end -->
