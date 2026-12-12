@@ -23,7 +23,7 @@ Ten pull requests on the GitHub mirror, merged in order. They were made there an
 
 ## Rules this established
 
-These are in `CLAUDE.md` under "Analysis and site rules". In short:
+These are in `AGENTS.md` under "Domain and source rules". In short:
 
 - Links are undirected. No measure reads which entity's file a link is written in.
 - No composite scores, and no inference of a network type, role or pattern from the graph's shape.
@@ -59,7 +59,8 @@ Not ticketed: ticket numbers are reserved on Forgejo with `just new-ticket`.
 
 **Docs**
 
-12. `TODO.md`, `docs/plans/` and the notebook describe removed features (exposure cascades, bottleneck score) and the notebook computes its own PageRank.
+12. `TODO.md`, `docs/plans/`, and the notebook may describe removed features or historical designs.
+    Treat `docs/plans/2026-02-06-visualization-design.md` as historical, not current implementation.
 
 ## Audit scripts
 
