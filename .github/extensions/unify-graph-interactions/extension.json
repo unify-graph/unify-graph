@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [{
+    "id": "unify-graph-interactions",
+    "displayName": "Unify Graph Interactions",
+    "description": "Explores the canvas interaction types available in this repository.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["all", "open", "actions", "http", "state"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "actions": [
+      {
+        "name": "set_category",
+        "description": "Filters the interaction catalog.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": ["all", "open", "actions", "http", "state"]
+            }
+          },
+          "required": ["category"],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "inspect_interaction",
+        "description": "Shows details for an interaction type.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": ["open", "actions", "http", "state", "close"]
+            }
+          },
+          "required": ["id"],
+          "additionalProperties": false
+        }
+      }
+    ]
+  }]
+}
