@@ -71,7 +71,7 @@ entities: {
 			jp_morgan: true
 			bear_stearns: true
 		}
-		evidence: {EFTA02731082: "court_filing"}
+		evidence: {EFTA02731082: "documentary"}
 	}
 
 	maxwell: {
@@ -1537,8 +1537,8 @@ entities: {
 		role:        "Butler at Epstein's New York residence"
 		connections: {epstein: true, maxwell: true, east_71st: true}
 		connection_details: {
-			epstein:   {confidence: "medium", rel_type: "employer", evidence: {"EFTA02731082": "court_filing", "EFTA01326054": "documentary"}, notes: "EFTA01326054: listed as Epstein's butler in New York; also EFTA02731082"}
-			maxwell:   {confidence: "medium", rel_type: "professional", evidence: {"EFTA02731082": "court_filing"}, notes: "EFTA02731082"}
+			epstein:   {confidence: "medium", rel_type: "employer", evidence: {"EFTA02731082": "documentary", "EFTA01326054": "documentary"}, notes: "EFTA01326054: listed as Epstein's butler in New York; also EFTA02731082"}
+			maxwell:   {confidence: "medium", rel_type: "professional", evidence: {"EFTA02731082": "documentary"}, notes: "EFTA02731082"}
 			east_71st: {confidence: "low", rel_type: "professional", evidence: {"EFTA01326054": "documentary"}, notes: "Inferred: EFTA01326054 lists him as butler in New York and gives the New York residence as 9 East 71st Street"}
 		}
 		evidence: {"EFTA01326054": "documentary"}

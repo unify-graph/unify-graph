@@ -111,7 +111,6 @@ connection_evidence_review: {
 	bill_barr: epstein: [
 		{doc_id: "HOC-barr-2025-08-18", doc_type: "deposition", decision: "pending"},
 		{doc_id: "HOC-majority-report-2026-11-10", doc_type: "report", decision: "accept"},
-		{doc_id: "MCC-DOJ-2019-DEATH", doc_type: "report", decision: "pending"},
 	]
 	bill_barr: geoffrey_berman: []
 	bill_barr: mcc_manhattan: [

@@ -113,3 +113,16 @@ Also noted, no change asked: when a pair had no `connection_details` entry, `--a
 | CourtListener opinion clusters (6) | Fetched through the API into the CourtListener cache. All six now have opinion text. |
 
 `just check` passes.
+
+**2026-12-12:** Mechanical follow-ups applied. Each was checked against the cached text or the registered data first.
+
+- **EFTA00037679 retyped `flight_log` → `email`**, as for EFTA00010710: changed in `duggan_evidence.cue`, `documents_generated.cue` regenerated. Its text is a forwarded 2020 email from a member of the public that mentions the "Lolita Express flight logs"; it is not a log. Its one citation, on `lolita_express`, is now `email`.
+- **Hand-entered strengths that named the old types**, now `documentary` (the strength `--apply` gives a `report`). Only the strength value changed:
+  - EFTA02731082: `court_filing` on the `epstein` entity, and on the staff entity's `connection_details` to `epstein` and `maxwell`.
+  - EFTA02730996: `court_filing` on `dechert_llp`, and the DugganUSA `testimonial` on `apollo` (in `duggan_evidence.cue`).
+  - NM-AG-2019-ZORRO: `court_filing` on `zorro_ranch`.
+- **MCC-DOJ-2019-DEATH.** The cached report's cover reads "23-085 / JUNE 2023", so the registered date is now `2023-06` (the ID is kept). The text never names Barr, nor uses "Attorney General" (case-insensitive, also across line breaks), so `bill_barr` was removed from its mentions. `just connection-evidence` dropped its pending candidate on `bill_barr`–`epstein`. Its rejected candidate on `bill_barr`–`mcc_manhattan` stays, because reruns keep decisions.
+- **Correction to the 2026-12-10 comment, item 4 (c).** The four `bill_clinton`–`lolita_express` candidates are not pending: all four are `reject` in `connection_evidence_review.cue`, from ticket 76's tier-2 review batch 1. That includes `FLIGHT-LOGS-N908JE`, whose text is not held.
+- Figures refreshed with `check_counts.py --fix`; `just check` passes.
+
+Still open for the maintainer: item 4's `harvard_university`–`wexner` and `bill_clinton`–`lolita_express` (including whether to re-open the unread `FLIGHT-LOGS-N908JE` candidate); `lesley_groff`'s role text and `reid_hoffman` connection; the `PBSO-2005-INVESTIGATION` description; the reference font for the Waitt text; and whether evidence-only `connection_details` get a `confidence`.

@@ -46,7 +46,7 @@ entities: {
 	lawrence_krauss: evidence: {"EFTA02228655": "email", "EFTA02215166": "photograph", "EFTA02224091": "photograph"}
 	leon_botstein: evidence: {"EFTA02223183": "email", "EFTA01738851": "email", "EFTA02225841": "email"}
 	liquid_funding: evidence: {"EFTA01511781": "documentary", "EFTA01511679": "documentary", "EFTA01556184": "testimonial"}
-	lolita_express: evidence: {"EFTA00037679": "flight_log", "EFTA01299334": "testimonial", "EFTA01299337": "testimonial"}
+	lolita_express: evidence: {"EFTA00037679": "email", "EFTA01299334": "testimonial", "EFTA01299337": "testimonial"}
 	marvin_minsky: evidence: {"EFTA01500707": "testimonial", "EFTA01548501": "testimonial", "EFTA01578922": "testimonial"}
 	mcc_manhattan: evidence: {"EFTA00035412": "documentary", "EFTA00036037": "testimonial", "EFTA00036067": "photograph"}
 	melania_trump: evidence: {"EFTA00032417": "email", "EFTA00021202": "testimonial"}
@@ -119,7 +119,7 @@ entities: {
 	victoria_secret: evidence: {"EFTA00016800": "testimonial", "EFTA02731226": "testimonial"}
 	wells_fargo: evidence: {"EFTA00020171": "testimonial", "EFTA01279501": "testimonial", "EFTA01279505": "testimonial"}
 	wexner: evidence: {"EFTA01318259": "testimonial", "EFTA01319582": "email", "EFTA01314029": "testimonial"}
-	apollo: evidence: {"EFTA02730996": "testimonial", "EFTA02731018": "testimonial", "EFTA00010710": "email"}
+	apollo: evidence: {"EFTA02730996": "documentary", "EFTA02731018": "testimonial", "EFTA00010710": "email"}
 	barclays: evidence: {"EFTA01301206": "testimonial", "EFTA01483486": "financial_record", "EFTA01483636": "documentary"}
 	josh_harris: evidence: {"EFTA00011084": "photograph", "EFTA00010710": "email", "EFTA00011074": "email"}
 	kushner: evidence: {"EFTA00010710": "email", "EFTA00010305": "photograph", "EFTA00010724": "photograph"}

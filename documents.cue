@@ -255,10 +255,9 @@ documents: {
 		mentions: {
 			epstein:       true
 			mcc_manhattan: true
-			bill_barr:     true
 		}
 		source: "DOJ Office of Inspector General"
-		date:   "2019-08"
+		date:   "2023-06"
 		notes:  "Camera malfunction, sleeping guards, removed from suicide watch. Two guards criminally charged."
 	}
 
