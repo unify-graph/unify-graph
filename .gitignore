@@ -45,6 +45,9 @@ __pycache__/
 # Claude session data (worktrees, local settings). Shared project settings are tracked.
 .claude/*
 !.claude/settings.json
+!.claude/hooks/
+!.claude/skills/
+!.claude/agents/
 # Shared venv link (ticket 59); no trailing slash so the symlink is ignored too
 .venv
 

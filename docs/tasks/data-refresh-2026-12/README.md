@@ -101,4 +101,5 @@ The deciding question is the **intake policy**: what earns a new `#Entity` vs. o
 | 93 | [Pre-push test fixture survives the publish rewrite](issues/93-publish-fixture-survives-rewrite.md) | task | done | — |
 | 94 | [Publishing runs the checks on the cleaned copy](issues/94-publish-tests-cleaned-copy.md) | task | done | 93 |
 | 95 | [Canvas for repository interaction types](issues/95-repo-canvas-interactions.md) | task | ready-for-agent | — |
+| 96 | [Claude Code guards, add-source skill and evidence-reviewer agent](issues/96-claude-config.md) | task | done | — |
 <!-- ticket-table:end -->

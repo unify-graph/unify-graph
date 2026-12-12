@@ -13,8 +13,8 @@ on:
   workflow_dispatch:
 
 env:
-  # "latest" resolves to the current release tag; set e.g. v0.18.0 to pin one run.
-  CUE_VERSION: "latest"
+  # Pinned to the version mise installs locally (ticket 96); "latest" resolves to the current release tag.
+  CUE_VERSION: "v0.18.0"
   # privacy_scan.py skips the withheld-name class only in CI (ticket 59); set it explicitly
   CI: "true"
 
@@ -100,6 +100,7 @@ jobs:
       - run: just connection-evidence-check
       - run: just schema-test
       - run: just hooks-test
+      - run: just claude-hooks-test
       - run: just claim-test
       - run: just stack-test
       - run: just land-tickets-test

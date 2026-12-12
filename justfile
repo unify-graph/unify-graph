@@ -54,6 +54,10 @@ docs-test:
 hooks-test:
     cd scripts && {{mx}} python3 -m unittest test_pre_push
 
+# Claude Code hooks in .claude/hooks: read guard and post-edit cue vet (ticket 96)
+claude-hooks-test:
+    cd scripts && {{mx}} python3 -m unittest test_claude_hooks
+
 # Private wording check of the published tree, on throwaway repos with synthetic terms (ticket 73)
 private-terms-test:
     cd scripts && {{mx}} python3 -m unittest test_private_terms
@@ -298,7 +302,7 @@ upstream-check:
     bash scripts/check_upstreams.sh
 
 # Everything CI runs: check-markers, check-html, vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, jsonld-check, jsonld-check-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, gleif-test, irs990-test, analyze-test, check-parity, entity-pages-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test, connection-evidence-check
-check: check-markers check-html vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test jsonld-check jsonld-check-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test gleif-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check check-markers-test check-html-test
+check: check-markers check-html vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test jsonld-check jsonld-check-test docs-test schema-test hooks-test claude-hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test gleif-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check check-markers-test check-html-test
 
 # Fast checks for the pre-commit hook (conflict markers, site HTML, CUE vet, ticket table, root .cue headers, privacy scan of staged content,
 # counts when a root .cue is staged)
@@ -341,7 +345,7 @@ check-published:
         check-parity entity-pages-test privacy-test preflight-test upstream-check check-sources \
         check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test \
         connection-evidence-test connection-evidence-check check-markers-test check-html-test \
-        reconcile-test; do
+        reconcile-test claude-hooks-test; do
         run "$r"
     done
     if [ "${#failed[@]}" -gt 0 ]; then

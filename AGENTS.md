@@ -8,6 +8,7 @@
 - Use `just candidate <key or hash prefix>` for candidate names. Withheld names remain in `.kb/candidates.local.cue`, linked from outside the repo by `just setup`.
 - Use CUE exports for focused queries; do not search candidate names in repository text.
 - Correspondence drafts stay outside the repository.
+- In Claude Code, `.claude/settings.json` enforces the first two rules with a read guard (`.claude/hooks/guard_reads.py`) and vets CUE after each `.cue` edit (`.claude/hooks/cue_vet.sh`); tests: `just claude-hooks-test`.
 
 ## Setup and verification
 
@@ -47,6 +48,7 @@
 - `docs/tasks/<feature>/`: specs and implementation tickets.
 - `docs/agents/`: operational runbooks.
 - `docs/sources/`: source documentation.
+- `.claude/`: Claude Code hooks, the `add-source` skill (checklist for registering a source) and the `evidence-reviewer` agent (drafts connection-evidence suggestions for the maintainer).
 
 Detailed runbooks:
 
