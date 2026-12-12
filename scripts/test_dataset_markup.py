@@ -64,6 +64,15 @@ class DatasetMarkup(unittest.TestCase):
             for key in ("name", "encodingFormat", "contentUrl"):
                 self.assertTrue(x.get(key), (key, x))
 
+    def test_variable_measured(self):
+        d = jsonld(self.fixed)
+        names = [v["name"] for v in d["variableMeasured"]]
+        self.assertIn("degree", names)
+        for v in d["variableMeasured"]:
+            self.assertEqual(v["@type"], "PropertyValue")
+            self.assertTrue(v["description"], v)
+            self.assertTrue(v["propertyID"].startswith("https://unify-graph.github.io/schema/"), v)
+
     def test_other_fields_kept(self):
         d = jsonld(self.fixed)
         self.assertEqual(d["name"], "Test dataset")

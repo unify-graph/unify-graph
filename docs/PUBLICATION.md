@@ -143,7 +143,8 @@ Sizes are from a local build on 2026-12-10 and change with every refresh.
 | `graph.graphml` | GraphML (XML) | The graph in GraphML | ~175 KB (needs `.venv`) |
 | `entities.ftm.jsonl` | JSON Lines (FollowTheMoney) | Entities, documents and links as FtM entities | ~417 KB (needs `.venv`) |
 | `wikidata_enriched.json` | JSON | Wikidata QIDs and selected statements per entity | ~112 KB |
-| `context.jsonld` | JSON-LD context | Term mapping to Schema.org, Dublin Core and FOAF ([SCHEMA-ORG.md](SCHEMA-ORG.md)) | ~1 KB |
+| `context.jsonld` | JSON-LD context | Term mapping to Schema.org, Dublin Core and FOAF ([SCHEMA-ORG.md](SCHEMA-ORG.md)) | ~2 KB |
+| `linked_data.jsonld` | JSON-LD | Documents and financial flows as Schema.org nodes ([SCHEMA-ORG.md](SCHEMA-ORG.md)) | ~445 KB |
 
 The deploy workflows also run `scripts/ftm_export.py` (since ticket 71), so
 every file above is deployed and listed in the Dataset markup.

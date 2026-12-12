@@ -119,6 +119,13 @@
     },
     {
       "@type": "DataDownload",
+      "name": "linked_data.jsonld",
+      "description": "Documents and financial flows as Schema.org JSON-LD (DigitalDocument, PayAction, DonateAction, MoneyTransfer)",
+      "encodingFormat": "application/ld+json",
+      "contentUrl": "https://unify-graph.github.io/unify-graph/data/linked_data.jsonld"
+    },
+    {
+      "@type": "DataDownload",
       "name": "networkx.json",
       "description": "NetworkX measures: betweenness, PageRank, eigenvector, k-core, communities",
       "encodingFormat": "application/json",
@@ -144,6 +151,38 @@
       "description": "Zip of the published data files from GitHub Release data-2026.12.10 (https://github.com/unify-graph/unify-graph/releases/tag/data-2026.12.10), which also carries SHA256SUMS, CITATION.cff, ATTRIBUTION.md and LICENSE",
       "encodingFormat": "application/zip",
       "contentUrl": "https://github.com/unify-graph/unify-graph/releases/download/data-2026.12.10/unify-graph-data-2026.12.10.zip"
+    }
+  ],
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "degree",
+      "propertyID": "https://unify-graph.github.io/schema/degree",
+      "description": "Number of other entities the entity is linked to, counting each link once whichever entity's record lists it"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "evidence_count",
+      "propertyID": "https://unify-graph.github.io/schema/evidence_count",
+      "description": "Number of evidence citations on the entity's record"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "documented",
+      "propertyID": "https://unify-graph.github.io/schema/documented",
+      "description": "True when at least one of the entity's evidence citations is a registered document"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "mention_count",
+      "propertyID": "https://unify-graph.github.io/schema/mention_count",
+      "description": "Mention count carried over from the source record; 0 when the source gives none"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "gap_count",
+      "propertyID": "https://unify-graph.github.io/schema/gap_count",
+      "description": "Number of data-entry gap categories the entity falls in (no evidence; no other entity's record lists it; no link inside its cluster; tagged FinancialEnabler with no recorded flow); a task for the data"
     }
   ],
   "temporalCoverage": "1993/2026",

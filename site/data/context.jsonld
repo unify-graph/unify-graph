@@ -1,13 +1,19 @@
 {
   "@context": {
+    "@version": 1.1,
     "@vocab": "https://unify-graph.github.io/schema/",
     "schema": "https://schema.org/",
     "foaf": "http://xmlns.com/foaf/0.1/",
     "dcterms": "http://purl.org/dc/terms/",
 
+    "id": "@id",
+    "types": "@type",
+
     "Person": "schema:Person",
     "Organization": "schema:Organization",
-    "GovernmentOfficial": "schema:GovernmentOrganization",
+    "GovernmentOfficial": "schema:Person",
+    "Politician": "schema:Person",
+    "Prosecutor": "schema:Person",
     "LawFirm": "schema:LegalService",
     "FinancialInstitution": "schema:FinancialService",
     "HedgeFund": "https://unify-graph.github.io/schema/HedgeFund",
@@ -19,27 +25,38 @@
     "name": "schema:name",
     "description": "schema:description",
     "identifier": "schema:identifier",
-    "cluster": "https://unify-graph.github.io/schema/cluster",
-    "connections": {
-      "@id": "schema:knows",
-      "@type": "@id"
-    },
+    "aliases": "schema:alternateName",
+    "birth_date": "schema:birthDate",
+    "death_date": "schema:deathDate",
+    "founding_date": "schema:foundingDate",
     "evidence": {
-      "@id": "schema:citation",
+      "@id": "schema:subjectOf",
       "@type": "@id"
     },
-    "mention_count": "schema:interactionStatistic",
+
+    "links": {
+      "@id": "https://unify-graph.github.io/schema/links",
+      "@context": {
+        "source": {
+          "@id": "https://unify-graph.github.io/schema/linkSource",
+          "@type": "@id"
+        },
+        "target": {
+          "@id": "https://unify-graph.github.io/schema/linkTarget",
+          "@type": "@id"
+        }
+      }
+    },
 
     "source": "dcterms:source",
     "date": "dcterms:date",
 
     "wikidata": {
       "@id": "schema:sameAs",
-      "@type": "@id"
-    },
-    "opencorporates": {
-      "@id": "schema:sameAs",
-      "@type": "@id"
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "http://www.wikidata.org/entity/"
+      }
     }
   }
 }

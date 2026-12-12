@@ -28,6 +28,9 @@ cue export -e flows ./... > site/data/flows.json
 echo "Exporting documents..."
 cue export -e documents ./... > site/data/documents.json
 
+echo "Exporting linked data (Schema.org JSON-LD)..."
+cue export -e linked_data ./... > site/data/linked_data.jsonld
+
 echo "Running NetworkX analysis..."
 if [ -d ".venv" ]; then
   .venv/bin/python3 scripts/analyze.py
