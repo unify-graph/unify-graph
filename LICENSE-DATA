@@ -75,6 +75,8 @@ credits every published source with an attribution line in .kb/sources.cue.
   dates, amounts, recipient committees, filing and record IDs; public domain.
   Never contributor addresses. FEC contributor data may not be sold or used to
   solicit contributions or for commercial purposes (52 U.S.C. 30111(a)(4)).
+- SRC-027: Legal Entity Identifier data from GLEIF (https://www.gleif.org),
+  CC0. LEIs and parent relationship records; no addresses.
 - SRC-002: Epstein Document Archive (epsteininvestigation.org). Frozen IDs
   from a 2026-02-15 capture; its terms asked for attribution.
 - SRC-003: Epstein Exposed (https://epsteinexposed.com). Person IDs;

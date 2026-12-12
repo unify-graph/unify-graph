@@ -488,4 +488,19 @@ _sources: {
 		attribution: "Federal Election Commission (https://www.fec.gov)"
 		description: "FEC bulk data per two-year cycle: contributions by individuals (indivYY.zip), committee master (cmYY.zip), candidate master (cnYY.zip). No key needed; the OpenFEC API's DEMO_KEY is too rate-limited for a sweep. First pass: cycles 1990-2020, Person entities with US political, finance, legal or core-network roles. A contributor matches on exact first name and surname plus an employer or occupation word from the entity's role or Wikidata employers (never a place name); the rest goes to docs/sources/fec-review.tsv. Rows are de-duplicated first: memo rows skipped, superseded amended filings dropped (latest FILE_NUM kept), earmarked conduit pass-throughs (ActBlue, WinRed) counted once at the final recipient. Evidence: one financial_record document per person and election cycle (count, total, first and last date, top recipients with amounts, FEC filing and record IDs). ID overlay: FEC candidate IDs on Politician entities only. Contributor addresses, cities, ZIP codes, employers and occupations are never published. Downloads cached in the shared cache (fec/)."
 	}
+
+	src027: {
+		id:          "SRC-027"
+		file:        "https://api.gleif.org/api/v1"
+		format:      "json"
+		origin:      "gleif"
+		role:        ["evidence", "id_overlay"]
+		status:      "active"
+		script:      "scripts/gleif_sweep.py"
+		overlays:    ["gleif_ids.cue", "gleif_documents.cue"]
+		licence:     "CC0 1.0 (GLEIF Terms of Use: LEI reference data and relationship records are free to use and redistribute without restriction). Checked 2026-12-11"
+		attribution: "Legal Entity Identifier data from GLEIF (https://www.gleif.org), CC0"
+		extracted_at: "2026-12-11"
+		description: "GLEIF API (api.gleif.org/api/v1), no key: LEI records (Level 1) and direct and ultimate parent relationship records (Level 2). scripts/gleif_sweep.py finds the LEI of Organization entities by identifier routes only: Wikidata P1278 on the entity's QID (checked against the GLEIF record's names), or the entity's SEC CIK, whose EDGAR name and state or country of incorporation must pick exactly one GLEIF record. Name-only matches, ties and disagreements go to docs/sources/gleif-review.tsv, settled in reconcile_review.gleif. ID overlay: external_ids.lei on organisations. Evidence: a GLEIF relationship record is registered as a registry_record document (GLEIF-RR-<child LEI>-<parent LEI>) only when both the child and the parent are entities with LEIs, and cited on their connection. Identifiers and relationship facts only; no addresses. Responses cached in the shared cache (gleif/)."
+	}
 }

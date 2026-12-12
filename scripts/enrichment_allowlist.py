@@ -136,6 +136,21 @@ IRS990_GRANT = {
     "amount": "cash plus non-cash grant amount in US dollars, summed per recipient",
 }
 
+# --- GLEIF (scripts/gleif_sweep.py -> gleif_documents.cue, published through
+# site/data/documents.json, SRC-027, ticket 88). One #Document per GLEIF parent
+# relationship record between two entities. Identifiers and relationship facts
+# only; check_site_data rejects other fields and address-shaped text. ---
+# {document field: reason}
+GLEIF_DOCUMENT = {
+    "doc_id": "GLEIF-RR-<child LEI>-<parent LEI>",
+    "description": "child and parent entity names with their LEIs, direct and/or ultimate parent, relationship status and period",
+    "doc_type": "always registry_record",
+    "source": "names the GLEIF Level 2 relationship data",
+    "url": "the GLEIF API record, so the fact can be checked",
+    "notes": "relationship type, registration status, corroboration level, record update date",
+    "mentions": "the child and the parent entity",
+}
+
 def wikidata_props(group=None):
     """{PID: output key} for one group, or for all groups when group is None."""
     groups = [WIKIDATA[group]] if group else WIKIDATA.values()

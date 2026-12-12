@@ -108,6 +108,7 @@ import "list"
 		sec_cik?:         string // SEC EDGAR Central Index Key
 		ein?:             string // IRS employer identification number (SRC-025)
 		fec_candidate?:   string // FEC candidate ID, e.g., "P80001571"
+		lei?:             =~"^[A-Z0-9]{18}[0-9]{2}$" // GLEIF Legal Entity Identifier (SRC-027)
 	}
 
 	// Optional: data provenance — which sources contributed to this entity
