@@ -37,6 +37,14 @@ dataset-markup *args:
 dataset-markup-test:
     cd scripts && {{mx}} python3 -m unittest test_dataset_markup
 
+# Schema.org JSON-LD (Dataset markup, linked_data.jsonld, graph.json via context.jsonld): each property
+# only on types in its domain, per the pinned extract scripts/schemaorg_domains.json (ticket 75); needs a build
+jsonld-check:
+    {{mx}} python3 -I scripts/jsonld_check.py
+
+jsonld-check-test:
+    cd scripts && {{mx}} python3 -m unittest test_jsonld_check
+
 # Document registry: no two files write conflicting #Document stubs (ticket 28);
 # Oversight load-file matching and registration (ticket 27)
 docs-test:
@@ -289,8 +297,8 @@ cache-status:
 upstream-check:
     bash scripts/check_upstreams.sh
 
-# Everything CI runs: check-markers, check-html, vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, gleif-test, irs990-test, analyze-test, check-parity, entity-pages-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test, connection-evidence-check
-check: check-markers check-html vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test gleif-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check check-markers-test check-html-test
+# Everything CI runs: check-markers, check-html, vet, kb-vet, ticket-table, check-headers, build, site-smoke, check-counts, dataset-markup, dataset-markup-test, jsonld-check, jsonld-check-test, docs-test, schema-test, hooks-test, claim-test, stack-test, ticket-table-test, check-headers-test, doj-ocr-test, match-test, candidate-test, land-test, cache-test, sec-test, gleif-test, irs990-test, analyze-test, check-parity, entity-pages-test, privacy-test, preflight-test, upstream-check, privacy-check, privacy-site, check-sources, check-sources-test, check-mirror, check-site-data, check-site-data-test, land-tickets-test, connection-evidence-test, connection-evidence-check
+check: check-markers check-html vet kb-vet ticket-table check-headers build site-smoke check-counts dataset-markup dataset-markup-test jsonld-check jsonld-check-test docs-test schema-test hooks-test private-terms-test claim-test stack-test ticket-table-test check-headers-test doj-ocr-test match-test candidate-test land-test cache-test sec-test gleif-test irs990-test analyze-test check-parity entity-pages-test privacy-test preflight-test upstream-check privacy-check privacy-site check-sources check-sources-test check-mirror check-site-data check-site-data-test land-tickets-test connection-evidence-test connection-evidence-check check-markers-test check-html-test
 
 # Fast checks for the pre-commit hook (conflict markers, site HTML, CUE vet, ticket table, root .cue headers, privacy scan of staged content,
 # counts when a root .cue is staged)

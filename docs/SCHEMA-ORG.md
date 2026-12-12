@@ -1,19 +1,56 @@
 # Schema.org mapping audit
 
-**Updated:** 2026-12-10 · Ticket: [014](tasks/014-schema-org-submission.md)
+**Updated:** 2026-12-11 · Tickets: [014](tasks/014-schema-org-submission.md), 75 (mappings applied)
 
 Internal audit of the JSON-LD context (`site/data/context.jsonld`, referenced by
 `graph.@context` in `exports.cue`) and of the data model in `vocab.cue`, against
 Schema.org. Field names only; no entity values.
 
-Schema.org terms here are from the published vocabulary as known on 2026-12-10,
-not re-fetched for this audit. Check each term on schema.org before acting on
-it. The three terms once marked *verify* were checked against schema.org's published vocabulary (schemaorg-current-https.jsonld) on 2026-12-10; ticket 75 applies the result.
+Schema.org terms here were first taken from the published vocabulary as known
+on 2026-12-10. The three terms once marked *verify* were checked against
+schema.org's published vocabulary (schemaorg-current-https.jsonld) on
+2026-12-10, and ticket 75 applied the result (see [Applied](#applied-ticket-75)).
+
+## Applied (ticket 75)
+
+- **Pinned domain table.** `scripts/schemaorg_domains.json` is a small extract
+  of Schema.org release 30.1 (`https://schema.org/version/latest/schemaorg-current-https.jsonld`,
+  downloaded 2026-12-11; its sha256 is recorded in the file): for each class the
+  repo emits, the class and its superclasses; for each property, its
+  `domainIncludes`. `scripts/schemaorg_extract.py` writes it from a downloaded
+  copy of the full file, which is not committed. Schema.org is CC BY-SA 3.0;
+  the extract carries that licence and the attribution.
+- **Check.** `just jsonld-check` (in `just check`) reads the Dataset block in
+  `site/index.html`, `site/data/linked_data.jsonld` and `site/data/graph.json`
+  (through `context.jsonld`), and fails when a Schema.org property is used on
+  a node whose types, with their superclasses, are not in the property's
+  domain. An untyped node counts as Thing. Every Schema.org term the context
+  maps must be in the extract. Ranges are not checked. Tests:
+  `just jsonld-check-test`.
+- **Documents and flows as JSON-LD.** `site/data/linked_data.jsonld`
+  (`linked_data` in `exports.cue`) holds each document as DigitalDocument
+  (Report for `report`) and each flow as an Action, with the mappings in the
+  tables below. Node IDs are the bare entity and document IDs, as in
+  `graph.json`, so the relative IRIs agree. `documents.json` and `flows.json`
+  are unchanged.
+- **Context.** Recommendations 1-6 below are made. `nationality` stays local:
+  `schema:nationality` is Person-only and some organisations and places carry
+  the field. `connections` stays local too: `knows` is Person-only.
+- **Dataset markup.** `variableMeasured` lists five per-entity measures from
+  `graph.json` (recommendation 7, `scripts/dataset_markup.py`).
+- **Open:** recommendation 8 (serve the `@vocab` namespace and version the
+  context) needs the site host, not this repository. The amount blocker for
+  flows is unchanged.
 
 A draft community proposal based on this audit is kept in the private drafts
 folder. It is not in the repository.
 
 ## Structural findings (fix these first)
+
+Status after ticket 75: 1, 2, 4 and 6 are fixed in the context; 3 stands
+(`entities.json` and `documents.json` stay plain JSON, and documents are
+published as JSON-LD in `linked_data.jsonld` instead); 5 is open
+(recommendation 8).
 
 1. **The context barely applies to the data it is attached to.** `graph.json`
    declares `"@context": "data/context.jsonld"`, but its nodes use `id` and
@@ -49,9 +86,9 @@ folder. It is not in the repository.
 |---|---|---|---|---|
 | `Person` | `schema:Person` | Person | good | |
 | `Organization` | `schema:Organization` | Organization | good | |
-| `GovernmentOfficial` | `schema:GovernmentOrganization` | Person + `jobTitle` / `hasOccupation` | **wrong today** | The tag marks a person who holds office, not an agency |
-| `Politician` | none | Person + `jobTitle` / `hasOccupation` | good | Same pattern as `GovernmentOfficial` |
-| `Prosecutor` | none | Person + `jobTitle` | good | |
+| `GovernmentOfficial` | `schema:Person` (was GovernmentOrganization until ticket 75) | Person + `jobTitle` / `hasOccupation` | fixed | The tag marks a person who holds office, not an agency |
+| `Politician` | `schema:Person` | Person + `jobTitle` / `hasOccupation` | good | Same pattern as `GovernmentOfficial` |
+| `Prosecutor` | `schema:Person` | Person + `jobTitle` | good | |
 | `LawFirm` | `schema:LegalService` | LegalService (a LocalBusiness) or Organization + `additionalType` | fair | LegalService implies a local storefront business |
 | `FinancialInstitution` | `schema:FinancialService` | FinancialService, BankOrCreditUnion | fair | Use BankOrCreditUnion where it is a bank |
 | `HedgeFund` | local IRI | Organization + `additionalType` | none | `InvestmentFund` is a FinancialProduct, not an organization |
@@ -104,20 +141,21 @@ folder. It is not in the repository.
 | `court` | none on CreativeWork; `spatialCoverage` / `publisher` is a stretch | keep local |
 | `bates_range` | none | keep local |
 | `url` | url | good |
-| `mirror.url`, `mirror.snapshot` | archivedAt (verified 2026-12-10: domain CreativeWork, range URL/WebPage) | good |
-| `mirror.sha256` | `sha256` (verified 2026-12-10: domain MediaObject only). Put the mirror copy in `encoding` (CreativeWork → MediaObject) with `contentUrl` + `sha256`, rather than typing the document itself as MediaObject | good, via `encoding` |
+| `mirror.url` | archivedAt (verified 2026-12-10: domain CreativeWork, range URL/WebPage); also `contentUrl` of the `encoding` MediaObject | applied |
+| `mirror.snapshot` | none: it is a snapshot label, not a URL, so not archivedAt | local (`ug:mirror_snapshot`) |
+| `mirror.sha256` | `sha256` (verified 2026-12-10: domain MediaObject only). The mirror copy is `encoding: {"@type": "MediaObject", "contentUrl": …, "sha256": …}` on the document; the document itself is not typed MediaObject | applied, via `encoding` |
 | `mirror.removed_from_origin` | none | keep local |
 
 ## Financial flows (`#Flow`)
 
 | unify field | Closest Schema.org | Fit |
 |---|---|---|
-| (class) | MoneyTransfer (an Action); DonateAction / PayAction for donations and payments | good |
-| `source` / `destination` | agent / recipient. Verified 2026-12-10: `recipient` is **not** on MoneyTransfer (its own properties are `amount` and `beneficiaryBank`; TransferAction adds `fromLocation`/`toLocation`, which take Places). Use DonateAction or PayAction (both have `recipient`) for flows whose type is a donation or payment, and MoneyTransfer with `agent` + `participant` only for untyped transfers | fair |
-| `amount`, `currency` | amount → MonetaryAmount (`value`, `minValue`, `currency`) | **blocked**: `amount` is display text ("$158M+"), so `value` cannot be numeric. A numeric field plus `minValue` for "+" amounts would fix it |
-| `date`, `period` | startTime / endTime | good |
+| (class) | `flow_type` donation → DonateAction, payment → PayAction; every other type (investment, transfer, legal_fee, settlement, unknown) → MoneyTransfer | applied |
+| `source` / `destination` | Verified 2026-12-10: `recipient` is **not** on MoneyTransfer (its own properties are `amount` and `beneficiaryBank`; TransferAction adds `fromLocation`/`toLocation`, which take Places). Applied: `agent` = source; `recipient` = destination on DonateAction and PayAction, `participant` = destination on MoneyTransfer. When `paid_to` is set, the recipient or participant is a node named `paid_to` instead of the stand-in destination | applied |
+| `amount`, `currency` | amount → MonetaryAmount (`value`, `minValue`, `currency`) | **blocked**: `amount` is display text ("$158M+"), so `value` cannot be numeric. A numeric field plus `minValue` for "+" amounts would fix it. Emitted as local `ug:amount` / `ug:currency` until then |
+| `date`, `period` | startTime / endTime | `date` → startTime applied; `period` stays local (`ug:period`) |
 | `flow_type` | additionalType, or the Action subtype | fair |
-| `evidence` | subjectOf | fair |
+| `evidence` | subjectOf | applied |
 
 ## Network-analysis measures (no Schema.org match)
 
@@ -146,7 +184,7 @@ network-analysis datasets often need (a) computed measures attached to nodes,
 (b) per-edge provenance and confidence, and (c) explicit "known unknowns". This
 is the proposal's subject.
 
-## Recommended context changes (not made; site/ is out of scope here)
+## Recommended context changes (1-7 made by ticket 75; 8 open)
 
 1. Alias `id` → `@id` and `types` → `@type` in the context, or emit `@id` /
    `@type` in `graph.json`.
@@ -156,7 +194,9 @@ is the proposal's subject.
 4. Map `evidence` to `schema:subjectOf`, `aliases` to `alternateName`, the
    date fields to `birthDate` / `deathDate` / `foundingDate`.
 5. Emit full Wikidata IRIs for `sameAs`; put other IDs under `identifier` as
-   PropertyValue.
+   PropertyValue. (Applied in the context: `wikidata` values expand against
+   `http://www.wikidata.org/entity/` through a scoped `@vocab`. The other IDs
+   are not in any JSON-LD file yet.)
 6. Replace `mention_count` → `interactionStatistic` with a local term.
 7. Add `variableMeasured` and all distributions to the site's Dataset markup.
 8. Serve the `@vocab` namespace, and version the context (ticket 014 step 6).

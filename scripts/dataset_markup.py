@@ -17,6 +17,7 @@ other field (name, description, keywords, coverage...) as written:
   license               CC BY 4.0
   creator               the project identity only, never a personal name
   isAccessibleForFree   true
+  variableMeasured      the per-entity measures in graph.json (MEASURES), as PropertyValue
 
 The file list comes from the built site/data directory, so run `just build`
 first. Version and date come from CITATION.cff, never from the build clock, so
@@ -78,9 +79,28 @@ DESCRIPTIONS = {
     "wikidata_enriched.json": "Wikidata QIDs and selected statements per entity",
     "irs990_summary.json": "IRS Form 990 totals per foundation and tax year, grants to graph entities, and the registered filing's document ID (IRS public-disclosure records)",
     "context.jsonld": "JSON-LD context mapping terms to Schema.org, Dublin Core and FOAF",
+    "linked_data.jsonld": "Documents and financial flows as Schema.org JSON-LD (DigitalDocument, PayAction, DonateAction, MoneyTransfer)",
 }
 
-OWNED = ("license", "version", "dateModified", "isAccessibleForFree", "creator", "distribution")
+# Per-entity measures in graph.json, as Schema.org PropertyValue (docs/SCHEMA-ORG.md,
+# recommendation 7; ticket 75). Each description says what the field counts,
+# nothing about what it means for an entity. propertyID is the local term IRI.
+VOCAB = "https://unify-graph.github.io/schema/"
+MEASURES = [
+    ("degree", "Number of other entities the entity is linked to, counting each link once whichever entity's record lists it"),
+    ("evidence_count", "Number of evidence citations on the entity's record"),
+    ("documented", "True when at least one of the entity's evidence citations is a registered document"),
+    ("mention_count", "Value of the entity record's optional mention_count field, a count of mentions recorded in the data; 0 when the record has none"),
+    ("gap_count", "Number of data-entry gap categories the entity falls in (no evidence; no other entity's record lists it; no link inside its cluster; tagged FinancialEnabler with no recorded flow); a task for the data"),
+]
+
+
+def variables():
+    return [{"@type": "PropertyValue", "name": n, "propertyID": VOCAB + n, "description": d}
+            for n, d in MEASURES]
+
+
+OWNED = ("license", "version", "dateModified", "isAccessibleForFree", "creator", "distribution", "variableMeasured")
 
 BLOCK_RE = re.compile(r'(<script type="application/ld\+json">\n)(.*?)(\n</script>)', re.S)
 
@@ -137,6 +157,7 @@ def expected_fields(files, version, date):
         "isAccessibleForFree": True,
         "creator": CREATOR,
         "distribution": [file_download(f) for f in files] + [release_download(version)],
+        "variableMeasured": variables(),
     }
 
 

@@ -6,6 +6,7 @@
 // Export:
 //   cue export -e graph ./...     → D3-ready node-link format
 //   cue export -e insights ./...  → derived analytical findings
+//   cue export -e linked_data ./... → documents and flows as Schema.org JSON-LD
 package creeps
 
 import "list"
@@ -200,6 +201,80 @@ graph: {
 			source:        _ename
 			target:        _conn
 			bidirectional: entities[_conn].connections[_ename] != _|_
+		},
+	]
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LINKED DATA — documents and flows as Schema.org JSON-LD (ticket 75)
+// cue export -e linked_data ./...  → site/data/linked_data.jsonld
+// Mapping and the reasons for it: docs/SCHEMA-ORG.md. Every Schema.org
+// property here must have the node's type in its domain; scripts/jsonld_check.py
+// checks that against the pinned extract scripts/schemaorg_domains.json.
+// Node IDs are the bare entity and document IDs, as in graph.json, so the
+// relative IRIs agree across the two files; flows take a #fragment.
+// ═══════════════════════════════════════════════════════════════
+
+// Flow type → Action subtype. Only these two have `recipient`; every other
+// flow stays a MoneyTransfer with `participant`.
+_flowAction: {
+	donation: "DonateAction"
+	payment:  "PayAction"
+}
+
+linked_data: {
+	"@context": {
+		"@version": 1.1
+		"@vocab":   "https://schema.org/"
+		ug:         "https://unify-graph.github.io/schema/"
+	}
+	"@graph": [
+		for _did, _d in documents {
+			"@id":         _did
+			"@type":       [if _d.doc_type == "report" {"Report"}, "DigitalDocument"][0]
+			identifier:    _did
+			description:   _d.description
+			"ug:doc_type": _d.doc_type
+			if _d.summary != _|_ {abstract: _d.summary}
+			if _d.date != _|_ {dateCreated: _d.date}
+			if _d.url != _|_ {url: _d.url}
+			if len(_d.mentions) > 0 {
+				mentions: [for _m, _ in _d.mentions {"@id": _m}]
+			}
+			if _d.mirror != _|_ {
+				if _d.mirror.url != _|_ {archivedAt: _d.mirror.url}
+				if _d.mirror.snapshot != _|_ {"ug:mirror_snapshot": _d.mirror.snapshot}
+				if _d.mirror.sha256 != _|_ {
+					encoding: {
+						"@type": "MediaObject"
+						if _d.mirror.url != _|_ {contentUrl: _d.mirror.url}
+						sha256: _d.mirror.sha256
+					}
+				}
+			}
+		},
+		for _fid, _f in flows {
+			let _to = [
+				if _f.paid_to != _|_ {{name: _f.paid_to}},
+				{"@id": _f.destination},
+			][0]
+			"@id":      "#" + _fid
+			"@type":    [if _flowAction[_f.flow_type] != _|_ {_flowAction[_f.flow_type]}, "MoneyTransfer"][0]
+			identifier: _fid
+			agent:      {"@id": _f.source}
+			if _flowAction[_f.flow_type] != _|_ {recipient: _to}
+			if _flowAction[_f.flow_type] == _|_ {participant: _to}
+
+			// Display text ("$158M+"), so not schema:amount (range MonetaryAmount
+			// or Number); see the amount blocker in docs/SCHEMA-ORG.md.
+			"ug:amount":    _f.amount
+			"ug:currency":  [if _f.currency != _|_ {_f.currency}, "USD"][0]
+			"ug:flow_type": _f.flow_type
+			if _f.date != _|_ {startTime: _f.date}
+			if _f.period != _|_ {"ug:period": _f.period}
+			if len(_f.evidence) > 0 {
+				subjectOf: [for _doc, _ in _f.evidence {"@id": _doc}]
+			}
 		},
 	]
 }

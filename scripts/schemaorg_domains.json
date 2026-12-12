@@ -1,0 +1,236 @@
+{
+  "source": {
+    "url": "https://schema.org/version/latest/schemaorg-current-https.jsonld",
+    "release": "30.1",
+    "retrieved": "2026-12-11",
+    "sha256": "0a4b8c4c910fc831ec8695196510973390906a5ee34dc6b862dfec4d21a12f74",
+    "licence": "CC BY-SA 3.0 (https://schema.org/docs/terms.html)",
+    "attribution": "Extract of the Schema.org vocabulary (https://schema.org), CC BY-SA 3.0",
+    "made_by": "scripts/schemaorg_extract.py",
+    "note": "classes: each class with its superclasses; properties: schema:domainIncludes. Only the terms the repo's JSON-LD uses."
+  },
+  "classes": {
+    "Action": [
+      "Action",
+      "Thing"
+    ],
+    "CreativeWork": [
+      "CreativeWork",
+      "Thing"
+    ],
+    "DataDownload": [
+      "DataDownload",
+      "MediaObject",
+      "CreativeWork",
+      "Thing"
+    ],
+    "Dataset": [
+      "Dataset",
+      "CreativeWork",
+      "Thing"
+    ],
+    "DigitalDocument": [
+      "DigitalDocument",
+      "CreativeWork",
+      "Thing"
+    ],
+    "DonateAction": [
+      "DonateAction",
+      "TransferAction",
+      "Action",
+      "Thing"
+    ],
+    "FinancialService": [
+      "FinancialService",
+      "LocalBusiness",
+      "Organization",
+      "Place",
+      "Thing"
+    ],
+    "LegalService": [
+      "LegalService",
+      "LocalBusiness",
+      "Organization",
+      "Place",
+      "Thing"
+    ],
+    "MediaObject": [
+      "MediaObject",
+      "CreativeWork",
+      "Thing"
+    ],
+    "MoneyTransfer": [
+      "MoneyTransfer",
+      "TransferAction",
+      "Action",
+      "Thing"
+    ],
+    "NGO": [
+      "NGO",
+      "Organization",
+      "Thing"
+    ],
+    "Organization": [
+      "Organization",
+      "Thing"
+    ],
+    "PayAction": [
+      "PayAction",
+      "TradeAction",
+      "Action",
+      "Thing"
+    ],
+    "Person": [
+      "Person",
+      "Thing"
+    ],
+    "Place": [
+      "Place",
+      "Thing"
+    ],
+    "PropertyValue": [
+      "PropertyValue",
+      "StructuredValue",
+      "Intangible",
+      "Thing"
+    ],
+    "Report": [
+      "Report",
+      "Article",
+      "CreativeWork",
+      "Thing"
+    ],
+    "Thing": [
+      "Thing"
+    ],
+    "Vehicle": [
+      "Vehicle",
+      "Product",
+      "Thing"
+    ]
+  },
+  "properties": {
+    "abstract": [
+      "CreativeWork"
+    ],
+    "agent": [
+      "Action"
+    ],
+    "alternateName": [
+      "Thing"
+    ],
+    "archivedAt": [
+      "CreativeWork"
+    ],
+    "birthDate": [
+      "Person"
+    ],
+    "contentUrl": [
+      "MediaObject"
+    ],
+    "creator": [
+      "CreativeWork",
+      "UserComments"
+    ],
+    "dateCreated": [
+      "CreativeWork",
+      "DataFeedItem"
+    ],
+    "dateModified": [
+      "CreativeWork",
+      "DataFeedItem"
+    ],
+    "deathDate": [
+      "Person"
+    ],
+    "description": [
+      "Thing"
+    ],
+    "distribution": [
+      "Dataset"
+    ],
+    "encoding": [
+      "CreativeWork"
+    ],
+    "encodingFormat": [
+      "CreativeWork",
+      "MediaObject"
+    ],
+    "foundingDate": [
+      "Organization"
+    ],
+    "identifier": [
+      "Thing"
+    ],
+    "isAccessibleForFree": [
+      "CreativeWork",
+      "Event",
+      "Place"
+    ],
+    "keywords": [
+      "CreativeWork",
+      "Event",
+      "Organization",
+      "Place",
+      "Product"
+    ],
+    "license": [
+      "CreativeWork"
+    ],
+    "mentions": [
+      "CreativeWork"
+    ],
+    "name": [
+      "Thing"
+    ],
+    "participant": [
+      "Action"
+    ],
+    "propertyID": [
+      "PropertyValue"
+    ],
+    "recipient": [
+      "AuthorizeAction",
+      "CommunicateAction",
+      "DonateAction",
+      "GiveAction",
+      "Message",
+      "PayAction",
+      "ReturnAction",
+      "SendAction",
+      "TipAction"
+    ],
+    "sameAs": [
+      "Thing"
+    ],
+    "sha256": [
+      "MediaObject"
+    ],
+    "spatialCoverage": [
+      "CreativeWork"
+    ],
+    "startTime": [
+      "Action",
+      "FoodEstablishmentReservation",
+      "InteractionCounter",
+      "MediaObject",
+      "Schedule"
+    ],
+    "subjectOf": [
+      "Thing"
+    ],
+    "temporalCoverage": [
+      "CreativeWork"
+    ],
+    "url": [
+      "Thing"
+    ],
+    "variableMeasured": [
+      "Dataset",
+      "Observation"
+    ],
+    "version": [
+      "CreativeWork"
+    ]
+  }
+}
