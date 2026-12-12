@@ -100,7 +100,7 @@ entities: {
 		mention_count: 45
 		role: "Law firm — $158M investigation"
 		connections: {leon_black: true, epstein: true}
-		evidence: {EFTA02730996: "court_filing"}
+		evidence: {EFTA02730996: "documentary"}
 	}
 
 	apollo: {

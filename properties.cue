@@ -28,7 +28,7 @@ entities: {
 		connection_details: {
 			bill_gates: {confidence: "low", notes: "Needs source: no registered document places this person here; the candidate passages report denials or third-party claims. Maintainer decision 2026-12-10 (ticket 84)"}
 		}
-		evidence: {"NM-AG-2019-ZORRO": "court_filing"}
+		evidence: {"NM-AG-2019-ZORRO": "documentary"}
 		notes: "Near Stanley, NM. Visited by Bill Gates. NM AG investigated."
 	}
 

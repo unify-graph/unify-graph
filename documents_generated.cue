@@ -100,7 +100,7 @@ documents: {
 	"EFTA00037157": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {adam_back: true}}
 	"EFTA00037161": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {adam_back: true}}
 	"EFTA00037176": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {peter_mandelson: true}}
-	"EFTA00037679": {description: "EFTA document cited by DugganUSA", doc_type: "flight_log", source: "DOJ EFTA via DugganUSA", mentions: {lolita_express: true}}
+	"EFTA00037679": {description: "EFTA document cited by DugganUSA", doc_type: "email", source: "DOJ EFTA via DugganUSA", mentions: {lolita_express: true}}
 	"EFTA00037790": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {juan_alessi: true}}
 	"EFTA00038980": {description: "EFTA document cited by DugganUSA", doc_type: "photograph", source: "DOJ EFTA via DugganUSA", mentions: {robert_maxwell: true}}
 	"EFTA00039421": {description: "EFTA document cited by DugganUSA", doc_type: "efta_release", source: "DOJ EFTA via DugganUSA", mentions: {alberto_gonzales: true}}
