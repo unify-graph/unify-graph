@@ -263,6 +263,7 @@ The published graph carries facts and identifiers, never a source's expression: 
 | [kabasshouse/epstein-data](https://huggingface.co/datasets/kabasshouse/epstein-data) | extraction | Nothing beyond EFTA IDs; used internally to corroborate candidates |
 | [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) | lead (SRC-024), internal only | EINs and IRS 990 figures for foundations, kept in the shared cache (regenerate with `scripts/propublica_enrich.py`) and never published: ProPublica's Data Terms of Use forbid stand-alone redistribution. Used to rank which foundations to examine; the graph cites the IRS filing instead. The site only links to each foundation's Nonprofit Explorer page by EIN |
 | [IRS Form 990 Series Downloads](https://www.irs.gov/charities-non-profits/form-990-series-downloads) | evidence, ID overlay, candidate feed (SRC-025) | E-filed 990, 990-PF and 990-EZ returns (tax years 2018 on) as `IRS990-<EIN>-<YYYYMM>` documents with filed totals, EINs on foundations, grants to existing organisations as flows; a per-foundation, per-year summary published as `site/data/irs990_summary.json`. People named in returns enter only as hashed candidates. Public records; facts only |
+| [Natural Earth](https://www.naturalearthdata.com) 1:110m land (world-atlas 2.0.2) | display (SRC-029) | Nothing in the graph; the Geo Map draws its land outline from it. Made with Natural Earth. Public domain |
 
 <!-- attribution:end -->
 

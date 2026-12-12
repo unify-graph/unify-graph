@@ -231,6 +231,24 @@ class KbSource(unittest.TestCase):
         self.assertNotEqual(out.returncode, 0)
         self.assertIn("_source_gaps.zzprobe.curated: field not allowed", out.stderr)
 
+    # ticket 100: a vendored display file (the map's land outline) is a source
+    # with the display role and no overlay
+    DISPLAY = 'id: "SRC-999", file: "x", format: "json", origin: "x", licence: "x", status: "active"'
+
+    def test_display_role_without_overlay_passes(self):
+        out = self.vet(self.DISPLAY + ', role: ["display"], exempt: "no-overlay", exempt_reason: "r"')
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_unknown_role_fails(self):
+        out = self.vet(self.DISPLAY + ', role: ["decoration"], exempt: "no-overlay", exempt_reason: "r"')
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_sources.zzprobe.role.0", out.stderr)
+
+    def test_display_role_without_exemption_fails(self):
+        out = self.vet(self.DISPLAY + ', role: ["display"]')
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("_source_gaps.zzprobe.script: field not allowed", out.stderr)
+
     def test_unknown_exemption_fails(self):
         out = self.vet(self.BARE + ', exempt: "lazy", exempt_reason: "r"')
         self.assertNotEqual(out.returncode, 0)
